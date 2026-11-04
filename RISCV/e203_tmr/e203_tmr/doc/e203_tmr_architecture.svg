@@ -1,0 +1,192 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1180 735" font-family="Arial, Helvetica, sans-serif" font-size="12">
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#222"/></marker>
+    <marker id="ar" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#b3261e"/></marker>
+    <marker id="ag" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#1b6e33"/></marker>
+    <marker id="ab" markerWidth="9" markerHeight="7" refX="8" refY="3.5" orient="auto"><polygon points="0 0, 9 3.5, 0 7" fill="#5b3fa3"/></marker>
+    <marker id="ags" markerWidth="9" markerHeight="7" refX="1" refY="3.5" orient="auto"><polygon points="9 0, 0 3.5, 9 7" fill="#222"/></marker>
+  </defs>
+  <rect x="0" y="0" width="1180" height="735" fill="#ffffff"/>
+  <text x="590" y="16" text-anchor="middle" font-size="15" font-weight="bold" fill="#111">TMR E203: architecture of the current design (specification v0.21, 2026-10-11)</text>
+
+  <!-- containers -->
+  <rect x="215" y="24" width="950" height="636" rx="8" fill="none" stroke="#777" stroke-width="1.2" stroke-dasharray="7 4"/>
+  <text x="1155" y="40" text-anchor="end" font-weight="bold" fill="#444">e203_cpu_top</text>
+  <rect x="222" y="46" width="686" height="590" rx="8" fill="none" stroke="#1d4f91" stroke-width="1.2" stroke-dasharray="7 4"/>
+  <text x="900" y="628" text-anchor="end" font-weight="bold" fill="#1d4f91">e203_cpu_triple (TMR CPU)</text>
+  <rect x="440" y="96" width="200" height="504" rx="6" fill="none" stroke="#b3261e" stroke-width="1" stroke-dasharray="4 3"/>
+  <text x="446" y="612" fill="#b3261e" font-size="11">u_triple_unit</text>
+
+  <!-- system bus from the voter to the peripherals -->
+  <path d="M 480 105 L 480 34 L 110 34 L 110 98" fill="none" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="232" y="29" fill="#111" font-size="11">voted system-bus command (the response returns to the three cores)</text>
+
+  <!-- majority memory response to the cores -->
+  <path d="M 560 76 L 230 76 L 230 103" fill="none" stroke="#1b6e33" stroke-width="1.6" marker-end="url(#ag)"/>
+  <text x="240" y="91" fill="#1b6e33" font-size="11">majority memory response</text>
+
+  <!-- common input bar -->
+  <rect x="226" y="105" width="8" height="340" fill="#555"/>
+  <g stroke="#222" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="234" y1="140" x2="245" y2="140"/><line x1="234" y1="260" x2="245" y2="260"/><line x1="234" y1="380" x2="245" y2="380"/>
+  </g>
+
+  <!-- cores -->
+  <g fill="#dbe9f9" stroke="#1d4f91" stroke-width="1.4">
+    <rect x="245" y="110" width="140" height="90" rx="6"/><rect x="245" y="230" width="140" height="90" rx="6"/><rect x="245" y="350" width="140" height="90" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="315" y="143" font-weight="bold">Core 0</text><text x="315" y="160" font-size="11">e203_core</text><text x="315" y="176" font-size="10">IFU, EXU, LSU, BIU,</text><text x="315" y="189" font-size="10">register file, CSRs</text>
+    <text x="315" y="263" font-weight="bold">Core 1</text><text x="315" y="280" font-size="11">e203_core</text><text x="315" y="296" font-size="10">(lockstep)</text>
+    <text x="315" y="383" font-weight="bold">Core 2</text><text x="315" y="400" font-size="11">e203_core</text><text x="315" y="416" font-size="10">(lockstep)</text>
+  </g>
+  <rect x="245" y="505" width="140" height="44" rx="5" fill="#f0f0f0" stroke="#666" stroke-width="1.1"/>
+  <text x="315" y="523" text-anchor="middle" font-size="11" fill="#111">reset ctrl, clock ctrl,</text>
+  <text x="315" y="538" text-anchor="middle" font-size="11" fill="#111">IRQ sync (single)</text>
+
+  <!-- core outputs to the voter -->
+  <g stroke="#222" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="385" y1="165" x2="450" y2="165"/><line x1="385" y1="285" x2="450" y2="285"/><line x1="385" y1="405" x2="450" y2="405"/>
+  </g>
+  <text x="417" y="158" text-anchor="middle" font-size="10" fill="#111">outputs</text>
+
+  <!-- voter -->
+  <rect x="450" y="105" width="180" height="340" rx="6" fill="#fde0cf" stroke="#b3261e" stroke-width="1.4"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="540" y="235" font-weight="bold" font-size="13">voter_logic</text>
+    <text x="540" y="255" font-size="11">13 bit-wise voters</text>
+    <text x="540" y="273" font-size="11">compare the three cores,</text>
+    <text x="540" y="288" font-size="11">majority out</text>
+    <text x="540" y="310" font-size="11">error[2:0]: core k differs</text>
+  </g>
+
+  <!-- shadow + sequencer -->
+  <rect x="450" y="460" width="156" height="62" rx="5" fill="#dbe9f9" stroke="#1d4f91" stroke-width="1.4"/>
+  <text x="528" y="478" text-anchor="middle" font-weight="bold" fill="#111" font-size="11">shadow_register</text>
+  <text x="528" y="493" text-anchor="middle" font-size="10" fill="#111">RF shadow x3, CSR shadow x3</text>
+  <text x="528" y="507" text-anchor="middle" font-size="10" fill="#111">+ recovery sequencer (single)</text>
+  <line x1="500" y1="445" x2="500" y2="458" stroke="#222" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="456" y="455" font-size="9" fill="#111">voted</text>
+  <text x="506" y="455" font-size="9" fill="#111">state updates</text>
+
+  <!-- HMR controller -->
+  <rect x="450" y="534" width="180" height="60" rx="5" fill="#fde0cf" stroke="#b3261e" stroke-width="1.4"/>
+  <text x="540" y="552" text-anchor="middle" font-weight="bold" fill="#111" font-size="11">HMR controller</text>
+  <text x="540" y="566" text-anchor="middle" font-size="10" fill="#111">csr_triple_controller: 13 registers,</text>
+  <text x="540" y="579" text-anchor="middle" font-size="10" fill="#111">recovery FSM, watchdog, retry limit</text>
+  <line x1="620" y1="445" x2="620" y2="532" stroke="#b3261e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="617" y="456" text-anchor="end" font-size="9" fill="#b3261e">error</text>
+  <line x1="520" y1="534" x2="520" y2="524" stroke="#222" stroke-width="1.4" marker-end="url(#a)"/>
+  <text x="526" y="531" font-size="9" fill="#111">start</text>
+
+  <!-- restore to the cores -->
+  <path d="M 450 490 L 230 490 L 230 447" fill="none" stroke="#5b3fa3" stroke-width="1.6" marker-end="url(#ab)"/>
+  <text x="240" y="470" fill="#5b3fa3" font-size="10">recovery: drain, pipeline reset,</text>
+  <text x="240" y="483" fill="#5b3fa3" font-size="10">RF / CSR restore, PC reload</text>
+
+  <!-- tcm_voter -->
+  <rect x="560" y="56" width="320" height="38" rx="6" fill="#fde0cf" stroke="#b3261e" stroke-width="1.4"/>
+  <text x="720" y="72" text-anchor="middle" font-weight="bold" fill="#111">tcm_voter</text>
+  <text x="720" y="87" text-anchor="middle" font-size="10" fill="#111">majority of the three memory responses; reports the copy that differs</text>
+
+  <!-- memory controller copies -->
+  <g fill="#dbe9f9" stroke="#1d4f91" stroke-width="1.4">
+    <rect x="700" y="110" width="180" height="90" rx="6"/><rect x="700" y="230" width="180" height="90" rx="6"/><rect x="700" y="350" width="180" height="90" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="800" y="148" font-weight="bold">gen_tcm[0]</text><text x="800" y="165" font-size="11">ITCM controller 0</text><text x="800" y="180" font-size="11">DTCM controller 0</text>
+    <text x="800" y="268" font-weight="bold">gen_tcm[1]</text><text x="800" y="285" font-size="11">ITCM controller 1</text><text x="800" y="300" font-size="11">DTCM controller 1</text>
+    <text x="800" y="388" font-weight="bold">gen_tcm[2]</text><text x="800" y="405" font-size="11">ITCM controller 2</text><text x="800" y="420" font-size="11">DTCM controller 2</text>
+  </g>
+
+  <!-- voted command to the controllers -->
+  <g stroke="#222" stroke-width="1.5" marker-end="url(#a)">
+    <line x1="630" y1="170" x2="700" y2="170"/><line x1="630" y1="290" x2="700" y2="290"/><line x1="630" y1="410" x2="700" y2="410"/>
+  </g>
+  <text x="625" y="164" text-anchor="end" font-size="9" fill="#111">voted command</text>
+
+  <!-- responses to tcm_voter -->
+  <g fill="none" stroke="#1b6e33" stroke-width="1.5" marker-end="url(#ag)">
+    <path d="M 720 110 L 720 96"/>
+    <path d="M 700 245 L 688 245 L 688 96"/>
+    <path d="M 700 365 L 676 365 L 676 96"/>
+  </g>
+  <text x="726" y="106" font-size="9" fill="#1b6e33">response</text>
+
+  <!-- memory error to the HMR controller -->
+  <path d="M 652 94 L 652 560 L 632 560" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="658" y="546" font-size="9" fill="#b3261e">ITCM_ERR, DTCM_ERR, address</text>
+
+  <!-- scrubber -->
+  <rect x="700" y="480" width="180" height="44" rx="5" fill="#fde0cf" stroke="#b3261e" stroke-width="1.4"/>
+  <text x="790" y="498" text-anchor="middle" font-weight="bold" fill="#111" font-size="11">tcm_scrubber</text>
+  <text x="790" y="513" text-anchor="middle" font-size="10" fill="#111">background read of the ITCM</text>
+  <line x1="790" y1="480" x2="790" y2="442" stroke="#222" stroke-width="1.5" marker-end="url(#a)"/>
+  <text x="796" y="465" font-size="9" fill="#111">EXT port of the three</text>
+  <text x="796" y="476" font-size="9" fill="#111">ITCM controllers</text>
+  <path d="M 630 580 L 790 580 L 790 526" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="4 3" marker-end="url(#a)"/>
+  <text x="700" y="593" font-size="9" fill="#111">enable, interval</text>
+
+  <!-- RAM copies -->
+  <g fill="#dff3e1" stroke="#22703a" stroke-width="1.4">
+    <rect x="950" y="110" width="195" height="90" rx="6"/><rect x="950" y="230" width="195" height="90" rx="6"/><rect x="950" y="350" width="195" height="90" rx="6"/>
+  </g>
+  <g text-anchor="middle" fill="#111">
+    <text x="1047" y="143" font-weight="bold">gen_srams[0]</text><text x="1047" y="161" font-size="11">ITCM RAM 0, 64 KB</text><text x="1047" y="177" font-size="11">DTCM RAM 0, 64 KB</text>
+    <text x="1047" y="263" font-weight="bold">gen_srams[1]</text><text x="1047" y="281" font-size="11">ITCM RAM 1, 64 KB</text><text x="1047" y="297" font-size="11">DTCM RAM 1, 64 KB</text>
+    <text x="1047" y="383" font-weight="bold">gen_srams[2]</text><text x="1047" y="401" font-size="11">ITCM RAM 2, 64 KB</text><text x="1047" y="417" font-size="11">DTCM RAM 2, 64 KB</text>
+  </g>
+  <g stroke="#222" stroke-width="1.5" marker-end="url(#a)" marker-start="url(#ags)">
+    <line x1="882" y1="155" x2="948" y2="155"/><line x1="882" y1="275" x2="948" y2="275"/><line x1="882" y1="395" x2="948" y2="395"/>
+  </g>
+
+  <!-- left column: SoC blocks outside the CPU -->
+  <rect x="30" y="100" width="160" height="104" rx="6" fill="#f0f0f0" stroke="#666" stroke-width="1.2"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="110" y="118" font-weight="bold">SoC buses (single)</text>
+    <text x="110" y="134" font-size="10">peripherals: UART0, GPIOB,</text>
+    <text x="110" y="147" font-size="10">QSPI0, timers, ...</text>
+    <text x="110" y="162" font-size="10">CLINT (timer interrupt)</text>
+    <text x="110" y="177" font-size="10">boot ROM; SPI flash on QSPI0</text>
+    <text x="110" y="190" font-size="10">(code image for load / reload)</text>
+  </g>
+  <rect x="30" y="240" width="160" height="72" rx="6" fill="#f0f0f0" stroke="#666" stroke-width="1.2"/>
+  <g text-anchor="middle" fill="#111">
+    <text x="110" y="258" font-weight="bold">PLIC (single)</text>
+    <text x="110" y="274" font-size="10">ID 15: core error (HMR)</text>
+    <text x="110" y="287" font-size="10">ID 14: memory error</text>
+    <text x="110" y="300" font-size="10">ID 16 GPIOB, ID 3 UART0, ...</text>
+  </g>
+  <line x1="190" y1="262" x2="224" y2="262" stroke="#b3261e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <text x="222" y="234" text-anchor="end" font-size="9" fill="#b3261e">external interrupt</text>
+
+  <!-- HMR <-> PLIC -->
+  <path d="M 450 552 L 200 552 L 200 286 L 192 286" fill="none" stroke="#b3261e" stroke-width="1.5" marker-end="url(#ar)"/>
+  <path d="M 190 300 L 211 300 L 211 570 L 448 570" fill="none" stroke="#222" stroke-width="1.3" marker-end="url(#a)"/>
+  <text x="240" y="565" font-size="9" fill="#b3261e">hmr_irq (ID 15), hmr_mem_irq (ID 14), retract</text>
+  <text x="240" y="583" font-size="9" fill="#111">claim of ID 15 (starts the core recovery)</text>
+
+  <!-- APB to the HMR registers -->
+  <path d="M 30 160 L 12 160 L 12 624 L 540 624 L 540 596" fill="none" stroke="#222" stroke-width="1.2" stroke-dasharray="5 3" marker-end="url(#a)"/>
+  <text x="20" y="640" font-size="10" fill="#111">APB: HMR registers at</text><text x="20" y="653" font-size="10" fill="#111">0x1001_2000 (0x00 to 0x30)</text>
+
+  <!-- legend -->
+  <g font-size="11" fill="#111">
+    <rect x="950" y="470" width="14" height="11" fill="#dbe9f9" stroke="#1d4f91"/><text x="970" y="480">triplicated (x3)</text>
+    <rect x="950" y="490" width="14" height="11" fill="#dff3e1" stroke="#22703a"/><text x="970" y="500">RAM, one per copy (x3)</text>
+    <rect x="950" y="510" width="14" height="11" fill="#fde0cf" stroke="#b3261e"/><text x="970" y="520">TMR logic, single copy</text>
+    <rect x="950" y="530" width="14" height="11" fill="#f0f0f0" stroke="#666"/><text x="970" y="540">unchanged, single copy</text>
+    <line x1="950" y1="556" x2="966" y2="556" stroke="#222" stroke-width="1.5"/><text x="970" y="560">command / data</text>
+    <line x1="950" y1="574" x2="966" y2="574" stroke="#1b6e33" stroke-width="1.6"/><text x="970" y="578">memory response</text>
+    <line x1="950" y1="592" x2="966" y2="592" stroke="#b3261e" stroke-width="1.5"/><text x="970" y="596">error / interrupt</text>
+    <line x1="950" y1="610" x2="966" y2="610" stroke="#5b3fa3" stroke-width="1.6"/><text x="970" y="614">recovery</text>
+    <rect x="954" y="622" width="6" height="14" fill="#555"/><text x="970" y="634">same inputs for the three cores</text>
+  </g>
+
+  <!-- notes -->
+  <g font-size="11" fill="#333">
+    <text x="20" y="680">Core fault: outvoted at the voter, then all three cores are restored from the shadow (drain + 38 cycles). Memory fault: outvoted at tcm_voter, flagged,</text>
+    <text x="20" y="696">repaired by the interrupt handler (rewrite, or reload from the SPI flash). Timing margin at 50 MHz is small (0.03 to 0.21 ns in three runs).</text>
+    <text x="20" y="718" fill="#666">Sources: 01_rtl/src/redundancy_cell/e203_cpu_triple.sv, triple_unit.sv, tcm_voter.sv, tcm_scrubber.sv; 01_rtl/src/core/e203_cpu_top.v; 00_spec/e203_tmr_spec.md sections 3 and 4.</text>
+  </g>
+</svg>

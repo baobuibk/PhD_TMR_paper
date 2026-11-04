@@ -1,0 +1,39 @@
+
+D:/Thesis/e203_project/02_tb/sw/riscv-tools/riscv-tests/isa/generated/spi-loader:     file format elf32-littleriscv
+
+
+Disassembly of section .text:
+
+20000000 <_start>:
+20000000:	100142b7          	lui	t0,0x10014
+20000004:	00200313          	li	t1,2
+20000008:	0062a023          	sw	t1,0(t0) # 10014000 <_start-0xffec000>
+2000000c:	00000517          	auipc	a0,0x0
+20000010:	03c50513          	addi	a0,a0,60 # 20000048 <stage2_begin>
+20000014:	00000617          	auipc	a2,0x0
+20000018:	06460613          	addi	a2,a2,100 # 20000078 <stage2_end>
+2000001c:	800105b7          	lui	a1,0x80010
+20000020:	f0058593          	addi	a1,a1,-256 # 8000ff00 <__global_pointer$+0x6000e680>
+20000024:	00052383          	lw	t2,0(a0)
+20000028:	0075a023          	sw	t2,0(a1)
+2000002c:	00450513          	addi	a0,a0,4
+20000030:	00458593          	addi	a1,a1,4
+20000034:	fec568e3          	bltu	a0,a2,20000024 <_start+0x24>
+20000038:	80010e37          	lui	t3,0x80010
+2000003c:	f00e0e13          	addi	t3,t3,-256 # 8000ff00 <__global_pointer$+0x6000e680>
+20000040:	000e0067          	jr	t3
+20000044:	00000013          	nop
+
+20000048 <stage2_begin>:
+20000048:	20001537          	lui	a0,0x20001
+2000004c:	ffc52603          	lw	a2,-4(a0) # 20000ffc <stage2_end+0xf84>
+20000050:	800005b7          	lui	a1,0x80000
+20000054:	00a60633          	add	a2,a2,a0
+20000058:	00052383          	lw	t2,0(a0)
+2000005c:	0075a023          	sw	t2,0(a1) # 80000000 <__global_pointer$+0x5fffe780>
+20000060:	00450513          	addi	a0,a0,4
+20000064:	00458593          	addi	a1,a1,4
+20000068:	fec568e3          	bltu	a0,a2,20000058 <stage2_begin+0x10>
+2000006c:	80000e37          	lui	t3,0x80000
+20000070:	000e0067          	jr	t3 # 80000000 <__global_pointer$+0x5fffe780>
+20000074:	00000013          	nop

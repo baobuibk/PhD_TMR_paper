@@ -1,0 +1,385 @@
+
+D:/Thesis/e203_project/02_tb/sw/riscv-tools/riscv-tests/isa/generated/fi-irq-tmo:     file format elf32-littleriscv
+
+
+Disassembly of section .text.init:
+
+80000000 <_start>:
+80000000:	a235                	j	8000012c <reset_vector>
+80000002:	0001                	nop
+
+80000004 <trap_vector>:
+80000004:	34051073          	csrw	mscratch,a0
+80000008:	00002517          	auipc	a0,0x2
+8000000c:	ff850513          	addi	a0,a0,-8 # 80002000 <test_trap_data>
+80000010:	01e52023          	sw	t5,0(a0)
+80000014:	01f52223          	sw	t6,4(a0)
+80000018:	34202f73          	csrr	t5,mcause
+8000001c:	040f4163          	bltz	t5,8000005e <other_interrupts>
+80000020:	4fa1                	li	t6,8
+80000022:	05ff0f63          	beq	t5,t6,80000080 <write_tohost>
+80000026:	4fa5                	li	t6,9
+80000028:	05ff0c63          	beq	t5,t6,80000080 <write_tohost>
+8000002c:	4fad                	li	t6,11
+8000002e:	05ff0963          	beq	t5,t6,80000080 <write_tohost>
+80000032:	4f85                	li	t6,1
+80000034:	0bff0263          	beq	t5,t6,800000d8 <ifetch_error_handler>
+80000038:	4f95                	li	t6,5
+8000003a:	0bff0d63          	beq	t5,t6,800000f4 <load_error_handler>
+8000003e:	4f9d                	li	t6,7
+80000040:	0dff0863          	beq	t5,t6,80000110 <store_error_handler>
+80000044:	80000f17          	auipc	t5,0x80000
+80000048:	fbcf0f13          	addi	t5,t5,-68 # 0 <_start-0x80000000>
+8000004c:	000f0363          	beqz	t5,80000052 <trap_vector+0x4e>
+80000050:	8f02                	jr	t5
+80000052:	34202f73          	csrr	t5,mcause
+80000056:	000f5363          	bgez	t5,8000005c <handle_exception>
+8000005a:	a009                	j	8000005c <handle_exception>
+
+8000005c <handle_exception>:
+8000005c:	a005                	j	8000007c <other_interrupts+0x1e>
+
+8000005e <other_interrupts>:
+8000005e:	80000fb7          	lui	t6,0x80000
+80000062:	0f8d                	addi	t6,t6,3
+80000064:	05ff0263          	beq	t5,t6,800000a8 <sft_irq_handler>
+80000068:	80000fb7          	lui	t6,0x80000
+8000006c:	0f9d                	addi	t6,t6,7
+8000006e:	05ff0963          	beq	t5,t6,800000c0 <tmr_irq_handler>
+80000072:	80000fb7          	lui	t6,0x80000
+80000076:	0fad                	addi	t6,t6,11
+80000078:	01ff0c63          	beq	t5,t6,80000090 <ext_irq_handler>
+8000007c:	5391e193          	ori	gp,gp,1337
+
+80000080 <write_tohost>:
+80000080:	4521                	li	a0,8
+80000082:	30052073          	csrs	mstatus,a0
+80000086:	00001f17          	auipc	t5,0x1
+8000008a:	f63f2d23          	sw	gp,-134(t5) # 80001000 <tohost>
+8000008e:	bfcd                	j	80000080 <write_tohost>
+
+80000090 <ext_irq_handler>:
+80000090:	00002517          	auipc	a0,0x2
+80000094:	f7050513          	addi	a0,a0,-144 # 80002000 <test_trap_data>
+80000098:	00052f03          	lw	t5,0(a0)
+8000009c:	00452f83          	lw	t6,4(a0)
+800000a0:	34002573          	csrr	a0,mscratch
+800000a4:	30200073          	mret
+
+800000a8 <sft_irq_handler>:
+800000a8:	00002517          	auipc	a0,0x2
+800000ac:	f5850513          	addi	a0,a0,-168 # 80002000 <test_trap_data>
+800000b0:	00052f03          	lw	t5,0(a0)
+800000b4:	00452f83          	lw	t6,4(a0)
+800000b8:	34002573          	csrr	a0,mscratch
+800000bc:	30200073          	mret
+
+800000c0 <tmr_irq_handler>:
+800000c0:	00002517          	auipc	a0,0x2
+800000c4:	f4050513          	addi	a0,a0,-192 # 80002000 <test_trap_data>
+800000c8:	00052f03          	lw	t5,0(a0)
+800000cc:	00452f83          	lw	t6,4(a0)
+800000d0:	34002573          	csrr	a0,mscratch
+800000d4:	30200073          	mret
+
+800000d8 <ifetch_error_handler>:
+800000d8:	00002517          	auipc	a0,0x2
+800000dc:	f2850513          	addi	a0,a0,-216 # 80002000 <test_trap_data>
+800000e0:	00052f03          	lw	t5,0(a0)
+800000e4:	00452f83          	lw	t6,4(a0)
+800000e8:	34302573          	csrr	a0,mtval
+800000ec:	34002573          	csrr	a0,mscratch
+800000f0:	30200073          	mret
+
+800000f4 <load_error_handler>:
+800000f4:	00002517          	auipc	a0,0x2
+800000f8:	f0c50513          	addi	a0,a0,-244 # 80002000 <test_trap_data>
+800000fc:	00052f03          	lw	t5,0(a0)
+80000100:	00452f83          	lw	t6,4(a0)
+80000104:	34302573          	csrr	a0,mtval
+80000108:	34002573          	csrr	a0,mscratch
+8000010c:	30200073          	mret
+
+80000110 <store_error_handler>:
+80000110:	00002517          	auipc	a0,0x2
+80000114:	ef050513          	addi	a0,a0,-272 # 80002000 <test_trap_data>
+80000118:	00052f03          	lw	t5,0(a0)
+8000011c:	00452f83          	lw	t6,4(a0)
+80000120:	34302573          	csrr	a0,mtval
+80000124:	34002573          	csrr	a0,mscratch
+80000128:	30200073          	mret
+
+8000012c <reset_vector>:
+8000012c:	00000f13          	li	t5,0
+80000130:	00000f93          	li	t6,0
+80000134:	f1402573          	csrr	a0,mhartid
+80000138:	e101                	bnez	a0,80000138 <reset_vector+0xc>
+8000013a:	4181                	li	gp,0
+8000013c:	00000297          	auipc	t0,0x0
+80000140:	ec828293          	addi	t0,t0,-312 # 80000004 <trap_vector>
+80000144:	4521                	li	a0,8
+80000146:	30052073          	csrs	mstatus,a0
+8000014a:	fff00513          	li	a0,-1
+8000014e:	30452073          	csrs	mie,a0
+80000152:	30529073          	csrw	mtvec,t0
+
+80000156 <post_mtvec>:
+80000156:	80000297          	auipc	t0,0x80000
+8000015a:	eaa28293          	addi	t0,t0,-342 # 0 <_start-0x80000000>
+8000015e:	00028d63          	beqz	t0,80000178 <post_mtvec+0x22>
+80000162:	10529073          	csrw	stvec,t0
+80000166:	62ad                	lui	t0,0xb
+80000168:	10928293          	addi	t0,t0,265 # b109 <_start-0x7fff4ef7>
+8000016c:	30229073          	csrw	medeleg,t0
+80000170:	30202373          	csrr	t1,medeleg
+80000174:	ee6294e3          	bne	t0,t1,8000005c <handle_exception>
+80000178:	30005073          	csrwi	mstatus,0
+8000017c:	08000513          	li	a0,128
+80000180:	30052073          	csrs	mstatus,a0
+80000184:	4501                	li	a0,0
+80000186:	bfc51073          	csrw	0xbfc,a0
+8000018a:	0000100f          	fence.i
+8000018e:	6285                	lui	t0,0x1
+80000190:	a0028293          	addi	t0,t0,-1536 # a00 <_start-0x7ffff600>
+
+80000194 <waitloop1>:
+80000194:	12fd                	addi	t0,t0,-1
+80000196:	fe029fe3          	bnez	t0,80000194 <waitloop1>
+8000019a:	100083b7          	lui	t2,0x10008
+8000019e:	03a1                	addi	t2,t2,8
+800001a0:	0003a283          	lw	t0,0(t2) # 10008000 <_start-0x6fff8000>
+800001a4:	00040337          	lui	t1,0x40
+800001a8:	fff34313          	not	t1,t1
+800001ac:	0062f2b3          	and	t0,t0,t1
+800001b0:	0053a023          	sw	t0,0(t2)
+800001b4:	40000293          	li	t0,1024
+
+800001b8 <waitloop2>:
+800001b8:	12fd                	addi	t0,t0,-1
+800001ba:	0003ae03          	lw	t3,0(t2)
+800001be:	fe029de3          	bnez	t0,800001b8 <waitloop2>
+800001c2:	0003a283          	lw	t0,0(t2)
+800001c6:	00040337          	lui	t1,0x40
+800001ca:	0062e2b3          	or	t0,t0,t1
+800001ce:	0053a023          	sw	t0,0(t2)
+800001d2:	0003a283          	lw	t0,0(t2)
+800001d6:	4305                	li	t1,1
+800001d8:	0062e2b3          	or	t0,t0,t1
+800001dc:	0053a023          	sw	t0,0(t2)
+800001e0:	0003a283          	lw	t0,0(t2)
+800001e4:	02000313          	li	t1,32
+800001e8:	0062e2b3          	or	t0,t0,t1
+800001ec:	0053a023          	sw	t0,0(t2)
+800001f0:	6285                	lui	t0,0x1
+800001f2:	a0028293          	addi	t0,t0,-1536 # a00 <_start-0x7ffff600>
+
+800001f6 <waitloop3>:
+800001f6:	12fd                	addi	t0,t0,-1
+800001f8:	fe029fe3          	bnez	t0,800001f6 <waitloop3>
+800001fc:	0003a283          	lw	t0,0(t2)
+80000200:	00040337          	lui	t1,0x40
+80000204:	fff34313          	not	t1,t1
+80000208:	0062f2b3          	and	t0,t0,t1
+8000020c:	0053a023          	sw	t0,0(t2)
+80000210:	10000293          	li	t0,256
+
+80000214 <waitloop4>:
+80000214:	12fd                	addi	t0,t0,-1
+80000216:	fe029fe3          	bnez	t0,80000214 <waitloop4>
+8000021a:	100083b7          	lui	t2,0x10008
+8000021e:	03b1                	addi	t2,t2,12
+80000220:	0003a283          	lw	t0,0(t2) # 10008000 <_start-0x6fff8000>
+80000224:	10000313          	li	t1,256
+80000228:	fff34313          	not	t1,t1
+8000022c:	0062f2b3          	and	t0,t0,t1
+80000230:	4309                	li	t1,2
+80000232:	0062e2b3          	or	t0,t0,t1
+80000236:	0053a023          	sw	t0,0(t2)
+8000023a:	40000293          	li	t0,1024
+8000023e:	00000297          	auipc	t0,0x0
+80000242:	01428293          	addi	t0,t0,20 # 80000252 <waitloop4+0x3e>
+80000246:	34129073          	csrw	mepc,t0
+8000024a:	f1402573          	csrr	a0,mhartid
+8000024e:	30200073          	mret
+80000252:	30047073          	csrci	mstatus,8
+80000256:	4d81                	li	s11,0
+80000258:	4189                	li	gp,2
+8000025a:	100122b7          	lui	t0,0x10012
+8000025e:	431d                	li	t1,7
+80000260:	0062a023          	sw	t1,0(t0) # 10012000 <_start-0x6ffee000>
+80000264:	0002a383          	lw	t2,0(t0)
+80000268:	12639e63          	bne	t2,t1,800003a4 <fail>
+8000026c:	418d                	li	gp,3
+8000026e:	0142a383          	lw	t2,20(t0)
+80000272:	6309                	lui	t1,0x2
+80000274:	71030313          	addi	t1,t1,1808 # 2710 <_start-0x7fffd8f0>
+80000278:	12639663          	bne	t2,t1,800003a4 <fail>
+8000027c:	0c0002b7          	lui	t0,0xc000
+80000280:	4305                	li	t1,1
+80000282:	0262ae23          	sw	t1,60(t0) # c00003c <_start-0x73ffffc4>
+80000286:	4309                	li	t1,2
+80000288:	0462a023          	sw	t1,64(t0)
+8000028c:	0c2002b7          	lui	t0,0xc200
+80000290:	0002a023          	sw	zero,0(t0) # c200000 <_start-0x73e00000>
+80000294:	0c0022b7          	lui	t0,0xc002
+80000298:	6361                	lui	t1,0x18
+8000029a:	0062a023          	sw	t1,0(t0) # c002000 <_start-0x73ffe000>
+8000029e:	00000297          	auipc	t0,0x0
+800002a2:	12228293          	addi	t0,t0,290 # 800003c0 <irq_handler>
+800002a6:	30529073          	csrw	mtvec,t0
+800002aa:	6285                	lui	t0,0x1
+800002ac:	80028293          	addi	t0,t0,-2048 # 800 <_start-0x7ffff800>
+800002b0:	3042a073          	csrs	mie,t0
+800002b4:	4401                	li	s0,0
+800002b6:	4485                	li	s1,1
+800002b8:	4b01                	li	s6,0
+800002ba:	4b81                	li	s7,0
+800002bc:	90000e37          	lui	t3,0x90000
+800002c0:	25800e93          	li	t4,600
+
+800002c4 <loop>:
+800002c4:	9426                	add	s0,s0,s1
+800002c6:	008e2023          	sw	s0,0(t3) # 90000000 <_end+0xfffdfe0>
+800002ca:	000e2f03          	lw	t5,0(t3)
+800002ce:	9b7a                	add	s6,s6,t5
+800002d0:	30502f73          	csrr	t5,mtvec
+800002d4:	9bfa                	add	s7,s7,t5
+800002d6:	0485                	addi	s1,s1,1
+800002d8:	fe9ed6e3          	bge	t4,s1,800002c4 <loop>
+800002dc:	100122b7          	lui	t0,0x10012
+800002e0:	00031337          	lui	t1,0x31
+800002e4:	d4030313          	addi	t1,t1,-704 # 30d40 <_start-0x7ffcf2c0>
+800002e8:	0102a383          	lw	t2,16(t0) # 10012010 <_start-0x6ffedff0>
+800002ec:	00039563          	bnez	t2,800002f6 <loop+0x32>
+800002f0:	137d                	addi	t1,t1,-1
+800002f2:	fe031be3          	bnez	t1,800002e8 <loop+0x24>
+800002f6:	4191                	li	gp,4
+800002f8:	0002c337          	lui	t1,0x2c
+800002fc:	04c30313          	addi	t1,t1,76 # 2c04c <_start-0x7ffd3fb4>
+80000300:	0a641263          	bne	s0,t1,800003a4 <fail>
+80000304:	4195                	li	gp,5
+80000306:	02281337          	lui	t1,0x2281
+8000030a:	0e830313          	addi	t1,t1,232 # 22810e8 <_start-0x7dd7ef18>
+8000030e:	086b1b63          	bne	s6,t1,800003a4 <fail>
+80000312:	4199                	li	gp,6
+80000314:	100122b7          	lui	t0,0x10012
+80000318:	0102a383          	lw	t2,16(t0) # 10012010 <_start-0x6ffedff0>
+8000031c:	4305                	li	t1,1
+8000031e:	08639363          	bne	t2,t1,800003a4 <fail>
+80000322:	419d                	li	gp,7
+80000324:	4301                	li	t1,0
+80000326:	066d9f63          	bne	s11,t1,800003a4 <fail>
+8000032a:	41a1                	li	gp,8
+8000032c:	0082a383          	lw	t2,8(t0)
+80000330:	2003f393          	andi	t2,t2,512
+80000334:	06039863          	bnez	t2,800003a4 <fail>
+80000338:	0082a383          	lw	t2,8(t0)
+8000033c:	00a3d393          	srli	t2,t2,0xa
+80000340:	0013f393          	andi	t2,t2,1
+80000344:	0182af03          	lw	t5,24(t0)
+80000348:	41a5                	li	gp,9
+8000034a:	4305                	li	t1,1
+8000034c:	04639c63          	bne	t2,t1,800003a4 <fail>
+80000350:	41a9                	li	gp,10
+80000352:	046f1963          	bne	t5,t1,800003a4 <fail>
+80000356:	41ad                	li	gp,11
+80000358:	25800313          	li	t1,600
+8000035c:	00000397          	auipc	t2,0x0
+80000360:	06438393          	addi	t2,t2,100 # 800003c0 <irq_handler>
+80000364:	02730333          	mul	t1,t1,t2
+80000368:	026b9e63          	bne	s7,t1,800003a4 <fail>
+8000036c:	41b1                	li	gp,12
+8000036e:	30046073          	csrsi	mstatus,8
+80000372:	02800313          	li	t1,40
+80000376:	137d                	addi	t1,t1,-1
+80000378:	fe031fe3          	bnez	t1,80000376 <loop+0xb2>
+8000037c:	30047073          	csrci	mstatus,8
+80000380:	020d9263          	bnez	s11,800003a4 <fail>
+80000384:	41b5                	li	gp,13
+80000386:	100122b7          	lui	t0,0x10012
+8000038a:	0082a383          	lw	t2,8(t0) # 10012008 <_start-0x6ffedff8>
+8000038e:	00b3d393          	srli	t2,t2,0xb
+80000392:	01f3f393          	andi	t2,t2,31
+80000396:	00039763          	bnez	t2,800003a4 <fail>
+8000039a:	0ff0000f          	fence
+8000039e:	4185                	li	gp,1
+800003a0:	00000073          	ecall
+
+800003a4 <fail>:
+800003a4:	0ff0000f          	fence
+800003a8:	00018063          	beqz	gp,800003a8 <fail+0x4>
+800003ac:	0186                	slli	gp,gp,0x1
+800003ae:	0011e193          	ori	gp,gp,1
+800003b2:	00000073          	ecall
+800003b6:	00000013          	nop
+800003ba:	00000013          	nop
+800003be:	0001                	nop
+
+800003c0 <irq_handler>:
+800003c0:	34029073          	csrw	mscratch,t0
+800003c4:	342022f3          	csrr	t0,mcause
+800003c8:	0002c563          	bltz	t0,800003d2 <irq_handler+0x12>
+800003cc:	340022f3          	csrr	t0,mscratch
+800003d0:	b915                	j	80000004 <trap_vector>
+800003d2:	00002297          	auipc	t0,0x2
+800003d6:	c3e28293          	addi	t0,t0,-962 # 80002010 <begin_signature>
+800003da:	0062a023          	sw	t1,0(t0)
+800003de:	0072a223          	sw	t2,4(t0)
+800003e2:	0c2002b7          	lui	t0,0xc200
+800003e6:	0291                	addi	t0,t0,4
+800003e8:	0002a303          	lw	t1,0(t0) # c200000 <_start-0x73e00000>
+800003ec:	0d96                	slli	s11,s11,0x5
+800003ee:	006dedb3          	or	s11,s11,t1
+800003f2:	43c1                	li	t2,16
+800003f4:	00731763          	bne	t1,t2,80000402 <irq_handler+0x42>
+800003f8:	12c00393          	li	t2,300
+800003fc:	13fd                	addi	t2,t2,-1
+800003fe:	fe039fe3          	bnez	t2,800003fc <irq_handler+0x3c>
+80000402:	0062a023          	sw	t1,0(t0)
+80000406:	00002297          	auipc	t0,0x2
+8000040a:	c0a28293          	addi	t0,t0,-1014 # 80002010 <begin_signature>
+8000040e:	0002a303          	lw	t1,0(t0)
+80000412:	0042a383          	lw	t2,4(t0)
+80000416:	340022f3          	csrr	t0,mscratch
+8000041a:	30200073          	mret
+	...
+
+Disassembly of section .tohost:
+
+80001000 <tohost>:
+	...
+
+80001040 <fromhost>:
+	...
+
+Disassembly of section .data:
+
+80002000 <test_trap_data>:
+	...
+
+80002010 <begin_signature>:
+	...
+
+Disassembly of section .riscv.attributes:
+
+00000000 <.riscv.attributes>:
+   0:	2c41                	jal	290 <_start-0x7ffffd70>
+   2:	0000                	unimp
+   4:	7200                	flw	fs0,32(a2)
+   6:	7369                	lui	t1,0xffffa
+   8:	01007663          	bgeu	zero,a6,14 <_start-0x7fffffec>
+   c:	0022                	c.slli	zero,0x8
+   e:	0000                	unimp
+  10:	7205                	lui	tp,0xfffe1
+  12:	3376                	fld	ft6,376(sp)
+  14:	6932                	flw	fs2,12(sp)
+  16:	7032                	flw	ft0,44(sp)
+  18:	5f30                	lw	a2,120(a4)
+  1a:	326d                	jal	fffff9c4 <_end+0x7fffd9a4>
+  1c:	3070                	fld	fa2,224(s0)
+  1e:	615f 7032 5f30      	0x5f307032615f
+  24:	30703263          	0x30703263
+  28:	0800                	addi	s0,sp,16
+  2a:	0a01                	addi	s4,s4,0
+  2c:	0b              	Address 0x000000000000002c is out of bounds.
+
