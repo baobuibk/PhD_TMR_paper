@@ -1,0 +1,29 @@
+{
+  "image": "cpu-csr-id",
+  "source": "build/tmro-v1/csr-id-images/csr-id.S",
+  "source_sha256": "59ffd01cb47c99e8a6300865e96de1e88a187d53e5be901f2f54572bae47d2a2",
+  "reference_words": null,
+  "command": [
+    "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+    "-march=rv32imc_zicsr_zifencei",
+    "-mabi=ilp32",
+    "-static",
+    "-mcmodel=medany",
+    "-fvisibility=hidden",
+    "-nostdlib",
+    "-nostartfiles",
+    "-mno-relax",
+    "-Wl,--build-id=none",
+    "-Dmbadaddr=0x343",
+    "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/riscv-tests/env/p",
+    "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/riscv-tests/isa/macros/scalar",
+    "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/riscv-tests/env/p/link.ld",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/csr-id-images/csr-id.S",
+    "-o",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/csr-id-images/cpu-csr-id.elf"
+  ],
+  "tohost_pc": "80000080",
+  "bytes": 808,
+  "image_sha256": "9feea3108ebbeba0b65f8b3e9c39a7bc0552c4e4ba8dd7a2e1e13ef050325fe4",
+  "elf_sha256": "402defe666534ef45d7e368f73d0f74ed6e25d61f609a93c17882d530a6c08ea"
+}

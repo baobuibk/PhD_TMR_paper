@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Linux trên kit — Quy trình nạp, console, campaign - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Linux tr\u00ean kit \u2014 Quy tr\u00ecnh n\u1ea1p, console, campaign";
+        var mkdocs_page_input_path = "linux-board-test-procedure.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Linux trên kit — Quy trình nạp, console, campaign</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-tong-quan-luong">1. Tổng quan luồng</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-chuan-bi">2. Chuẩn bị</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-build-va-nap-thiet-ke-fpga">3. Build và nạp thiết kế FPGA</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31-build-nen-linux-lab">3.1 Build nền Linux + lab</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32-file-lap-trinh-a-build-25-11-2026">3.2 File lập trình đã build (25-11-2026)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33-nap-bitstream">3.3 Nạp bitstream</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-debug-console">4. Debug console</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-boot-linux-va-mang">5. Boot Linux và mạng</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-build-va-trien-khai-cong-cu">6. Build và triển khai công cụ</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#61-build-tren-pc">6.1 Build trên PC</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#62-trien-khai-len-board">6.2 Triển khai lên board</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-kiem-tra-truoc-khi-chay">7. Kiểm tra trước khi chạy</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#71-thoi-gian-cho-khi-dut-chay-125-mhz">7.1 Thời gian chờ khi DUT chạy 12,5 MHz</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-chay-campaign">8. Chạy campaign</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#81-campaign-tiem-loi-rf-f-6f-7">8.1 Campaign tiêm lỗi RF (F-6/F-7)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#82-thong-iep-ung-dung-linuxtmr-f-8">8.2 Thông điệp ứng dụng Linux–TMR (F-8)</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#83-tiem-loi-hard-mss-f-7-tuy-chon">8.3 Tiêm lỗi hard MSS (F-7, tùy chọn)</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-lay-du-lieu-va-kiem-tra">9. Lấy dữ liệu và kiểm tra</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-xu-ly-su-co">10. Xử lý sự cố</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#11-phan-nao-a-kiem-chung-phan-nao-chua">11. Phần nào đã kiểm chứng, phần nào chưa</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Linux trên kit — Quy trình nạp, console, campaign</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="quy-trinh-thu-nghiem-tren-kit-linux-nap-thiet-ke-debug-console-campaign">Quy trình thử nghiệm trên kit Linux (nạp thiết kế → debug console → campaign)<a class="headerlink" href="#quy-trinh-thu-nghiem-tren-kit-linux-nap-thiet-ke-debug-console-campaign" title="Permanent link">&para;</a></h1>
+<p>Trang này mô tả <strong>trình tự thao tác</strong> để chạy các bài test có Linux trên <strong>PolarFire SoC Discovery Kit (MPFS-DISCO-KIT)</strong>: nạp thiết kế, mở debug console, boot Linux, triển khai công cụ, chạy campaign và lấy dữ liệu. Nội dung được tổng hợp từ <code>RISCV/polarfire_tmr/linux/README.md</code>, <a href="../mss-fault-injection/">MSS Linux</a>, <a href="../linux-tmr-ipc/">Linux–TMR IPC</a>, <a href="../extended-fault-injection/">F-7</a> và <a href="../discovery-kit-bringup/">Discovery Kit</a>.</p>
+<p>!!! warning "Trạng thái bằng chứng"
+    Các bước dưới đây là <strong>quy trình</strong>. Repo hiện chưa có kết quả chạy trên kit cho nền Linux: tài liệu nguồn ghi rõ "boot Linux, SCP thực tế trên kit chưa chạy", và máy build không thấy kit/FlashPro qua USB. Những gì đã PASS là mô phỏng RTL với firmware thật (xem <a href="#11-phan-nao-a-kiem-chung-phan-nao-chua">mục 11</a>). Không dùng trang này để kết luận Linux hay campaign đã PASS trên board.</p>
+<h2 id="1-tong-quan-luong">1. Tổng quan luồng<a class="headerlink" href="#1-tong-quan-luong" title="Permanent link">&para;</a></h2>
+<pre><code class="language-mermaid">flowchart TB
+  A[Build FPGA: MSS reference + lab + DUT] --&gt; B[P&amp;R, timing, xuất .job]
+  B --&gt; C[Nạp .job bằng FlashPro Express qua USB-C J4]
+  C --&gt; D[Mở debug console UART trên PC]
+  D --&gt; E[HSS, U-Boot, Linux trên U54]
+  E --&gt; F[Mạng RJ45 + SSH]
+  F --&gt; G[Triển khai bundle, insmod tmro_uio.ko]
+  G --&gt; H[Kiểm tra UIO: tên, ID, ABI, capabilities]
+  H --&gt; I[run_campaign.py hoặc tmro_ipc_client]
+  I --&gt; J[fetch_results.py + analyze_events.py trên PC]
+</code></pre>
+<p>Vai trò từng CPU:</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Chạy gì</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>U54 hard (MSS)</td>
+<td>Linux, collector, campaign, verifier</td>
+</tr>
+<tr>
+<td>Ba core TMR trong fabric</td>
+<td>Firmware bare-metal RV32IMC do collector nạp vào ITCM</td>
+</tr>
+<tr>
+<td>PC</td>
+<td>Nạp bitstream, console, SSH/SCP, phân tích</td>
+</tr>
+</tbody>
+</table>
+<p>Linux <strong>không</strong> chạy trên ba core TMR. Mọi thao tác tới DUT đi qua trang APB <code>0x40010000</code> (lab/FI) và <code>0x40011000</code> (IPC) qua FIC3.</p>
+<h2 id="2-chuan-bi">2. Chuẩn bị<a class="headerlink" href="#2-chuan-bi" title="Permanent link">&para;</a></h2>
+<p><strong>Phần cứng:</strong> kit MPFS-DISCO-KIT, cáp USB-C (nguồn, FlashPro5 on-board, UART), cáp Ethernet RJ45 hoặc adapter USB–Ethernet ở phía PC, thẻ SD đã có HSS/boot image/rootfs.</p>
+<p><strong>Phần mềm trên PC:</strong> FlashPro Express, terminal serial (ví dụ <code>picocom</code> hoặc <code>minicom</code>), SSH/SCP, Python 3.</p>
+<p><strong>Điều kiện bắt buộc về tính tương ứng:</strong> HSS, U-Boot, kernel, DTB và <code>tmro_uio.ko</code> phải khớp <strong>đúng cấu hình MSS</strong> của bitstream bạn nạp. Repo không tạo sẵn Linux boot image. Dùng quy trình Linux reference chính thức của Microchip cho HSS/boot image/SD.</p>
+<h2 id="3-build-va-nap-thiet-ke-fpga">3. Build và nạp thiết kế FPGA<a class="headerlink" href="#3-build-va-nap-thiet-ke-fpga" title="Permanent link">&para;</a></h2>
+<h3 id="31-build-nen-linux-lab">3.1 Build nền Linux + lab<a class="headerlink" href="#31-build-nen-linux-lab" title="Permanent link">&para;</a></h3>
+<p>Từ <code>RISCV/polarfire_tmr/</code>:</p>
+<pre><code class="language-bash">git clone https://github.com/polarfire-soc/polarfire-soc-discovery-kit-reference-design.git build/discovery-reference
+git -C build/discovery-reference checkout f09b6e0d545c69406dd1e3b4582c3827d6d79efd
+python3 scripts/prepare_mss.py --reference build/discovery-reference --work build/mss-lab --generate
+</code></pre>
+<p><code>prepare_mss.py</code> giữ DDR/SD/Ethernet/boot của vendor và chèn router APB tại <code>0x40010000</code> trên FIC3. Cần IP vendor trong Libero vault; môi trường server đã kiểm tra dùng MegaVault và runtime i386 riêng (<a href="../polarfire-install-simulation/">cài đặt</a>). Với IPC (F-8) phải <strong>build lại toàn hệ thống</strong>; không dùng file lập trình F-6/F-7 cũ.</p>
+<h3 id="32-file-lap-trinh-a-build-25-11-2026">3.2 File lập trình đã build (25-11-2026)<a class="headerlink" href="#32-file-lap-trinh-a-build-25-11-2026" title="Permanent link">&para;</a></h3>
+<p>Hai file <code>.job</code> đã qua mô phỏng, place-and-route và timing. <strong>Chưa file nào được nạp hay chạy trên kit.</strong> Hash và số liệu: <a href="../data/rtl-k31/kit-builds.json">kit-builds.json</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Bản</th>
+<th>File (từ <code>RISCV/polarfire_tmr/</code>)</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>A — bring-up UART/LED, không Linux</td>
+<td><code>build/discovery-k31-02/export2/programming/discovery_tmr_top.job</code></td>
+<td>Fabric; DUT 12,5 MHz; <a href="../discovery-kit-bringup/">cách thử</a></td>
+</tr>
+<tr>
+<td>B — MSS + lab + DUT TMR</td>
+<td><code>build/b-mss-12m5/export/programming/MPFS_DISCOVERY_KIT.job</code></td>
+<td>Fabric + sNVM; DUT 12,5 MHz</td>
+</tr>
+</tbody>
+</table>
+<p>Nạp <strong>A trước</strong> để xác nhận bo và CPU TMR, rồi mới nạp B.</p>
+<p>Với bản B cần biết:</p>
+<ul>
+<li><code>.job</code> <strong>không chứa HSS (eNVM)</strong>. Kit phải có HSS khớp cấu hình MSS của reference ở commit <code>f09b6e0…</code>; nếu không, nạp HSS riêng theo README của reference.</li>
+<li>Clock DUT là 50 MHz / 4 vì CPU TMR không đạt timing ở 50 MHz. Thời gian tính theo µs của phép đo trên kit bằng số chu kỳ × 80 ns.</li>
+<li>Sau layout: 87.207 / 93.516 4LUT (93%), 275 / 308 RAM1K20. Timing multi-corner đạt; slack hold nhỏ nhất +0,004 ns.</li>
+<li>Độ phủ constraint 99,96%: phần chưa constrain thuộc reference vendor (synchronizer reset, UART/SPI, chân I/O), không có điểm nào trong khối TMR.</li>
+<li>Miền clock DUT được khai báo bất đồng bộ với FIC3, nên timing <strong>không phân tích</strong> các đường giữa hai miền; chúng dựa vào cầu APB/IPC và reset đồng bộ lại.</li>
+<li>Bộ chia clock trong <code>tmro_mss_lab_component</code> đã được mô phỏng RTL với clock thật (10 case, <code>run_lab_tests.py --component</code>, <a href="../data/rtl-k31/lab-component-sim.json">dữ liệu</a>); đây không phải mô phỏng sau layout. Thời gian chờ phía host xem <a href="#71-thoi-gian-cho-khi-dut-chay-125-mhz">mục 7.1</a>.</li>
+<li>Device tree (<code>linux/tmro-lab.dts</code>) và module <code>tmro_uio.ko</code> chưa được thử trên phần cứng.</li>
+</ul>
+<p>Build lại (cần MegaVault, runtime i386 và một X display như <a href="../polarfire-install-simulation/">hướng dẫn cài đặt</a>):</p>
+<pre><code class="language-bash">python3 scripts/prepare_mss.py --reference build/discovery-reference --work build/NEW \
+  --offline --vault &quot;$vault&quot; --pf-ccc-version 2.2.222 --legacy-runtime &quot;$runtime&quot; --synthesize
+python3 scripts/implement_mss.py --work build/NEW --legacy-runtime &quot;$runtime&quot;
+python3 scripts/export_discovery_job.py --project build/NEW/MPFS_DISCOVERY/MPFS_DISCOVERY.prjx \
+  --work build/NEW/export --components &quot;FABRIC SNVM&quot; --unconstrained-outside TMRO --legacy-runtime &quot;$runtime&quot;
+</code></pre>
+<p>Lưu hash file lập trình cùng campaign: phần mềm không tự đọc được danh tính bitstream, nên dùng <code>--hardware-manifest</code> trỏ tới provenance của <strong>bitstream thực sự được nạp</strong>.</p>
+<h3 id="33-nap-bitstream">3.3 Nạp bitstream<a class="headerlink" href="#33-nap-bitstream" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Nối USB-C vào cổng J4 (FlashPro5 on-board), cấp nguồn.</li>
+<li>Mở FlashPro Express, tạo/mở project, nạp file <code>.job</code>.</li>
+<li>Chọn thao tác <strong>PROGRAM</strong> sau khi đã kiểm tra pinout/profile phù hợp với kit.</li>
+</ol>
+<p>Ghi lại hash <code>.job</code>, thời điểm và phiên bản Libero.</p>
+<h2 id="4-debug-console">4. Debug console<a class="headerlink" href="#4-debug-console" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Sau khi cắm USB-C, hệ điều hành PC thấy nhiều cổng serial do FTDI cung cấp. <strong>Không mặc định</strong> số COM hay <code>/dev/ttyUSB</code> cố định; xác định bằng tên thiết bị và User Guide DS50003630E của kit.</li>
+<li>Mở terminal với <strong>115200, 8N1, không flow control</strong>:</li>
+</ol>
+<p><code>bash
+   picocom -b 115200 /dev/ttyUSBx</code></p>
+<p>(thay <code>ttyUSBx</code> bằng cổng đã xác định).
+3. Chọn đúng kênh FTDI cho console của MSS (HSS/U-Boot/Linux). Repo <strong>không ghi lại</strong> kênh nào ứng với console Linux của reference design; tra User Guide của kit. Ngược lại, kênh <strong>D</strong> trong <a href="../discovery-kit-bringup/">bản chạy thử UART/LED</a> là UART0 của profile fabric độc lập, không phải console Linux.
+4. Nếu mở terminal sau khi đã boot, nhấn nút reset của kit để thấy lại log HSS.</p>
+<p>Quan sát trên console theo thứ tự: log HSS → U-Boot → kernel → prompt đăng nhập. Nếu không thấy log HSS, kiểm tra bitstream/SD và kênh serial trước khi làm tiếp.</p>
+<h2 id="5-boot-linux-va-mang">5. Boot Linux và mạng<a class="headerlink" href="#5-boot-linux-va-mang" title="Permanent link">&para;</a></h2>
+<ol>
+<li>Boot từ SD theo flow chính thức. DTB phải khớp cấu hình MSS đã generate.</li>
+<li>Nối RJ45 của kit tới PC (adapter USB–Ethernet nếu cần). USB-C của kit <strong>không</strong> cung cấp Ethernet gadget trong workflow này.</li>
+<li>Đặt địa chỉ cùng subnet cho PC và board (hoặc dùng DHCP). Bật SSH trong BSP và tạo tài khoản/khóa của riêng bạn.</li>
+<li>Kiểm tra SSH bình thường <strong>trước</strong> khi chạy campaign. Không tắt host-key verification.</li>
+</ol>
+<h2 id="6-build-va-trien-khai-cong-cu">6. Build và triển khai công cụ<a class="headerlink" href="#6-build-va-trien-khai-cong-cu" title="Permanent link">&para;</a></h2>
+<h3 id="61-build-tren-pc">6.1 Build trên PC<a class="headerlink" href="#61-build-tren-pc" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash"># Collector, driver UIO và overlay
+riscv64-linux-gnu-gcc -O2 -Wall -Wextra -Werror -std=c11 \
+  linux/tmro_collect.c -o build/linux-tools/tmro_collect
+# tmro_uio.ko phải build bằng kernel build tree KHỚP kernel board
+make -C /path/to/board/kernel/build M=&quot;$PWD/build/linux-tools/module&quot; \
+  ARCH=riscv CROSS_COMPILE=riscv64-linux-gnu- modules
+dtc -@ -I dts -O dtb linux/tmro-lab.dts -o build/linux-tools/tmro-lab.dtbo
+</code></pre>
+<p>Yêu cầu kernel: <code>CONFIG_UIO</code>, device tree, driver clock MPFS, trang 4 KiB. Overlay khai báo clock <code>clkcfg</code> ID 30 (<code>CLK_FIC3</code>); root DT phải xuất symbols (<code>-@</code>), nếu không hãy hợp nhất node vào DTS của BSP và build lại DTB.</p>
+<p>Chuẩn bị chương trình DUT:</p>
+<pre><code class="language-bash">python3 scripts/prepare_lab_image.py \
+  --input ../e203_tmr/e203_tmr/sw/images/critical-control.riscv.verilog \
+  --out build/linux-tools/critical-control.bin
+</code></pre>
+<p>Binary RV32 phải bắt đầu tại <code>0x80000000</code>, tối đa 64 KiB, không phải ELF.</p>
+<p>Hoặc đóng gói một lần:</p>
+<pre><code class="language-bash">python3 scripts/build_linux_bundle.py --cc /path/to/riscv64-linux-gnu-gcc \
+  --sysroot /path/to/sysroot --image build/linux-tools/critical-control.bin \
+  --work build/linux-bundle-new
+</code></pre>
+<p>Gói chứa collector RV64 static, <code>run_campaign.py</code>, verifier, binary RV32, overlay và nguồn driver. Driver <code>.ko</code> phải build và triển khai riêng.</p>
+<h3 id="62-trien-khai-len-board">6.2 Triển khai lên board<a class="headerlink" href="#62-trien-khai-len-board" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">scp tmro-linux.tar.gz user@192.168.10.2:/tmp/
+ssh user@192.168.10.2 'tar -C /opt -xzf /tmp/tmro-linux.tar.gz'
+</code></pre>
+<p>Địa chỉ IP/user chỉ là ví dụ. Áp overlay bằng cơ chế boot mà BSP hỗ trợ; không có giao diện configfs overlay chung được giả định.</p>
+<h2 id="7-kiem-tra-truoc-khi-chay">7. Kiểm tra trước khi chạy<a class="headerlink" href="#7-kiem-tra-truoc-khi-chay" title="Permanent link">&para;</a></h2>
+<p>Trên MSS Linux:</p>
+<pre><code class="language-bash">insmod /lib/modules/$(uname -r)/extra/tmro_uio.ko
+cat /sys/class/uio/uio*/name
+</code></pre>
+<p>Chọn thiết bị có tên <strong><code>tmro-fi</code></strong> (và <code>tmro-ipc</code> cho F-8). <code>uio0</code> chỉ là ví dụ; <strong>chọn theo tên, không theo số</strong>. Collector tự kiểm tra trước mọi ghi MMIO:</p>
+<ul>
+<li>ID = <code>0x54464931</code>, ABI = <code>0x00010000</code>;</li>
+<li>capabilities tại offset <code>0xCC</code> có đủ các bit yêu cầu (collector hiện đòi <code>0xF</code>);</li>
+<li>khóa UIO độc quyền (không chạy hai collector cùng lúc).</li>
+</ul>
+<p>Nếu ID/ABI không khớp thì collector dừng trước khi ghi. Một truy cập APB treo (FIC3 mất clock/reset) có thể làm kẹt MMIO load mà timeout phần mềm không cứu được; vì vậy xác nhận FIC3 hoạt động trước.</p>
+<h3 id="71-thoi-gian-cho-khi-dut-chay-125-mhz">7.1 Thời gian chờ khi DUT chạy 12,5 MHz<a class="headerlink" href="#71-thoi-gian-cho-khi-dut-chay-125-mhz" title="Permanent link">&para;</a></h3>
+<p>Đã rà collector, <code>run_campaign.py</code> và client IPC: <strong>không cần đổi giá trị mặc định</strong>. Clock LF vẫn là 32,765 kHz thật, chỉ clock DUT chậm đi 4 lần.</p>
+<table>
+<thead>
+<tr>
+<th>Giới hạn</th>
+<th>Giá trị</th>
+<th>Thời gian ở 12,5 MHz</th>
+<th>Ghi chú</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Chờ QUIET (collector)</td>
+<td>5 s</td>
+<td>cần khoảng 8,1 ms sau reset fabric (mô phỏng)</td>
+<td>Do chuỗi reset theo clock LF</td>
+</tr>
+<tr>
+<td>Chờ READY/boot (collector)</td>
+<td>10 s</td>
+<td>–</td>
+<td>Dư</td>
+</tr>
+<tr>
+<td><code>memop</code> (collector), <code>--timeout</code> (client IPC)</td>
+<td>2 s, 5 s</td>
+<td>–</td>
+<td>Dư</td>
+</tr>
+<tr>
+<td>Cửa sổ thu <code>-s</code> / <code>seconds</code></td>
+<td>2 s</td>
+<td>–</td>
+<td>Phải dài hơn <code>-T</code> × 80 ns</td>
+</tr>
+<tr>
+<td>Timeout trigger <code>-T</code> / <code>timeout_cycles</code></td>
+<td>1.000.000 chu kỳ</td>
+<td>80 ms (trước đây 20 ms ở 50 MHz)</td>
+<td>Với <code>-s 2</code>, giữ dưới 25.000.000</td>
+</tr>
+<tr>
+<td>Watchdog loader</td>
+<td>65.536 chu kỳ</td>
+<td>5,24 ms</td>
+<td>Tính theo chu kỳ DUT</td>
+</tr>
+<tr>
+<td>Boot timeout của safety supervisor</td>
+<td>65.536 chu kỳ</td>
+<td>5,24 ms</td>
+<td>Khởi động lại sau fail-safe đạt trong mô phỏng</td>
+</tr>
+<tr>
+<td>Watchdog recovery của firmware PI</td>
+<td>30.000 chu kỳ</td>
+<td>2,4 ms</td>
+<td>Tính theo chu kỳ DUT</td>
+</tr>
+</tbody>
+</table>
+<p>Collector không tự kiểm tra quan hệ giữa <code>-T</code> và <code>-s</code>; nếu cửa sổ kết thúc trước, trial bị đánh dấu không hợp lệ. Firmware mới dùng <code>mtime</code> (clock LF) làm deadline sẽ chỉ có khoảng 381 chu kỳ CPU cho mỗi tick LF, thay vì 1.526 ở 50 MHz.</p>
+<h2 id="8-chay-campaign">8. Chạy campaign<a class="headerlink" href="#8-chay-campaign" title="Permanent link">&para;</a></h2>
+<h3 id="81-campaign-tiem-loi-rf-f-6f-7">8.1 Campaign tiêm lỗi RF (F-6/F-7)<a class="headerlink" href="#81-campaign-tiem-loi-rf-f-6f-7" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">mkdir -p /data/tmro        # /data là ví dụ, phải đã mount
+python3 /opt/tmro/run_campaign.py \
+  --collector /opt/tmro/tmro_collect --verifier /opt/tmro/analyze_events.py \
+  --plan /opt/tmro/pi-plan.example.json --uio /dev/uio0 \
+  --out /data/tmro/campaign-001
+</code></pre>
+<p>Mỗi trial thực hiện: <strong>HOLD → QUIET → nạp ITCM → đọc lại toàn bộ binary → đặt ENTRY → LAUNCH → chờ READY (boot counter mới) → ARM/IRQ → capture → HOLD → đọc chữ ký DTCM → verify</strong>.</p>
+<p><code>pi-plan.example.json</code> có ba trial:</p>
+<table>
+<thead>
+<tr>
+<th>Kịch bản</th>
+<th>Yêu cầu của verifier độc lập</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>baseline</code></td>
+<td>0 ACK, critical interval đóng, chữ ký đúng, không safe/reset</td>
+</tr>
+<tr>
+<td><code>single</code></td>
+<td>1 ACK đúng replica/GPR/bit trong critical task, chữ ký đúng, recovery-done sau ACK</td>
+</tr>
+<tr>
+<td><code>double</code></td>
+<td>2 ACK, safe-active trước hoặc cùng tick reset-request, GPIO-B bằng 0 khi safe, boot counter tăng, job mới kích riêng và chữ ký cuối đúng</td>
+</tr>
+</tbody>
+</table>
+<p>Lưu ý khi đọc kết quả <code>double</code>: chữ ký cuối thuộc <strong>job sau reboot</strong>, không chứng minh job bị ngắt đã hoàn thành.</p>
+<h3 id="82-thong-iep-ung-dung-linuxtmr-f-8">8.2 Thông điệp ứng dụng Linux–TMR (F-8)<a class="headerlink" href="#82-thong-iep-ung-dung-linuxtmr-f-8" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">/opt/tmro-ipc/tmro_ipc_client \
+  --lab-uio /dev/uio0 --firmware /opt/tmro-ipc/ipc.bin \
+  --uio /dev/uio1 --op sum --data 1,2,3,4 --count 10 \
+  &gt; /data/tmro/ipc-sum-001.jsonl
+</code></pre>
+<p>Khi firmware đã chạy, gửi tiếp (không cần HOLD):</p>
+<pre><code class="language-bash">/opt/tmro-ipc/tmro_ipc_client --uio /dev/uio1 \
+  --op echo --data 0x12345678,42 --count 100 &gt; /data/tmro/ipc-echo-001.jsonl
+</code></pre>
+<p>Mỗi dòng JSON ghi epoch, sequence, opcode, length, payload và <code>verified=true</code>. Lỗi thì exit khác 0 và lý do ra stderr.</p>
+<h3 id="83-tiem-loi-hard-mss-f-7-tuy-chon">8.3 Tiêm lỗi hard MSS (F-7, tùy chọn)<a class="headerlink" href="#83-tiem-loi-hard-mss-f-7-tuy-chon" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Thanh ghi GPR/CSR của U54:</strong> <code>host/mss_debug_inject.py</code> từ PC qua OpenOCD Tcl RPC (halt, đọc, XOR, ghi, đọc lại có force, resume). Cần OpenOCD đã nối kit và target đúng; phạm vi halt phụ thuộc cấu hình SMP, nên dành một hart riêng cho thử nghiệm, và không chạy collector trên hart đang bị halt.</li>
+<li><strong>L2 ECC:</strong> <code>linux/mss_ecc_campaign.py</code> dùng file injection trong <code>/sys/kernel/debug/</code> do driver cache của BSP cung cấp; không tự đoán địa chỉ. Xác định hook và counter đúng trên kernel của board trước.</li>
+</ul>
+<h2 id="9-lay-du-lieu-va-kiem-tra">9. Lấy dữ liệu và kiểm tra<a class="headerlink" href="#9-lay-du-lieu-va-kiem-tra" title="Permanent link">&para;</a></h2>
+<p>Sau khi campaign thoát (manifest chỉ tạo khi kết thúc; không sao chép campaign đang chạy):</p>
+<pre><code class="language-bash">python3 RISCV/polarfire_tmr/host/fetch_results.py \
+  --host user@192.168.10.2 --remote /data/tmro/campaign-001 \
+  --out results/campaign-001            # thêm --legacy-scp nếu Dropbear cũ
+python3 RISCV/polarfire_tmr/host/analyze_events.py \
+  results/campaign-001/campaign/trial-0001 --pi --out results/pi-001.json
+</code></pre>
+<p><code>fetch_results.py</code> đối chiếu mọi file với <code>sha256.json</code> và từ chối file thiếu/thừa/hỏng. Manifest chỉ phát hiện sai lệch do truyền/lưu trữ, không phải chữ ký xác thực.</p>
+<p>Cấu trúc đầu ra:</p>
+<pre><code class="language-text">campaign-001/
+  plan.json, system.json, campaign.json, sha256.json
+  trial-0001.log
+  trial-0001/ dut.bin, events.bin, metadata.json, memory.csv, verification.json
+</code></pre>
+<p>Đọc kết quả theo hai cờ <strong>tách biệt</strong>:</p>
+<table>
+<thead>
+<tr>
+<th>Cờ</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>acquisition_valid</code></td>
+<td>Thu thập đầy đủ (không overflow FIFO, không timeout, đúng số mutation)</td>
+</tr>
+<tr>
+<td><code>dut_functional_pass</code></td>
+<td>Chữ ký/kịch bản đúng theo oracle độc lập</td>
+</tr>
+</tbody>
+</table>
+<p>Một DUT cho kết quả sai vẫn có thể là một phép thu thập hợp lệ. Lỗi acquisition mới bắt buộc dừng campaign; <code>memory.csv</code> là ảnh DTCM theo majority, không phải ba bản dump riêng.</p>
+<h2 id="10-xu-ly-su-co">10. Xử lý sự cố<a class="headerlink" href="#10-xu-ly-su-co" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Triệu chứng</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không có log trên console</td>
+<td>Kênh FTDI, baud 115200, bitstream đã nạp, SD</td>
+</tr>
+<tr>
+<td>Linux boot nhưng không thấy <code>tmro-fi</code></td>
+<td>Overlay/DTB, <code>insmod</code>, root DT có symbols <code>-@</code></td>
+</tr>
+<tr>
+<td>Collector từ chối ID/ABI</td>
+<td>Bitstream không đúng revision; build lại và nạp lại</td>
+</tr>
+<tr>
+<td>MMIO bị treo</td>
+<td>FIC3 chưa có clock/reset; kiểm tra HSS và clock <code>CLK_FIC3</code></td>
+</tr>
+<tr>
+<td>Loader quarantine</td>
+<td>Watchdog 65.536 chu kỳ DUT; reset miền lab/fabric (reset DUT không xóa)</td>
+</tr>
+<tr>
+<td>FIFO overflow/dropped</td>
+<td>Trial không hợp lệ; chạy lại, giảm sample period</td>
+</tr>
+<tr>
+<td><code>READY</code> không đến</td>
+<td>Boot counter mới không khớp; kiểm tra firmware nạp đúng và entry</td>
+</tr>
+</tbody>
+</table>
+<h2 id="11-phan-nao-a-kiem-chung-phan-nao-chua">11. Phần nào đã kiểm chứng, phần nào chưa<a class="headerlink" href="#11-phan-nao-a-kiem-chung-phan-nao-chua" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15 case RTL của lab/IPC/TCM/PI, ở clock mặc định và tỷ lệ clock board (25-11-2026)</td>
+<td>PASS (mô phỏng)</td>
+</tr>
+<tr>
+<td>10 case qua wrapper <code>tmro_mss_lab_component</code> với bộ chia clock thật (25-11-2026)</td>
+<td>PASS (mô phỏng RTL)</td>
+</tr>
+<tr>
+<td>13 kiểm tra phần mềm, replay acquisition RTL qua campaign/verifier</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Collector native, bundle RV64 static, DT overlay</td>
+<td>BUILD PASS</td>
+</tr>
+<tr>
+<td>UIO driver</td>
+<td>Build với headers Debian 6.1 amd64; chưa build/chạy với kernel RISC-V của board</td>
+</tr>
+<tr>
+<td>Place-and-route, timing full-MSS với DUT 12,5 MHz</td>
+<td>PASS (độ phủ constraint 99,96%, xem <a href="#32-file-lap-trinh-a-build-25-11-2026">mục 3.2</a>)</td>
+</tr>
+<tr>
+<td>File <code>.job</code> bản bring-up và bản MSS</td>
+<td>Đã xuất; <strong>chưa nạp lên kit</strong></td>
+</tr>
+<tr>
+<td>Boot Linux, SCP, campaign trên kit</td>
+<td><strong>Chưa</strong></td>
+</tr>
+<tr>
+<td>OpenOCD hard-U54 và L2 ECC debugfs</td>
+<td>Công cụ có; <strong>chưa chạy trên kit</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Dữ liệu mô phỏng cho thấy ví dụ PI single ghi 87 sự kiện và recovery-done sau ACK 1.920 chu kỳ DUT; double ghi hai ACK cách 11 chu kỳ. Đây là kết quả RTL với firmware thật, không phải đo trên board. Tiêm lỗi ở đây là emulation SEU trong fabric, không phải thử nghiệm bức xạ.</p>
+<p>Khi bạn chạy trên kit thật, hãy lưu cùng campaign: hash <code>.job</code>, phiên bản HSS/kernel/DTB, log console và <code>hardware-manifest</code>, để kết quả truy vết được tới đúng bitstream.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../linux-tmr-ipc/" class="btn btn-neutral float-left" title="Linux–TMR — Giao thức thông điệp ứng dụng"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../extended-fault-injection/" class="btn btn-neutral float-right" title="F-7 — CSR, TCM và hard MSS injection">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../linux-tmr-ipc/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../extended-fault-injection/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,9 @@
+bash: cannot set terminal process group (5648): Inappropriate ioctl for device
+bash: no job control in this shell
+cat: /etc/redhat-release: No such file or directory
+ Warning: You are running a version of Alma Linux that is not supported.
+ Please refer to Libero SoC Release Note for the detail of supported operating systems.
+cat: /etc/redhat-release: No such file or directory
+cat: /etc/redhat-release: No such file or directory
+Console Mode = LIBERO_TCL_READY
+The Execute Script command succeeded.

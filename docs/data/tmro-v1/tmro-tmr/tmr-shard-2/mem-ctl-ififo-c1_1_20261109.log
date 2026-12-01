@@ -1,0 +1,92 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 04:53:09 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/fi-mem-ctl -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg TOHOST_PC=80000080 -testplusarg FI_TARGET=tcmctl -testplusarg FI_CORE=1 -testplusarg FI_REG=ififo -testplusarg FI_TIME=1000 -testplusarg TB_TIMEOUT_NS=1000000 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-2/waves/mem-ctl-ififo-c1_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-2/snap_base/dump_mem-ctl-ififo-c1.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-2/snap_base/dump_mem-ctl-ififo-c1.tcl
+## log_wave [get_objects /tb_top/pw_*]
+## run -all
+TOHOST_PC overridden: 0x80000080
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                                           /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/fi-mem-ctl
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 340510730001a235
+ITCM 0x01: ff85051300002517
+ITCM 0x02: 01f5222301e52023
+ITCM 0x03: 040f416334202f73
+ITCM 0x04: 4fa505ff0f634fa1
+ITCM 0x05: 09634fad05ff0c63
+ITCM 0x06: 0bff02634f8505ff
+ITCM 0x07: 4f9d0bff0d634f95
+ITCM 0x16: 00452f8300052f03
+ITCM 0x20: 3430257300452f83
+[FI] ==================== fault-injection configuration ====================
+[FI] TEST=fi-mem-ctl SEED=1
+[FI] TARGET=tcmctl CORE=1 REG=itcm_arbiter_outstanding BIT=0 MODE=transient EXPECT=memctl
+[FI] TIME=1000 cycles after arm event 'hmr'            
+[FI] probes: voter error (FI_ERR_SIG), recover_en (FI_RCV_SIG), done=              o_recover_done
+[FI] =======================================================================
+[FI] WARNING voter error_o has X/Z (0bxxx) first at 17410.0 ns, cycle 1; groups: ppi=xxx plic=xxx clint=xxx fio=xxx mem=xxx 
+[FI] armed at 81942.0 ns (cycle 16032, event 'hmr')
+[FI] INJECT tcmctl copy1 itcm_arbiter_outstanding (controller flip-flop) at 105944.0 ns, cycle 17033: 0 -> 1
+[FI] MEMORY ERROR flagged: itcm copy 1 at 105990.0 ns, cycle 17034
+[FI] TRAP #1 at cycle 17040: mcause 0x8000000b, epc 0x80000808, bad address 0x00000000, instruction 0x100e2f03
+[FI] ITCM controller resync #1: the three copies reset at 106542.0 ns, cycle 17057
+[FI] TRAP #2 at cycle 17138: mcause 0x8000000b, epc 0x80000808, bad address 0x00000000, instruction 0x100e2f03
+[FI] TRAP #3 at cycle 21800: mcause 0x0000000b, epc 0x800009da, bad address 0x00000000, instruction 0x00000073
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~ Test Result Summary ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TESTCASE:                                                                                                                                                                                                            /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/fi-mem-ctl ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~Total cycle_count value:      55236 ~~~~~~~~~~~~~
+~~~~~~~~~~The valid Instruction Count:      40433 ~~~~~~~~~~~~~
+~~~~~The test ending reached at cycle:      55196 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~The final x3 Reg value:          1 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~SEED: 1 ~~~~~~~~~~~~~
+[FI] ========================= fault-injection report =========================
+[FI] TEST=fi-mem-ctl SEED=1
+[FI] fault     : tcmctl core1 itcm_arbiter_outstanding bit0 transient, expect=memctl
+[FI] clock     : FI_CLK period 24.000 ns (cycle counts below are FI_CLK cycles since reset)
+[FI] injected  : yes at 105944.0 ns, cycle 17033 (arm cycle 16032)
+[FI] detection : NO cycle -1, latency -1 cycles
+[FI] recovery  : first start cycle -1, done pulse cycle -1, recover_en fall cycle -1
+[FI] recovery  : latency -1 cycles (start ->      done pulse)
+[FI] counts    : error events 0 (before injection 0), error cycles 0, last error cycle -1
+[FI] counts    : recover_en rises 0 (expected from schedule: -1, -1 = not predicted), falls 0, done pulses 0
+[FI] clocks    : regfile clk edges while recover_en=1: core0 0 core1 0 core2 0; csr clk edges: 0 0 0 (recover_en high for 0 FI_CLK cycles in total)
+[FI] end state : cores agree=1 (diffs 0), non-target cores agree=1, error_o now=0b000
+[FI] end state : voter groups with error/X now: none (first X on error_o at cycle 1)
+[FI] X on error_o (controller out of reset): 0 cycles with the cores NOT identical (failure), 3 cycles with identical cores (simulation X-pessimism)
+[FI] end state : csr voter inputs core0=000000000000 core1=000000000000 core2=000000000000
+[FI] memories  : error cycles on the injected copy 26 (first at cycle 17034), elsewhere 0, with X 0
+[FI] memories  : HMR_MEM_STATUS itcm_err=0b000 dtcm_err=0b000 ctrl_err=0 scrub_hit=0, HMR_MEM_ERR_CNT=26, HMR_SCRUB_CNT=0, itcm_err_addr=0x2010 dtcm_err_addr=0x0000
+[FI] memories  : words that differ between the three copies at the end: itcm 0, dtcm 0
+[FI] memories  : controller-mismatch cycles 24, controller resyncs 1, last memory error event at cycle 17134 (test end at cycle 21829)
+[FI] x3       : core0=1 core1=1 core2=1
+[FI] firmware  : HMR_STATUS=0x0000000e HMR_ERR_CNT=8208 HMR_RCV_CNT=3330 (core0 s8/s9/s10; only valid for fi-p-* firmware)
+[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=itcm_arbiter_outstanding bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=8208 fw_rcvcnt=3330 verdict=PASS reason=-
+[FI] =========================================================================
+~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #   #  #   #       #     ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #  #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####   ######       #       #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #  #    #  #    #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$finish called at time : 221074 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_top.v" Line 277
+run: Time (s): cpu = 00:00:00.13 ; elapsed = 00:00:23 . Memory (MB): peak = 1523.656 ; gain = 8.004 ; free physical = 4229 ; free virtual = 32311
+## quit
+INFO: xsimkernel Simulation Memory Usage: 327692 KB (Peak: 370732 KB), Simulation CPU Usage: 24940 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 04:53:37 2026...

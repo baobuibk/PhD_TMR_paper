@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 950" role="img" aria-labelledby="title desc">
+  <title id="title">Current E203 TMR architecture and PLIC recovery control</title>
+  <desc id="desc">Three cores feed a majority voter. Voted state updates triplicated shadows and voted commands reach triplicated TCM paths and shared peripherals. The HMR controller raises PLIC interrupt 15, receives its claim and retracts obsolete requests. Recovery drains and resets only core pipelines before restoring state. No second-fault system-reset path exists.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#334e68"/></marker></defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d;font-size:16px}
+    .title{font-size:23px;font-weight:bold}.head{font-size:18px;font-weight:bold}.small{font-size:14px}
+    .box{stroke:#486581;stroke-width:1.5;fill:#f0f4f8;rx:9}.rep{fill:#e6f4ea;stroke:#287547}
+    .ctl{fill:#e9f0ff;stroke:#365c9b}.note{fill:#fff4df;stroke:#aa6b12}
+    .data{fill:none;stroke:#334e68;stroke-width:2;marker-end:url(#arrow)}
+    .control{fill:none;stroke:#365c9b;stroke-width:2;marker-end:url(#arrow)}
+    .fault{fill:none;stroke:#b33b32;stroke-width:2;stroke-dasharray:6 4;marker-end:url(#arrow)}
+  </style>
+  <rect width="1200" height="950" fill="white"/>
+  <text x="600" y="33" text-anchor="middle" class="title">Baseline F-1: execution, memory and recovery</text>
+  <text x="600" y="59" text-anchor="middle" class="small">RTL structure and control paths; green = replicated state / datapath, blue = shared control</text>
+
+  <rect x="25" y="90" width="710" height="235" rx="12" fill="#f6fbf7" stroke="#287547" stroke-dasharray="7 4"/>
+  <text x="45" y="119" class="head">Lockstep processor replicas</text>
+  <text x="45" y="145" class="small">Common clock, inputs, interrupts and voted responses</text>
+  <rect x="45" y="170" width="180" height="88" class="box rep" fill="#e6f4ea" stroke="#287547" rx="9"/>
+  <rect x="260" y="170" width="180" height="88" class="box rep" fill="#e6f4ea" stroke="#287547" rx="9"/>
+  <rect x="475" y="170" width="180" height="88" class="box rep" fill="#e6f4ea" stroke="#287547" rx="9"/>
+  <text x="135" y="202" text-anchor="middle" class="head">E203 core 0</text><text x="135" y="231" text-anchor="middle">Pipeline + RF / CSR</text>
+  <text x="350" y="202" text-anchor="middle" class="head">E203 core 1</text><text x="350" y="231" text-anchor="middle">Pipeline + RF / CSR</text>
+  <text x="565" y="202" text-anchor="middle" class="head">E203 core 2</text><text x="565" y="231" text-anchor="middle">Pipeline + RF / CSR</text>
+  <path d="M135 258 V350 M350 258 V350 M565 258 V350" class="data"/>
+  <rect x="45" y="350" width="610" height="92" class="box" fill="#f0f4f8" stroke="#486581" rx="9"/>
+  <text x="350" y="383" text-anchor="middle" class="head">Output qualification + bitwise majority voter</text>
+  <text x="350" y="412" text-anchor="middle">Voted commands / state updates; mismatch vector error[2:0]</text>
+
+  <path d="M175 442 V515" class="data"/><text x="187" y="478" class="small">Voted RF / CSR / trap updates</text>
+  <rect x="45" y="515" width="330" height="110" class="box rep" fill="#e6f4ea" stroke="#287547" rx="9"/>
+  <text x="210" y="548" text-anchor="middle" class="head">Shadow storage</text>
+  <text x="210" y="577" text-anchor="middle">RF ×3 / CSR ×3</text>
+  <text x="210" y="603" text-anchor="middle" class="small">Freeze at recovery; voted restore data</text>
+
+  <path d="M570 442 V515" class="data"/><text x="582" y="478" class="small">Voted bus commands</text>
+  <rect x="420" y="515" width="315" height="110" class="box rep" fill="#e6f4ea" stroke="#287547" rx="9"/>
+  <text x="577" y="548" text-anchor="middle" class="head">ITCM / DTCM paths ×3</text>
+  <text x="577" y="577" text-anchor="middle">Controllers + RAM copies</text>
+  <text x="577" y="603" text-anchor="middle" class="small">TCM response voter is shared</text>
+  <path d="M735 580 H800 V490 H835" class="fault"/>
+  <text x="790" y="563" text-anchor="end" class="small">TCM error</text>
+
+  <rect x="835" y="90" width="330" height="125" class="box ctl" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="1000" y="120" text-anchor="middle" class="head">HMR / recovery controller</text>
+  <text x="1000" y="148" text-anchor="middle">APB configuration + status</text>
+  <text x="1000" y="174" text-anchor="middle">Mode / masks / retry / watchdog</text>
+  <text x="1000" y="199" text-anchor="middle" class="small">UNREC is a status flag, not system reset</text>
+  <path d="M655 382 H775 V153 H835" class="fault"/>
+  <text x="765" y="344" text-anchor="end" class="small">Mismatch</text>
+
+  <rect x="835" y="290" width="330" height="245" class="box ctl" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="1000" y="321" text-anchor="middle" class="head">PLIC + firmware interrupt service</text>
+  <text x="855" y="355">ID 15: core recovery request</text>
+  <text x="855" y="383">ID 14: TCM error report</text>
+  <text x="855" y="411">GPIO / UART / other sources</text>
+  <text x="855" y="446" class="small">Priority / enable / threshold: software-set</text>
+  <text x="855" y="474" class="small">Example: GPIO 3 &gt; recovery 2 &gt; UART 1</text>
+  <text x="855" y="507" class="small">Shared SoC fabric / peripherals remain active</text>
+  <path d="M870 215 V290" class="control"/><text x="875" y="247" class="small">IRQ 15</text>
+  <path d="M1145 290 V215" class="control"/><text x="1135" y="270" text-anchor="end" class="small">Claim 15</text>
+  <path d="M1020 215 V290" class="control"/><text x="1027" y="247" class="small">Retract</text>
+
+  <rect x="835" y="625" width="330" height="135" class="box ctl" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="1000" y="655" text-anchor="middle" class="head">Recovery sequencer</text>
+  <text x="1000" y="685" text-anchor="middle">Drain → freeze → pipeline reset</text>
+  <text x="1000" y="715" text-anchor="middle">Restore RF / CSR → reload PC</text>
+  <text x="1000" y="743" text-anchor="middle" class="small">Core-pipeline reset only; PLIC not reset</text>
+  <path d="M1165 152 H1185 V670 H1165" class="control"/>
+  <text x="1175" y="596" text-anchor="end" class="small">recover_en</text>
+  <path d="M835 715 H790 V273 H735" class="control"/>
+  <text x="783" y="696" text-anchor="end" class="small">Block dispatch / reset / restore / PC</text>
+  <path d="M735 300 H760 V650 H835" class="control"/>
+  <text x="753" y="637" text-anchor="end" class="small">Cores quiet / resume PC</text>
+  <path d="M375 600 H400 V735 H835" class="data"/>
+  <text x="580" y="760" text-anchor="middle" class="small">Voted shadow restore data</text>
+  <path d="M1000 760 V790 H1193 V170 H1165" class="control"/>
+  <text x="1015" y="785" class="small">recover_done</text>
+
+  <rect x="45" y="665" width="330" height="55" class="box" fill="#f0f4f8" stroke="#486581" rx="9"/>
+  <text x="210" y="698" text-anchor="middle">ITCM scrubber: background reads</text>
+  <path d="M375 687 H450 V625" class="data"/>
+  <text x="45" y="753" class="small">TCM repair: firmware rewrites majority data / reloads code.</text>
+  <rect x="25" y="825" width="1140" height="97" class="box note" fill="#fff4df" stroke="#aa6b12" rx="9"/>
+  <text x="45" y="855" class="head">Baseline F-1: no automatic second-fault → full-system-reset path</text>
+  <text x="45" y="883">During deferred recovery, another faulty replica can invalidate majority voting and shadow updates.</text>
+  <text x="45" y="907" class="small">Watchdog limits waiting; mismatch flags identify disagreement with the majority, not guaranteed faulty-core identity.</text>
+</svg>

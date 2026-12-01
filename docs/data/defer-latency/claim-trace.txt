@@ -1,0 +1,26 @@
+# Claim vs immediate recovery, mc-periodic rf-0003 (core 2, x14 bit 24, offset 389); RTL xsim e203_soc_top, commit trace of core 0
+# Source: sim logs build/defer-latency/isr*/logs; key events only
+[FI] TRAP #1 at cycle 1193: mcause 0x8000000b, epc 0x800001c6, bad address 0x00000000, instruction 0x40f007b3
+[FI] restore starts at cycle 1228: frozen resume pc 0x800000b6; core0 ifu pc 0x00000000, IR valid 0
+[FI] PC reload at cycle 1265: resume pc 0x800000b6 (quiet=0)
+[FI] TRAP #2 at cycle 1289: mcause 0x8000000b, epc 0x800001c6, bad address 0x00000000, instruction 0x30200073
+[BENCH-FRAME] index=0 cycles=8398 response=8419 jitter=21 deadline=8350 miss=1
+[FI-RESULT] test=mc-bench-periodic seed=1 target=rf core=2 reg=x14 bit=24 mode=transient expect=any inj_cyc=1186 det_cyc=1188 det_lat=2 rcv_start=1222 rcv_done=1267 rcv_fall=1268 rcv_lat=45 rcv_count=1 exp_rcv=-1 err_events=3 err_pre=0 agree=1 err_x=0 x3=1 fw_
+# ISR entry/exit (commit cycles, claim run)
+[FI] commit at cycle 1195: pc 0x80000078 instr 0x40f07119
+[FI] commit at cycle 1213: pc 0x8000009a instr 0x342022f3
+[FI] commit at cycle 1219: pc 0x800000ae instr 0x0002a303
+[FI] commit at cycle 1223: pc 0x800000b2 instr 0x0062a023
+[FI] commit at cycle 1269: pc 0x800000b6 instr 0x00004082
+[FI] commit at cycle 1287: pc 0x800000d8 instr 0x30200073
+[FI] commit at cycle 1291: pc 0x80000078 instr 0x30207119
+[FI] commit at cycle 1315: pc 0x800000ae instr 0x0002a303
+[FI] commit at cycle 1319: pc 0x800000b2 instr 0x0062a023
+[FI] commit at cycle 1323: pc 0x800000b6 instr 0x00624082
+[FI] commit at cycle 1341: pc 0x800000d8 instr 0x30200073
+[FI] commit at cycle 1344: pc 0x800001c6 instr 0x40f007b3
+# immediate run
+[FI] restore starts at cycle 1183: frozen resume pc 0x800001ce; core0 ifu pc 0x00000000, IR valid 0
+[FI] PC reload at cycle 1220: resume pc 0x800001ce (quiet=0)
+[BENCH-FRAME] index=0 cycles=8289 response=8310 jitter=21 deadline=8350 miss=0
+[FI-RESULT] test=mc-bench-periodic seed=1 target=rf core=2 reg=x14 bit=24 mode=transient expect=any inj_cyc=1179 det_cyc=1181 det_lat=2 rcv_start=1182 rcv_done=1222 rcv_fall=1223 rcv_lat=40 rcv_count=1 exp_rcv=-1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_

@@ -1,0 +1,8 @@
+{
+  "reporter_sha256": "5337f5c6b0a660f64fa869404317637c946db01ea0957d240c7232659c06e2fd",
+  "input_reports": {
+    "build/formal/runs/20261105_112923_final/controller": "aff41cb7123f525f4336a2bfc71abef4756d3e5e94cf9c5518dbbb0a6b0baaaf",
+    "build/formal/runs/20261105_112923_final/shadow": "88a03f285eeead7e0dbb2c2bd741f4c91a215ec0dfe3d26bf6cfa8c38447b07b",
+    "build/formal/runs/20261105_112923_final/scrubber": "d968a04e408edf19398fd0917f318f9401083670038a0e50edb65c71240c06c8"
+  }
+}

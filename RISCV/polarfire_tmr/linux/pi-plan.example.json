@@ -1,0 +1,8 @@
+{
+  "description": "Baseline, RF single and double fault during the PI critical handler; paths refer to MSS Linux",
+  "trials": [
+    {"expect": "baseline", "image": "/opt/tmro/critical-control.bin", "trigger": 1, "irq": true, "seconds": 2},
+    {"expect": "single", "image": "/opt/tmro/critical-control.bin", "core": 0, "register": 21, "bit": 3, "trigger": 1, "irq": true, "seconds": 2},
+    {"expect": "double", "image": "/opt/tmro/critical-control.bin", "core": 0, "register": 21, "bit": 3, "second_core": 1, "second_bit": 4, "delay_after_ack": 8, "trigger": 1, "irq": true, "seconds": 2}
+  ]
+}

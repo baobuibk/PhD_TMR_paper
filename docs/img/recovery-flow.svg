@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1040" role="img" aria-labelledby="title desc">
+  <title id="title">Current recovery FSM and shadow restore sequence</title>
+  <desc id="desc">An enabled mismatch in IDLE selects immediate RECOVER or WAIT_CLAIM. WAIT_CLAIM leaves on claim 15 or watchdog, or aborts if recovery is disabled. RECOVER drains, freezes, resets pipelines and restores state before COOLDOWN. Retry exhaustion sets PERM and a mask for one-hot disagreement or UNREC otherwise. No second-fault escalation or full-system reset is implemented.</desc>
+  <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#365c9b"/></marker></defs>
+  <style>
+    text{font-family:Arial,Helvetica,sans-serif;fill:#172b4d;font-size:16px}
+    .title{font-size:23px;font-weight:bold}.head{font-size:19px;font-weight:bold}.small{font-size:14px}
+    .box{stroke:#365c9b;stroke-width:1.5;fill:#e9f0ff;rx:10}.note{fill:#fff4df;stroke:#aa6b12}
+    .step{fill:white;stroke:#486581;stroke-width:1.2;rx:6}
+    .line{fill:none;stroke:#365c9b;stroke-width:2;marker-end:url(#arrow)}
+  </style>
+  <rect width="1200" height="1040" fill="white"/>
+  <text x="600" y="34" text-anchor="middle" class="title">Baseline F-1: recovery controller and sequencer phases</text>
+  <text x="600" y="60" text-anchor="middle" class="small">Solid arrows = implemented transitions; notes describe existing limits, not proposed escalation</text>
+
+  <rect x="40" y="105" width="320" height="170" class="box" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="200" y="137" text-anchor="middle" class="head">ST_IDLE</text>
+  <text x="60" y="168">Normal voted execution</text>
+  <text x="60" y="196">Shadow updates enabled</text>
+  <text x="60" y="228" class="small">Start condition: RCV_EN and unmasked</text>
+  <text x="60" y="251" class="small">mismatch, with retry limit not exhausted</text>
+  <path d="M200 72 V105" class="line"/><text x="210" y="91" class="small">Reset</text>
+
+  <rect x="530" y="105" width="625" height="170" class="box" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="842" y="137" text-anchor="middle" class="head">ST_WAIT_CLAIM — deferred recovery</text>
+  <text x="550" y="168">Set IRQ_PEND; IRQ 15 = IRQ_EN AND IRQ_PEND</text>
+  <text x="550" y="196">Critical handler may continue; faulty replica is not yet repaired</text>
+  <text x="550" y="226" class="small">Claim 15 OR enabled watchdog expiration → ST_RECOVER</text>
+  <text x="550" y="251" class="small">Watchdog default: 10,000 cycles; timeout register = 0 disables it</text>
+  <path d="M360 153 H530" class="line"/><text x="445" y="139" text-anchor="middle" class="small">RCV_MODE = 1</text>
+  <path d="M530 254 H360" class="line"/><text x="445" y="244" text-anchor="middle" class="small">RCV_EN = 0</text>
+  <path d="M200 275 V385" class="line"/><text x="210" y="321" class="small">RCV_MODE = 0</text>
+  <path d="M842 275 V385" class="line"/><text x="852" y="312" class="small">Claim 15 / watchdog</text>
+
+  <rect x="40" y="385" width="1115" height="295" class="box" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="597" y="418" text-anchor="middle" class="head">ST_RECOVER — recover_en = 1</text>
+  <rect x="60" y="444" width="240" height="93" class="step"/>
+  <text x="180" y="474" text-anchor="middle" class="head">1. DRAIN</text>
+  <text x="180" y="501" text-anchor="middle" class="small">Block new dispatch; finish work</text>
+  <text x="180" y="524" text-anchor="middle" class="small">Shadows still capture updates</text>
+  <rect x="335" y="444" width="235" height="93" class="step"/>
+  <text x="452" y="474" text-anchor="middle" class="head">2. FREEZE</text>
+  <text x="452" y="501" text-anchor="middle" class="small">Cores quiet OR drain timeout</text>
+  <text x="452" y="524" text-anchor="middle" class="small">Freeze state; latch resume PC</text>
+  <rect x="605" y="444" width="245" height="93" class="step"/>
+  <text x="727" y="474" text-anchor="middle" class="head">3. PIPELINE RESET</text>
+  <text x="727" y="501" text-anchor="middle" class="small">Reset all three core pipelines</text>
+  <text x="727" y="524" text-anchor="middle" class="small">Keep PLIC / memory / HMR active</text>
+  <rect x="885" y="444" width="250" height="93" class="step"/>
+  <text x="1010" y="474" text-anchor="middle" class="head">4. RESTORE</text>
+  <text x="1010" y="501" text-anchor="middle" class="small">Voted shadow RF / CSR</text>
+  <text x="1010" y="524" text-anchor="middle" class="small">Write into all three cores</text>
+  <path d="M300 490 H335 M570 490 H605 M850 490 H885" class="line"/>
+  <rect x="605" y="577" width="530" height="73" class="step"/>
+  <text x="870" y="607" text-anchor="middle" class="head">5. Reload PC → recover_done</text>
+  <text x="870" y="633" text-anchor="middle" class="small">Flush IFU to saved resume PC; signal completion</text>
+  <path d="M1010 537 V577" class="line"/>
+  <text x="60" y="577" class="small">Drain timeout: threshold 255; sets DRAIN_TMO.</text>
+  <text x="60" y="604" class="small">Forced freeze does not guarantee a precise resume point.</text>
+  <text x="60" y="633" class="small">No full-SoC reboot occurs in this sequence.</text>
+
+  <rect x="605" y="735" width="550" height="110" class="box" fill="#e9f0ff" stroke="#365c9b" rx="9"/>
+  <text x="880" y="767" text-anchor="middle" class="head">ST_COOLDOWN</text>
+  <text x="625" y="795">Drop recover_en; IRQ_PEND cleared on completion</text>
+  <text x="625" y="823" class="small">Watchdog-started recovery: delayed PLIC retract; then return to IDLE</text>
+  <path d="M870 680 V735" class="line"/><text x="880" y="710" class="small">recover_done</text>
+  <path d="M1155 790 H1180 V86 H320 V105" class="line"/>
+  <text x="1120" y="79" text-anchor="end" class="small">Cooldown complete → IDLE</text>
+
+  <rect x="40" y="725" width="510" height="140" class="box note" fill="#fff4df" stroke="#aa6b12" rx="9"/>
+  <text x="60" y="754" class="head">Retry limit: evaluated in ST_IDLE</text>
+  <text x="60" y="782" class="small">After repeated recovery attempts in the retry window:</text>
+  <text x="60" y="808" class="small">One-hot mismatch → auto-mask that index; set PERM.</text>
+  <text x="60" y="834" class="small">Otherwise → set UNREC; counter clears to allow retry.</text>
+  <text x="60" y="856" class="small">Neither branch requests a full-system reset.</text>
+  <rect x="40" y="905" width="1115" height="105" class="box note" fill="#fff4df" stroke="#aa6b12" rx="9"/>
+  <text x="60" y="936" class="head">Baseline F-1: no dedicated second-fault emergency transition</text>
+  <text x="60" y="964">The FSM still waits for claim / watchdog (or disable). Two faulty replicas may defeat majority voting.</text>
+  <text x="60" y="990" class="small">Error counters track a rising edge of any unmasked mismatch, not every independent physical fault.</text>
+</svg>

@@ -22,7 +22,13 @@ module sirv_plic_man # (
 
     parameter PLIC_ICB_RSP_FLOP = 0,
     parameter PLIC_IRQ_I_FLOP = 0,
-    parameter PLIC_IRQ_O_FLOP = 0
+    parameter PLIC_IRQ_O_FLOP = 0,
+
+    // TMR_STATE=1: every persistent bit is read from i_state_vote and rewritten
+    // from it each cycle; o_state exposes this copy's raw flops for the voter.
+    parameter TMR_STATE = 0,
+    // {threshold, enable words, priorities, pending, gateway inFlight}
+    parameter STATE_W = 5*PLIC_IRQ_NUM + 32*(((PLIC_IRQ_NUM-1)/32)+1) + PLIC_PRIO_WIDTH
 )(
   input   clk,
   input   rst_n,
@@ -42,10 +48,20 @@ module sirv_plic_man # (
 
   output [PLIC_IRQ_NUM-1:0] o_claim_irq,
 
-  input  [PLIC_IRQ_NUM-1:0] i_retract_irq
+  input  [PLIC_IRQ_NUM-1:0] i_retract_irq,
+
+  input  [STATE_W-1:0] i_state_vote,
+  output [STATE_W-1:0] o_state
 );
 
 localparam PLIC_PEND_ARRAY = (((PLIC_IRQ_NUM-1)/32) + 1);
+
+// Layout of o_state / i_state_vote (index 0 of per-source fields is unused)
+localparam ST_GW   = 0;
+localparam ST_PEND = ST_GW   + PLIC_IRQ_NUM;
+localparam ST_PRIO = ST_PEND + PLIC_IRQ_NUM;
+localparam ST_ENAB = ST_PRIO + PLIC_IRQ_NUM*PLIC_PRIO_WIDTH;
+localparam ST_THOD = ST_ENAB + PLIC_PEND_ARRAY*32;
 
  wire icb_cmd_hsked    = icb_cmd_valid & icb_cmd_ready;
  wire icb_cmd_wr_hsked = icb_cmd_hsked & (~icb_cmd_read);
@@ -181,9 +197,15 @@ localparam PLIC_PEND_ARRAY = (((PLIC_IRQ_NUM-1)/32) + 1);
 
      assign irq_prio_masked[0] = {PLIC_PRIO_WIDTH{1'b0}};
 
+     assign o_state[ST_GW]   = 1'b0;
+     assign o_state[ST_PEND] = 1'b0;
+     assign o_state[ST_PRIO +: PLIC_PRIO_WIDTH] = {PLIC_PRIO_WIDTH{1'b0}};
+
    for(i=1; i<PLIC_IRQ_NUM;i=i+1) begin: source_gen
 
-     sirv_LevelGateway u_LevelGateway_1_1 (
+     sirv_LevelGateway #(.TMR(TMR_STATE)) u_LevelGateway_1_1 (
+       .io_inflight_vote(i_state_vote[ST_GW+i]),
+       .io_inflight_raw (o_state[ST_GW+i]),
        .clock           (clk   ),
        .reset           (~rst_n),
        .io_interrupt    (plic_irq_i_r[i]),
@@ -202,11 +224,18 @@ localparam PLIC_PEND_ARRAY = (((PLIC_IRQ_NUM-1)/32) + 1);
      assign irq_pend_ena[i] = (irq_pend_set[i] | irq_pend_clr[i]);
      assign irq_pend_nxt[i] = (irq_pend_set[i] | (~irq_pend_clr[i]));
 
-     sirv_gnrl_dfflr #(1) irq_pend_dfflr(irq_pend_ena[i] , irq_pend_nxt[i], irq_pend_r[i], clk, rst_n);
+     sirv_gnrl_dfflr #(1) irq_pend_dfflr(TMR_STATE ? 1'b1 : irq_pend_ena[i],
+         TMR_STATE ? (irq_pend_ena[i] ? irq_pend_nxt[i] : irq_pend_r[i]) : irq_pend_nxt[i],
+         o_state[ST_PEND+i], clk, rst_n);
+     assign irq_pend_r[i] = TMR_STATE ? i_state_vote[ST_PEND+i] : o_state[ST_PEND+i];
 
      assign irq_prio_ena[i] = icb_cmd_wr_hsked & icb_cmd_sel_prio[i];
      assign irq_prio_nxt[i] = icb_cmd_wdata[PLIC_PRIO_WIDTH-1:0];
-     sirv_gnrl_dfflr #(PLIC_PRIO_WIDTH) irq_prio_dfflr(irq_prio_ena[i] , irq_prio_nxt[i], irq_prio_r[i], clk, rst_n);
+     sirv_gnrl_dfflr #(PLIC_PRIO_WIDTH) irq_prio_dfflr(TMR_STATE ? 1'b1 : irq_prio_ena[i],
+         TMR_STATE ? (irq_prio_ena[i] ? irq_prio_nxt[i] : irq_prio_r[i]) : irq_prio_nxt[i],
+         o_state[ST_PRIO+i*PLIC_PRIO_WIDTH +: PLIC_PRIO_WIDTH], clk, rst_n);
+     assign irq_prio_r[i] = TMR_STATE ? i_state_vote[ST_PRIO+i*PLIC_PRIO_WIDTH +: PLIC_PRIO_WIDTH]
+                                      : o_state[ST_PRIO+i*PLIC_PRIO_WIDTH +: PLIC_PRIO_WIDTH];
 
      assign irq_prio_masked[i] = irq_prio_r[i] & {PLIC_PRIO_WIDTH{irq_pend_r[i]}};
    end
@@ -218,7 +247,10 @@ localparam PLIC_PEND_ARRAY = (((PLIC_IRQ_NUM-1)/32) + 1);
    for(i=0; i<(PLIC_PEND_ARRAY);i=i+1) begin: enab_r_i
 
      assign irq_enab_ena[i] = icb_cmd_sel_enab[i] & icb_cmd_wr_hsked;
-     sirv_gnrl_dfflr #(32) irq_enab_dfflr(irq_enab_ena[i], irq_enab_nxt[i], irq_enab_r[i], clk, rst_n);
+     sirv_gnrl_dfflr #(32) irq_enab_dfflr(TMR_STATE ? 1'b1 : irq_enab_ena[i],
+         TMR_STATE ? (irq_enab_ena[i] ? irq_enab_nxt[i] : irq_enab_r[i]) : irq_enab_nxt[i],
+         o_state[ST_ENAB+i*32 +: 32], clk, rst_n);
+     assign irq_enab_r[i] = TMR_STATE ? i_state_vote[ST_ENAB+i*32 +: 32] : o_state[ST_ENAB+i*32 +: 32];
 
      if(i == 0)begin: i0_ena
        assign irq_enab_nxt[i] = {icb_cmd_wdata[31:1],1'b0};
@@ -239,7 +271,10 @@ localparam PLIC_PEND_ARRAY = (((PLIC_IRQ_NUM-1)/32) + 1);
 
    assign irq_thod_ena = icb_cmd_wr_hsked & icb_cmd_sel_thod;
    assign irq_thod_nxt = icb_cmd_wdata[PLIC_PRIO_WIDTH-1:0];
-   sirv_gnrl_dfflr #(PLIC_PRIO_WIDTH) irq_thod_dfflr(irq_thod_ena , irq_thod_nxt, irq_thod_r, clk, rst_n);
+   sirv_gnrl_dfflr #(PLIC_PRIO_WIDTH) irq_thod_dfflr(TMR_STATE ? 1'b1 : irq_thod_ena,
+       TMR_STATE ? (irq_thod_ena ? irq_thod_nxt : irq_thod_r) : irq_thod_nxt,
+       o_state[ST_THOD +: PLIC_PRIO_WIDTH], clk, rst_n);
+   assign irq_thod_r = TMR_STATE ? i_state_vote[ST_THOD +: PLIC_PRIO_WIDTH] : o_state[ST_THOD +: PLIC_PRIO_WIDTH];
 
          assign irq_prio_lvl_10[0] = {PLIC_PRIO_WIDTH{1'b0}};
          assign irq_id_lvl_10  [0] = {PLIC_IRQ_NUM_LOG2{1'b0}};

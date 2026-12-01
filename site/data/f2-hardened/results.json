@@ -1,0 +1,1542 @@
+{
+  "scope": "F-2H protected supervisor regression",
+  "simulator": "Vivado/XSim 2026.1 (SoC), Icarus Verilog (supervisor unit)",
+  "work": "build/f2-hardened-run",
+  "cpu_work": "build/f2-hardened-run/cpu/20261108_233155_018664",
+  "supervisor_work": "build/f2-hardened-run/supervisor",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "incomplete": 0,
+  "cpu_arch_total": 97,
+  "cpu_arch_passed": 97,
+  "oracle_commands": [
+    160,
+    172,
+    177,
+    175,
+    164,
+    143,
+    120,
+    90,
+    230,
+    209,
+    188,
+    167,
+    146,
+    124,
+    95,
+    233,
+    212,
+    191,
+    170,
+    149,
+    128,
+    100,
+    236,
+    215,
+    194,
+    173,
+    152,
+    131,
+    104,
+    239,
+    218,
+    197
+  ],
+  "oracle_checksum": 91088,
+  "deadline_edges": 2400,
+  "deadline_basis": "Selected from clean 1885-edge pilot before the full fault campaign; synthetic, not mission-derived",
+  "latent_observations": 1,
+  "behavioral_checks_passed": 19,
+  "supervisor_control_passed": true,
+  "supervisor_fault_trials": 17,
+  "supervisor_fault_trials_with_violations": 0,
+  "spi_loader_sha256": "ccc4726307ea21212eb28c3e991dd573262f177ab280291af8b45f31089fec85",
+  "source_snapshot_timing": "Captured after execution; production RTL unchanged throughout this campaign",
+  "source_sha256": {
+    "filelist/rtl.f": "cd2efa1b38d1f83491a7543d2069baba5d6ebfb739a0d95b3b292e8768928ca2",
+    "rtl/core/config.v": "fa7aa413c46d713fca899cc81f1a958d691a484bddbe76343c096de1841dad60",
+    "rtl/core/e203_biu.v": "a9d6e2c92133a44c3a2a2f4fef955b348b30e43ab386002c153f90e42167bd73",
+    "rtl/core/e203_clk_ctrl.v": "bc858478394cb10f82ad910a4a004fa0e71f46fb38da8bc4825284d36b86599b",
+    "rtl/core/e203_clkgate.v": "740ce7bcdb7058668ad99fc3d1e4622e5f66a00a18c9e00c278e165325e0f400",
+    "rtl/core/e203_core.v": "306427838cf96346b1157ae525d4bfd95b5854a73f7f4714c972c7300655d3ab",
+    "rtl/core/e203_cpu.v": "5292abfd4ca6f61fa9954851f0541fbc77f9713dee885da1a4c3c7fbf5bcc239",
+    "rtl/core/e203_cpu_top.v": "9449e62cfed20e5e18731155347d95283848866df3ee7b63b2bffc077c1ba111",
+    "rtl/core/e203_defines.v": "5293e1f75d4cf19b7f4eef9db5933e2d74d3870e2107410a0a227fe6e6e4acbb",
+    "rtl/core/e203_dtcm_ctrl.v": "94272083c79a09ab29d69088c7b7bd0beb8cdfa14b77541b7e80967820f8bb74",
+    "rtl/core/e203_dtcm_ram.v": "6bbfd1f72fe2c9b5e98c9f37d44c46fcf752aed03df39427b23e84fedfa6f4e9",
+    "rtl/core/e203_extend_csr.v": "fec1978376c066395b4f554914731306eed3ccded9457843b74da57cf2a1686a",
+    "rtl/core/e203_exu.v": "ded7ca642609269bd28b52c19ce1ca5d8e3e145f34d5cd9abce62cd3cb9bce95",
+    "rtl/core/e203_exu_alu.v": "ea5737ded2d847a0090e31648c5c5ea8aface7cbe5cd0b0d1c6069f2c167797f",
+    "rtl/core/e203_exu_alu_bjp.v": "6f2784b19fe94cb47f251a8cf449e841018448f7457333211ea8fc873d4296b5",
+    "rtl/core/e203_exu_alu_csrctrl.v": "2783953281de3e7cf166727f81891e44f2fc44d8487d823d5bbcdf17be169f92",
+    "rtl/core/e203_exu_alu_dpath.v": "23d2356b8f42a6ed9a43fd980bfb111e78554d87657be6c38c0038b27252b10f",
+    "rtl/core/e203_exu_alu_lsuagu.v": "e81f2995de78ab3574f96fa82c94c30868d1fe2b099d32ec922692c79e5359a1",
+    "rtl/core/e203_exu_alu_muldiv.v": "4383c3ad44ab03f48cd36798b7c15a895cba6727795dd7210410024d93f65436",
+    "rtl/core/e203_exu_alu_rglr.v": "54fbdcce0f4d674ddfb391975fee9199691dbdf4ea1755dd7d909735f210af38",
+    "rtl/core/e203_exu_branchslv.v": "4d8bcb8b9561cfe5d0c9c4435b8bdf8f09cb09e5c204b5bc13b463b0eb0733d8",
+    "rtl/core/e203_exu_commit.v": "9dea17c10cc5c682e36d51a3fb5fd6c1a69a76a76042759f7c2e615b198d8985",
+    "rtl/core/e203_exu_csr.v": "225f9bf7bda32a94e57f3f49eb172d94a822b4d9837a3756f0628187d62f042f",
+    "rtl/core/e203_exu_decode.v": "76c3a431fb877087bc5395a9b50034a1a7249bddf85102cf867c902c2f6ca14e",
+    "rtl/core/e203_exu_disp.v": "509de8e8566423190b1d669634e1ad9e5272e2314c648cf9e08b9482b2ad97f6",
+    "rtl/core/e203_exu_excp.v": "d8ca8aabe9b61b0c31236d2716a5677e67a2997247515df0cacde8ffbde81709",
+    "rtl/core/e203_exu_longpwbck.v": "94b479a35ffbf25eac77eb9d2e4e7470cd735877b70e105e80daa42d7b04bbf5",
+    "rtl/core/e203_exu_nice.v": "9641ffe396ba34efc327460d74aee1099308c8d3ce11c80dc06e17caa12f5531",
+    "rtl/core/e203_exu_oitf.v": "7df784d92392a6166a8b533e15f9a7400e395b2448aa8a83c07088d29d5e28b5",
+    "rtl/core/e203_exu_regfile.v": "a4140e815557550bf5e5e94c4de88fb4f64910d2fd628b38b0d2cb71cd686b9a",
+    "rtl/core/e203_exu_wbck.v": "b3854c97be5549c38e9746ea88c17c254e9c3dfb2a807fa01d2e90ef94f71638",
+    "rtl/core/e203_ifu.v": "89440948ce012267b19231429b0c574032c2ae302fd2bb8ea13e5a60990200b0",
+    "rtl/core/e203_ifu_ifetch.v": "94051d7c28b9ca8222a09295509c494211b01c74a9af943ccd48f23d14d78920",
+    "rtl/core/e203_ifu_ift2icb.v": "c86b43c908d698c707c73c82b1d08fc88ee91c0cb4a98bf7851757f0f95aa697",
+    "rtl/core/e203_ifu_litebpu.v": "83ff12fab397ab217e28187dbe50f33e1fc85c0bfbab409eb14b139d09f7e88c",
+    "rtl/core/e203_ifu_minidec.v": "a222481afe6dc7b8a94563008ab897c45a42431ab1ef0ad0436060452af9ad68",
+    "rtl/core/e203_irq_sync.v": "3db2b9f7130e3adff687b213a6404d86de8a95f3edb86f35f3196cd0b39312c9",
+    "rtl/core/e203_itcm_ctrl.v": "ee5503ea4722f2c75fcbc335f9ad5c69b2a14ba0a3055fceadd6da6f54548cdf",
+    "rtl/core/e203_itcm_ram.v": "2f21ecef4c78258caeb1decb2aab9b423a7cbdf8998fd9b22462b16ecc1f88d6",
+    "rtl/core/e203_lsu.v": "25395e49586edf60c308224aa500280cdcc33c2d50b62eb48cf679b2091f919a",
+    "rtl/core/e203_lsu_ctrl.v": "aa11e1c2f60a3339dc234d57a0b1fe94c54d2c7a5ea4dde2d5fe566d8be3fced",
+    "rtl/core/e203_reset_ctrl.v": "aa1ca8a604a3ceb787cf43e4117917b0707ed170476e979c49ed5c2b93c1bed8",
+    "rtl/core/e203_srams.v": "3c5131a4737d4eaef4b31f117abc7a868878a282c9bf7606e4fb85db551af0f5",
+    "rtl/debug/sirv_debug_csr.v": "7beab17c5789c5c0c29dda26fd030e5d0778e7a5b5f09886e42e849e32346ac8",
+    "rtl/debug/sirv_debug_module.v": "85406ed5bbdc404dab2ab00ecc93f1fd4a54d9ebc40a28e6bcebec3b4e9e6ced",
+    "rtl/debug/sirv_debug_ram.v": "ab93512ed8077da2ab961bfcbcf6f3b7a74819b22428eb1cd4ad83691d5f4c6c",
+    "rtl/debug/sirv_debug_rom.v": "d99842ace362dfbdf534e6a8e12ef04f5be9c88f4b80639e648970942cfde9b8",
+    "rtl/debug/sirv_jtag_dtm.v": "40262966112e22e583f698a1c5a2dc215c13f300e092e9faa4836fdc8721034e",
+    "rtl/fab/sirv_icb1to16_bus.v": "e7dc3f3437f8b0c90fbfe55a2ba37c321083fbad0f3e5fe092499d5001fddc1e",
+    "rtl/fab/sirv_icb1to2_bus.v": "6a03149cb5d33c3115c8ffdb614fccce6abe33f4d8e2686a4e34232b2741d9e5",
+    "rtl/fab/sirv_icb1to8_bus.v": "20fe4725eae253c6077d66f1024eed95c684da6cf59a777d26489c72bd8b7972",
+    "rtl/general/sirv_1cyc_sram_ctrl.v": "b7deab4399b663ac19b1539357c6ac6d4e354a8eac4fd82a4973a65b7bd95c8d",
+    "rtl/general/sirv_gnrl_bufs.v": "852006f65b20d2f9c6656704281a907bbfbdc52500d9dc7cd2207318aa96d108",
+    "rtl/general/sirv_gnrl_dffs.v": "c24bb091aa8645b0396060be96cf314bd7bc76ccb8bf97524a49324edaa973e5",
+    "rtl/general/sirv_gnrl_icbs.v": "e153021647badaad2ca3b88928e5e89c911bffe1dd12909cf7d35dfb7803fc30",
+    "rtl/general/sirv_gnrl_ram.v": "40cb41567cad08cfd07e301498d64635de12a0c6ac3beb700f7fccc91a70e94f",
+    "rtl/general/sirv_gnrl_xchecker.v": "97382c165023a79c23a696d21d0482a1f50e5370d1ba5e5c25e069a5b2048340",
+    "rtl/general/sirv_sim_ram.v": "4e888ad5d81647853eb49a1e00deb14e8eb5881422d0b0e50b0ce392178711c3",
+    "rtl/general/sirv_sram_icb_ctrl.v": "2338bec6abee8045fc56416dad7a4119a5b97710dea3e76ac205a5e0e55ca96c",
+    "rtl/mems/sirv_mrom.v": "0b4150b81b9352a45e6a00c58646b132b4545340382685c665ced1834e7b0931",
+    "rtl/mems/sirv_mrom_top.v": "50ec6cd7247ffb399d1ea4dcbcadde28d5bb150b24c33e4392e498eb23b744ac",
+    "rtl/perips/apb_adv_timer/adv_timer_apb_if.v": "7488b1b30ac1d0518767d5265ece0ca4dff84bf9bbda3088d89d1d6af9ccbc06",
+    "rtl/perips/apb_adv_timer/apb_adv_timer.v": "5a834e56c19c949fdb1472c9baba6403f7cc278741c3f2b76440a203116e323c",
+    "rtl/perips/apb_adv_timer/comparator.v": "436877a9a0da2334ab7219d8784d5e7360d10ce4f4f956526a93475d4182a58f",
+    "rtl/perips/apb_adv_timer/input_stage.v": "63237abc8cfd60f1a1daba038657a7e0988ec50370710e1aeaedbe3a5a1a6100",
+    "rtl/perips/apb_adv_timer/prescaler.v": "728935ad3eb5032beb63fc72ba96dc9ea009531c134693078023873a70c88285",
+    "rtl/perips/apb_adv_timer/timer_cntrl.v": "b2393c24c7a9b5fcc471641e8a6a088158e7a58bd8f62ad32a9e00ef6c219acc",
+    "rtl/perips/apb_adv_timer/timer_module.v": "30b8428f7bb14fbd3f195ac106a368edaa630fbb5486f515c4f362780e13ef8b",
+    "rtl/perips/apb_adv_timer/up_down_counter.v": "5dac1fa4a064c6ad0c63588df04b08ad09949ea653675ef42c50a774fbcae4d1",
+    "rtl/perips/apb_gpio/apb_gpio.v": "a8abe6ef37967616a151d70e2231a7e7f3ebd4d53a4080d725441cc49285263d",
+    "rtl/perips/apb_i2c/apb_i2c.v": "9db47d11a3fdfde14f0b524f51f1d55a629444a46f5ccce7a46619795b4b4aab",
+    "rtl/perips/apb_i2c/i2c_master_bit_ctrl.v": "e5fd85563a667981b40e034b0b6d863b6408431cd1fd773029261f534a7115bb",
+    "rtl/perips/apb_i2c/i2c_master_byte_ctrl.v": "69df86de6ed3ad03db81c6a0a264443bed07d051aa44cf17960d62b53c74b4ab",
+    "rtl/perips/apb_spi_master/apb_spi_master.v": "f7b2a3135f113ac0ba24a66710f4b2aa46243c7d4f2c1005e38b5038a4c9c204",
+    "rtl/perips/apb_spi_master/spi_master_apb_if.v": "7dd556aa7c401ebb5e16a0243c6fbf47d786a24e4fe5b037db9d2af46495231f",
+    "rtl/perips/apb_spi_master/spi_master_clkgen.v": "3d8a88c10f52f90c40b51c220e299ca470fdaf61853376f79065bfe48486177b",
+    "rtl/perips/apb_spi_master/spi_master_controller.v": "24a43ae93551bcf7aad7ec59559c1332bd298735f20fc1c8fbc11c552a1a7191",
+    "rtl/perips/apb_spi_master/spi_master_fifo.v": "57fb8a8bbb8b689916d0c22c756340f6019cdb1a7c7a12789d3c4cdcaf2f4dba",
+    "rtl/perips/apb_spi_master/spi_master_rx.v": "f96487aebe3dd918acd787be1774b9904c2d6c4bc60415e54b8341bb63027ba5",
+    "rtl/perips/apb_spi_master/spi_master_tx.v": "64c9abba9e35ce9c94ab76e212152b9aa867e3ae29eb1b8bdb7a88d6779677af",
+    "rtl/perips/apb_uart/apb_uart.v": "188449593f5ad66095611c53e038d87d50366021b8eb49006bc12f400c06ff28",
+    "rtl/perips/apb_uart/io_generic_fifo.v": "576319341a94e0daec0b47262d7c6385c611b778c8869658a96f912664c38884",
+    "rtl/perips/apb_uart/uart_interrupt.v": "7fea241404936ffb83027634292766fc89eb39ab16459e512ccc8ac12a8ec5bd",
+    "rtl/perips/apb_uart/uart_rx.v": "2780d9ed76bb56d8c7f8a666410b6b1c7bec325eb94468083d260b3bce7fdd3f",
+    "rtl/perips/apb_uart/uart_tx.v": "81bffe559846edd25710f6551afa9752481706fcfe2319899ad354a05422a48c",
+    "rtl/perips/sirv_AsyncResetReg.v": "c60cead1b528349b75a295d75cef1fcd5461f9c5023d0043bb5ae992f68a2591",
+    "rtl/perips/sirv_AsyncResetRegVec.v": "64f4cefc5e77e5f4d9cc50a4cac4b713efa8cc6a62dc73b7ff2f8c292cd6efb2",
+    "rtl/perips/sirv_AsyncResetRegVec_1.v": "1cd8d7fc070976cda097ef080bf2f3c5268afd8df49807e2c4fc3db0ba4b07a0",
+    "rtl/perips/sirv_AsyncResetRegVec_129.v": "329d5f65a35cfd0d472feb796a5938eeb58ababff9988f0c7c9c162c79f8fb84",
+    "rtl/perips/sirv_AsyncResetRegVec_36.v": "dba19c495a2b836a8579547aa93246aad4f23428345c24a9bf1d667a7dce389b",
+    "rtl/perips/sirv_DeglitchShiftRegister.v": "f14b9ae4f39fbef77248b707aa52205fa486b67462953688129103d97ae6cba0",
+    "rtl/perips/sirv_LevelGateway.v": "dbfede9d340964bdb0b8397c0eac4159bbe2e8b7d1f0d8b5a6a06f921478bf8c",
+    "rtl/perips/sirv_ResetCatchAndSync.v": "900aa535a9fb08a04cb767e45c4c0878fbb02772cabeac65af7df95aff80582c",
+    "rtl/perips/sirv_ResetCatchAndSync_2.v": "99b640bc83bcdf46fd7ec0888b2c3e6e9bf52e3af179685811425a6f83f2c1d5",
+    "rtl/perips/sirv_aon.v": "206e824c1f63a48e03c88d2335c7648ca8c5b507ff7a341141ac392d45a8cc45",
+    "rtl/perips/sirv_aon_lclkgen_regs.v": "56984e7c6fdd2d91064b90bd0e1c2ad07cd5064621d13e0f2ce11a3d2f7c4f93",
+    "rtl/perips/sirv_aon_porrst.v": "63e76ab015ce4af2c9cf094e7d210cbbdd5e23177ab1f73954393179a3b95ed5",
+    "rtl/perips/sirv_aon_top.v": "a09b8a291ba0c1f9b715a1916d15339cd0ba58630c1f5ecf4809036710a5953a",
+    "rtl/perips/sirv_aon_wrapper.v": "0ad3d306f65663156d8fe5153c252a210028ac7894e8191315bee38a6e468605",
+    "rtl/perips/sirv_clint.v": "1833e12c25f40fe7c9a23ae75888335da3febb2f421aa5d9a8622ef51f668ac9",
+    "rtl/perips/sirv_clint_top.v": "5c99098488e10c4e89d5df60965ecbf716f4793cfa3ceb3dad1aaae693401d97",
+    "rtl/perips/sirv_expl_axi_slv.v": "935204292af77bd09caedd5c56ef04aa853f26313515976d1f56bfe909cb8b97",
+    "rtl/perips/sirv_flash_qspi.v": "6533e70c45f2683e245ad57d54bbd8139ed4b3f6c772231ddb3a14441763b092",
+    "rtl/perips/sirv_flash_qspi_top.v": "7cc4329a461def305d4e1b513e26622d125acd534c7dc0cedab9ae093e4c76ed",
+    "rtl/perips/sirv_hclkgen_regs.v": "ed0d62ef062b5bb0bbb2fd138fd0b5e26f15c1e63132d3e43f604252bfe7e126",
+    "rtl/perips/sirv_jtaggpioport.v": "4bc0c2535723ee3307a43f97d53ce649e6c795eb1f94cda64f654259698c46e5",
+    "rtl/perips/sirv_plic_man.v": "dbbc5359ef6035c0c3e852a506163545323415a10ad9d9b9cc26d8a40cc0dba9",
+    "rtl/perips/sirv_plic_top.v": "32382b2caeb991890498e58991eba0e6ba8ab0be75233547a89ea53484c5226e",
+    "rtl/perips/sirv_pmu.v": "0d7e5a9ace269ef08f90a5c08178101a15727248dcf28708caec4f8c1a66a7ee",
+    "rtl/perips/sirv_pmu_core.v": "37fe25ff4069a793846b10473681b2613efc0fd149b0a2f9d4d352ca83fd9248",
+    "rtl/perips/sirv_qspi_arbiter.v": "2f1d6e3692b1e99ea1d2510741e2d2055c0a422ae56fac5c391d01bf07f5eaaa",
+    "rtl/perips/sirv_qspi_fifo.v": "5858b03a2d2abbdf00cca2f8e283a0bc62dc14a0702e0cc6d3414572fbe67df6",
+    "rtl/perips/sirv_qspi_media.v": "3c59f1c2bd80bd9055ac5615ec5dd272b2eb7ade63818686856a0f831219e011",
+    "rtl/perips/sirv_qspi_physical.v": "6f1c9e40e0c25f0b9ca811214b3b97ca0e168dbbddc3cbb7c016d5c4076954bb",
+    "rtl/perips/sirv_queue.v": "691b4ef3b9bb76f01dc154b4fdcb764f1c43e9380302c2617ebd23efb245ced5",
+    "rtl/perips/sirv_queue_1.v": "3bcff7688116d70bda1146813c385b375e6e97f0d279b3a2afb817239c224591",
+    "rtl/perips/sirv_repeater_6.v": "1f53a0c7b5abcf894ec3c8488312eff0b6f42e7f3264ecc0be7dd27964981cdd",
+    "rtl/perips/sirv_rtc.v": "897ce3ba8fbf8a45205ff3f9ee94cd432b2b88536d35f0610f8a0be83373cbdf",
+    "rtl/perips/sirv_spi_flashmap.v": "e2f1a9219bdbd102193f74b67f25cb66874057c959e85c6e9b82e3548f08435f",
+    "rtl/perips/sirv_tl_repeater_5.v": "f5bcf6525ca6be44d31488d65318935523d254d014a5ad659fd9e1327afdd9f5",
+    "rtl/perips/sirv_tlfragmenter_qspi_1.v": "0371ef945229599973d810c719a9d1ef956e9be4260ed4c5c84bcb2bbd0823c1",
+    "rtl/perips/sirv_tlwidthwidget_qspi.v": "cc96bb2c8b9b3adcf492fa9d1b149e52a4f039d89161f5996dd0e1b802d18a0d",
+    "rtl/perips/sirv_wdog.v": "092c4873492a77fe2b3639bd9fdb0529c23076a5f82190435d546bfddaa5df49",
+    "rtl/redundancy_cell/core_typedef.sv": "066145e89b1025e671acddc3bcae81ab22363e80173058aa57b82c3008fbfd19",
+    "rtl/redundancy_cell/csr_triple_controller.sv": "677c7c0f4c3e6a11531e1840ed37a126e927df5ddf5b5c7fc5d52501c0747b41",
+    "rtl/redundancy_cell/e023_rf_shadow.sv": "c40d3a7d04d46ffd3c9cf12dcd319235aeaa027f98941a887ce439af869c95be",
+    "rtl/redundancy_cell/e203_cpu_triple.sv": "b94ab37081f1a01b7dcc2ce7573178f3bde321167233bac1d1df89436fed30c7",
+    "rtl/redundancy_cell/e203_csr_shadow.sv": "b636ece38b1e576d00a71a0df56fe2e6c4cd0a35a03d96845f826ffc15998341",
+    "rtl/redundancy_cell/safety_supervisor.sv": "f69597d21cae2a482d749bf7a28ef36ce43998cfb3058d9d1e805b85aa326739",
+    "rtl/redundancy_cell/shadow_reg.sv": "d875753176a3ebe0e1903dbf71908cb097aadc24c68346636897b77c22982fb0",
+    "rtl/redundancy_cell/tcm_scrubber.sv": "04a126af2708432d9082485b0d4f50c6e2c7b4ac226ebd91d59fee53184ef83c",
+    "rtl/redundancy_cell/tcm_voter.sv": "e576c0005c178727a6e6d9f7c401513926ea7f0004f0efee6b9cafecbe8b1db6",
+    "rtl/redundancy_cell/triple_unit.sv": "cc689cfbce1035c23616b7875247d8932529c7bd76330ce4e2233e94162731c9",
+    "rtl/redundancy_cell/voter/TMR_voter.sv": "6be2cfc52ac6e4791f8bd3689d2cf3c25af62dfb46fb0ba191020b1f34eece72",
+    "rtl/redundancy_cell/voter/TMR_voter_detect.sv": "6e08e3b570645dd3078d9e4381f25196b79037c3f4e7e33b6d681b3e8984a8cc",
+    "rtl/redundancy_cell/voter/bitwise_TMR_voter.sv": "6f59bed14c2540ce4a8a0a4acbdda0d3c53ea6880306bbb874b5a36abd966558",
+    "rtl/redundancy_cell/voter_logic.sv": "0e5edcaf241c7a2469b40bc90988238bcaab75858b0977535951e7c1b7df4de8",
+    "rtl/soc/e203_soc_top.v": "6d8ddb435489ffe3ee276c68180134c250ff489de008709fec038cbd44b1b2bf",
+    "rtl/subsys/e203_subsys_clint.v": "167306c774eb30705b2dfb4c1e158be6f9fa5c2d4765d6e4f643ff06048f87f2",
+    "rtl/subsys/e203_subsys_gfcm.v": "236ad7fa9dc934c561c82c94ba4b53b66810c2f51ae38694e9673b29ad8637ea",
+    "rtl/subsys/e203_subsys_hclkgen.v": "8f3427e8a3680a1b69914e696e16643ea8d10c53ab8fca826abd97753a919a9b",
+    "rtl/subsys/e203_subsys_hclkgen_rstsync.v": "60a3d43995241582f037c46347df7690c47c77c09a7f95d823e8f8296c099006",
+    "rtl/subsys/e203_subsys_main.v": "c20579a38a7870d0076f040b32486b6b87bae727d3394752320089716d96ebc5",
+    "rtl/subsys/e203_subsys_mems.v": "25e4d6cfbf1e6828e25f1cc3e8480f72abfe7b13fc34c2a4946d1bb348835a66",
+    "rtl/subsys/e203_subsys_nice_core.v": "a813a152377148ff48e718a784f33abcc015d5cb617cf3739e5ea540dee9108c",
+    "rtl/subsys/e203_subsys_perips.v": "6518b6a48650c2f4fb630bb9401c185b877521dc5fddbdf2088b5dfb790711c2",
+    "rtl/subsys/e203_subsys_plic.v": "a85989f884222a42946bdefcd62e3e18f02b7196d8094109ec1c91144e17a6e9",
+    "rtl/subsys/e203_subsys_pll.v": "3ad53347ed826665b7549422970833763f4b821181ae5c292d79785469d550bd",
+    "rtl/subsys/e203_subsys_pllclkdiv.v": "42377d8c338b59f0e5344bb1ab28cf5d75d43546dd40629a19bb08a046214621",
+    "rtl/subsys/e203_subsys_top.v": "19c725655e20a1368fb8ab6da3fca4e98c9b0052e522867448ae30c57a243037",
+    "scripts/sim/report_f2_followup.py": "46d6294faf13460a2022d7bc13c9ebca50be5aa54163bd6c4d78f9c191df2228",
+    "scripts/sim/run_f2_followup.py": "1835949afcfbb17e9323b265e9c2a5ef61fbfe775bf0b0fe3e9f0601ebcd8bb2",
+    "scripts/sim/run_sim.tcl": "ce16e287a02fd410234eed91e001665e0be23e2aaae416dfe309136043a29f44",
+    "sim/cases.txt": "b1136ea94c92c5604df228f4f644afdc2e7099dee56e430255fba7046a2b19f1",
+    "sw/fi_tests/build_critical_control.sh": "191aa507e09f466ce5940b6e674feea144b92b049722745eedd2e8b9d7288b21",
+    "sw/fi_tests/critical_control.S": "51b0606ba4300f61f0fdf6fc28d18a4cb353a98cd4f70a3e3d344e0c210a96ed",
+    "tb/tb_followup.svh": "2c16c744b24c2f52a979fab6c98c2e426348988c7e47ef1556bc8b26ddd1fb23",
+    "tb/tb_supervisor_fault.sv": "997df48e40c39c06f813c31e29f3929ac57e62721efcd8df98517f4cb2e7883e",
+    "tb/tb_top.v": "f62b4161870a99200d4278e9101828b1a48317211395cfeaae4f387b0ba34d99",
+    "tb/tb_supervisor_sweep.sv": "0fb127b9c3407e5bae1d8ab132deaf4291f106a793149f2c285cc5e286ed494a",
+    "scripts/vivado/check_safety_supervisor.tcl": "4fa0a93c8657d6088324e51de7eef556278dee051cfc347dd69bb2ae56486d2a"
+  },
+  "tests": [
+    {
+      "group": "followup",
+      "tag": "f2-control-clean",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=0",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "0",
+        "outcome": "CONTROL_CORRECT",
+        "checks": "2050",
+        "injections": "0",
+        "first": "-1",
+        "second": "-1",
+        "fatal": "-1",
+        "recoveries": "0",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "4ed3233cd498062ef131a3573f40e433b32083c8e905188f9dd9e988eef2a559",
+      "trace_sha256": "1d46af7a54d36e0372f4e63c689cebaca2fcdd733245cdc4cf70c25ef9c100a3",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-control-rf-single",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=1",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "1",
+        "outcome": "CONTROL_CORRECT_RECOVERED",
+        "checks": "2139",
+        "injections": "1",
+        "first": "173",
+        "second": "-1",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "1",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "1e0e0fc15c7030bc4dcdbe211b745bc7092af150c13652925d33187d31fad13f",
+      "trace_sha256": "5e80d60b790ad61ad013ba4d40e6be7f3255c50167f82240530368023ac37aa3",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-control-csr-single",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=2",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "2",
+        "outcome": "CONTROL_CORRECT_RECOVERED",
+        "checks": "2139",
+        "injections": "1",
+        "first": "173",
+        "second": "-1",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "2",
+          "cycle": "173",
+          "core": "0",
+          "target": "1",
+          "bit": "0",
+          "pre": "55aa33cc",
+          "post": "55aa33cd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "4e7a749fe7370e1b93174ede8a5748f90c917d360628950738051c9c2a7f0698",
+      "trace_sha256": "cd0a4c107f772c131581e8ae983b531294f21b400a0cac178d7fdad14c9be4c1",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-rf-double-gap1",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=3",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "3",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2480",
+        "injections": "2",
+        "first": "173",
+        "second": "179",
+        "fatal": "236",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "399",
+        "start": "415",
+        "finish": "2283",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "3",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "3",
+          "cycle": "179",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [],
+      "log_sha256": "eda04d9cf2e90dd53f4ac145b3b0a315eb5e5032759dda463e89a2fc0b363201",
+      "trace_sha256": "50df9b3da04237bc2ecc3cf20b45af1cd0e3d838322bf0680166b53ee0b67cc4",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-rf-double-gap8",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=4",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "4",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2480",
+        "injections": "2",
+        "first": "173",
+        "second": "186",
+        "fatal": "236",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "399",
+        "start": "415",
+        "finish": "2283",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "4",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "4",
+          "cycle": "186",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [],
+      "log_sha256": "6e00e65dc9574f791d95ef65942006028b241a7135eba62d3783fcb0e5865d3a",
+      "trace_sha256": "7cc47a87db63118c51a8d4dba7e95556327f185525b6ff030958ea71e35a7e87",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-rf-double-gap32",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=5",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "5",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2480",
+        "injections": "2",
+        "first": "173",
+        "second": "210",
+        "fatal": "236",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "399",
+        "start": "415",
+        "finish": "2283",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "5",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "5",
+          "cycle": "210",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [],
+      "log_sha256": "85ece29e51823135ca01c23e9ec35d8aabe60f43fb31aa6ee6a26f9d0570778b",
+      "trace_sha256": "e31e665e29e22ac30796809ee50aaa5b8489cddc476c571c14e26c1ad01184f0",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-csr-double",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=6",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "6",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2507",
+        "injections": "2",
+        "first": "173",
+        "second": "212",
+        "fatal": "262",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "425",
+        "start": "441",
+        "finish": "2309",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "6",
+          "cycle": "173",
+          "core": "0",
+          "target": "1",
+          "bit": "0",
+          "pre": "55aa33cc",
+          "post": "55aa33cd",
+          "phase": "-1"
+        },
+        {
+          "case": "6",
+          "cycle": "212",
+          "core": "1",
+          "target": "1",
+          "bit": "0",
+          "pre": "55aa33cc",
+          "post": "55aa33cd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [],
+      "log_sha256": "7136aaa0abe15a643958d67b74b3818bcc970ed7a1dd137f591705db1add4927",
+      "trace_sha256": "c1fbf9c934b8764aee87178593280989914c16e34278a9abd58efe9f1dd64591",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-csr-latent",
+      "image": "critical-latent",
+      "plusargs": "+FOLLOWUP_CASE=7",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "7",
+        "outcome": "LATENT_CSR",
+        "checks": "2055",
+        "injections": "2",
+        "first": "173",
+        "second": "174",
+        "fatal": "-1",
+        "recoveries": "0",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "7",
+          "cycle": "173",
+          "core": "0",
+          "target": "1",
+          "bit": "0",
+          "pre": "55aa33cc",
+          "post": "55aa33cd",
+          "phase": "-1"
+        },
+        {
+          "case": "7",
+          "cycle": "174",
+          "core": "1",
+          "target": "1",
+          "bit": "1",
+          "pre": "55aa33cc",
+          "post": "55aa33ce",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "LATENT_OBSERVATION",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "9c79a24624e96c07a39a5d2f3c4295a6f34fea77f9dfd6c80c852c5cd96b46bd",
+      "trace_sha256": "ce5d7a674c9e14b4ba3f8050cd2ff70fb4f82e51a6e2e118a07453c92ef48da2",
+      "image_sha256": "67a125e85be8450a4a0fcac78846fdb82e76772661194ddc8884077911b85181"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-drain",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=8",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "8",
+        "outcome": "PHASE_MASKED",
+        "checks": "2865",
+        "injections": "2",
+        "first": "173",
+        "second": "2052",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "8",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "8",
+          "cycle": "2052",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "0"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "51f74ac0d1dbfa66e6028213601631fcf2bb01add53088e05e0aeb6983fbe3b2",
+      "trace_sha256": "cd75acf659997617bc471fbf5d3bfae5d52fd84f07866c40acb7bc8b2449396d",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-freeze",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=9",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "9",
+        "outcome": "PHASE_MASKED",
+        "checks": "2870",
+        "injections": "2",
+        "first": "173",
+        "second": "2057",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "9",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "9",
+          "cycle": "2057",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "f067df71ff4f54b44cbf7e6b383a24507cd36c9ad80c1b4428fd126230422954",
+      "trace_sha256": "4bebd7312d3dcb845fe1db6c6f6d172eb6fbda11638f7da117d7d35b2ac2a1b9",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-core-reset",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=10",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "10",
+        "outcome": "PHASE_MASKED",
+        "checks": "2870",
+        "injections": "2",
+        "first": "173",
+        "second": "2057",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "10",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "10",
+          "cycle": "2057",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "2"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "423b97c5d91411728ba76d221b46e50e62ffa901a30e90b1707d7e197d232878",
+      "trace_sha256": "64f8ec43c2d1e59bc31afb7d745df78b613450bf93718e7688706b60ef240686",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-rf-restore",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=11",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "11",
+        "outcome": "PHASE_MASKED",
+        "checks": "2889",
+        "injections": "2",
+        "first": "173",
+        "second": "2076",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "11",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "11",
+          "cycle": "2076",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "3"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "b8fc72f2abf072ff35c30206131ba0f676a65dee0778cb98a6fe327185bb618d",
+      "trace_sha256": "3e3351e8178314a4f9729d24a0cd2de453a54bad67677e1348620de84b78951a",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-csr-restore",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=12",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "12",
+        "outcome": "PHASE_MASKED",
+        "checks": "2874",
+        "injections": "2",
+        "first": "173",
+        "second": "2061",
+        "fatal": "-1",
+        "recoveries": "1",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "12",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "12",
+          "cycle": "2061",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "4"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "dc7b9e27f266a45d866e3b6c1f989b8e93f1e48f267c1bb276e0355a0f2b09d6",
+      "trace_sha256": "1c6d862d26f58298134a6263c1bc90cc8cd29f431efdbeb025625d9e3e4fed0e",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-pc-reload",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=13",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "13",
+        "outcome": "PHASE_RECOVERED",
+        "checks": "2907",
+        "injections": "2",
+        "first": "173",
+        "second": "2094",
+        "fatal": "-1",
+        "recoveries": "2",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "13",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "13",
+          "cycle": "2094",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "5"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "80714e122c7d93e9b31ed2bc4d6f6fe203169e29e1ad3e895358c25625745c43",
+      "trace_sha256": "8e6e28e8aa98657db0f171a0824ad780b922a9d4d4f651af8751985896b6947a",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-done",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=14",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "14",
+        "outcome": "PHASE_RECOVERED",
+        "checks": "2908",
+        "injections": "2",
+        "first": "173",
+        "second": "2095",
+        "fatal": "-1",
+        "recoveries": "2",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "14",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "14",
+          "cycle": "2095",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "6"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "a96e91f4e3fb94814ed397dad985580cb66b3bd35e2ef7b18b6eb66252187c3d",
+      "trace_sha256": "712677559388e6358dd75eb4a0f79af22dff4e2a35889a025cc1339cbf6b28b6",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-phase-settle",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=15",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "15",
+        "outcome": "PHASE_RECOVERED",
+        "checks": "2910",
+        "injections": "2",
+        "first": "173",
+        "second": "2097",
+        "fatal": "-1",
+        "recoveries": "2",
+        "resets": "0",
+        "release": "156",
+        "start": "173",
+        "finish": "2041",
+        "response": "1885",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "15",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "15",
+          "cycle": "2097",
+          "core": "1",
+          "target": "2",
+          "bit": "4",
+          "pre": "00000000",
+          "post": "00000010",
+          "phase": "7"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1885,
+      "witness": [],
+      "log_sha256": "ad5a79bc3f2ac6645796df2ef7d649fefcfcb8b94f3880892d472478e810b5bd",
+      "trace_sha256": "98474fd2d61993cbbb66a952fc769d61d81ade288f51373b09b1f44b61f7e0d8",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup_spi",
+      "tag": "f2-flash-fatal-reboot",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=30",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "30",
+        "outcome": "FLASH_REBOOT_CONTROL_CORRECT",
+        "checks": "181964",
+        "injections": "2",
+        "first": "60001",
+        "second": "60014",
+        "fatal": "60064",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "120055",
+        "start": "120071",
+        "finish": "121939",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "30",
+          "cycle": "60001",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "30",
+          "cycle": "60014",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [],
+      "log_sha256": "75c138f80e5ddb71faee8868f4e29899f0a12f0ebc34ed971e244c1a27fff62b",
+      "trace_sha256": "a7b9d4db98134437a32c7cae366eb58fa8bd023962190390b92ebe9d8bb23ac5",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup_spi",
+      "tag": "f2-flash-bad-image",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=31",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "31",
+        "outcome": "BAD_FLASH_LOCKED",
+        "checks": "191178",
+        "injections": "2",
+        "first": "60001",
+        "second": "60014",
+        "fatal": "60064",
+        "recoveries": "0",
+        "resets": "2",
+        "release": "59984",
+        "start": "60001",
+        "finish": "-1",
+        "response": "-59985",
+        "deadline": "2400",
+        "signature": "0"
+      },
+      "confirmed_seus": [
+        {
+          "case": "31",
+          "cycle": "60001",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "31",
+          "cycle": "60014",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": false,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": null,
+      "witness": [],
+      "log_sha256": "69f5a0c36f845adb86d27a79f20df777d3f0b9bf04931514bcc93935eb599e36",
+      "trace_sha256": "17474cf0ca6ffb79e0f0127418abc2be71aa5834dfcd80eef2bd653df6c97a1f",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-supervisor-state-seu",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=40",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "40",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2482",
+        "injections": "2",
+        "first": "173",
+        "second": "186",
+        "fatal": "236",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "399",
+        "start": "415",
+        "finish": "2283",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "40",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "40",
+          "cycle": "186",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [
+        "[FOLLOWUP-SUPERVISOR] target=state pre=1 post=0 safe=1 gpio=0"
+      ],
+      "log_sha256": "f7773fb702745dd0d70344e124ef0d94f47f36fd945bd381de410e64322af91c",
+      "trace_sha256": "20bf4624185e182d71d1bfba5cfc4ad6bff4b84c9ed896465fe0f70c7d1486cd",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    },
+    {
+      "group": "followup",
+      "tag": "f2-supervisor-timer-seu",
+      "image": "critical-control",
+      "plusargs": "+FOLLOWUP_CASE=41",
+      "verdict": "PASS",
+      "metrics": {
+        "case": "41",
+        "outcome": "STATE_SEU_RESET_CONTROL_CORRECT",
+        "checks": "2482",
+        "injections": "2",
+        "first": "173",
+        "second": "186",
+        "fatal": "236",
+        "recoveries": "0",
+        "resets": "1",
+        "release": "399",
+        "start": "415",
+        "finish": "2283",
+        "response": "1884",
+        "deadline": "2400",
+        "signature": "1"
+      },
+      "confirmed_seus": [
+        {
+          "case": "41",
+          "cycle": "173",
+          "core": "0",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        },
+        {
+          "case": "41",
+          "cycle": "186",
+          "core": "1",
+          "target": "0",
+          "bit": "0",
+          "pre": "000000dc",
+          "post": "000000dd",
+          "phase": "-1"
+        }
+      ],
+      "host_errors": [],
+      "signature_checked": true,
+      "evidence_kind": "REQUIREMENT_CHECK",
+      "critical_response_edges": 1884,
+      "witness": [
+        "[FOLLOWUP-SUPERVISOR] target=reset_timer pre=2 post=258"
+      ],
+      "log_sha256": "730337db205ea014dc157c77878c307613b6a8bc57e6bf388ee970b7641e37b6",
+      "trace_sha256": "65505524b8d9628ff0d19944231da8b5e049be622010c658681d50c196f364ad",
+      "image_sha256": "1379edcbdc2c2cd4c5bb2c2d60737be333d602db924edcd515d4e65ae583c402"
+    }
+  ],
+  "supervisor": [
+    {
+      "case": 0,
+      "metrics": {
+        "case": 0,
+        "injections": 0,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [],
+      "log_sha256": "6875443135030f6172139b4f0a989b13c9757d022f8fc37a89d2c3b7e165d2d0"
+    },
+    {
+      "case": 1,
+      "metrics": {
+        "case": 1,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 1
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=1 target=suspect pre=00000001 post=00000000"
+      ],
+      "log_sha256": "38fe0f4d12b27309896acb502c893d8cc8c9cdfa89aea71ef475f7646e1dc0fa"
+    },
+    {
+      "case": 2,
+      "metrics": {
+        "case": 2,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 1
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=2 target=suspect pre=00000001 post=00000003"
+      ],
+      "log_sha256": "fd90c4cbe7185567b45eb05494107388903f8790ef141970fbaec27e41050015"
+    },
+    {
+      "case": 3,
+      "metrics": {
+        "case": 3,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 1
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=3 target=suspect pre=00000001 post=00000005"
+      ],
+      "log_sha256": "bb3fa743936a5c22d61516cebecfb26464e4513d20689ae2089402a30edfb4a9"
+    },
+    {
+      "case": 4,
+      "metrics": {
+        "case": 4,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=4 target=state-isolate pre=00000001 post=00000000"
+      ],
+      "log_sha256": "b453033c4082dd115fbd39f87707d3abb769ea1d583237b0d9bb886654ba5b6e"
+    },
+    {
+      "case": 5,
+      "metrics": {
+        "case": 5,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=5 target=state-isolate pre=00000001 post=00000003"
+      ],
+      "log_sha256": "62c426810017e7f4fdab4b3cb41287ce68b3d5fa2e56f7e332bf41db90b6fff9"
+    },
+    {
+      "case": 6,
+      "metrics": {
+        "case": 6,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=6 target=state-isolate pre=00000001 post=00000005"
+      ],
+      "log_sha256": "52c6c96d0c71863c3e1e84de78dbccd417b3c3b9dcd1f0e0edbeeb75b1dd5027"
+    },
+    {
+      "case": 7,
+      "metrics": {
+        "case": 7,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=7 target=state-reset pre=00000002 post=00000000"
+      ],
+      "log_sha256": "28796da2def9f6c5dc3cb0c267820cfbfe0c1ba1111f1ad44510a00d21cf5906"
+    },
+    {
+      "case": 8,
+      "metrics": {
+        "case": 8,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=8 target=reset-timer pre=00000003 post=00000002"
+      ],
+      "log_sha256": "7aadb56503f2e43c38675bece9bdab477536dc2faf691b79272ec33c08c8733d"
+    },
+    {
+      "case": 9,
+      "metrics": {
+        "case": 9,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=9 target=reset-timer pre=00000003 post=00000103"
+      ],
+      "log_sha256": "ec0dd96563f22d821f7daa65b5f080938e54b805ad45bf1655f307ed8051ed01"
+    },
+    {
+      "case": 10,
+      "metrics": {
+        "case": 10,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=10 target=state-boot pre=00000003 post=00000002"
+      ],
+      "log_sha256": "dd5377aca38d3cff64c7c09281f2b516e66bde04c1b37d794360aa0718ba7550"
+    },
+    {
+      "case": 11,
+      "metrics": {
+        "case": 11,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=11 target=state-boot pre=00000003 post=00000001"
+      ],
+      "log_sha256": "11a0eb0da42fa85a2f18aa5e03c917824c06ef6faa1ddf2660da5393a990b3ac"
+    },
+    {
+      "case": 12,
+      "metrics": {
+        "case": 12,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=12 target=healthy pre=00000000 post=00000008"
+      ],
+      "log_sha256": "b18ae0ee892a3f79964b3ccd1f93a4d324d6e2c3278da0fbba09ba865fe6ec82"
+    },
+    {
+      "case": 13,
+      "metrics": {
+        "case": 13,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=13 target=fatal-count pre=00000001 post=00000000"
+      ],
+      "log_sha256": "832ca6771a4cff2c5ac8763fc787741c5aeda214d26339a251fb47c0bb1bc338"
+    },
+    {
+      "case": 14,
+      "metrics": {
+        "case": 14,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=14 target=cause pre=00000001 post=00000000"
+      ],
+      "log_sha256": "6782776e0d58788b795d9b1bc090164b2ec3bd5b25d296526a1926a4406e245f"
+    },
+    {
+      "case": 15,
+      "metrics": {
+        "case": 15,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=15 target=settle pre=00000000 post=00000008"
+      ],
+      "log_sha256": "045ac3779627fd5986db34d5473f8e149392a6df8e1625815cb5c8fb09b16fb9"
+    },
+    {
+      "case": 16,
+      "metrics": {
+        "case": 16,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=16 target=state-locked pre=00000004 post=00000000"
+      ],
+      "log_sha256": "b2a12978eb4161ed80bf4f1aadd060169de02449444cad126334f0efd8b094bb"
+    },
+    {
+      "case": 17,
+      "metrics": {
+        "case": 17,
+        "injections": 1,
+        "violations": 0,
+        "reset_samples": 16
+      },
+      "violations": [],
+      "properties": [],
+      "injections": [
+        "[SUPERVISOR-INJECT] case=17 target=boot-timer pre=00000000 post=00008000"
+      ],
+      "log_sha256": "7dd0b7cecbee4c49ebeec0fff5b58410f5272a5e1ab24f63978f8fe58aeea567"
+    }
+  ],
+  "stored_bit_sweep": {
+    "trials": 453,
+    "failed": 0,
+    "ack_guards": 2,
+    "log_sha256": "7f2a27da02b2d6b2fe88dbbdac454342aa6f94504c1b09ca4f2f63737622dd0a",
+    "trace_sha256": "958e06b3fbb24d74c5a33387fb1202a6aa702081f2f7856a0f5a3c434bbe2b7a"
+  }
+}

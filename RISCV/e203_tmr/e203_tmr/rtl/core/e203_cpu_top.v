@@ -18,6 +18,7 @@
 `include "e203_defines.v"
 
 module e203_cpu_top(
+`include "tmro_fi_bus_ports.vh"
   output [`E203_PC_SIZE-1:0] inspect_pc,
   output inspect_dbg_irq      ,
   output inspect_mem_cmd_valid,
@@ -176,7 +177,12 @@ module e203_cpu_top(
   input   hmr_claim,
   output  hmr_irq_retract,
 
-  output  hmr_mem_irq
+  output  hmr_mem_irq,
+  // HMR/TMR F-2: retained safety supervisor interface.
+  input   safety_isolate,
+  output [2:0] safety_pair_diff,
+  output safety_compare_valid,
+  output safety_recover_done
   );
 
   `ifndef TRIPLE_CASE
@@ -212,6 +218,7 @@ module e203_cpu_top(
   wire  [TCM_N*`E203_DTCM_RAM_DW-1:0] dtcm_ram_din ;
     `ifndef E203_HAS_LOCKSTEP
   wire  [TCM_N*`E203_DTCM_RAM_DW-1:0] dtcm_ram_dout;
+  wire [TCM_N-1:0] dtcm_ecc_single, dtcm_ecc_double;
     `endif
   wire  [TCM_N-1:0]                   clk_dtcm_ram ;
   `endif
@@ -289,11 +296,31 @@ module e203_cpu_top(
     assign fio_icb_enable = 1'b0;
     `endif
 
+`ifdef TMRO_BOARD_FI
+ wire [2:0] fi_itcm_busy,fi_dtcm_busy;
+ wire [2:0] core_lab_ack,core_lab_error,fi_itcm_ack,fi_itcm_error,fi_dtcm_ack,fi_dtcm_error;
+ wire [95:0] core_lab_pre,core_lab_post,fi_itcm_pre,fi_itcm_post,fi_dtcm_pre,fi_dtcm_post;
+ assign lab_ack=lab_domain==2 ? fi_itcm_ack : lab_domain==3 ? fi_dtcm_ack : core_lab_ack;
+ assign lab_error=lab_domain==2 ? fi_itcm_error : lab_domain==3 ? fi_dtcm_error : core_lab_error;
+ assign lab_pre=lab_domain==2 ? fi_itcm_pre : lab_domain==3 ? fi_dtcm_pre : core_lab_pre;
+ assign lab_post=lab_domain==2 ? fi_itcm_post : lab_domain==3 ? fi_dtcm_post : core_lab_post;
+`endif
  `ifndef TRIPLE_CASE
   e203_cpu_triple #(.MASTER(1)) u_e203_cpu(
  `else
   e203_cpu #(.MASTER(1)) u_e203_cpu(
  `endif
+`ifdef TMRO_BOARD_FI
+    .lab_started(lab_started), .lab_irq(lab_irq), .lab_hold(lab_hold), .lab_resume(lab_resume), .lab_entry(lab_entry), .lab_quiet(lab_quiet),
+    `ifndef TRIPLE_CASE
+ .lab_memory_busy((|fi_itcm_busy) || (|fi_dtcm_busy)),
+`endif
+ .lab_domain(lab_domain), .lab_address(lab_address), .lab_fire(lab_domain[1] ? 3'b0 : lab_fire), .lab_reg(lab_reg), .lab_mask(lab_mask),
+    .lab_error(core_lab_error), .lab_ack(core_lab_ack), .lab_pre(core_lab_pre), .lab_post(core_lab_post),
+    .lab_critical(lab_critical), .lab_boot(lab_boot), .lab_ready(lab_ready),
+`endif
+
+ `ifndef TRIPLE_CASE
     .HMR_apb_paddr(HMR_apb_paddr),
     .HMR_apb_pwrite(HMR_apb_pwrite),
     .HMR_apb_pselx(HMR_apb_pselx),
@@ -303,8 +330,13 @@ module e203_cpu_top(
     .hmr_irq(hmr_irq),
     .hmr_claim(hmr_claim),
     .hmr_irq_retract(hmr_irq_retract),
+ `endif
  `ifndef TRIPLE_CASE
     .hmr_mem_irq(hmr_mem_irq),
+    .safety_isolate(safety_isolate),
+    .safety_pair_diff(safety_pair_diff),
+    .safety_compare_valid(safety_compare_valid),
+    .safety_recover_done(safety_recover_done),
  `endif
     .inspect_pc               (inspect_pc),
     .inspect_dbg_irq          (inspect_dbg_irq      ),
@@ -495,6 +527,8 @@ module e203_cpu_top(
     .dtcm_ram_wem  (dtcm_ram_wem ),
     .dtcm_ram_din  (dtcm_ram_din ),
     .dtcm_ram_dout (dtcm_ram_dout),
+    .dtcm_ecc_double(dtcm_ecc_double),
+    .dtcm_ecc_single(dtcm_ecc_single),
     .clk_dtcm_ram  (clk_dtcm_ram ),
     .rst_dtcm(rst_dtcm),
   `endif
@@ -508,25 +542,103 @@ module e203_cpu_top(
   );
 
   `ifdef TRIPLE_CASE
+  // HMR/TMR: single-core baseline has no recovery controller/APB state.
+  assign HMR_apb_prdata = 32'b0;
+  assign hmr_irq = 1'b0;
+  assign hmr_irq_retract = 1'b0;
   assign hmr_mem_irq = 1'b0;
+  assign safety_pair_diff = 3'b0;
+  assign safety_compare_valid = 1'b1;
+  assign safety_recover_done = 1'b0;
   `endif
 
   genvar gs;
   generate
   for (gs = 0; gs < TCM_N; gs = gs + 1) begin : gen_srams
   (* DONT_TOUCH = "true" *)
-  e203_srams u_e203_srams(
+`ifdef TMRO_BOARD_FI
+`ifdef E203_HAS_ITCM
+ wire fi_itcm_cs,fi_itcm_we;
+ wire [`E203_ITCM_RAM_AW-1:0] fi_itcm_addr;
+ wire [`E203_ITCM_RAM_MW-1:0] fi_itcm_wem;
+ wire [`E203_ITCM_RAM_DW-1:0] fi_itcm_din,fi_itcm_dout;
+ tmro_tcm_fi #(.DW(`E203_ITCM_RAM_DW),.AW(`E203_ITCM_RAM_AW),.MW(`E203_ITCM_RAM_MW)) u_itcm_fi (
+ .clk(clk),.rst_n(rst_n),.fi_fire(lab_fire[gs] && lab_domain==2),
+ .fi_safe(lab_hold && lab_quiet),.fi_address(lab_address),.fi_mask(lab_mask),
+ .fi_busy(fi_itcm_busy[gs]),.fi_ack(fi_itcm_ack[gs]),.fi_error(fi_itcm_error[gs]),.fi_pre(fi_itcm_pre[32*gs+:32]),.fi_post(fi_itcm_post[32*gs+:32]),
+ .n_cs(itcm_ram_cs[gs]),.n_we(itcm_ram_we[gs]),
+ .n_addr(itcm_ram_addr[gs*`E203_ITCM_RAM_AW+:`E203_ITCM_RAM_AW]),
+ .n_wem(itcm_ram_wem[gs*`E203_ITCM_RAM_MW+:`E203_ITCM_RAM_MW]),
+ .n_din(itcm_ram_din[gs*`E203_ITCM_RAM_DW+:`E203_ITCM_RAM_DW]),
+ .n_dout(itcm_ram_dout[gs*`E203_ITCM_RAM_DW+:`E203_ITCM_RAM_DW]),
+ .r_cs(fi_itcm_cs),.r_we(fi_itcm_we),.r_addr(fi_itcm_addr),.r_wem(fi_itcm_wem),.r_din(fi_itcm_din),.r_dout(fi_itcm_dout));
+`endif
+`ifdef E203_HAS_DTCM
+ wire fi_dtcm_cs,fi_dtcm_we;
+ wire [`E203_DTCM_RAM_AW-1:0] fi_dtcm_addr;
+ wire [`E203_DTCM_RAM_MW-1:0] fi_dtcm_wem;
+ wire [`E203_DTCM_RAM_DW-1:0] fi_dtcm_din,fi_dtcm_dout;
+ tmro_tcm_fi #(.DW(`E203_DTCM_RAM_DW),.AW(`E203_DTCM_RAM_AW),.MW(`E203_DTCM_RAM_MW)) u_dtcm_fi (
+ .clk(clk),.rst_n(rst_n),.fi_fire(lab_fire[gs] && lab_domain==3),
+ .fi_safe(lab_hold && lab_quiet),.fi_address(lab_address),.fi_mask(lab_mask),
+ .fi_busy(fi_dtcm_busy[gs]),.fi_ack(fi_dtcm_ack[gs]),.fi_error(fi_dtcm_error[gs]),.fi_pre(fi_dtcm_pre[32*gs+:32]),.fi_post(fi_dtcm_post[32*gs+:32]),
+ .n_cs(dtcm_ram_cs[gs]),.n_we(dtcm_ram_we[gs]),
+ .n_addr(dtcm_ram_addr[gs*`E203_DTCM_RAM_AW+:`E203_DTCM_RAM_AW]),
+ .n_wem(dtcm_ram_wem[gs*`E203_DTCM_RAM_MW+:`E203_DTCM_RAM_MW]),
+ .n_din(dtcm_ram_din[gs*`E203_DTCM_RAM_DW+:`E203_DTCM_RAM_DW]),
+ .n_dout(dtcm_ram_dout[gs*`E203_DTCM_RAM_DW+:`E203_DTCM_RAM_DW]),
+ .r_cs(fi_dtcm_cs),.r_we(fi_dtcm_we),.r_addr(fi_dtcm_addr),.r_wem(fi_dtcm_wem),.r_din(fi_dtcm_din),.r_dout(fi_dtcm_dout));
+`endif
+`endif
+  (* DONT_TOUCH = "true" *) e203_srams u_e203_srams(
   `ifdef E203_HAS_DTCM
+   .dtcm_ecc_single(dtcm_ecc_single[gs]),
+   .dtcm_ecc_double(dtcm_ecc_double[gs]),
+`ifdef TMRO_BOARD_FI
+   .dtcm_ecc_raw(fi_dtcm_busy[gs]),
+`else
+   .dtcm_ecc_raw(1'b0),
+`endif
    .dtcm_ram_sd (tcm_sd),
    .dtcm_ram_ds (tcm_ds),
    .dtcm_ram_ls (dtcm_ls),
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_cs(fi_dtcm_cs),
+`else
+
 
    .dtcm_ram_cs   (dtcm_ram_cs  [gs]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_we(fi_dtcm_we),
+`else
+
    .dtcm_ram_we   (dtcm_ram_we  [gs]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_addr(fi_dtcm_addr),
+`else
+
    .dtcm_ram_addr (dtcm_ram_addr[gs*`E203_DTCM_RAM_AW +: `E203_DTCM_RAM_AW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_wem(fi_dtcm_wem),
+`else
+
    .dtcm_ram_wem  (dtcm_ram_wem [gs*`E203_DTCM_RAM_MW +: `E203_DTCM_RAM_MW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_din(fi_dtcm_din),
+`else
+
    .dtcm_ram_din  (dtcm_ram_din [gs*`E203_DTCM_RAM_DW +: `E203_DTCM_RAM_DW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .dtcm_ram_dout(fi_dtcm_dout),
+`else
+
    .dtcm_ram_dout (dtcm_ram_dout[gs*`E203_DTCM_RAM_DW +: `E203_DTCM_RAM_DW]),
+`endif
    .clk_dtcm_ram  (clk_dtcm_ram [gs]),
    .rst_dtcm(rst_dtcm),
   `endif
@@ -535,13 +647,43 @@ module e203_cpu_top(
    .itcm_ram_sd (tcm_sd),
    .itcm_ram_ds (tcm_ds),
    .itcm_ram_ls (itcm_ls),
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_cs(fi_itcm_cs),
+`else
+
 
    .itcm_ram_cs   (itcm_ram_cs  [gs]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_we(fi_itcm_we),
+`else
+
    .itcm_ram_we   (itcm_ram_we  [gs]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_addr(fi_itcm_addr),
+`else
+
    .itcm_ram_addr (itcm_ram_addr[gs*`E203_ITCM_RAM_AW +: `E203_ITCM_RAM_AW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_wem(fi_itcm_wem),
+`else
+
    .itcm_ram_wem  (itcm_ram_wem [gs*`E203_ITCM_RAM_MW +: `E203_ITCM_RAM_MW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_din(fi_itcm_din),
+`else
+
    .itcm_ram_din  (itcm_ram_din [gs*`E203_ITCM_RAM_DW +: `E203_ITCM_RAM_DW]),
+`endif
+`ifdef TMRO_BOARD_FI
+ .itcm_ram_dout(fi_itcm_dout),
+`else
+
    .itcm_ram_dout (itcm_ram_dout[gs*`E203_ITCM_RAM_DW +: `E203_ITCM_RAM_DW]),
+`endif
    .clk_itcm_ram  (clk_itcm_ram [gs]),
    .rst_itcm(rst_itcm),
   `endif

@@ -1745,7 +1745,7 @@ post_mtvec:  la t0, stvec_handler;                                           \
         li a0, MSTATUS_MPIE;                                                   \
         csrs mstatus, a0;                                                     \
         li a0, 0x0;/*We need to enable the ecc exception */                                                   \
-        csrw 0xbfc, a0;                                                     \
+        /* HMR/TMR: 0xbfc ECC control is not implemented on this SoC. */ \
         fence.i;                                                     \
         /*Bob added code to enable the interrupt enables: end*/              \
         /*Bob added code to enable the PLL: begin{*/              \

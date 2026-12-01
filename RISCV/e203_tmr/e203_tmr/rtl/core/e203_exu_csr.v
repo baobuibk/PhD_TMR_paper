@@ -17,6 +17,10 @@
 `include "e203_defines.v"
 
 module e203_exu_csr(
+`ifdef TMRO_BOARD_FI
+ input wire fi_fire,input wire [11:0] fi_address,input wire [31:0] fi_mask,
+ output reg fi_ack,fi_error,output reg [31:0] fi_pre,output wire [31:0] fi_post,
+`endif
   input nonflush_cmt_ena,
 `ifdef E203_HAS_NICE
   output nice_xs_off,
@@ -85,17 +89,40 @@ module e203_exu_csr(
 
   );
 
-assign csr_access_ilgl = 1'b0
-                ;
-
-wire wbck_csr_wen = csr_wr_en & csr_ena & (~csr_access_ilgl);
-wire read_csr_ena = csr_rd_en & csr_ena & (~csr_access_ilgl);
-
+`ifdef TMRO_BOARD_FI
+`include "tmro_fi_csr_masks.vh"
+wire fi_accept=fi_fire && rst_n && fi_mask!=0 && (fi_mask & ~tmro_fi_csr_mask(fi_address))==0;
+reg [11:0] fi_address_q;
+reg [31:0] fi_normal_value,fi_stored_value;
+assign fi_post=fi_stored_value;
+always @(posedge clk or negedge rst_n) begin
+ if(!rst_n)begin fi_ack<=0;fi_error<=0;fi_pre<=0;fi_address_q<=0;end
+ else begin
+  fi_ack<=fi_fire;
+  if(fi_fire)begin fi_error<=!fi_accept;fi_pre<=fi_normal_value;fi_address_q<=fi_address;end
+ end
+end
+`endif
 wire [1:0] priv_mode = u_mode ? 2'b00 :
                        s_mode ? 2'b01 :
                        h_mode ? 2'b10 :
                        m_mode ? 2'b11 :
                                 2'b11;
+
+// HMR/TMR: reject unsupported and forbidden architectural CSR accesses.
+// Decode independently of csr_ena (the commit handshake); illegal accesses
+// must reach the exception path even when writeback cannot complete.
+wire csr_implemented;
+wire csr_debug_only;
+wire csr_readonly = (csr_idx[11:10] == 2'b11);
+assign csr_access_ilgl = (csr_rd_en | csr_wr_en) &
+                        ((~csr_implemented) |
+                         (csr_wr_en & csr_readonly) |
+                         (csr_debug_only & (~dbg_mode)) |
+                         ((csr_idx[9:8] > priv_mode) & (~dbg_mode)));
+
+wire wbck_csr_wen = csr_wr_en & csr_ena & (~csr_access_ilgl);
+wire read_csr_ena = csr_rd_en & csr_ena & (~csr_access_ilgl);
 
 wire sel_ustatus = (csr_idx == 12'h000);
 wire sel_mstatus = (csr_idx == 12'h300);
@@ -124,7 +151,14 @@ wire status_mpie_nxt    =
     (wr_mstatus & wbck_csr_wen) ? wbck_csr_dat[7] :
                   status_mpie_r;
 
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [1-1:0] fi_normal_status_mpie=status_mpie_ena ? status_mpie_nxt : status_mpie_r;
+wire fi_hit_status_mpie=fi_accept && fi_address==12'h300;
+sirv_gnrl_dfflr #(1) status_mpie_dfflr (status_mpie_ena|fi_hit_status_mpie, fi_normal_status_mpie ^ (fi_hit_status_mpie ? fi_mask[7] : 1'b0), status_mpie_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(1) status_mpie_dfflr (status_mpie_ena, status_mpie_nxt, status_mpie_r, clk, rst_n);
+`endif
 
 wire status_mie_ena  = status_mpie_ena;
 wire status_mie_nxt    =
@@ -136,7 +170,14 @@ wire status_mie_nxt    =
     (wr_mstatus & wbck_csr_wen) ? wbck_csr_dat[3] :
                   status_mie_r;
 
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [1-1:0] fi_normal_status_mie=status_mie_ena ? status_mie_nxt : status_mie_r;
+wire fi_hit_status_mie=fi_accept && fi_address==12'h300;
+sirv_gnrl_dfflr #(1) status_mie_dfflr (status_mie_ena|fi_hit_status_mie, fi_normal_status_mie ^ (fi_hit_status_mie ? fi_mask[3] : 1'b0), status_mie_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(1) status_mie_dfflr (status_mie_ena, status_mie_nxt, status_mie_r, clk, rst_n);
+`endif
 
 wire [1:0] status_fs_r;
 wire [1:0] status_xs_r;
@@ -187,7 +228,14 @@ assign mie_nxt[ 7] = wbck_csr_dat[ 7];
 assign mie_nxt[6:4] = 3'b0;
 assign mie_nxt[ 3] = wbck_csr_dat[ 3];
 assign mie_nxt[2:0] = 3'b0;
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mie=mie_ena ? mie_nxt : mie_r;
+wire fi_hit_mie=fi_accept && fi_address==12'h304;
+sirv_gnrl_dfflr #(`E203_XLEN) mie_dfflr (mie_ena|fi_hit_mie, fi_normal_mie ^ (fi_hit_mie ? fi_mask : `E203_XLEN'b0), mie_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mie_dfflr (mie_ena, mie_nxt, mie_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mie = mie_r;
 
 assign meie_r = csr_mie[11];
@@ -200,9 +248,21 @@ wire rd_mip = sel_mip & csr_rd_en;
 wire meip_r;
 wire msip_r;
 wire mtip_r;
+`ifdef TMRO_BOARD_FI
+sirv_gnrl_dffr #(1) meip_dffr (ext_irq_r ^ (fi_accept && fi_address==12'h344 && fi_mask[11]), meip_r, clk, rst_n);
+`else
 sirv_gnrl_dffr #(1) meip_dffr (ext_irq_r, meip_r, clk, rst_n);
+`endif
+`ifdef TMRO_BOARD_FI
+sirv_gnrl_dffr #(1) msip_dffr (sft_irq_r ^ (fi_accept && fi_address==12'h344 && fi_mask[3]), msip_r, clk, rst_n);
+`else
 sirv_gnrl_dffr #(1) msip_dffr (sft_irq_r, msip_r, clk, rst_n);
+`endif
+`ifdef TMRO_BOARD_FI
+sirv_gnrl_dffr #(1) mtip_dffr (tmr_irq_r ^ (fi_accept && fi_address==12'h344 && fi_mask[7]), mtip_r, clk, rst_n);
+`else
 sirv_gnrl_dffr #(1) mtip_dffr (tmr_irq_r, mtip_r, clk, rst_n);
+`endif
 
 wire [`E203_XLEN-1:0] ip_r;
 assign ip_r[31:12] = 20'b0;
@@ -221,7 +281,14 @@ wire wr_mtvec = sel_mtvec & csr_wr_en;
 wire mtvec_ena = (wr_mtvec & wbck_csr_wen);
 wire [`E203_XLEN-1:0] mtvec_r;
 wire [`E203_XLEN-1:0] mtvec_nxt = wbck_csr_dat;
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mtvec=mtvec_ena ? mtvec_nxt : mtvec_r;
+wire fi_hit_mtvec=fi_accept && fi_address==12'h305;
+sirv_gnrl_dfflr #(`E203_XLEN) mtvec_dfflr (mtvec_ena|fi_hit_mtvec, fi_normal_mtvec ^ (fi_hit_mtvec ? fi_mask : `E203_XLEN'b0), mtvec_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mtvec_dfflr (mtvec_ena, mtvec_nxt, mtvec_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mtvec = mtvec_r;
 `else
 
@@ -236,7 +303,14 @@ wire wr_mscratch = sel_mscratch & csr_wr_en;
 wire mscratch_ena = (wr_mscratch & wbck_csr_wen);
 wire [`E203_XLEN-1:0] mscratch_r;
 wire [`E203_XLEN-1:0] mscratch_nxt = wbck_csr_dat;
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mscratch=mscratch_ena ? mscratch_nxt : mscratch_r;
+wire fi_hit_mscratch=fi_accept && fi_address==12'h340;
+sirv_gnrl_dfflr #(`E203_XLEN) mscratch_dfflr (mscratch_ena|fi_hit_mscratch, fi_normal_mscratch ^ (fi_hit_mscratch ? fi_mask : `E203_XLEN'b0), mscratch_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mscratch_dfflr (mscratch_ena, mscratch_nxt, mscratch_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mscratch = mscratch_r;
 `else
 wire [`E203_XLEN-1:0] csr_mscratch = `E203_XLEN'b0;
@@ -309,15 +383,50 @@ wire [`E203_XLEN-1:0] mcycleh_nxt   = mcycleh_wr_ena   ? wbck_csr_dat : (mcycleh
 wire [`E203_XLEN-1:0] minstret_nxt  = minstret_wr_ena  ? wbck_csr_dat : (minstret_r  + 1'b1);
 wire [`E203_XLEN-1:0] minstreth_nxt = minstreth_wr_ena ? wbck_csr_dat : (minstreth_r + 1'b1);
 
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mcycle=mcycle_ena ? mcycle_nxt : mcycle_r;
+wire fi_hit_mcycle=fi_accept && fi_address==12'hb00;
+sirv_gnrl_dfflr #(`E203_XLEN) mcycle_dfflr (mcycle_ena|fi_hit_mcycle, fi_normal_mcycle ^ (fi_hit_mcycle ? fi_mask : `E203_XLEN'b0), mcycle_r, clk_aon, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mcycle_dfflr (mcycle_ena, mcycle_nxt, mcycle_r   , clk_aon, rst_n);
+`endif
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mcycleh=mcycleh_ena ? mcycleh_nxt : mcycleh_r;
+wire fi_hit_mcycleh=fi_accept && fi_address==12'hb80;
+sirv_gnrl_dfflr #(`E203_XLEN) mcycleh_dfflr (mcycleh_ena|fi_hit_mcycleh, fi_normal_mcycleh ^ (fi_hit_mcycleh ? fi_mask : `E203_XLEN'b0), mcycleh_r, clk_aon, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mcycleh_dfflr (mcycleh_ena, mcycleh_nxt, mcycleh_r  , clk_aon, rst_n);
+`endif
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_minstret=minstret_ena ? minstret_nxt : minstret_r;
+wire fi_hit_minstret=fi_accept && fi_address==12'hb02;
+sirv_gnrl_dfflr #(`E203_XLEN) minstret_dfflr (minstret_ena|fi_hit_minstret, fi_normal_minstret ^ (fi_hit_minstret ? fi_mask : `E203_XLEN'b0), minstret_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) minstret_dfflr (minstret_ena, minstret_nxt, minstret_r , clk, rst_n);
+`endif
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_minstreth=minstreth_ena ? minstreth_nxt : minstreth_r;
+wire fi_hit_minstreth=fi_accept && fi_address==12'hb82;
+sirv_gnrl_dfflr #(`E203_XLEN) minstreth_dfflr (minstreth_ena|fi_hit_minstreth, fi_normal_minstreth ^ (fi_hit_minstreth ? fi_mask : `E203_XLEN'b0), minstreth_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) minstreth_dfflr (minstreth_ena, minstreth_nxt, minstreth_r, clk, rst_n);
+`endif
 
 wire [`E203_XLEN-1:0] counterstop_r;
 wire counterstop_ena = counterstop_wr_ena;
 wire [`E203_XLEN-1:0] counterstop_nxt = {29'b0,wbck_csr_dat[2:0]};
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_counterstop=counterstop_ena ? counterstop_nxt : counterstop_r;
+wire fi_hit_counterstop=fi_accept && fi_address==12'hbff;
+sirv_gnrl_dfflr #(`E203_XLEN) counterstop_dfflr (counterstop_ena|fi_hit_counterstop, fi_normal_counterstop ^ (fi_hit_counterstop ? fi_mask : `E203_XLEN'b0), counterstop_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) counterstop_dfflr (counterstop_ena, counterstop_nxt, counterstop_r, clk, rst_n);
+`endif
 
 wire [`E203_XLEN-1:0] csr_mcycle    = mcycle_r;
 wire [`E203_XLEN-1:0] csr_mcycleh   = mcycleh_r;
@@ -335,14 +444,28 @@ wire [`E203_XLEN-1:0] csr_counterstop = `E203_XLEN'b0;
 wire [`E203_XLEN-1:0] itcmnohold_r;
 wire itcmnohold_ena = itcmnohold_wr_ena;
 wire [`E203_XLEN-1:0] itcmnohold_nxt = {31'b0,wbck_csr_dat[0]};
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_itcmnohold=itcmnohold_ena ? itcmnohold_nxt : itcmnohold_r;
+wire fi_hit_itcmnohold=fi_accept && fi_address==12'hbfd;
+sirv_gnrl_dfflr #(`E203_XLEN) itcmnohold_dfflr (itcmnohold_ena|fi_hit_itcmnohold, fi_normal_itcmnohold ^ (fi_hit_itcmnohold ? fi_mask : `E203_XLEN'b0), itcmnohold_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) itcmnohold_dfflr (itcmnohold_ena, itcmnohold_nxt, itcmnohold_r, clk, rst_n);
+`endif
 
 wire [`E203_XLEN-1:0] csr_itcmnohold  = itcmnohold_r;
 
 wire [`E203_XLEN-1:0] mdvnob2b_r;
 wire mdvnob2b_ena = mdvnob2b_wr_ena;
 wire [`E203_XLEN-1:0] mdvnob2b_nxt = {31'b0,wbck_csr_dat[0]};
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mdvnob2b=mdvnob2b_ena ? mdvnob2b_nxt : mdvnob2b_r;
+wire fi_hit_mdvnob2b=fi_accept && fi_address==12'hbf0;
+sirv_gnrl_dfflr #(`E203_XLEN) mdvnob2b_dfflr (mdvnob2b_ena|fi_hit_mdvnob2b, fi_normal_mdvnob2b ^ (fi_hit_mdvnob2b ? fi_mask : `E203_XLEN'b0), mdvnob2b_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mdvnob2b_dfflr (mdvnob2b_ena, mdvnob2b_nxt, mdvnob2b_r, clk, rst_n);
+`endif
 
 wire [`E203_XLEN-1:0] csr_mdvnob2b  = mdvnob2b_r;
 
@@ -356,7 +479,14 @@ assign mdv_nob2b = mdvnob2b_r[0];
 wire [`E203_XLEN-1:0] mcgstop_r;
 wire mcgstop_ena = mcgstop_wr_ena;
 wire [`E203_XLEN-1:0] mcgstop_nxt = {30'b0,wbck_csr_dat[1:0]};
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_mcgstop=mcgstop_ena ? mcgstop_nxt : mcgstop_r;
+wire fi_hit_mcgstop=fi_accept && fi_address==12'hbfe;
+sirv_gnrl_dfflr #(`E203_XLEN) mcgstop_dfflr (mcgstop_ena|fi_hit_mcgstop, fi_normal_mcgstop ^ (fi_hit_mcgstop ? fi_mask : `E203_XLEN'b0), mcgstop_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) mcgstop_dfflr (mcgstop_ena, mcgstop_nxt, mcgstop_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mcgstop = mcgstop_r;
 assign core_cgstop = mcgstop_r[0];
 assign tcm_cgstop = mcgstop_r[1];
@@ -369,7 +499,14 @@ wire [`E203_PC_SIZE-1:0] epc_r;
 wire [`E203_PC_SIZE-1:0] epc_nxt;
 assign epc_nxt[`E203_PC_SIZE-1:1] = cmt_epc_ena ? cmt_epc[`E203_PC_SIZE-1:1] : wbck_csr_dat[`E203_PC_SIZE-1:1];
 assign epc_nxt[0] = 1'b0;
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_PC_SIZE-1:0] fi_normal_epc=epc_ena ? epc_nxt : epc_r;
+wire fi_hit_epc=fi_accept && fi_address==12'h341;
+sirv_gnrl_dfflr #(`E203_PC_SIZE) epc_dfflr (epc_ena|fi_hit_epc, fi_normal_epc ^ (fi_hit_epc ? fi_mask : `E203_PC_SIZE'b0), epc_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_PC_SIZE) epc_dfflr (epc_ena, epc_nxt, epc_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mepc;
 wire dummy_0;
 assign {dummy_0,csr_mepc} = {{`E203_XLEN+1-`E203_PC_SIZE{1'b0}},epc_r};
@@ -384,7 +521,14 @@ wire [`E203_XLEN-1:0] cause_nxt;
 assign cause_nxt[31]  = cmt_cause_ena ? cmt_cause[31] : wbck_csr_dat[31];
 assign cause_nxt[30:4] = 27'b0;
 assign cause_nxt[3:0] = cmt_cause_ena ? cmt_cause[3:0] : wbck_csr_dat[3:0];
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_XLEN-1:0] fi_normal_cause=cause_ena ? cause_nxt : cause_r;
+wire fi_hit_cause=fi_accept && fi_address==12'h342;
+sirv_gnrl_dfflr #(`E203_XLEN) cause_dfflr (cause_ena|fi_hit_cause, fi_normal_cause ^ (fi_hit_cause ? fi_mask : `E203_XLEN'b0), cause_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_XLEN) cause_dfflr (cause_ena, cause_nxt, cause_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mcause = cause_r;
 
 wire sel_mbadaddr = (csr_idx == 12'h343);
@@ -395,7 +539,14 @@ wire badaddr_ena = (wr_mbadaddr & wbck_csr_wen) | cmt_trap_badaddr_ena;
 wire [`E203_ADDR_SIZE-1:0] badaddr_r;
 wire [`E203_ADDR_SIZE-1:0] badaddr_nxt;
 assign badaddr_nxt = cmt_trap_badaddr_ena ? cmt_badaddr : wbck_csr_dat[`E203_ADDR_SIZE-1:0];
+// HMR/TMR F-7: mutation follows the normal CSR/trap/restore update.
+`ifdef TMRO_BOARD_FI
+wire [`E203_ADDR_SIZE-1:0] fi_normal_badaddr=badaddr_ena ? badaddr_nxt : badaddr_r;
+wire fi_hit_badaddr=fi_accept && fi_address==12'h343;
+sirv_gnrl_dfflr #(`E203_ADDR_SIZE) badaddr_dfflr (badaddr_ena|fi_hit_badaddr, fi_normal_badaddr ^ (fi_hit_badaddr ? fi_mask : `E203_ADDR_SIZE'b0), badaddr_r, clk, rst_n);
+`else
 sirv_gnrl_dfflr #(`E203_ADDR_SIZE) badaddr_dfflr (badaddr_ena, badaddr_nxt, badaddr_r, clk, rst_n);
+`endif
 wire [`E203_XLEN-1:0] csr_mbadaddr;
 wire dummy_1;
 assign {dummy_1,csr_mbadaddr} = {{`E203_XLEN+1-`E203_ADDR_SIZE{1'b0}},badaddr_r};
@@ -464,13 +615,26 @@ wire sel_dcsr     = (csr_idx == 12'h7b0);
 wire sel_dpc      = (csr_idx == 12'h7b1);
 wire sel_dscratch = (csr_idx == 12'h7b2);
 
+// HMR/TMR: whitelist the implemented read mux, including Nuclei custom CSRs.
+// Constant/WARL registers such as misa remain legal write targets; only the
+// read-only address class forbids writes. ustatus has no implemented state.
+assign csr_debug_only = sel_dcsr | sel_dpc | sel_dscratch;
+assign csr_implemented = sel_mstatus | sel_mie | sel_mip | sel_mtvec |
+                         sel_mscratch | sel_mepc | sel_mcause | sel_mbadaddr |
+                         sel_misa | sel_mcycle | sel_mcycleh |
+                         sel_minstret | sel_minstreth | sel_counterstop |
+                         sel_mcgstop | sel_itcmnohold | sel_mdvnob2b |
+                         (csr_idx == 12'hF11) | (csr_idx == 12'hF12) |
+                         (csr_idx == 12'hF13) | (csr_idx == 12'hF14) |
+                         csr_debug_only;
+
 wire rd_dcsr     = dbg_mode & csr_rd_en & sel_dcsr    ;
 wire rd_dpc      = dbg_mode & csr_rd_en & sel_dpc     ;
 wire rd_dscratch = dbg_mode & csr_rd_en & sel_dscratch;
 
-assign wr_dcsr_ena     = dbg_mode & csr_wr_en & sel_dcsr    ;
-assign wr_dpc_ena      = dbg_mode & csr_wr_en & sel_dpc     ;
-assign wr_dscratch_ena = dbg_mode & csr_wr_en & sel_dscratch;
+assign wr_dcsr_ena     = dbg_mode & wbck_csr_wen & sel_dcsr    ;
+assign wr_dpc_ena      = dbg_mode & wbck_csr_wen & sel_dpc     ;
+assign wr_dscratch_ena = dbg_mode & wbck_csr_wen & sel_dscratch;
 
 assign wr_csr_nxt     = wbck_csr_dat;
 
@@ -520,4 +684,62 @@ assign read_csr_dat = `E203_XLEN'b0
                | ({`E203_XLEN{rd_dscratch }} & csr_dscratch)
                ;
 
+`ifdef TMRO_BOARD_FI
+always @* begin
+ fi_normal_value=0;
+ case(fi_address)
+  12'h300:fi_normal_value=(status_r & ~32'h88) | (fi_normal_status_mie << 3) | (fi_normal_status_mpie << 7);
+  12'h304:fi_normal_value=fi_normal_mie;
+`ifdef E203_SUPPORT_MTVEC
+  12'h305:fi_normal_value=fi_normal_mtvec;
+`endif
+`ifdef E203_SUPPORT_MSCRATCH
+  12'h340:fi_normal_value=fi_normal_mscratch;
+`endif
+  12'h341:fi_normal_value=fi_normal_epc;
+  12'h342:fi_normal_value=fi_normal_cause;
+  12'h343:fi_normal_value=fi_normal_badaddr;
+  12'h344:fi_normal_value={20'b0,ext_irq_r,3'b0,tmr_irq_r,3'b0,sft_irq_r,3'b0};
+`ifdef E203_SUPPORT_MCYCLE_MINSTRET
+  12'hb00:fi_normal_value=fi_normal_mcycle;
+`endif
+`ifdef E203_SUPPORT_MCYCLE_MINSTRET
+  12'hb80:fi_normal_value=fi_normal_mcycleh;
+`endif
+`ifdef E203_SUPPORT_MCYCLE_MINSTRET
+  12'hb02:fi_normal_value=fi_normal_minstret;
+`endif
+`ifdef E203_SUPPORT_MCYCLE_MINSTRET
+  12'hb82:fi_normal_value=fi_normal_minstreth;
+`endif
+`ifdef E203_SUPPORT_MCYCLE_MINSTRET
+  12'hbff:fi_normal_value=fi_normal_counterstop;
+`endif
+  12'hbfe:fi_normal_value=fi_normal_mcgstop;
+  12'hbfd:fi_normal_value=fi_normal_itcmnohold;
+  12'hbf0:fi_normal_value=fi_normal_mdvnob2b;
+  default:fi_normal_value=0;
+ endcase
+ fi_stored_value=0;
+ case(fi_address_q)
+  12'h300:fi_stored_value=csr_mstatus;
+  12'h304:fi_stored_value=csr_mie;
+  12'h305:fi_stored_value=csr_mtvec;
+  12'h340:fi_stored_value=csr_mscratch;
+  12'h341:fi_stored_value=csr_mepc;
+  12'h342:fi_stored_value=csr_mcause;
+  12'h343:fi_stored_value=csr_mbadaddr;
+  12'h344:fi_stored_value=csr_mip;
+  12'hb00:fi_stored_value=csr_mcycle;
+  12'hb80:fi_stored_value=csr_mcycleh;
+  12'hb02:fi_stored_value=csr_minstret;
+  12'hb82:fi_stored_value=csr_minstreth;
+  12'hbff:fi_stored_value=csr_counterstop;
+  12'hbfe:fi_stored_value=csr_mcgstop;
+  12'hbfd:fi_stored_value=csr_itcmnohold;
+  12'hbf0:fi_stored_value=csr_mdvnob2b;
+  default:fi_stored_value=0;
+ endcase
+end
+`endif
 endmodule

@@ -1,0 +1,65 @@
+{
+  "cases": [
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-id",
+      "image": "cpu-csr-id",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "e6033cd880cc528864e56bf5313fb31e850e4732dcefdc9c3cff86af930ea4f9",
+      "image_sha256": "9feea3108ebbeba0b65f8b3e9c39a7bc0552c4e4ba8dd7a2e1e13ef050325fe4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "verdict": "PASS"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-tmro-profile",
+      "image": "cpu-tmro-profile",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "0c23b9dee3d523a251e484fd04ed48458d605673d302d3083a70121c6ffa46ae",
+      "image_sha256": "fd06451efba63cc4b05df7c0d8a4dc7f71e076e64a96326bd9dc58aa5f919bfc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "verdict": "PASS"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-id",
+      "image": "cpu-csr-id",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "42c650ea90ac50ab269ef3df413a7596a494b9ebbadf923e7cdb752200fa0dd1",
+      "image_sha256": "9feea3108ebbeba0b65f8b3e9c39a7bc0552c4e4ba8dd7a2e1e13ef050325fe4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=cpu-csr-id seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "verdict": "PASS"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-tmro-profile",
+      "image": "cpu-tmro-profile",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "8998af1adfaa648b2d05457fbbbddca0785d3593e0bb1aab1041ad5f67ae827f",
+      "image_sha256": "fd06451efba63cc4b05df7c0d8a4dc7f71e076e64a96326bd9dc58aa5f919bfc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=cpu-tmro-profile seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "verdict": "PASS"
+    }
+  ],
+  "passed": 4
+}

@@ -1,0 +1,61 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 04:43:21 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-copy -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg TOHOST_PC=80000034 -testplusarg SIG_BEGIN=8000f000 -testplusarg SIG_END=8000f200 -testplusarg SIG_FILE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/tmro-single/signatures/copy-single_1_20261109.sig -testplusarg BENCH -testplusarg BENCH_START=800000a0 -testplusarg BENCH_END=800000a4 -testplusarg FRAME_START=800000a8 -testplusarg FRAME_END=800000ac -testplusarg TB_TIMEOUT_NS=10000000 -testplusarg BENCH_MODE=0 -testplusarg BENCH_SCRUB=0 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/tmro-single/waves/copy-single_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/tmro-single/snap_base/dump_copy-single.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/tmro-single/snap_base/dump_copy-single.tcl
+WARNING: [Simtcl 6-168] No object found for the given pattern.
+## log_wave [get_objects /tb_top/pw_*]
+WARNING: [Simtcl 6-55] No matching HDL object or HDL scope found
+## run -all
+TOHOST_PC overridden: 0x80000034
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                              /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-copy
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 3004707330401073
+ITCM 0x01: fe81011310010117
+ITCM 0x02: 0282829300000297
+ITCM 0x03: 9073428d30529073
+ITCM 0x04: 0097bff01073bfe2
+ITCM 0x05: 418508a080e70000
+ITCM 0x06: 0001a001418dc111
+ITCM 0x07: c41ac216c0067119
+ITCM 0x16: 6605900007371141
+ITCM 0x20: a0230c2007b7c398
+[BENCH-START] tick=849 period_ns=4.000
+[BENCH-RESULT] cycles=6333 retire_events=5027 elapsed_ns=25332.000 period_ns=4.000 frames=0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~ Test Result Summary ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TESTCASE:                                                                                                                                                                                               /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-copy ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~Total cycle_count value:      11526 ~~~~~~~~~~~~~
+~~~~~~~~~~The valid Instruction Count:       5717 ~~~~~~~~~~~~~
+~~~~~The test ending reached at cycle:      11516 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~The final x3 Reg value:          1 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~SEED: 1 ~~~~~~~~~~~~~
+[ARCH-STATE] s0=00000000 s1=xxxxxxxx s2=xxxxxxxx s3=xxxxxxxx
+[SIGNATURE] dumped 128 words per ITCM copy
+~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #   #  #   #       #     ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #  #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####   ######       #       #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #  #    #  #    #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$finish called at time : 46234 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_top.v" Line 277
+## quit
+INFO: xsimkernel Simulation Memory Usage: 315440 KB (Peak: 361040 KB), Simulation CPU Usage: 4370 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 04:43:28 2026...
+[SIGNATURE] PASS words=128 copies=1

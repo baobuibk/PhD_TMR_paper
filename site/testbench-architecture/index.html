@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Mô hình kiểm thử và kiến trúc testbench - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "M\u00f4 h\u00ecnh ki\u1ec3m th\u1eed v\u00e0 ki\u1ebfn tr\u00fac testbench";
+        var mkdocs_page_input_path = "testbench-architecture.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Mô hình kiểm thử và kiến trúc testbench</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-mo-hinh-tong-the">1. Mô hình tổng thể</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-phan-chia-trach-nhiem">2. Phân chia trách nhiệm</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-hai-giai-oan-bien-dich-khac-nhau">3. Hai giai đoạn biên dịch khác nhau</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#firmware-assembly-thanh-ma-may-risc-v">Firmware: Assembly thành mã máy RISC-V</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#rtl-verilogsystemverilog-thanh-snapshot-xsim">RTL: Verilog/SystemVerilog thành snapshot XSim</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-clock-reset-va-boot">4. Clock, reset và boot</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-bo-nap-bo-nho">5. Bộ nạp bộ nhớ</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-cach-kiem-tra-ngu-nghia-mot-lenh">6. Cách kiểm tra ngữ nghĩa một lệnh</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-completion-monitor-va-passfail">7. Completion monitor và PASS/FAIL</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-fault-injection-va-spi-trong-cung-testbench">8. Fault injection và SPI trong cùng testbench</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-waveform-can-quan-sat">9. Waveform cần quan sát</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-pham-vi-ket-luan-va-gioi-han">10. Phạm vi kết luận và giới hạn</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#campaign-trang-thai-g5">Campaign trạng thái G5</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#monitor-va-injection-cho-controller-recovery">Monitor và injection cho controller recovery</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Mô hình kiểm thử và kiến trúc testbench</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="mo-hinh-kiem-thu-va-kien-truc-testbench-e203-tmr">Mô hình kiểm thử và kiến trúc testbench E203 TMR<a class="headerlink" href="#mo-hinh-kiem-thu-va-kien-truc-testbench-e203-tmr" title="Permanent link">&para;</a></h1>
+<p>Trang này mô tả mô hình đang được triển khai trong <code>RISCV/e203_tmr/e203_tmr/</code>. Các lệnh thực hiện nằm ở <a href="../isa-testing/">hướng dẫn build và chạy ISA</a>. Đây là kiểm thử chức năng bằng mô phỏng RTL, không phải mô hình timing sau place-and-route hay thử nghiệm trên FPGA vật lý.</p>
+<p>Xem <a href="../test-implementation-plan/">lộ trình triển khai kiểm thử</a> để biết thứ tự mở rộng stimulus, monitor, kiểm tra kết quả và coverage.</p>
+<h2 id="1-mo-hinh-tong-the">1. Mô hình tổng thể<a class="headerlink" href="#1-mo-hinh-tong-the" title="Permanent link">&para;</a></h2>
+<p><img alt="Mô hình build, mô phỏng và kiến trúc testbench E203 TMR" src="../img/testbench-architecture.svg" /></p>
+<p><code>tb_top</code> kết nối toàn SoC, không chỉ gọi ALU riêng lẻ. Chương trình phải đi qua fetch, decode, register file, execute, commit, bus và môi trường trap. Ba core TMR nhận cùng chương trình và chạy lockstep theo thiết kế.</p>
+<h2 id="2-phan-chia-trach-nhiem">2. Phân chia trách nhiệm<a class="headerlink" href="#2-phan-chia-trach-nhiem" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Input / output và nhiệm vụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>sim/cases.txt</code></td>
+<td>Mỗi dòng <code>group\|tag\|image\|plusargs</code>; điều khiển case và cấu hình FI</td>
+</tr>
+<tr>
+<td><code>sw/isa_tests/build_isa_tests.py</code></td>
+<td>Build ISA từ source đã pin, xác minh entry point/image, ghi manifest</td>
+</tr>
+<tr>
+<td><code>scripts/sim/run_sim.tcl</code></td>
+<td>Chọn case, đọc file list, dựng snapshot, truyền plusargs, ghi log/summary</td>
+</tr>
+<tr>
+<td><code>filelist/rtl.f</code>, <code>filelist/tb.f</code></td>
+<td>Danh sách nguồn thực sự được compiler mô phỏng đọc</td>
+</tr>
+<tr>
+<td><code>tb/tb_top.v</code></td>
+<td>Instantiate SoC, clock/reset, loader RAM, monitor kết thúc và verdict</td>
+</tr>
+<tr>
+<td><code>tb/tb_fault_inject.svh</code></td>
+<td>Task chèn lỗi, theo dõi detection/recovery và báo cáo cuối</td>
+</tr>
+<tr>
+<td><code>tb/tb_spi_flash.svh</code></td>
+<td>Flash SPI mô phỏng cho nhóm boot SPI</td>
+</tr>
+<tr>
+<td><code>tb/tb_signature.svh</code></td>
+<td>Xuất vùng signature của ba bản ITCM khi có metadata</td>
+</tr>
+<tr>
+<td><code>scripts/sim/check_signature.py</code></td>
+<td>Đối chiếu từng word với reference upstream trên host</td>
+</tr>
+<tr>
+<td>Firmware ISA</td>
+<td>Tự tạo toán hạng, thực thi lệnh, đối chiếu kết quả mong đợi</td>
+</tr>
+<tr>
+<td><code>scripts/vivado/wave_debug.tcl</code></td>
+<td>Nhóm tín hiệu debug trong Waveform</td>
+</tr>
+<tr>
+<td><code>scripts/vivado/open_isa_wave.tcl</code></td>
+<td>Mở WDB đã lưu, không chạy lại thiết kế</td>
+</tr>
+</tbody>
+</table>
+<p>Không có UVM agent/scoreboard hoặc mô hình Spike trong flow này. Các test ISA/CPU tự kiểm tra trên DUT. Nhóm architectural có thêm checker Python độc lập: testbench xuất signature của ba bản ITCM và runner so sánh với reference upstream cố định. Xem <a href="../cpu-arch-testing/">CPU và riscv-arch-test</a> để biết adapter, điều kiện PASS và cách chạy.</p>
+<h2 id="3-hai-giai-oan-bien-dich-khac-nhau">3. Hai giai đoạn biên dịch khác nhau<a class="headerlink" href="#3-hai-giai-oan-bien-dich-khac-nhau" title="Permanent link">&para;</a></h2>
+<h3 id="firmware-assembly-thanh-ma-may-risc-v">Firmware: Assembly thành mã máy RISC-V<a class="headerlink" href="#firmware-assembly-thanh-ma-may-risc-v" title="Permanent link">&para;</a></h3>
+<p>Source RV32 include các test dùng chung và macro cục bộ. GCC tạo ELF với <code>_start = 0x80000000</code>. Build tắt GNU build-id vì một số toolchain đặt note trước <code>.text.init</code>, làm CPU boot vào dữ liệu thay vì lệnh. Script kiểm tra <code>_start</code> trước khi cho phép xuất image.</p>
+<p>Địa chỉ CPU trong ELF được giữ nguyên để debug. Bản hex xuất ra được trừ <code>0x80000000</code> để dùng làm index mảng <code>itcm_mem</code>. Symbol <code>write_tohost</code> được ghi vào <code>.tohost</code>; <strong>đó là địa chỉ code</strong>, khác với biến dữ liệu <code>tohost</code>.</p>
+<h3 id="rtl-verilogsystemverilog-thanh-snapshot-xsim">RTL: Verilog/SystemVerilog thành snapshot XSim<a class="headerlink" href="#rtl-verilogsystemverilog-thanh-snapshot-xsim" title="Permanent link">&para;</a></h3>
+<p><code>xvlog</code> biên dịch các module, <code>xelab</code> resolve hierarchy/tham số và liên kết snapshot <code>tb_top_sim</code>. Đây là bước có thể gặp lỗi host linker <code>crti.o</code>. Sau đó <code>xsim</code> mới bắt đầu thực thi mô hình phần cứng và chương trình ISA.</p>
+<p>Runner đặt <code>DISABLE_SV_ASSERTION</code>. Vì vậy kết quả regression hiện tại không được diễn giải thành kết quả assertion coverage hoặc formal verification.</p>
+<h2 id="4-clock-reset-va-boot">4. Clock, reset và boot<a class="headerlink" href="#4-clock-reset-va-boot" title="Permanent link">&para;</a></h2>
+<p><code>tb_top</code> tạo clock <code>clk</code> với chu kỳ 4 ns và <code>lfextclk</code> với chu kỳ 66 ns; <code>rst_n</code> được nhả sau 120 ns. CPU còn đi qua logic clock/reset của SoC. Startup E203 cấu hình PLL/bộ chia nên clock CPU không luôn có cùng chu kỳ với clock testbench.</p>
+<p>Nhánh ISA/FI thông thường dùng image ITCM đã nạp. Nhóm SPI compile thêm <code>SPI_LOAD</code>, nạp loader/payload vào mô hình flash và dùng boot từ SPI. Các tín hiệu boot được chọn trong kết nối instance SoC của testbench.</p>
+<p>Trong nhánh ITCM, khi không bật <code>+BENCH</code>, sau khi chờ <code>meie_r</code> của core 0, testbench còn tạo xung ngắt GPIOA 100 ns. Không có FI_TARGET nghĩa là không chủ động chèn lỗi FI, không có nghĩa mọi kích thích ngoại vi đều bị tắt.</p>
+<h2 id="5-bo-nap-bo-nho">5. Bộ nạp bộ nhớ<a class="headerlink" href="#5-bo-nap-bo-nho" title="Permanent link">&para;</a></h2>
+<p>Trình tự nhánh không có <code>SPI_LOAD</code>:</p>
+<ol>
+<li><code>$readmemh</code> đọc <code>&lt;TESTCASE&gt;.riscv.verilog</code> vào mảng byte trung gian.</li>
+<li><code>tcm_zero_all</code> xóa ITCM/DTCM của ba bản sao.</li>
+<li>Mỗi tám byte được ghép thành một word ITCM 64 bit little-endian.</li>
+<li><code>tcm_write_itcm</code> ghi word vào cùng index của ba RAM ITCM.</li>
+<li>Byte chưa khai báo được thay bằng zero qua <code>tb_x2zero</code>.</li>
+</ol>
+<p>Đây là truy cập phân cấp trực tiếp vào <code>mem_r</code> trong mô phỏng. Không có firmware UART/JTAG downloader trong đường nạp này. Script xuất image kiểm tra byte không vượt dung lượng ITCM của cấu hình hiện tại.</p>
+<p>Ví dụ địa chỉ CPU <code>0x80000008</code> tương ứng byte offset 8 trong image, tức word ITCM thứ 1. Không nhầm byte offset với index word 64 bit.</p>
+<h2 id="6-cach-kiem-tra-ngu-nghia-mot-lenh">6. Cách kiểm tra ngữ nghĩa một lệnh<a class="headerlink" href="#6-cach-kiem-tra-ngu-nghia-mot-lenh" title="Permanent link">&para;</a></h2>
+<p>Trong ADD, macro <code>TEST_RR_OP(testnum, add, expected, a, b)</code> thực hiện:</p>
+<pre><code class="language-text">nạp a và b vào thanh ghi
+    → thực thi add
+    → nạp hằng expected
+    → ghi testnum vào gp
+    → bne result, expected, fail
+</code></pre>
+<p>Các source khác dùng macro phù hợp với branch/jump, load/store, immediate, bypass hoặc thanh ghi <code>x0</code>. <code>fence_i</code> dùng mã tự sửa và đồng bộ instruction fetch. Các tình huống là directed tests; seed không tự biến chúng thành một chiến dịch random ISA.</p>
+<p>Đây là cơ chế self-checking: lỗi nghiêm trọng ở lệnh so sánh/điều khiển cũng có thể ảnh hưởng đường báo kết quả. Nó không cung cấp đối chiếu độc lập từng instruction-retirement như differential testing với ISS.</p>
+<h2 id="7-completion-monitor-va-passfail">7. Completion monitor và PASS/FAIL<a class="headerlink" href="#7-completion-monitor-va-passfail" title="Permanent link">&para;</a></h2>
+<p>Firmware ISA/CPU đặt <code>x3/gp = 1</code> khi PASS. Khi FAIL theo macro chuẩn, giá trị là <code>(testnum &lt;&lt; 1) | 1</code>. Cả hai nhánh ISA/CPU gọi <code>ecall</code>, trap handler đi vào vòng lặp <code>write_tohost</code>. Adapter architectural dùng nhánh trực tiếp đến <code>write_tohost</code> sau khi so sánh signature, không dùng ECALL để báo hoàn tất.</p>
+<p>Monitor lấy PC từ đầu vào commit ALU của core 0 và kiểm tra <code>pc_vld</code> cùng <code>pc == tohost_pc</code>, lấy mẫu theo <code>hfclk</code>. Khi bộ đếm đạt 8, nó đọc <code>x3</code>, gọi kiểm tra FI cuối nếu đã compile hỗ trợ và đánh giá:</p>
+<pre><code class="language-verilog">(x3 == 1) &amp;&amp; fi_ok &amp;&amp; spi_ok &amp;&amp; signature_ok
+</code></pre>
+<p>Tám lần lấy mẫu này không được coi là tám instruction retire độc lập: monitor không dùng đầy đủ handshake commit và clock lấy mẫu có thể khác clock CPU.</p>
+<p><code>fi_final_check</code> xuất trạng thái so sánh core, voter và bộ nhớ, đồng thời áp dụng các điều kiện phù hợp chế độ FI. Khi FI tắt, không phải tất cả điều kiện phục hồi dành cho FI đều được áp dụng. Đọc trường <code>reason</code> và verdict trong <code>[FI-RESULT]</code>, không chỉ nhìn số lần recovery.</p>
+<p>Nếu có metadata signature, testbench xuất dump trước khi báo kết quả; <code>signature_ok</code> xác nhận vùng địa chỉ/file dump hợp lệ. Python checker được gọi sau XSim để xác nhận nội dung, và ghi thêm <code>TEST_FAIL</code> khi mismatch.</p>
+<p>Runner đọc log: có <code>TEST_PASS</code> và không có <code>TEST_FAIL</code> mới là PASS. Thiếu PASS, timeout hoặc simulator không hoàn tất đều không được coi là thành công. Ngoài watchdog của phần FI, <code>tb_top</code> có giới hạn thời gian mô phỏng cứng 40 ms.</p>
+<h2 id="8-fault-injection-va-spi-trong-cung-testbench">8. Fault injection và SPI trong cùng testbench<a class="headerlink" href="#8-fault-injection-va-spi-trong-cung-testbench" title="Permanent link">&para;</a></h2>
+<p>Các nhóm hiện tại:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">Số case mặc định</th>
+<th>Nhiệm vụ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isa</code></td>
+<td style="text-align: right;">39</td>
+<td>Kiểm tra lệnh trong điều kiện không chủ động chèn lỗi</td>
+</tr>
+<tr>
+<td><code>cpu</code></td>
+<td style="text-align: right;">29</td>
+<td>M/A/C, CSR, trap, counter và phụ thuộc pipeline</td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td style="text-align: right;">68</td>
+<td>Signature từ bộ riscv-arch-test 2.0, kiểm tra ba bản ITCM trên host</td>
+</tr>
+<tr>
+<td><code>fi</code></td>
+<td style="text-align: right;">66</td>
+<td>Lỗi RF/CSR/PC/bus, ngắt, TCM/controller/scrubber và phục hồi</td>
+</tr>
+<tr>
+<td><code>spi</code></td>
+<td style="text-align: right;">6</td>
+<td>Boot SPI, chạy chương trình và các kịch bản phục hồi liên quan</td>
+</tr>
+</tbody>
+</table>
+<p>FI đọc <code>FI_TARGET</code>, <code>FI_CORE</code>, <code>FI_BIT</code>, thời điểm và chế độ; chèn lỗi qua đường phân cấp vào DUT. Monitor ghi thời điểm phát hiện, bắt đầu/kết thúc recovery và trạng thái cuối. Các probe <code>pw_*</code> đưa những tín hiệu sâu ra top để quan sát thuận tiện.</p>
+<p>Nhóm SPI có flash model và kiểm tra boot riêng. Thư mục <code>build/isa/images</code> chứa image ISA/CPU/arch đã build; không dùng nó để chạy <code>-group all</code> nếu chưa cung cấp cả firmware FI và loader SPI.</p>
+<h2 id="9-waveform-can-quan-sat">9. Waveform cần quan sát<a class="headerlink" href="#9-waveform-can-quan-sat" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm tín hiệu</th>
+<th>Ý nghĩa khi đọc waveform</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clk</code>, <code>rst_n</code>, <code>pw_clk</code></td>
+<td>Phân biệt clock testbench, reset và clock CPU</td>
+</tr>
+<tr>
+<td><code>pc</code>, <code>pc_vld</code>, <code>tohost_pc</code></td>
+<td>Luồng lệnh và điểm kết thúc quan sát từ core 0</td>
+</tr>
+<tr>
+<td><code>x3</code>, <code>pc_write_to_host_cnt</code>, <code>fi_ok</code>, <code>spi_ok</code></td>
+<td>Kết quả và điều kiện hoàn tất</td>
+</tr>
+<tr>
+<td><code>pw_pc_core0/1/2</code></td>
+<td>So sánh tiến trình PC của ba core</td>
+</tr>
+<tr>
+<td><code>pw_voter_error</code></td>
+<td>Phát hiện đầu ra core lệch theo voter</td>
+</tr>
+<tr>
+<td>ITCM <code>cmd_valid/ready/addr</code>, <code>rsp_valid/ready/rdata</code></td>
+<td>Instruction fetch và đáp ứng</td>
+</tr>
+<tr>
+<td>DTCM command/response</td>
+<td>Load/store dữ liệu</td>
+</tr>
+<tr>
+<td>HMR/recovery/PLIC/TCM probe</td>
+<td>Chỉ số chẩn đoán lỗi, ngắt và phục hồi</td>
+</tr>
+</tbody>
+</table>
+<p>Dùng <code>.dump</code> từ cùng ELF với image đang chạy để ánh xạ địa chỉ PC về <code>test_N</code>. Nếu cần chứng minh lệnh đã commit, quan sát valid/ready và tín hiệu commit của đúng core trên clock CPU; không chỉ nhìn PC đã xuất hiện ở fetch.</p>
+<h2 id="10-pham-vi-ket-luan-va-gioi-han">10. Phạm vi kết luận và giới hạn<a class="headerlink" href="#10-pham-vi-ket-luan-va-gioi-han" title="Permanent link">&para;</a></h2>
+<p>PASS xác nhận các tình huống có trong các chương trình đã chạy trên cấu hình RTL cụ thể. Nó không chứng minh bao phủ đầy đủ ISA, mọi hazard, đặc quyền, M/A/C, tất cả ngoại vi hoặc mọi lỗi TMR. Bộ hiện tại không xuất tỷ lệ functional/code coverage, không kiểm tra timing vật lý và không thay cho thí nghiệm bức xạ.</p>
+<p>Các trường <code>cycle_count</code>, <code>valid_ir_cycle</code> được lấy mẫu theo clock testbench. Do startup đổi clock CPU, không lấy tỷ số của chúng làm IPC/CoreMark/DMIPS. Đánh giá hiệu năng cần bộ đo riêng với miền clock và phạm vi đo được xác định rõ.</p>
+<h2 id="campaign-trang-thai-g5">Campaign trạng thái G5<a class="headerlink" href="#campaign-trang-thai-g5" title="Permanent link">&para;</a></h2>
+<p><a href="../g5-state-faults/">Flow RF/CSR/pipeline</a> bổ sung <code>FI_TARGET=ir</code> để đảo bit trong instruction register đang valid, <code>FI_STATE_AUDIT</code> để ghi bằng chứng before/after/readback và CSR cuối. <code>tb_benchmark.svh</code> hỗ trợ <code>BENCH_FRAME_CRC</code> để so output từng periodic job trên cả ba bản ITCM. Các monitor mới bật theo plusarg, không thay stimulus của regression thông thường. Runner lưu signature riêng theo tag và xóa signature tạm trước mỗi trial để tránh sử dụng dữ liệu cũ sau timeout.</p>
+<h2 id="monitor-va-injection-cho-controller-recovery">Monitor và injection cho controller recovery<a class="headerlink" href="#monitor-va-injection-cho-controller-recovery" title="Permanent link">&para;</a></h2>
+<p><code>tb/tb_control_fault.svh</code> hoạt động khi có <code>CONTROL_AUDIT</code>/<code>CONTROL_FI</code>, theo dõi recovery không kết thúc trước done, số cạnh reset trước restore và giới hạn hoàn tất directed. <code>sim/control_fi_cases.txt</code> chạy CRC với oracle độc lập. Xem <a href="../control-formal-testing/">formal FI và replay</a> để phân biệt query cấp khối với hai sự kiện lỗi ở cấp SoC.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../cpu-arch-testing/" class="btn btn-neutral float-left" title="Kiểm tra CPU mở rộng và riscv-arch-test"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../g5-benchmark/" class="btn btn-neutral float-right" title="G5 — Benchmark và recovery">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../cpu-arch-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../g5-benchmark/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -636,155 +636,86 @@ assign read_csr_dat = `E203_XLEN'b0
   logic [`E203_XLEN-1:0] sel_data_voted;
   logic [$clog2(32)-1:0] wr_cnt;
 
-  always_comb begin
-    case(wr_cnt)
-      0: begin
-        sel_addr = 12'h300;
-      end
-      1: begin
-        sel_addr = 12'h304;
-      end
-      2: begin
-        sel_addr = 12'h305;
-      end
-      3: begin
-        sel_addr = 12'h340;
-      end
-      4: begin
-        sel_addr = 12'h341;
-      end
-      5: begin
-        sel_addr = 12'h342;
-      end
-      6: begin
-        sel_addr = 12'h343;
-      end
-      7: begin
-        sel_addr = 12'h344;
-      end
-      8: begin
-        sel_addr = 12'h301;
-      end
-      9: begin
-        sel_addr = 12'hF11;
-      end
-      10: begin
-        sel_addr = 12'hF12;
-      end
-      11: begin
-        sel_addr = 12'hF13;
-      end
-      12: begin
-        sel_addr = 12'hF14;
-      end
-      13: begin
-        sel_addr = 12'hB00;
-      end
-      14: begin
-        sel_addr = 12'hB80;
-      end
-      15: begin
-        sel_addr = 12'hB02;
-      end
-      16: begin
-        sel_addr = 12'hB82;
-      end
-      17: begin
-        sel_addr = 12'hBFF;
-      end
-      18: begin
-        sel_addr = 12'hBFE;
-      end
-      19: begin
-        sel_addr = 12'hBFD;
-      end
-      20: begin
-        sel_addr = 12'hBF0;
-      end
-      default: begin
-        sel_addr = 12'h0;
-      end
-
-    endcase
-  end
+  // TMR-oriented V1: one inventory; no identity CSR restore transactions.
+  always_comb sel_addr = tmro_core_pkg::restore_address(wr_cnt);
 
   always_comb begin
-    case(wr_cnt)
-      0:  sel_data_a = csr_mstatus;
-      1:  sel_data_a = csr_mie;
-      2:  sel_data_a = csr_mtvec;
-      3:  sel_data_a = csr_mscratch;
-      4:  sel_data_a = csr_mepc;
-      5:  sel_data_a = csr_mcause;
-      6:  sel_data_a = csr_mbadaddr;
-      7:  sel_data_a = csr_mip;
-      8:  sel_data_a = csr_misa;
-      9:  sel_data_a = csr_mvendorid;
-      10: sel_data_a = csr_marchid;
-      11: sel_data_a = csr_mimpid;
-      12: sel_data_a = csr_mhartid;
-      13: sel_data_a = csr_mcycle;
-      14: sel_data_a = csr_mcycleh;
-      15: sel_data_a = csr_minstret;
-      16: sel_data_a = csr_minstreth;
-      17: sel_data_a = csr_counterstop;
-      18: sel_data_a = csr_mcgstop;
-      19: sel_data_a = csr_itcmnohold;
-      20: sel_data_a = csr_mdvnob2b;
+    case(sel_addr)
+      12'h300:  sel_data_a = csr_mstatus;
+      12'h304:  sel_data_a = csr_mie;
+      12'h305:  sel_data_a = csr_mtvec;
+      12'h340:  sel_data_a = csr_mscratch;
+      12'h341:  sel_data_a = csr_mepc;
+      12'h342:  sel_data_a = csr_mcause;
+      12'h343:  sel_data_a = csr_mbadaddr;
+      12'h344:  sel_data_a = csr_mip;
+      12'h301:  sel_data_a = csr_misa;
+      12'hf11:  sel_data_a = csr_mvendorid;
+      12'hf12: sel_data_a = csr_marchid;
+      12'hf13: sel_data_a = csr_mimpid;
+      12'hf14: sel_data_a = csr_mhartid;
+      12'hb00: sel_data_a = csr_mcycle;
+      12'hb80: sel_data_a = csr_mcycleh;
+      12'hb02: sel_data_a = csr_minstret;
+      12'hb82: sel_data_a = csr_minstreth;
+      12'hbff: sel_data_a = csr_counterstop;
+      12'hbfe: sel_data_a = csr_mcgstop;
+      12'hbfd: sel_data_a = csr_itcmnohold;
+      12'hbf0: sel_data_a = csr_mdvnob2b;
       default: sel_data_a = 32'h0;
     endcase
   end
 
   always_comb begin
-    case(wr_cnt)
-      0:  sel_data_b = csr_mstatus_b;
-      1:  sel_data_b = csr_mie_b;
-      2:  sel_data_b = csr_mtvec_b;
-      3:  sel_data_b = csr_mscratch_b;
-      4:  sel_data_b = csr_mepc_b;
-      5:  sel_data_b = csr_mcause_b;
-      6:  sel_data_b = csr_mbadaddr_b;
-      7:  sel_data_b = csr_mip_b;
-      8:  sel_data_b = csr_misa;
-      9:  sel_data_b = csr_mvendorid;
-      10: sel_data_b = csr_marchid;
-      11: sel_data_b = csr_mimpid;
-      12: sel_data_b = csr_mhartid;
-      13: sel_data_b = csr_mcycle_b;
-      14: sel_data_b = csr_mcycleh_b;
-      15: sel_data_b = csr_minstret_b;
-      16: sel_data_b = csr_minstreth_b;
-      17: sel_data_b = csr_counterstop_b;
-      18: sel_data_b = csr_mcgstop_b;
-      19: sel_data_b = csr_itcmnohold_b;
-      20: sel_data_b = csr_mdvnob2b_b;
+    case(sel_addr)
+      12'h300:  sel_data_b = csr_mstatus_b;
+      12'h304:  sel_data_b = csr_mie_b;
+      12'h305:  sel_data_b = csr_mtvec_b;
+      12'h340:  sel_data_b = csr_mscratch_b;
+      12'h341:  sel_data_b = csr_mepc_b;
+      12'h342:  sel_data_b = csr_mcause_b;
+      12'h343:  sel_data_b = csr_mbadaddr_b;
+      12'h344:  sel_data_b = csr_mip_b;
+      12'h301:  sel_data_b = csr_misa;
+      12'hf11:  sel_data_b = csr_mvendorid;
+      12'hf12: sel_data_b = csr_marchid;
+      12'hf13: sel_data_b = csr_mimpid;
+      12'hf14: sel_data_b = csr_mhartid;
+      12'hb00: sel_data_b = csr_mcycle_b;
+      12'hb80: sel_data_b = csr_mcycleh_b;
+      12'hb02: sel_data_b = csr_minstret_b;
+      12'hb82: sel_data_b = csr_minstreth_b;
+      12'hbff: sel_data_b = csr_counterstop_b;
+      12'hbfe: sel_data_b = csr_mcgstop_b;
+      12'hbfd: sel_data_b = csr_itcmnohold_b;
+      12'hbf0: sel_data_b = csr_mdvnob2b_b;
       default: sel_data_b = 32'h0;
     endcase
   end
 
   always_comb begin
-    case(wr_cnt)
-      0:  sel_data_c = csr_mstatus_c;
-      1:  sel_data_c = csr_mie_c;
-      2:  sel_data_c = csr_mtvec_c;
-      3:  sel_data_c = csr_mscratch_c;
-      4:  sel_data_c = csr_mepc_c;
-      5:  sel_data_c = csr_mcause_c;
-      6:  sel_data_c = csr_mbadaddr_c;
-      7:  sel_data_c = csr_mip_c;
-      8:  sel_data_c = csr_misa;
-      9:  sel_data_c = csr_mvendorid;
-      10: sel_data_c = csr_marchid;
-      11: sel_data_c = csr_mimpid;
-      12: sel_data_c = csr_mhartid;
-      13: sel_data_c = csr_mcycle_c;
-      14: sel_data_c = csr_mcycleh_c;
-      15: sel_data_c = csr_minstret_c;
-      16: sel_data_c = csr_minstreth_c;
-      17: sel_data_c = csr_counterstop_c;
-      18: sel_data_c = csr_mcgstop_c;
-      19: sel_data_c = csr_itcmnohold_c;
-      20: sel_data_c = csr_mdvnob2b_c;
+    case(sel_addr)
+      12'h300:  sel_data_c = csr_mstatus_c;
+      12'h304:  sel_data_c = csr_mie_c;
+      12'h305:  sel_data_c = csr_mtvec_c;
+      12'h340:  sel_data_c = csr_mscratch_c;
+      12'h341:  sel_data_c = csr_mepc_c;
+      12'h342:  sel_data_c = csr_mcause_c;
+      12'h343:  sel_data_c = csr_mbadaddr_c;
+      12'h344:  sel_data_c = csr_mip_c;
+      12'h301:  sel_data_c = csr_misa;
+      12'hf11:  sel_data_c = csr_mvendorid;
+      12'hf12: sel_data_c = csr_marchid;
+      12'hf13: sel_data_c = csr_mimpid;
+      12'hf14: sel_data_c = csr_mhartid;
+      12'hb00: sel_data_c = csr_mcycle_c;
+      12'hb80: sel_data_c = csr_mcycleh_c;
+      12'hb02: sel_data_c = csr_minstret_c;
+      12'hb82: sel_data_c = csr_minstreth_c;
+      12'hbff: sel_data_c = csr_counterstop_c;
+      12'hbfe: sel_data_c = csr_mcgstop_c;
+      12'hbfd: sel_data_c = csr_itcmnohold_c;
+      12'hbf0: sel_data_c = csr_mdvnob2b_c;
       default: sel_data_c = 32'h0;
     endcase
   end
@@ -801,7 +732,7 @@ assign read_csr_dat = `E203_XLEN'b0
     .error_cba_o (csr_vote_error_cba)
   );
 
-    localparam logic [4:0] WR_LAST = 5'd20;
+    localparam logic [4:0] WR_LAST = tmro_core_pkg::CSR_RESTORE_COUNT - 1;
     logic start_q;
     logic start_rise;
     assign start_rise = start & ~start_q;

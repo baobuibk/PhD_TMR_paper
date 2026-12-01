@@ -1,5 +1,8 @@
 // TMR unit: core output voter, shadow registers and HMR controller.
 
+// HMR/TMR portability: each compilation unit owns its configuration macros.
+`include "e203_defines.v"
+
 import e203_in_out_pkg::*;
 
 `default_nettype none
@@ -27,6 +30,9 @@ module triple_unit(
     output wire                      busy,
     output wire                      done,
     output wire                      error,
+    output wire [2:0]                 safety_pair_diff,
+    output wire                      safety_compare_valid,
+    output wire                      safety_recover_done,
 
     input  wire                      lsu2dtcm_icb_cmd_valid,
     output wire                      lsu2dtcm_icb_cmd_ready,
@@ -88,7 +94,8 @@ voter_logic u_voter_logic (
     .i_core1_outputs_core(i_core1_outputs_core),
     .i_core2_outputs_core(i_core2_outputs_core),
     .o_majority_output   (o_majority_output),
-    .error_o             (error_o)
+    .error_o             (error_o),
+    .pair_diff           (safety_pair_diff)
 );
 
 logic        recover_en;
@@ -103,6 +110,8 @@ assign i_csr_rd_en = 1'b0;
 
 assign busy  = recover_en;
 assign done  = recover_done;
+assign safety_recover_done = recover_done;
+assign safety_compare_valid = !restore_active;
 assign error = |error_o;
 
 csr_triple_controller #(

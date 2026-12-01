@@ -1,0 +1,8 @@
+{
+  "target": "restore_go_q",
+  "width": 1,
+  "ff_cells": {
+    "0": "$procdff$1154"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

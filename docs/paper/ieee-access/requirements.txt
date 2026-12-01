@@ -1,0 +1,4 @@
+# Version used for the recorded vector-PDF manuscript build.
+CairoSVG==2.9.1
+# Reproduce the Monte Carlo publication figure (not needed by standalone LaTeX).
+matplotlib==3.11.2

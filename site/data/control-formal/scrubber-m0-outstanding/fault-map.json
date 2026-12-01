@@ -1,0 +1,8 @@
+{
+  "target": "x_outs_q",
+  "width": 1,
+  "ff_cells": {
+    "0": "$procdff$76"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

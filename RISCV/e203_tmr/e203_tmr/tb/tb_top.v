@@ -31,6 +31,7 @@ module tb_top();
   `define ITCM_N(n) `CPU_TOP.gen_srams[n].u_e203_srams.u_e203_itcm_ram.u_e203_itcm_gnrl_ram.u_sirv_sim_ram
   `define DTCM_N(n) `CPU_TOP.gen_srams[n].u_e203_srams.u_e203_dtcm_ram.u_e203_dtcm_gnrl_ram.u_sirv_sim_ram
   `define ITCM `ITCM_N(0)
+  `include "tb_signature.svh"
 
   `define PC_WRITE_TOHOST       `E203_PC_SIZE'h80000086
   `define PC_EXT_IRQ_BEFOR_MRET `E203_PC_SIZE'h800000a6
@@ -119,6 +120,7 @@ module tb_top();
     tb_sft_irq = 1'b0;
   end
 
+`ifndef TRIPLE_CASE
   initial begin : legacy_pc_force
     bit en;
 `ifdef TB_LEGACY_PC_FORCE
@@ -137,6 +139,7 @@ module tb_top();
       end
     end
   end
+`endif
 `ifdef ENABLE_TB_FORCE
   initial begin
     tb_itcm_bus_err = 1'b0;
@@ -209,6 +212,7 @@ module tb_top();
   integer dumpwave;
   bit fi_ok = 1'b1;
   bit spi_ok = 1'b1;
+  bit signature_ok = 1'b1;
   int unsigned tb_seed_top = 0;
   initial if ($value$plusargs("SEED=%d", tb_seed_top)) ;
 
@@ -246,7 +250,8 @@ module tb_top();
 `ifdef TB_FAULT_INJECT
     fi_final_check(x3 == 1, fi_ok);
 `endif
-    if ((x3 == 1) && fi_ok && spi_ok) begin
+    tb_dump_signature(signature_ok);
+    if ((x3 == 1) && fi_ok && spi_ok && signature_ok) begin
         $display("~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         $display("~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~");
         $display("~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~");
@@ -329,9 +334,12 @@ module tb_top();
       for (k = 0; k < `E203_ITCM_RAM_DP; k = k + 1) tcm_write_itcm(k, {`E203_ITCM_RAM_DW{1'b0}});
       for (k = 0; k < `E203_DTCM_RAM_DP; k = k + 1) begin
         `DTCM_N(0).mem_r[k] = {`E203_DTCM_RAM_DW{1'b0}};
+        `DTCM_N(0).gen_ecc.check_r[k] = 0;
 `ifndef TRIPLE_CASE
         `DTCM_N(1).mem_r[k] = {`E203_DTCM_RAM_DW{1'b0}};
+        `DTCM_N(1).gen_ecc.check_r[k] = 0;
         `DTCM_N(2).mem_r[k] = {`E203_DTCM_RAM_DW{1'b0}};
+        `DTCM_N(2).gen_ecc.check_r[k] = 0;
 `endif
       end
     end
@@ -471,12 +479,11 @@ module tb_top();
         $display("ITCM 0x07: %h", `ITCM.mem_r[8'h07]);
         $display("ITCM 0x16: %h", `ITCM.mem_r[8'h16]);
         $display("ITCM 0x20: %h", `ITCM.mem_r[8'h20]);
-    wait(tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_cpu_top.u_e203_cpu.gen_cores[0].u_e203_core.u_e203_exu.u_e203_exu_commit.u_e203_exu_excp.meie_r);
-
-    force tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_gpioA.interrupt = 1;
-    #100ns;
-    release tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_gpioA.interrupt;
-    end
+    // HMR/TMR: the legacy stock-E203 gpioA interrupt pulse was removed here. gpioA
+    // was not connected to the PLIC when the FI firmware was written; F-5 ORs it
+    // into PLIC ID 16, where the pulse (a force on a reg) corrupted claim logs
+    // and, left asserted after release, caused an interrupt storm.
+  end
 `endif
 
   wire jtag_TDI = 1'b0;
@@ -552,8 +559,19 @@ e203_soc_top u_e203_soc_top(
     .io_pads_dbgmode2_n_i_ival       (1'b1)
 );
 
+`ifdef TB_FOLLOWUP
+  `include "tb_followup.svh"
+`endif
+`ifdef TB_SAFETY
+  `include "tb_safety.svh"
+`endif
+`include "tb_benchmark.svh"
+
 `ifdef TB_FAULT_INJECT
   `include "tb_fault_inject.svh"
+  `include "tb_monte_carlo.svh"
+  `include "tb_control_fault.svh"
 `endif
 
+`include "tb_tmro_contract.svh"
 endmodule

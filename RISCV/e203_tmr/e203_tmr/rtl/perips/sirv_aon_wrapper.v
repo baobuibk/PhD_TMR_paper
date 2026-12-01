@@ -15,6 +15,8 @@
  */
 
 module sirv_aon_wrapper(
+  // HMR/TMR F-2: response queue reset only; functional AON state retained.
+  input bus_reset,
 
   output inspect_mode,
   output inspect_por_rst,
@@ -171,6 +173,7 @@ module sirv_aon_wrapper(
   wire  T_1420;
 
   sirv_aon u_sirv_aon (
+    .bus_reset(bus_reset),
     .clock(aon_clock),
     .reset(aon_reset),
     .io_interrupts_0_0(aon_io_interrupts_0_0),

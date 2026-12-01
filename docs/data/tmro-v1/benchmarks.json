@@ -1,0 +1,1232 @@
+{
+  "cases": [
+    {
+      "group": "bench",
+      "tag": "crc-single",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "8387e050639875e86e48f1204ed103649b0bbed90e8542e3beea01ac06abe522",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "36932",
+        "retire_events": "31276",
+        "elapsed_ns": "147728.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-single_1_20261109.sig": "df2ad9b2d5779cd5e8ffc1bb86032d70136ea86a6fb5bd21275c4c3cb614883d",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "fir-single",
+      "image": "bench-fir",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "b7f5278892d69e5fa7f88a1c74fbf5b648f31d975a99f66c3a9361bab9a1d06e",
+      "image_sha256": "825ff8bb4b0c313ccde37c94bf38a576789cfc67e26afd979bfa0e7309a636b4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "12626",
+        "retire_events": "3595",
+        "elapsed_ns": "50504.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "fir-single_1_20261109.sig": "3bf7428f1a31307beccf61bda2d2af1b99858a7bb03034120ae117f229bd4186",
+        "bench-fir.reference": "e916d2c8f0eb9143c2507bc73b2154ba8978f3bab806d477f2d64ef4bf4fede1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "matrix-single",
+      "image": "bench-matrix",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "01b35a3af9e06be0c791ff9956803763dbe748f9caf7f488116d512933316c4c",
+      "image_sha256": "3617e83cd1e990a14d10365bd5742aa7d69b210c2873387bca7ccf20fb9fe3b0",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "13206",
+        "retire_events": "4222",
+        "elapsed_ns": "52824.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "matrix-single_1_20261109.sig": "a5d9992c243dec206ed12e37fa2d41a52a73a4efa6cf9ba14e69d870a69ff32d",
+        "bench-matrix.reference": "171170f6f4ac58614a2eb253957cddf55256bb865339ea918011b4bc68eed56e"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "sort-single",
+      "image": "bench-sort",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "426dc5c53bc13dea5dc25ebfe0fd4b869b905204a4297baf3dba6e043e305f81",
+      "image_sha256": "fff056e5608d6700b4232b5fbb07aecb492147b5a126c3065f712bc49ae9ec87",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "10576",
+        "retire_events": "8379",
+        "elapsed_ns": "42304.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "sort-single_1_20261109.sig": "c0c85f460ef803f71239017266d1db35ddb4fe2633a70b0f089a89301c3145a5",
+        "bench-sort.reference": "ca23c3c4ff1c3303d74d2ff4ce969008e1e15355ab7c37b4e59069dac661d757"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "copy-single",
+      "image": "bench-copy",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "392090138a5f1625e8ce75d0d603fb0d48d4df43e5a757aca118824f530a5bf1",
+      "image_sha256": "0de157ff883dcd6158a5c9dd2a31d105807140d2f42211b5076374fe2b656ddc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "6333",
+        "retire_events": "5027",
+        "elapsed_ns": "25332.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "copy-single_1_20261109.sig": "5daef0e23f205aa13e09397bb94f23c6c4b9817542621a6c10c04eaff6469a94",
+        "bench-copy.reference": "24a2f0c3e05a15e7511b30b9e2016f084265b67bab6f0d053044095611b98f5f"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-single",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "single",
+      "log_sha256": "4121b3870c135d58a8500575f51fdd4d4609978d3299640aa9a471179fb43096",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "48274",
+        "retire_events": "44490",
+        "elapsed_ns": "193096.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8247",
+          "response": "8268",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-single_1_20261109.sig": "b1872df00171190f1ccd6f2089dd0447d4f58fc7a99ad45c3ed9488a53ef5d02",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-tmr",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "6fc219fc689da5655cdf3b7ae2753ba6f3e25b90a38f9e7ffdc6a8d418fdf2d3",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36932",
+        "retire_events": "31276",
+        "elapsed_ns": "147728.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-tmr_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-immediate-c0-t64",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=0 +FI_BIT=3 +FI_ARM=bench +FI_TIME=64",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "1c20704fd53e3ed654a4270a54595e6bf1cb780706b53b06293bbbd4fdd7fddf",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=0 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=946 det_cyc=947 det_lat=1 rcv_start=948 rcv_done=988 rcv_fall=989 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36984",
+        "retire_events": "31280",
+        "elapsed_ns": "147936.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-immediate-c0-t64_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-irq-c1-t128",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=2 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=1 +FI_BIT=3 +FI_ARM=bench +FI_TIME=128",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "ebff66dd0324a310273dc07bab5f2fa34480b5f091bb6ea8d48a09dcfd9741e7",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=1 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=1016 det_cyc=1017 det_lat=1 rcv_start=1051 rcv_done=1096 rcv_fall=1097 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "37092",
+        "retire_events": "31364",
+        "elapsed_ns": "148368.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-irq-c1-t128_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-watchdog-c2-t256",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=3 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=2 +FI_BIT=3 +FI_ARM=bench +FI_TIME=256",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "398a34883a83631249f184cea054dc88734145333c1e99fab04ee4c36f47d811",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=2 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=1138 det_cyc=1139 det_lat=1 rcv_start=11140 rcv_done=11180 rcv_fall=11181 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36984",
+        "retire_events": "31280",
+        "elapsed_ns": "147936.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-watchdog-c2-t256_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "fir-tmr",
+      "image": "bench-fir",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "92df6524b2128757c6f2fa971f128682c3b39b53ab2ad5b8e5a97d82f692c880",
+      "image_sha256": "825ff8bb4b0c313ccde37c94bf38a576789cfc67e26afd979bfa0e7309a636b4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-fir seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "12626",
+        "retire_events": "3595",
+        "elapsed_ns": "50504.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "fir-tmr_1_20261109.sig": "24a9e4892e6b222c2043eaf3397d7cf585b02f6078a39de55c4ecef2235dd1cc",
+        "bench-fir.reference": "e916d2c8f0eb9143c2507bc73b2154ba8978f3bab806d477f2d64ef4bf4fede1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "matrix-tmr",
+      "image": "bench-matrix",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "ad9c6cbbfab3c2e0cecd172e2e5740cbdd9286bd19c57ed35ac82f9a1644666e",
+      "image_sha256": "3617e83cd1e990a14d10365bd5742aa7d69b210c2873387bca7ccf20fb9fe3b0",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-matrix seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "13206",
+        "retire_events": "4222",
+        "elapsed_ns": "52824.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "matrix-tmr_1_20261109.sig": "4efb860fed367aacf532ee1ecfc8ce78627fa21790802ffc8026e11ed3236878",
+        "bench-matrix.reference": "171170f6f4ac58614a2eb253957cddf55256bb865339ea918011b4bc68eed56e"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "sort-tmr",
+      "image": "bench-sort",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "55a30f69e8a3f92c9679c4ac94cc6e8fd37fd8520f3ffa03d936c8340d367707",
+      "image_sha256": "fff056e5608d6700b4232b5fbb07aecb492147b5a126c3065f712bc49ae9ec87",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-sort seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "10576",
+        "retire_events": "8379",
+        "elapsed_ns": "42304.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "sort-tmr_1_20261109.sig": "1b7a865db424c3402bd495e7ef3d3482da2752471e4424d527e6dd89a08bef49",
+        "bench-sort.reference": "ca23c3c4ff1c3303d74d2ff4ce969008e1e15355ab7c37b4e59069dac661d757"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "copy-tmr",
+      "image": "bench-copy",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "ea35309c06aa155500cc2b87db3253ad481f6a29f3bd5c06e2043f75a7fa1d82",
+      "image_sha256": "0de157ff883dcd6158a5c9dd2a31d105807140d2f42211b5076374fe2b656ddc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-copy seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "6333",
+        "retire_events": "5027",
+        "elapsed_ns": "25332.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "copy-tmr_1_20261109.sig": "7be2d5b762a79f3d51a55da83720fffee66c3b4f3aa219aa79d5ee7714454325",
+        "bench-copy.reference": "24a2f0c3e05a15e7511b30b9e2016f084265b67bab6f0d053044095611b98f5f"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-tmr",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "6b1958179bd022d0d657eeee3883ec8c2c73c54a9916454557b136fb00b5d002",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-periodic seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "48274",
+        "retire_events": "44490",
+        "elapsed_ns": "193096.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8247",
+          "response": "8268",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-tmr_1_20261109.sig": "d25211768f1cd2dcfc5f2ebc15a393b510c426a9eb1005f2c9d502360c0e4197",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-irq-c0-t4000",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=2 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=0 +FI_BIT=3 +FI_ARM=bench +FI_TIME=4000",
+      "profile": "e203",
+      "core": "tmr",
+      "log_sha256": "e13364a7bb59b444e59fe48f65e8d4c41db754ecc47137672025fbc984775509",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-periodic seed=1 target=pcout core=0 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=4765 det_cyc=4766 det_lat=1 rcv_start=4800 rcv_done=4845 rcv_fall=4846 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "48286",
+        "retire_events": "44467",
+        "elapsed_ns": "193144.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8397",
+          "response": "8418",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "1"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 1,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-irq-c0-t4000_1_20261109.sig": "d25211768f1cd2dcfc5f2ebc15a393b510c426a9eb1005f2c9d502360c0e4197",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-single",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "085746a9927f9e6640adc6b1357b1c422bb386ff679aafb95bec51f2cda9d492",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "36932",
+        "retire_events": "31276",
+        "elapsed_ns": "147728.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-single_1_20261109.sig": "df2ad9b2d5779cd5e8ffc1bb86032d70136ea86a6fb5bd21275c4c3cb614883d",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "fir-single",
+      "image": "bench-fir",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "e5ccbc2fd6a2d9b1fcb098025359a05eea934e90d58504471a7ebe8246df0455",
+      "image_sha256": "825ff8bb4b0c313ccde37c94bf38a576789cfc67e26afd979bfa0e7309a636b4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "12626",
+        "retire_events": "3595",
+        "elapsed_ns": "50504.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "fir-single_1_20261109.sig": "3bf7428f1a31307beccf61bda2d2af1b99858a7bb03034120ae117f229bd4186",
+        "bench-fir.reference": "e916d2c8f0eb9143c2507bc73b2154ba8978f3bab806d477f2d64ef4bf4fede1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "matrix-single",
+      "image": "bench-matrix",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "163e979717c3efd8f8ede3984dd3aef3838bbcf3b2405bef0b2e9b2ddfdeef12",
+      "image_sha256": "3617e83cd1e990a14d10365bd5742aa7d69b210c2873387bca7ccf20fb9fe3b0",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "13206",
+        "retire_events": "4222",
+        "elapsed_ns": "52824.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "matrix-single_1_20261109.sig": "a5d9992c243dec206ed12e37fa2d41a52a73a4efa6cf9ba14e69d870a69ff32d",
+        "bench-matrix.reference": "171170f6f4ac58614a2eb253957cddf55256bb865339ea918011b4bc68eed56e"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "sort-single",
+      "image": "bench-sort",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "70daae72e4b1ed893e81383df6ca32e2649cc96f62217a95a79533c886ec958f",
+      "image_sha256": "fff056e5608d6700b4232b5fbb07aecb492147b5a126c3065f712bc49ae9ec87",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "10576",
+        "retire_events": "8379",
+        "elapsed_ns": "42304.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "sort-single_1_20261109.sig": "c0c85f460ef803f71239017266d1db35ddb4fe2633a70b0f089a89301c3145a5",
+        "bench-sort.reference": "ca23c3c4ff1c3303d74d2ff4ce969008e1e15355ab7c37b4e59069dac661d757"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "copy-single",
+      "image": "bench-copy",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "15712d2dce4fb68476abbda96c1e228c1df52f96e8e0581e400c3d95683a2a3b",
+      "image_sha256": "0de157ff883dcd6158a5c9dd2a31d105807140d2f42211b5076374fe2b656ddc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "6333",
+        "retire_events": "5027",
+        "elapsed_ns": "25332.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "copy-single_1_20261109.sig": "5daef0e23f205aa13e09397bb94f23c6c4b9817542621a6c10c04eaff6469a94",
+        "bench-copy.reference": "24a2f0c3e05a15e7511b30b9e2016f084265b67bab6f0d053044095611b98f5f"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-single",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=0 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "single",
+      "log_sha256": "703678afdef138006636d7be310a038db677785af722100b1a1e16e13fca7a2b",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [],
+      "metrics": {
+        "cycles": "48274",
+        "retire_events": "44490",
+        "elapsed_ns": "193096.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8247",
+          "response": "8268",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-single_1_20261109.sig": "b1872df00171190f1ccd6f2089dd0447d4f58fc7a99ad45c3ed9488a53ef5d02",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-tmr",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "347e71b5e511dba8c352852047cfba99e4a57cf7d3f0f4b0b5a55481827271d7",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36932",
+        "retire_events": "31276",
+        "elapsed_ns": "147728.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-tmr_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-immediate-c0-t64",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=0 +FI_BIT=3 +FI_ARM=bench +FI_TIME=64",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "efcb93ec443f0b5aaf59bbca96be2bd385dc277ea9d21b6751ca4b344bc36efe",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [
+        {
+          "run": "1",
+          "csr_writes": "16",
+          "csr_mask": "ffff"
+        }
+      ],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=0 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=946 det_cyc=947 det_lat=1 rcv_start=948 rcv_done=988 rcv_fall=989 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36984",
+        "retire_events": "31280",
+        "elapsed_ns": "147936.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-immediate-c0-t64_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-irq-c1-t128",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=2 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=1 +FI_BIT=3 +FI_ARM=bench +FI_TIME=128",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "6d10d5204bf812d067e539d72152c628d1d4e8ff0124b7d18c295ef973d3c60b",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [
+        {
+          "run": "1",
+          "csr_writes": "16",
+          "csr_mask": "ffff"
+        }
+      ],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=1 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=1016 det_cyc=1017 det_lat=1 rcv_start=1051 rcv_done=1096 rcv_fall=1097 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "37092",
+        "retire_events": "31364",
+        "elapsed_ns": "148368.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-irq-c1-t128_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "crc-watchdog-c2-t256",
+      "image": "bench-crc",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=3 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=2 +FI_BIT=3 +FI_ARM=bench +FI_TIME=256",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "13294c858364d371e8d662975c93621b9a6d45efa98fef8f9b786c6aa2bea4dd",
+      "image_sha256": "d25a31f62723bbcf26f2ad2e65a315e8cabda1b03770fc811b365c7087eb25f6",
+      "restore_sequences": [
+        {
+          "run": "1",
+          "csr_writes": "16",
+          "csr_mask": "ffff"
+        }
+      ],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-crc seed=1 target=pcout core=2 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=1138 det_cyc=1139 det_lat=1 rcv_start=11140 rcv_done=11180 rcv_fall=11181 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "36984",
+        "retire_events": "31280",
+        "elapsed_ns": "147936.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "crc-watchdog-c2-t256_1_20261109.sig": "db99992fff51f250138c2c67966bd5966694b5456c79bec2fc557d1a54354688",
+        "bench-crc.reference": "25c182305271b06ee7313a5932eefcce985f87d573e18cf2d2aa93839dde27dd"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "fir-tmr",
+      "image": "bench-fir",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "99f1820c314f974046a195d365abfa46c408773f194215f277760bb41a4aa9af",
+      "image_sha256": "825ff8bb4b0c313ccde37c94bf38a576789cfc67e26afd979bfa0e7309a636b4",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-fir seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "12626",
+        "retire_events": "3595",
+        "elapsed_ns": "50504.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "fir-tmr_1_20261109.sig": "24a9e4892e6b222c2043eaf3397d7cf585b02f6078a39de55c4ecef2235dd1cc",
+        "bench-fir.reference": "e916d2c8f0eb9143c2507bc73b2154ba8978f3bab806d477f2d64ef4bf4fede1"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "matrix-tmr",
+      "image": "bench-matrix",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "10c138f4e1dad01b6ee97b90114914d33ebd0b24e30f263a09d1de901495acdc",
+      "image_sha256": "3617e83cd1e990a14d10365bd5742aa7d69b210c2873387bca7ccf20fb9fe3b0",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-matrix seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "13206",
+        "retire_events": "4222",
+        "elapsed_ns": "52824.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "matrix-tmr_1_20261109.sig": "4efb860fed367aacf532ee1ecfc8ce78627fa21790802ffc8026e11ed3236878",
+        "bench-matrix.reference": "171170f6f4ac58614a2eb253957cddf55256bb865339ea918011b4bc68eed56e"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "sort-tmr",
+      "image": "bench-sort",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "bdbf6b10c0c2546b748222d19fb1a193a3d04390c308c81209965ec35d91f4fc",
+      "image_sha256": "fff056e5608d6700b4232b5fbb07aecb492147b5a126c3065f712bc49ae9ec87",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-sort seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "10576",
+        "retire_events": "8379",
+        "elapsed_ns": "42304.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "sort-tmr_1_20261109.sig": "1b7a865db424c3402bd495e7ef3d3482da2752471e4424d527e6dd89a08bef49",
+        "bench-sort.reference": "ca23c3c4ff1c3303d74d2ff4ce969008e1e15355ab7c37b4e59069dac661d757"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "copy-tmr",
+      "image": "bench-copy",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "418883191a742b247d654fdc6b28e0162c6150880464804dc2d511f8b6f6018b",
+      "image_sha256": "0de157ff883dcd6158a5c9dd2a31d105807140d2f42211b5076374fe2b656ddc",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-copy seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "6333",
+        "retire_events": "5027",
+        "elapsed_ns": "25332.000",
+        "period_ns": "4.000",
+        "frames": "0"
+      },
+      "frames": [],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "copy-tmr_1_20261109.sig": "7be2d5b762a79f3d51a55da83720fffee66c3b4f3aa219aa79d5ee7714454325",
+        "bench-copy.reference": "24a2f0c3e05a15e7511b30b9e2016f084265b67bab6f0d053044095611b98f5f"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-tmr",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=1 +BENCH_SCRUB=0",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "1a891568e25398c426361ac7d70a194f3489d7cf211fafce9957519ddc909d98",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-periodic seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "48274",
+        "retire_events": "44490",
+        "elapsed_ns": "193096.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8247",
+          "response": "8268",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 0,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-tmr_1_20261109.sig": "d25211768f1cd2dcfc5f2ebc15a393b510c426a9eb1005f2c9d502360c0e4197",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    },
+    {
+      "group": "bench",
+      "tag": "periodic-irq-c0-t4000",
+      "image": "bench-periodic",
+      "plusargs": "+BENCH +BENCH_START=800000a0 +BENCH_END=800000a4 +FRAME_START=800000a8 +FRAME_END=800000ac +TB_TIMEOUT_NS=10000000 +BENCH_MODE=2 +BENCH_EXPECT=1 +FI_TARGET=pcout +FI_CORE=0 +FI_BIT=3 +FI_ARM=bench +FI_TIME=4000",
+      "profile": "tmro",
+      "core": "tmr",
+      "log_sha256": "53109a5cb098600f7a5c96af8a627fca10733b96a1e6e1db1b0e1c40f4454a96",
+      "image_sha256": "6697d3a395f9dd7db8338f0df74d1ae8838659a2fec2f5abe706c005006fb670",
+      "restore_sequences": [
+        {
+          "run": "1",
+          "csr_writes": "16",
+          "csr_mask": "ffff"
+        }
+      ],
+      "host_errors": [],
+      "fi_results": [
+        "[FI-RESULT] test=bench-periodic seed=1 target=pcout core=0 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=4765 det_cyc=4766 det_lat=1 rcv_start=4800 rcv_done=4845 rcv_fall=4846 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ],
+      "metrics": {
+        "cycles": "48286",
+        "retire_events": "44467",
+        "elapsed_ns": "193144.000",
+        "period_ns": "4.000",
+        "frames": "5"
+      },
+      "frames": [
+        {
+          "index": "0",
+          "cycles": "8397",
+          "response": "8418",
+          "jitter": "21",
+          "deadline": "8350",
+          "miss": "1"
+        },
+        {
+          "index": "1",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "2",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "3",
+          "cycles": "8247",
+          "response": "8256",
+          "jitter": "9",
+          "deadline": "8350",
+          "miss": "0"
+        },
+        {
+          "index": "4",
+          "cycles": "8247",
+          "response": "8258",
+          "jitter": "11",
+          "deadline": "8350",
+          "miss": "0"
+        }
+      ],
+      "deadline_misses": 1,
+      "frame_signature_words": 0,
+      "artifacts_sha256": {
+        "periodic-irq-c0-t4000_1_20261109.sig": "d25211768f1cd2dcfc5f2ebc15a393b510c426a9eb1005f2c9d502360c0e4197",
+        "bench-periodic.reference": "3a73238f6b1535a4f01bc8a3b51e9b9bf9c6a174acfd26c37acdfbf7f5804ecb"
+      },
+      "verdict": "PASS"
+    }
+  ],
+  "driver": [
+    {
+      "profile": "e203",
+      "core": "single",
+      "exit_code": 0
+    },
+    {
+      "profile": "e203",
+      "core": "tmr",
+      "exit_code": 0
+    },
+    {
+      "profile": "tmro",
+      "core": "single",
+      "exit_code": 0
+    },
+    {
+      "profile": "tmro",
+      "core": "tmr",
+      "exit_code": 0
+    }
+  ]
+}

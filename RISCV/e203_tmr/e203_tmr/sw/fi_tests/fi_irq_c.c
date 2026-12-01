@@ -271,7 +271,10 @@ int main(void)
     fi_sum = 0;
     chk    = 0;
     for (i = 1; i <= FI_N; i++) {
-        fi_sum += i;                          // S(i)
+        // HMR/TMR: keep the FI_REG=8 accumulator live in s0. GCC 13 can
+        // otherwise compute into a temporary and later overwrite s0, erasing
+        // an injected upset before it affects any observed operation.
+        __asm__ volatile ("add %0, %0, %1" : "+r"(fi_sum) : "r"(i)); // S(i)
         dtcm[0] = fi_sum;
         chk    += dtcm[0];                    // sum of S(k)
 #ifdef FI_MIE_LATE

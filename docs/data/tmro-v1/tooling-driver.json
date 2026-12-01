@@ -1,0 +1,10 @@
+[
+  {
+    "core": "single",
+    "exit_code": 0
+  },
+  {
+    "core": "tmr",
+    "exit_code": 0
+  }
+]

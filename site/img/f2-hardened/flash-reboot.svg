@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 571" role="img">
+<title>Flash reboot after clearing retained ITCM: qualified output release</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="20" y="30" font-size="21" font-weight="bold">Flash reboot after clearing retained ITCM: qualified output release</text>
+<text x="20" y="55">Measured RTL samples / mutation snapshots; time in ns. State: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED.</text>
+<path d="M170.00 85 V556" stroke="#d9e2ec"/>
+<text x="170.00" y="80" text-anchor="middle">497326.1</text>
+<path d="M303.75 85 V556" stroke="#d9e2ec"/>
+<text x="303.75" y="80" text-anchor="middle">497388.6</text>
+<path d="M437.50 85 V556" stroke="#d9e2ec"/>
+<text x="437.50" y="80" text-anchor="middle">497451.1</text>
+<path d="M571.25 85 V556" stroke="#d9e2ec"/>
+<text x="571.25" y="80" text-anchor="middle">497513.6</text>
+<path d="M705.00 85 V556" stroke="#d9e2ec"/>
+<text x="705.00" y="80" text-anchor="middle">497576.1</text>
+<path d="M838.75 85 V556" stroke="#d9e2ec"/>
+<text x="838.75" y="80" text-anchor="middle">497638.6</text>
+<path d="M972.50 85 V556" stroke="#d9e2ec"/>
+<text x="972.50" y="80" text-anchor="middle">497701.1</text>
+<path d="M1106.25 85 V556" stroke="#d9e2ec"/>
+<text x="1106.25" y="80" text-anchor="middle">497763.6</text>
+<path d="M1240.00 85 V556" stroke="#d9e2ec"/>
+<text x="1240.00" y="80" text-anchor="middle">497826.1</text>
+<text x="15" y="118">critical</text>
+<rect x="170" y="100" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="119" font-size="12">1</text>
+<path d="M170.00 125 H948.96" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M948.96 104 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M948.96 104 V125" stroke="#226748" stroke-width="2"/>
+<text x="15" y="156">injections</text>
+<text x="1248" y="157" font-size="12">2</text>
+<rect x="170.00" y="140" width="1070.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="705.00" y="157" text-anchor="middle">2</text>
+<text x="15" y="194">pair</text>
+<rect x="170" y="176" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="195" font-size="12">0</text>
+<rect x="170.00" y="178" width="1070.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="705.00" y="195" text-anchor="middle">000</text>
+<text x="15" y="232">suspect</text>
+<text x="1248" y="233" font-size="12">0</text>
+<rect x="170.00" y="216" width="1070.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="705.00" y="233" text-anchor="middle">000</text>
+<text x="15" y="270">irq</text>
+<rect x="170" y="252" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="271" font-size="12">0</text>
+<path d="M170.00 277 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="308">recover</text>
+<text x="1248" y="309" font-size="12">0</text>
+<path d="M170.00 315 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="346">restore</text>
+<rect x="170" y="328" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="347" font-size="12">0</text>
+<path d="M170.00 353 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="384">done</text>
+<text x="1248" y="385" font-size="12">0</text>
+<path d="M170.00 391 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="422">safe</text>
+<rect x="170" y="404" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="423" font-size="12">0</text>
+<path d="M170.00 408 H812.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M812.00 429 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M812.00 408 V429" stroke="#226748" stroke-width="2"/>
+<text x="15" y="460">reset</text>
+<text x="1248" y="461" font-size="12">0</text>
+<path d="M170.00 467 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="498">gpio</text>
+<rect x="170" y="480" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="499" font-size="12">160</text>
+<rect x="170.00" y="482" width="642.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="491.00" y="499" text-anchor="middle">0</text>
+<rect x="812.00" y="482" width="350.96" height="24" fill="none" stroke="#365c9b"/>
+<text x="987.48" y="499" text-anchor="middle">1</text>
+<rect x="1162.96" y="482" width="77.04" height="24" fill="none" stroke="#365c9b"/>
+<text x="1201.48" y="499" text-anchor="middle">160</text>
+<text x="15" y="536">state</text>
+<text x="1248" y="537" font-size="12">0</text>
+<rect x="170.00" y="520" width="642.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="491.00" y="537" text-anchor="middle">3</text>
+<rect x="812.00" y="520" width="428.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="1026.00" y="537" text-anchor="middle">0</text>
+</g></svg>

@@ -18,6 +18,7 @@
 `include "e203_defines.v"
 
 module e203_exu(
+`include "tmro_fi_core_ports.vh"
   output commit_mret,
   output commit_trap,
   output exu_active,
@@ -208,7 +209,21 @@ module e203_exu(
   assign mux_wbck_wdat  = i_core_sel ?  i_wbck_wdat : rf_wbck_wdat;
   assign mux_wbck_rdidx = i_core_sel ?  i_wbck_rdidx : rf_wbck_rdidx;
 
+`ifdef TMRO_BOARD_FI
+  wire rf_fi_ack,rf_fi_error,csr_fi_ack,csr_fi_error;
+  wire [31:0] rf_fi_pre,rf_fi_post,csr_fi_pre,csr_fi_post;
+  assign lab_ack=lab_domain==1 ? csr_fi_ack : rf_fi_ack;
+  assign lab_error=lab_domain==1 ? csr_fi_error : rf_fi_error;
+  assign lab_pre=lab_domain==1 ? csr_fi_pre : rf_fi_pre;
+  assign lab_post=lab_domain==1 ? csr_fi_post : rf_fi_post;
+`endif
   e203_exu_regfile u_e203_exu_regfile(
+`ifdef TMRO_BOARD_FI
+ .lab_fire(lab_fire),.lab_domain(lab_domain),.lab_address(lab_address),.lab_reg(lab_reg),.lab_mask(lab_mask),
+ .lab_ack(rf_fi_ack),.lab_error(rf_fi_error),.lab_pre(rf_fi_pre),.lab_post(rf_fi_post),
+ .lab_critical(lab_critical),.lab_boot(lab_boot),.lab_ready(lab_ready),
+`endif
+
     .read_src1_idx (i_rs1idx ),
     .read_src2_idx (i_rs2idx ),
     .read_src1_dat (rf_rs1),
@@ -875,6 +890,10 @@ module e203_exu(
   assign o_cmt_mret_ena    = cmt_mret_ena;
 
   e203_exu_csr u_e203_exu_csr(
+`ifdef TMRO_BOARD_FI
+ .fi_fire(lab_fire && lab_domain==1),.fi_address(lab_address[11:0]),.fi_mask(lab_mask),
+ .fi_ack(csr_fi_ack),.fi_error(csr_fi_error),.fi_pre(csr_fi_pre),.fi_post(csr_fi_post),
+`endif
     .csr_access_ilgl     (csr_access_ilgl),
   `ifdef E203_HAS_NICE
     .nice_xs_off         (nice_xs_off),

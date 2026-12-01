@@ -1,0 +1,1 @@
+profile=e203 mode=single definitions=FPGA_SOURCE TMRO_LEGACY_E203 TRIPLE_CASE

@@ -1,0 +1,526 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Mon Nov  9 05:14:04 2026
+| Host         : server running 64-bit Debian GNU/Linux 12 (bookworm)
+| Command      : report_timing_summary -file /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/implementation/tmro-single/timing.rpt
+| Design       : e203_cpu_top
+| Device       : 7k325t-ffg900
+| Speed File   : -2  PRODUCTION 1.12 2017-02-17
+| Design State : Physopt postRoute
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (421)
+6. checking no_output_delay (530)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (421)
+--------------------------------
+ There are 421 input ports with no input delay specified. (HIGH)
+
+ There are 0 input ports with no input delay but user has a false path constraint.
+
+
+6. checking no_output_delay (530)
+---------------------------------
+ There are 530 ports with no output delay specified. (HIGH)
+
+ There are 0 ports with no output delay but user has a false path constraint
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      1.084        0.000                      0                 5257        0.111        0.000                      0                 5257        9.600        0.000                       0                  1992  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock  Waveform(ns)       Period(ns)      Frequency(MHz)
+-----  ------------       ----------      --------------
+clk    {0.000 10.000}     20.000          50.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock             WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----             -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+clk                 1.084        0.000                      0                 4801        0.111        0.000                      0                 4801        9.600        0.000                       0                  1992  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock    To Clock          WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------    --------          -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  clk                clk                     14.502        0.000                      0                  456        0.490        0.000                      0                  456  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  clk
+  To Clock:  clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        1.084ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.111ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack        9.600ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             1.084ns  (required time - arrival time)
+  Source:                 u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[13]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_3_0/ADDRBWRADDR[12]
+                            (rising edge-triggered cell RAMB36E1 clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        18.474ns  (logic 3.252ns (17.603%)  route 15.222ns (82.397%))
+  Logic Levels:           46  (CARRY4=10 LUT2=3 LUT3=4 LUT4=6 LUT5=7 LUT6=16)
+  Clock Path Skew:        0.010ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.284ns = ( 21.284 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.287ns
+    Clock Pessimism Removal (CPR):    0.013ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         1.287     1.287    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/clk
+    SLICE_X41Y152        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X41Y152        FDCE (Prop_fdce_C_Q)         0.223     1.510 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[13]/Q
+                         net (fo=65, routed)          0.520     2.030    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/ifu_o_ir[13]
+    SLICE_X42Y151        LUT5 (Prop_lut5_I1_O)        0.043     2.073 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_3/O
+                         net (fo=9, routed)           0.364     2.438    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_3_n_0
+    SLICE_X42Y151        LUT4 (Prop_lut4_I0_O)        0.043     2.481 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/wr_csr_nxt[2]_INST_0_i_11/O
+                         net (fo=9, routed)           0.523     3.004    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/wr_csr_nxt[2]_INST_0_i_11_n_0
+    SLICE_X44Y152        LUT6 (Prop_lut6_I0_O)        0.043     3.047 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[41]_i_16/O
+                         net (fo=2, routed)           0.242     3.289    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[41]_i_16_n_0
+    SLICE_X44Y152        LUT6 (Prop_lut6_I5_O)        0.043     3.332 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[41]_i_8/O
+                         net (fo=5, routed)           0.289     3.621    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[41]_i_8_n_0
+    SLICE_X46Y152        LUT3 (Prop_lut3_I0_O)        0.043     3.664 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[44]_i_10/O
+                         net (fo=28, routed)          0.439     4.102    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_regfile/regfile[3].rfno0.rf_dffl/dec_rs2x0
+    SLICE_X44Y157        LUT6 (Prop_lut6_I5_O)        0.043     4.145 r  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_regfile/regfile[3].rfno0.rf_dffl/qout_r[44]_i_6/O
+                         net (fo=4, routed)           0.364     4.509    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_regfile/regfile[3].rfno0.rf_dffl/qout_r_reg[4]_27
+    SLICE_X47Y152        LUT2 (Prop_lut2_I0_O)        0.043     4.552 r  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_regfile/regfile[3].rfno0.rf_dffl/qout_r[0]_i_61/O
+                         net (fo=7, routed)           0.513     5.065    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_83[10]
+    SLICE_X53Y152        LUT4 (Prop_lut4_I3_O)        0.043     5.108 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[1]_i_6__2/O
+                         net (fo=5, routed)           0.384     5.492    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_dpath/sbf_0_dffl/qout_r[0]_i_57
+    SLICE_X52Y154        LUT2 (Prop_lut2_I1_O)        0.043     5.535 r  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_dpath/sbf_0_dffl/qout_r[0]_i_83/O
+                         net (fo=3, routed)           0.427     5.962    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/muldiv_state_dfflr/qout_r[0]_i_27_0
+    SLICE_X52Y150        LUT6 (Prop_lut6_I1_O)        0.043     6.005 r  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/muldiv_state_dfflr/qout_r[0]_i_57/O
+                         net (fo=1, routed)           0.282     6.287    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_11_1
+    SLICE_X52Y149        LUT5 (Prop_lut5_I2_O)        0.043     6.330 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_27/O
+                         net (fo=37, routed)          0.398     6.728    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_27_n_0
+    SLICE_X52Y148        LUT2 (Prop_lut2_I0_O)        0.043     6.771 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_20/O
+                         net (fo=67, routed)          0.570     7.342    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_20_n_0
+    SLICE_X52Y145        LUT4 (Prop_lut4_I0_O)        0.043     7.385 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_7/O
+                         net (fo=2, routed)           0.536     7.920    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_dpath/adder_in1[1]
+    SLICE_X53Y142        LUT6 (Prop_lut6_I0_O)        0.043     7.963 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_11/O
+                         net (fo=1, routed)           0.000     7.963    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[3]_i_11_n_0
+    SLICE_X53Y142        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.267     8.230 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[3]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.230    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[3]_i_2_n_0
+    SLICE_X53Y143        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     8.283 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[7]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.283    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[7]_i_2_n_0
+    SLICE_X53Y144        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     8.336 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[11]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.336    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[11]_i_2_n_0
+    SLICE_X53Y145        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     8.389 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[15]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.389    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[15]_i_2_n_0
+    SLICE_X53Y146        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     8.442 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[19]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.442    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[19]_i_2_n_0
+    SLICE_X53Y147        CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.053     8.495 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[23]_i_2/CO[3]
+                         net (fo=1, routed)           0.000     8.495    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[23]_i_2_n_0
+    SLICE_X53Y148        CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.149     8.644 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[27]_i_2/O[3]
+                         net (fo=9, routed)           0.513     9.158    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[27]_i_11__0_0[3]
+    SLICE_X52Y146        LUT4 (Prop_lut4_I1_O)        0.120     9.278 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_132/O
+                         net (fo=1, routed)           0.367     9.644    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_132_n_0
+    SLICE_X52Y146        LUT6 (Prop_lut6_I5_O)        0.043     9.687 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_83/O
+                         net (fo=1, routed)           0.260     9.947    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_83_n_0
+    SLICE_X50Y147        LUT5 (Prop_lut5_I4_O)        0.043     9.990 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_56/O
+                         net (fo=1, routed)           0.273    10.263    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_56_n_0
+    SLICE_X50Y149        LUT5 (Prop_lut5_I1_O)        0.043    10.306 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_34/O
+                         net (fo=6, routed)           0.194    10.500    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[32]
+    SLICE_X51Y148        LUT6 (Prop_lut6_I2_O)        0.043    10.543 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_12/O
+                         net (fo=3, routed)           0.440    10.983    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_12_n_0
+    SLICE_X50Y144        LUT6 (Prop_lut6_I5_O)        0.043    11.026 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0_i_1/O
+                         net (fo=10, routed)          0.336    11.363    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/u_e203_exu/alu_cmt_valid
+    SLICE_X49Y143        LUT6 (Prop_lut6_I0_O)        0.043    11.406 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/cmt_dpc_ena_INST_0/O
+                         net (fo=16, routed)          0.447    11.853    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[0]_21
+    SLICE_X49Y144        LUT3 (Prop_lut3_I0_O)        0.043    11.896 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[31]_i_8__2/O
+                         net (fo=28, routed)          0.679    12.575    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[31]_i_8__2_n_0
+    SLICE_X49Y148        LUT6 (Prop_lut6_I1_O)        0.043    12.618 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[28]_i_2__1/O
+                         net (fo=1, routed)           0.397    13.015    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/pipe_flush_pc[28]
+    SLICE_X43Y142        LUT5 (Prop_lut5_I0_O)        0.043    13.058 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[28]_i_1__5/O
+                         net (fo=3, routed)           0.542    13.600    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/ifu_req_pc[27]
+    SLICE_X43Y137        LUT3 (Prop_lut3_I0_O)        0.043    13.643 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/ifu_req_pc2itcm_carry__0_i_2/O
+                         net (fo=1, routed)           0.000    13.643    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/qout_r_reg[0]_7[0]
+    SLICE_X43Y137        CARRY4 (Prop_carry4_S[0]_CO[1])
+                                                      0.231    13.874 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/ifu_req_pc2itcm_carry__0/CO[1]
+                         net (fo=5, routed)           0.383    14.257    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[0]_81[0]
+    SLICE_X42Y141        LUT6 (Prop_lut6_I5_O)        0.122    14.379 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_4__10/O
+                         net (fo=4, routed)           0.327    14.706    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_4__10_n_0
+    SLICE_X41Y141        LUT5 (Prop_lut5_I3_O)        0.043    14.749 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_2__25/O
+                         net (fo=4, routed)           0.104    14.853    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/icb_state_dfflr/icb_addr_sel_1stnxtalgn
+    SLICE_X41Y141        LUT4 (Prop_lut4_I0_O)        0.043    14.896 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/icb_state_dfflr/qout_r[76]_i_5/O
+                         net (fo=39, routed)          0.263    15.159    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_dfflr/qout_r_reg[48]
+    SLICE_X42Y142        LUT3 (Prop_lut3_I1_O)        0.043    15.202 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_dfflr/qout_r[64]_i_2/O
+                         net (fo=2, routed)           0.469    15.670    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_dfflr/qout_r_reg[19]_0
+    SLICE_X42Y135        LUT6 (Prop_lut6_I5_O)        0.043    15.713 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_dfflr/ifu_icb_cmd2itcm_carry_i_3/O
+                         net (fo=1, routed)           0.000    15.713    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/ifu_icb_cmd2itcm_carry__0_0[1]
+    SLICE_X42Y135        CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.256    15.969 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/ifu_icb_cmd2itcm_carry/CO[3]
+                         net (fo=1, routed)           0.000    15.969    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/ifu_icb_cmd2itcm_carry_n_0
+    SLICE_X42Y136        CARRY4 (Prop_carry4_CI_CO[1])
+                                                      0.076    16.045 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ift2icb/ifu_icb_cmd2itcm_carry__0/CO[1]
+                         net (fo=10, routed)          0.219    16.264    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/CO[0]
+    SLICE_X41Y136        LUT6 (Prop_lut6_I3_O)        0.124    16.388 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/gen_srams[0].u_e203_srams_i_157/O
+                         net (fo=1, routed)           0.229    16.617    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/gen_srams[0].u_e203_srams_i_157_n_0
+    SLICE_X41Y135        LUT6 (Prop_lut6_I0_O)        0.043    16.660 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/gen_srams[0].u_e203_srams_i_148/O
+                         net (fo=2, routed)           0.189    16.848    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/gen_srams[0].u_e203_srams_i_148_n_0
+    SLICE_X41Y135        LUT6 (Prop_lut6_I0_O)        0.043    16.891 f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_3__10/O
+                         net (fo=5, routed)           0.246    17.137    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r_reg[0]_0
+    SLICE_X40Y135        LUT6 (Prop_lut6_I2_O)        0.043    17.180 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[1]_i_1__14/O
+                         net (fo=31, routed)          0.698    17.878    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/ext2itcm_icb_cmd_read_0[0]
+    SLICE_X38Y119        LUT5 (Prop_lut5_I2_O)        0.043    17.921 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/gen_srams[0].u_e203_srams_i_6/O
+                         net (fo=18, routed)          0.725    18.646    gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/itcm_ram_addr[10]
+    SLICE_X37Y109        LUT4 (Prop_lut4_I0_O)        0.043    18.689 r  gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_7_1_i_4/O
+                         net (fo=16, routed)          1.073    19.761    gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_7_1_i_4_n_0
+    RAMB36_X2Y26         RAMB36E1                                     r  gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_3_0/ADDRBWRADDR[12]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  <hidden>
+                                                      0.000    20.000 r  clk
+                         net (fo=1991, unset)         1.284    21.284    gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/clk_itcm_ram
+    RAMB36_X2Y26         RAMB36E1                                     r  gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_3_0/CLKBWRCLK
+                         clock pessimism              0.013    21.297    <hidden>
+                         clock uncertainty           -0.035    21.261    <hidden>
+    RAMB36_X2Y26         RAMB36E1 (Setup_ramb36e1_CLKBWRCLK_ADDRBWRADDR[12])
+                                                     -0.416    20.845    gen_srams[0].u_e203_srams/u_e203_itcm_ram/u_e203_itcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_3_0
+  -------------------------------------------------------------------
+                         required time                         20.845    <hidden>
+                         arrival time                         -19.761    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  1.084    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.111ns  (arrival time - required time)
+  Source:                 u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_newpend_dfflr/qout_r_reg[0]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/qout_r_reg[0]/D
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.435ns  (logic 0.146ns (33.545%)  route 0.289ns (66.455%))
+  Logic Levels:           1  (LUT5=1)
+  Clock Path Skew:        0.264ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.863ns
+    Source Clock Delay      (SCD):    0.592ns
+    Clock Pessimism Removal (CPR):    0.007ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         0.592     0.592    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_newpend_dfflr/clk
+    SLICE_X22Y150        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_newpend_dfflr/qout_r_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X22Y150        FDCE (Prop_fdce_C_Q)         0.118     0.710 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/pc_newpend_dfflr/qout_r_reg[0]/Q
+                         net (fo=3, routed)           0.289     0.999    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/pc_newpend_r
+    SLICE_X23Y149        LUT5 (Prop_lut5_I2_O)        0.028     1.027 r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ifu_lo_ir_dfflr/qout_r[0]_i_1__52/O
+                         net (fo=1, routed)           0.000     1.027    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/qout_r_reg[0]_0
+    SLICE_X23Y149        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/qout_r_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         0.863     0.863    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/clk
+    SLICE_X23Y149        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/qout_r_reg[0]/C
+                         clock pessimism             -0.007     0.856    <hidden>
+    SLICE_X23Y149        FDCE (Hold_fdce_C_D)         0.060     0.916    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_pc_vld_dfflr/qout_r_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.916    <hidden>
+                         arrival time                           1.027    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.111    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         clk
+Waveform(ns):       { 0.000 10.000 }
+Period(ns):         20.000
+Sources:            { clk }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location       Pin
+Min Period        n/a     RAMB36E1/CLKARDCLK  n/a            2.095         20.000      17.905     RAMB36_X0Y28   gen_srams[0].u_e203_srams/u_e203_dtcm_ram/u_e203_dtcm_gnrl_ram/u_sirv_sim_ram/mem[1].non_last.mem_r_reg_0_0/CLKARDCLK
+Low Pulse Width   Slow    FDCE/C              n/a            0.400         10.000      9.600      SLICE_X23Y140  u_e203_cpu/u_e203_core/u_e203_biu/u_biu_icb_arbt/arbt_num_gt_1_gen.dp_1.u_sirv_gnrl_rspid_fifo/dp_gt_0.vld_dfflr/qout_r_reg[0]/C
+High Pulse Width  Slow    FDRE/C              n/a            0.350         10.000      9.650      SLICE_X11Y143  gen_srams[0].u_e203_srams/mem[1].non_last.mem_r_reg_3_3_i_16/C
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  clk
+  To Clock:  clk
+
+Setup :            0  Failing Endpoints,  Worst Slack       14.502ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.490ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             14.502ns  (required time - arrival time)
+  Source:                 u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/qout_r_reg[0]/CLR
+                            (recovery check against rising-edge clock clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            20.000ns  (clk rise@20.000ns - clk rise@0.000ns)
+  Data Path Delay:        5.202ns  (logic 0.274ns (5.267%)  route 4.928ns (94.733%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.044ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    1.165ns = ( 21.165 - 20.000 ) 
+    Source Clock Delay      (SCD):    1.207ns
+    Clock Pessimism Removal (CPR):    0.086ns
+  Clock Uncertainty:      0.035ns  ((TSJ^2 + TIJ^2)^1/2 + DJ) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Total Input Jitter      (TIJ):    0.000ns
+    Discrete Jitter          (DJ):    0.000ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         1.207     1.207    u_e203_cpu/u_e203_reset_ctrl/clk
+    SLICE_X63Y171        FDCE                                         r  u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y171        FDCE (Prop_fdce_C_Q)         0.223     1.430 r  u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/Q
+                         net (fo=2, routed)           0.350     1.780    u_e203_cpu/u_e203_reset_ctrl/p_0_in_0
+    SLICE_X63Y171        LUT3 (Prop_lut3_I0_O)        0.051     1.831 f  u_e203_cpu/u_e203_reset_ctrl/qout_r[31]_i_3/O
+                         net (fo=456, routed)         4.578     6.409    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/qout_r_reg[0]_rep_1
+    SLICE_X19Y158        FDCE                                         f  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/qout_r_reg[0]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)       20.000    20.000 r  <hidden>
+                                                      0.000    20.000 r  clk
+                         net (fo=1991, unset)         1.165    21.165    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/clk
+    SLICE_X19Y158        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/qout_r_reg[0]/C
+                         clock pessimism              0.086    21.251    <hidden>
+                         clock uncertainty           -0.035    21.216    <hidden>
+    SLICE_X19Y158        FDCE (Recov_fdce_C_CLR)     -0.305    20.911    u_e203_cpu/u_e203_core/u_e203_ifu/u_e203_ifu_ifetch/ir_rs2idx_dfflr/qout_r_reg[0]
+  -------------------------------------------------------------------
+                         required time                         20.911    <hidden>
+                         arrival time                          -6.409    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 14.502    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.490ns  (arrival time - required time)
+  Source:                 u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/C
+                            (rising edge-triggered cell FDCE clocked by clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Destination:            u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/qout_r_reg[1]/CLR
+                            (removal check against rising-edge clock clk  {rise@0.000ns fall@10.000ns period=20.000ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (clk rise@0.000ns - clk rise@0.000ns)
+  Data Path Delay:        0.410ns  (logic 0.131ns (31.913%)  route 0.279ns (68.087%))
+  Logic Levels:           1  (LUT3=1)
+  Clock Path Skew:        0.011ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    0.730ns
+    Source Clock Delay      (SCD):    0.534ns
+    Clock Pessimism Removal (CPR):    0.185ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         0.534     0.534    u_e203_cpu/u_e203_reset_ctrl/clk
+    SLICE_X63Y171        FDCE                                         r  u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X63Y171        FDCE (Prop_fdce_C_Q)         0.100     0.634 r  u_e203_cpu/u_e203_reset_ctrl/master_gen.rst_sync_r_reg[1]/Q
+                         net (fo=2, routed)           0.181     0.815    u_e203_cpu/u_e203_reset_ctrl/p_0_in_0
+    SLICE_X63Y171        LUT3 (Prop_lut3_I0_O)        0.031     0.846 f  u_e203_cpu/u_e203_reset_ctrl/qout_r[31]_i_3/O
+                         net (fo=456, routed)         0.099     0.944    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/qout_r_reg[5]_1
+    SLICE_X62Y172        FDCE                                         f  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/qout_r_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock clk rise edge)        0.000     0.000 r  <hidden>
+                                                      0.000     0.000 r  clk
+                         net (fo=1991, unset)         0.730     0.730    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/clk
+    SLICE_X62Y172        FDCE                                         r  u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/qout_r_reg[1]/C
+                         clock pessimism             -0.185     0.545    <hidden>
+    SLICE_X62Y172        FDCE (Remov_fdce_C_CLR)     -0.091     0.454    u_e203_cpu/u_e203_core/u_e203_exu/u_e203_exu_alu/u_e203_exu_alu_muldiv/exec_cnt_dfflr/qout_r_reg[1]
+  -------------------------------------------------------------------
+                         required time                         -0.454    <hidden>
+                         arrival time                           0.944    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.490    <hidden>
+
+
+
+
+

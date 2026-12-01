@@ -1,0 +1,1931 @@
+{
+  "scope": "F-2H compatibility and original safety scenarios; separate group denominators",
+  "work": "build/f2-hardening-compat",
+  "images": "build/f2-hardening-compat/images",
+  "total": 124,
+  "passed": 124,
+  "failed": 0,
+  "groups": {
+    "isa": {
+      "total": 39,
+      "passed": 39
+    },
+    "fi": {
+      "total": 66,
+      "passed": 66
+    },
+    "spi": {
+      "total": 6,
+      "passed": 6
+    },
+    "safety": {
+      "total": 13,
+      "passed": 13
+    }
+  },
+  "spi_loader_sha256": "a2d196bb81a9099940fac92bf15e13d2f75c2ebda7fb9a7f12d3ae8c1bd63970",
+  "source_snapshot_timing": "Captured after execution; production RTL frozen throughout runs",
+  "source_sha256": {
+    "filelist/rtl.f": "cd2efa1b38d1f83491a7543d2069baba5d6ebfb739a0d95b3b292e8768928ca2",
+    "rtl/core/config.v": "fa7aa413c46d713fca899cc81f1a958d691a484bddbe76343c096de1841dad60",
+    "rtl/core/e203_biu.v": "a9d6e2c92133a44c3a2a2f4fef955b348b30e43ab386002c153f90e42167bd73",
+    "rtl/core/e203_clk_ctrl.v": "bc858478394cb10f82ad910a4a004fa0e71f46fb38da8bc4825284d36b86599b",
+    "rtl/core/e203_clkgate.v": "740ce7bcdb7058668ad99fc3d1e4622e5f66a00a18c9e00c278e165325e0f400",
+    "rtl/core/e203_core.v": "306427838cf96346b1157ae525d4bfd95b5854a73f7f4714c972c7300655d3ab",
+    "rtl/core/e203_cpu.v": "5292abfd4ca6f61fa9954851f0541fbc77f9713dee885da1a4c3c7fbf5bcc239",
+    "rtl/core/e203_cpu_top.v": "9449e62cfed20e5e18731155347d95283848866df3ee7b63b2bffc077c1ba111",
+    "rtl/core/e203_defines.v": "5293e1f75d4cf19b7f4eef9db5933e2d74d3870e2107410a0a227fe6e6e4acbb",
+    "rtl/core/e203_dtcm_ctrl.v": "94272083c79a09ab29d69088c7b7bd0beb8cdfa14b77541b7e80967820f8bb74",
+    "rtl/core/e203_dtcm_ram.v": "6bbfd1f72fe2c9b5e98c9f37d44c46fcf752aed03df39427b23e84fedfa6f4e9",
+    "rtl/core/e203_extend_csr.v": "fec1978376c066395b4f554914731306eed3ccded9457843b74da57cf2a1686a",
+    "rtl/core/e203_exu.v": "ded7ca642609269bd28b52c19ce1ca5d8e3e145f34d5cd9abce62cd3cb9bce95",
+    "rtl/core/e203_exu_alu.v": "ea5737ded2d847a0090e31648c5c5ea8aface7cbe5cd0b0d1c6069f2c167797f",
+    "rtl/core/e203_exu_alu_bjp.v": "6f2784b19fe94cb47f251a8cf449e841018448f7457333211ea8fc873d4296b5",
+    "rtl/core/e203_exu_alu_csrctrl.v": "2783953281de3e7cf166727f81891e44f2fc44d8487d823d5bbcdf17be169f92",
+    "rtl/core/e203_exu_alu_dpath.v": "23d2356b8f42a6ed9a43fd980bfb111e78554d87657be6c38c0038b27252b10f",
+    "rtl/core/e203_exu_alu_lsuagu.v": "e81f2995de78ab3574f96fa82c94c30868d1fe2b099d32ec922692c79e5359a1",
+    "rtl/core/e203_exu_alu_muldiv.v": "4383c3ad44ab03f48cd36798b7c15a895cba6727795dd7210410024d93f65436",
+    "rtl/core/e203_exu_alu_rglr.v": "54fbdcce0f4d674ddfb391975fee9199691dbdf4ea1755dd7d909735f210af38",
+    "rtl/core/e203_exu_branchslv.v": "4d8bcb8b9561cfe5d0c9c4435b8bdf8f09cb09e5c204b5bc13b463b0eb0733d8",
+    "rtl/core/e203_exu_commit.v": "9dea17c10cc5c682e36d51a3fb5fd6c1a69a76a76042759f7c2e615b198d8985",
+    "rtl/core/e203_exu_csr.v": "225f9bf7bda32a94e57f3f49eb172d94a822b4d9837a3756f0628187d62f042f",
+    "rtl/core/e203_exu_decode.v": "76c3a431fb877087bc5395a9b50034a1a7249bddf85102cf867c902c2f6ca14e",
+    "rtl/core/e203_exu_disp.v": "509de8e8566423190b1d669634e1ad9e5272e2314c648cf9e08b9482b2ad97f6",
+    "rtl/core/e203_exu_excp.v": "d8ca8aabe9b61b0c31236d2716a5677e67a2997247515df0cacde8ffbde81709",
+    "rtl/core/e203_exu_longpwbck.v": "94b479a35ffbf25eac77eb9d2e4e7470cd735877b70e105e80daa42d7b04bbf5",
+    "rtl/core/e203_exu_nice.v": "9641ffe396ba34efc327460d74aee1099308c8d3ce11c80dc06e17caa12f5531",
+    "rtl/core/e203_exu_oitf.v": "7df784d92392a6166a8b533e15f9a7400e395b2448aa8a83c07088d29d5e28b5",
+    "rtl/core/e203_exu_regfile.v": "a4140e815557550bf5e5e94c4de88fb4f64910d2fd628b38b0d2cb71cd686b9a",
+    "rtl/core/e203_exu_wbck.v": "b3854c97be5549c38e9746ea88c17c254e9c3dfb2a807fa01d2e90ef94f71638",
+    "rtl/core/e203_ifu.v": "89440948ce012267b19231429b0c574032c2ae302fd2bb8ea13e5a60990200b0",
+    "rtl/core/e203_ifu_ifetch.v": "94051d7c28b9ca8222a09295509c494211b01c74a9af943ccd48f23d14d78920",
+    "rtl/core/e203_ifu_ift2icb.v": "c86b43c908d698c707c73c82b1d08fc88ee91c0cb4a98bf7851757f0f95aa697",
+    "rtl/core/e203_ifu_litebpu.v": "83ff12fab397ab217e28187dbe50f33e1fc85c0bfbab409eb14b139d09f7e88c",
+    "rtl/core/e203_ifu_minidec.v": "a222481afe6dc7b8a94563008ab897c45a42431ab1ef0ad0436060452af9ad68",
+    "rtl/core/e203_irq_sync.v": "3db2b9f7130e3adff687b213a6404d86de8a95f3edb86f35f3196cd0b39312c9",
+    "rtl/core/e203_itcm_ctrl.v": "ee5503ea4722f2c75fcbc335f9ad5c69b2a14ba0a3055fceadd6da6f54548cdf",
+    "rtl/core/e203_itcm_ram.v": "2f21ecef4c78258caeb1decb2aab9b423a7cbdf8998fd9b22462b16ecc1f88d6",
+    "rtl/core/e203_lsu.v": "25395e49586edf60c308224aa500280cdcc33c2d50b62eb48cf679b2091f919a",
+    "rtl/core/e203_lsu_ctrl.v": "aa11e1c2f60a3339dc234d57a0b1fe94c54d2c7a5ea4dde2d5fe566d8be3fced",
+    "rtl/core/e203_reset_ctrl.v": "aa1ca8a604a3ceb787cf43e4117917b0707ed170476e979c49ed5c2b93c1bed8",
+    "rtl/core/e203_srams.v": "3c5131a4737d4eaef4b31f117abc7a868878a282c9bf7606e4fb85db551af0f5",
+    "rtl/debug/sirv_debug_csr.v": "7beab17c5789c5c0c29dda26fd030e5d0778e7a5b5f09886e42e849e32346ac8",
+    "rtl/debug/sirv_debug_module.v": "85406ed5bbdc404dab2ab00ecc93f1fd4a54d9ebc40a28e6bcebec3b4e9e6ced",
+    "rtl/debug/sirv_debug_ram.v": "ab93512ed8077da2ab961bfcbcf6f3b7a74819b22428eb1cd4ad83691d5f4c6c",
+    "rtl/debug/sirv_debug_rom.v": "d99842ace362dfbdf534e6a8e12ef04f5be9c88f4b80639e648970942cfde9b8",
+    "rtl/debug/sirv_jtag_dtm.v": "40262966112e22e583f698a1c5a2dc215c13f300e092e9faa4836fdc8721034e",
+    "rtl/fab/sirv_icb1to16_bus.v": "e7dc3f3437f8b0c90fbfe55a2ba37c321083fbad0f3e5fe092499d5001fddc1e",
+    "rtl/fab/sirv_icb1to2_bus.v": "6a03149cb5d33c3115c8ffdb614fccce6abe33f4d8e2686a4e34232b2741d9e5",
+    "rtl/fab/sirv_icb1to8_bus.v": "20fe4725eae253c6077d66f1024eed95c684da6cf59a777d26489c72bd8b7972",
+    "rtl/general/sirv_1cyc_sram_ctrl.v": "b7deab4399b663ac19b1539357c6ac6d4e354a8eac4fd82a4973a65b7bd95c8d",
+    "rtl/general/sirv_gnrl_bufs.v": "852006f65b20d2f9c6656704281a907bbfbdc52500d9dc7cd2207318aa96d108",
+    "rtl/general/sirv_gnrl_dffs.v": "c24bb091aa8645b0396060be96cf314bd7bc76ccb8bf97524a49324edaa973e5",
+    "rtl/general/sirv_gnrl_icbs.v": "e153021647badaad2ca3b88928e5e89c911bffe1dd12909cf7d35dfb7803fc30",
+    "rtl/general/sirv_gnrl_ram.v": "40cb41567cad08cfd07e301498d64635de12a0c6ac3beb700f7fccc91a70e94f",
+    "rtl/general/sirv_gnrl_xchecker.v": "97382c165023a79c23a696d21d0482a1f50e5370d1ba5e5c25e069a5b2048340",
+    "rtl/general/sirv_sim_ram.v": "4e888ad5d81647853eb49a1e00deb14e8eb5881422d0b0e50b0ce392178711c3",
+    "rtl/general/sirv_sram_icb_ctrl.v": "2338bec6abee8045fc56416dad7a4119a5b97710dea3e76ac205a5e0e55ca96c",
+    "rtl/mems/sirv_mrom.v": "0b4150b81b9352a45e6a00c58646b132b4545340382685c665ced1834e7b0931",
+    "rtl/mems/sirv_mrom_top.v": "50ec6cd7247ffb399d1ea4dcbcadde28d5bb150b24c33e4392e498eb23b744ac",
+    "rtl/perips/apb_adv_timer/adv_timer_apb_if.v": "7488b1b30ac1d0518767d5265ece0ca4dff84bf9bbda3088d89d1d6af9ccbc06",
+    "rtl/perips/apb_adv_timer/apb_adv_timer.v": "5a834e56c19c949fdb1472c9baba6403f7cc278741c3f2b76440a203116e323c",
+    "rtl/perips/apb_adv_timer/comparator.v": "436877a9a0da2334ab7219d8784d5e7360d10ce4f4f956526a93475d4182a58f",
+    "rtl/perips/apb_adv_timer/input_stage.v": "63237abc8cfd60f1a1daba038657a7e0988ec50370710e1aeaedbe3a5a1a6100",
+    "rtl/perips/apb_adv_timer/prescaler.v": "728935ad3eb5032beb63fc72ba96dc9ea009531c134693078023873a70c88285",
+    "rtl/perips/apb_adv_timer/timer_cntrl.v": "b2393c24c7a9b5fcc471641e8a6a088158e7a58bd8f62ad32a9e00ef6c219acc",
+    "rtl/perips/apb_adv_timer/timer_module.v": "30b8428f7bb14fbd3f195ac106a368edaa630fbb5486f515c4f362780e13ef8b",
+    "rtl/perips/apb_adv_timer/up_down_counter.v": "5dac1fa4a064c6ad0c63588df04b08ad09949ea653675ef42c50a774fbcae4d1",
+    "rtl/perips/apb_gpio/apb_gpio.v": "a8abe6ef37967616a151d70e2231a7e7f3ebd4d53a4080d725441cc49285263d",
+    "rtl/perips/apb_i2c/apb_i2c.v": "9db47d11a3fdfde14f0b524f51f1d55a629444a46f5ccce7a46619795b4b4aab",
+    "rtl/perips/apb_i2c/i2c_master_bit_ctrl.v": "e5fd85563a667981b40e034b0b6d863b6408431cd1fd773029261f534a7115bb",
+    "rtl/perips/apb_i2c/i2c_master_byte_ctrl.v": "69df86de6ed3ad03db81c6a0a264443bed07d051aa44cf17960d62b53c74b4ab",
+    "rtl/perips/apb_spi_master/apb_spi_master.v": "f7b2a3135f113ac0ba24a66710f4b2aa46243c7d4f2c1005e38b5038a4c9c204",
+    "rtl/perips/apb_spi_master/spi_master_apb_if.v": "7dd556aa7c401ebb5e16a0243c6fbf47d786a24e4fe5b037db9d2af46495231f",
+    "rtl/perips/apb_spi_master/spi_master_clkgen.v": "3d8a88c10f52f90c40b51c220e299ca470fdaf61853376f79065bfe48486177b",
+    "rtl/perips/apb_spi_master/spi_master_controller.v": "24a43ae93551bcf7aad7ec59559c1332bd298735f20fc1c8fbc11c552a1a7191",
+    "rtl/perips/apb_spi_master/spi_master_fifo.v": "57fb8a8bbb8b689916d0c22c756340f6019cdb1a7c7a12789d3c4cdcaf2f4dba",
+    "rtl/perips/apb_spi_master/spi_master_rx.v": "f96487aebe3dd918acd787be1774b9904c2d6c4bc60415e54b8341bb63027ba5",
+    "rtl/perips/apb_spi_master/spi_master_tx.v": "64c9abba9e35ce9c94ab76e212152b9aa867e3ae29eb1b8bdb7a88d6779677af",
+    "rtl/perips/apb_uart/apb_uart.v": "188449593f5ad66095611c53e038d87d50366021b8eb49006bc12f400c06ff28",
+    "rtl/perips/apb_uart/io_generic_fifo.v": "576319341a94e0daec0b47262d7c6385c611b778c8869658a96f912664c38884",
+    "rtl/perips/apb_uart/uart_interrupt.v": "7fea241404936ffb83027634292766fc89eb39ab16459e512ccc8ac12a8ec5bd",
+    "rtl/perips/apb_uart/uart_rx.v": "2780d9ed76bb56d8c7f8a666410b6b1c7bec325eb94468083d260b3bce7fdd3f",
+    "rtl/perips/apb_uart/uart_tx.v": "81bffe559846edd25710f6551afa9752481706fcfe2319899ad354a05422a48c",
+    "rtl/perips/sirv_AsyncResetReg.v": "c60cead1b528349b75a295d75cef1fcd5461f9c5023d0043bb5ae992f68a2591",
+    "rtl/perips/sirv_AsyncResetRegVec.v": "64f4cefc5e77e5f4d9cc50a4cac4b713efa8cc6a62dc73b7ff2f8c292cd6efb2",
+    "rtl/perips/sirv_AsyncResetRegVec_1.v": "1cd8d7fc070976cda097ef080bf2f3c5268afd8df49807e2c4fc3db0ba4b07a0",
+    "rtl/perips/sirv_AsyncResetRegVec_129.v": "329d5f65a35cfd0d472feb796a5938eeb58ababff9988f0c7c9c162c79f8fb84",
+    "rtl/perips/sirv_AsyncResetRegVec_36.v": "dba19c495a2b836a8579547aa93246aad4f23428345c24a9bf1d667a7dce389b",
+    "rtl/perips/sirv_DeglitchShiftRegister.v": "f14b9ae4f39fbef77248b707aa52205fa486b67462953688129103d97ae6cba0",
+    "rtl/perips/sirv_LevelGateway.v": "dbfede9d340964bdb0b8397c0eac4159bbe2e8b7d1f0d8b5a6a06f921478bf8c",
+    "rtl/perips/sirv_ResetCatchAndSync.v": "900aa535a9fb08a04cb767e45c4c0878fbb02772cabeac65af7df95aff80582c",
+    "rtl/perips/sirv_ResetCatchAndSync_2.v": "99b640bc83bcdf46fd7ec0888b2c3e6e9bf52e3af179685811425a6f83f2c1d5",
+    "rtl/perips/sirv_aon.v": "206e824c1f63a48e03c88d2335c7648ca8c5b507ff7a341141ac392d45a8cc45",
+    "rtl/perips/sirv_aon_lclkgen_regs.v": "56984e7c6fdd2d91064b90bd0e1c2ad07cd5064621d13e0f2ce11a3d2f7c4f93",
+    "rtl/perips/sirv_aon_porrst.v": "63e76ab015ce4af2c9cf094e7d210cbbdd5e23177ab1f73954393179a3b95ed5",
+    "rtl/perips/sirv_aon_top.v": "a09b8a291ba0c1f9b715a1916d15339cd0ba58630c1f5ecf4809036710a5953a",
+    "rtl/perips/sirv_aon_wrapper.v": "0ad3d306f65663156d8fe5153c252a210028ac7894e8191315bee38a6e468605",
+    "rtl/perips/sirv_clint.v": "1833e12c25f40fe7c9a23ae75888335da3febb2f421aa5d9a8622ef51f668ac9",
+    "rtl/perips/sirv_clint_top.v": "5c99098488e10c4e89d5df60965ecbf716f4793cfa3ceb3dad1aaae693401d97",
+    "rtl/perips/sirv_expl_axi_slv.v": "935204292af77bd09caedd5c56ef04aa853f26313515976d1f56bfe909cb8b97",
+    "rtl/perips/sirv_flash_qspi.v": "6533e70c45f2683e245ad57d54bbd8139ed4b3f6c772231ddb3a14441763b092",
+    "rtl/perips/sirv_flash_qspi_top.v": "7cc4329a461def305d4e1b513e26622d125acd534c7dc0cedab9ae093e4c76ed",
+    "rtl/perips/sirv_hclkgen_regs.v": "ed0d62ef062b5bb0bbb2fd138fd0b5e26f15c1e63132d3e43f604252bfe7e126",
+    "rtl/perips/sirv_jtaggpioport.v": "4bc0c2535723ee3307a43f97d53ce649e6c795eb1f94cda64f654259698c46e5",
+    "rtl/perips/sirv_plic_man.v": "dbbc5359ef6035c0c3e852a506163545323415a10ad9d9b9cc26d8a40cc0dba9",
+    "rtl/perips/sirv_plic_top.v": "32382b2caeb991890498e58991eba0e6ba8ab0be75233547a89ea53484c5226e",
+    "rtl/perips/sirv_pmu.v": "0d7e5a9ace269ef08f90a5c08178101a15727248dcf28708caec4f8c1a66a7ee",
+    "rtl/perips/sirv_pmu_core.v": "37fe25ff4069a793846b10473681b2613efc0fd149b0a2f9d4d352ca83fd9248",
+    "rtl/perips/sirv_qspi_arbiter.v": "2f1d6e3692b1e99ea1d2510741e2d2055c0a422ae56fac5c391d01bf07f5eaaa",
+    "rtl/perips/sirv_qspi_fifo.v": "5858b03a2d2abbdf00cca2f8e283a0bc62dc14a0702e0cc6d3414572fbe67df6",
+    "rtl/perips/sirv_qspi_media.v": "3c59f1c2bd80bd9055ac5615ec5dd272b2eb7ade63818686856a0f831219e011",
+    "rtl/perips/sirv_qspi_physical.v": "6f1c9e40e0c25f0b9ca811214b3b97ca0e168dbbddc3cbb7c016d5c4076954bb",
+    "rtl/perips/sirv_queue.v": "691b4ef3b9bb76f01dc154b4fdcb764f1c43e9380302c2617ebd23efb245ced5",
+    "rtl/perips/sirv_queue_1.v": "3bcff7688116d70bda1146813c385b375e6e97f0d279b3a2afb817239c224591",
+    "rtl/perips/sirv_repeater_6.v": "1f53a0c7b5abcf894ec3c8488312eff0b6f42e7f3264ecc0be7dd27964981cdd",
+    "rtl/perips/sirv_rtc.v": "897ce3ba8fbf8a45205ff3f9ee94cd432b2b88536d35f0610f8a0be83373cbdf",
+    "rtl/perips/sirv_spi_flashmap.v": "e2f1a9219bdbd102193f74b67f25cb66874057c959e85c6e9b82e3548f08435f",
+    "rtl/perips/sirv_tl_repeater_5.v": "f5bcf6525ca6be44d31488d65318935523d254d014a5ad659fd9e1327afdd9f5",
+    "rtl/perips/sirv_tlfragmenter_qspi_1.v": "0371ef945229599973d810c719a9d1ef956e9be4260ed4c5c84bcb2bbd0823c1",
+    "rtl/perips/sirv_tlwidthwidget_qspi.v": "cc96bb2c8b9b3adcf492fa9d1b149e52a4f039d89161f5996dd0e1b802d18a0d",
+    "rtl/perips/sirv_wdog.v": "092c4873492a77fe2b3639bd9fdb0529c23076a5f82190435d546bfddaa5df49",
+    "rtl/redundancy_cell/core_typedef.sv": "066145e89b1025e671acddc3bcae81ab22363e80173058aa57b82c3008fbfd19",
+    "rtl/redundancy_cell/csr_triple_controller.sv": "677c7c0f4c3e6a11531e1840ed37a126e927df5ddf5b5c7fc5d52501c0747b41",
+    "rtl/redundancy_cell/e023_rf_shadow.sv": "c40d3a7d04d46ffd3c9cf12dcd319235aeaa027f98941a887ce439af869c95be",
+    "rtl/redundancy_cell/e203_cpu_triple.sv": "b94ab37081f1a01b7dcc2ce7573178f3bde321167233bac1d1df89436fed30c7",
+    "rtl/redundancy_cell/e203_csr_shadow.sv": "b636ece38b1e576d00a71a0df56fe2e6c4cd0a35a03d96845f826ffc15998341",
+    "rtl/redundancy_cell/safety_supervisor.sv": "f69597d21cae2a482d749bf7a28ef36ce43998cfb3058d9d1e805b85aa326739",
+    "rtl/redundancy_cell/shadow_reg.sv": "d875753176a3ebe0e1903dbf71908cb097aadc24c68346636897b77c22982fb0",
+    "rtl/redundancy_cell/tcm_scrubber.sv": "04a126af2708432d9082485b0d4f50c6e2c7b4ac226ebd91d59fee53184ef83c",
+    "rtl/redundancy_cell/tcm_voter.sv": "e576c0005c178727a6e6d9f7c401513926ea7f0004f0efee6b9cafecbe8b1db6",
+    "rtl/redundancy_cell/triple_unit.sv": "cc689cfbce1035c23616b7875247d8932529c7bd76330ce4e2233e94162731c9",
+    "rtl/redundancy_cell/voter/TMR_voter.sv": "6be2cfc52ac6e4791f8bd3689d2cf3c25af62dfb46fb0ba191020b1f34eece72",
+    "rtl/redundancy_cell/voter/TMR_voter_detect.sv": "6e08e3b570645dd3078d9e4381f25196b79037c3f4e7e33b6d681b3e8984a8cc",
+    "rtl/redundancy_cell/voter/bitwise_TMR_voter.sv": "6f59bed14c2540ce4a8a0a4acbdda0d3c53ea6880306bbb874b5a36abd966558",
+    "rtl/redundancy_cell/voter_logic.sv": "0e5edcaf241c7a2469b40bc90988238bcaab75858b0977535951e7c1b7df4de8",
+    "rtl/soc/e203_soc_top.v": "6d8ddb435489ffe3ee276c68180134c250ff489de008709fec038cbd44b1b2bf",
+    "rtl/subsys/e203_subsys_clint.v": "167306c774eb30705b2dfb4c1e158be6f9fa5c2d4765d6e4f643ff06048f87f2",
+    "rtl/subsys/e203_subsys_gfcm.v": "236ad7fa9dc934c561c82c94ba4b53b66810c2f51ae38694e9673b29ad8637ea",
+    "rtl/subsys/e203_subsys_hclkgen.v": "8f3427e8a3680a1b69914e696e16643ea8d10c53ab8fca826abd97753a919a9b",
+    "rtl/subsys/e203_subsys_hclkgen_rstsync.v": "60a3d43995241582f037c46347df7690c47c77c09a7f95d823e8f8296c099006",
+    "rtl/subsys/e203_subsys_main.v": "c20579a38a7870d0076f040b32486b6b87bae727d3394752320089716d96ebc5",
+    "rtl/subsys/e203_subsys_mems.v": "25e4d6cfbf1e6828e25f1cc3e8480f72abfe7b13fc34c2a4946d1bb348835a66",
+    "rtl/subsys/e203_subsys_nice_core.v": "a813a152377148ff48e718a784f33abcc015d5cb617cf3739e5ea540dee9108c",
+    "rtl/subsys/e203_subsys_perips.v": "6518b6a48650c2f4fb630bb9401c185b877521dc5fddbdf2088b5dfb790711c2",
+    "rtl/subsys/e203_subsys_plic.v": "a85989f884222a42946bdefcd62e3e18f02b7196d8094109ec1c91144e17a6e9",
+    "rtl/subsys/e203_subsys_pll.v": "3ad53347ed826665b7549422970833763f4b821181ae5c292d79785469d550bd",
+    "rtl/subsys/e203_subsys_pllclkdiv.v": "42377d8c338b59f0e5344bb1ab28cf5d75d43546dd40629a19bb08a046214621",
+    "rtl/subsys/e203_subsys_top.v": "19c725655e20a1368fb8ab6da3fca4e98c9b0052e522867448ae30c57a243037",
+    "scripts/sim/report_supervisor_compat.py": "f99070fc38f220fbf502a87740d211ac571133bf30143bd3b415fc20440146b0",
+    "scripts/sim/run_cpu_arch.py": "680b521a65eb0a626888cdf71f79fe556fc60f176d042efdac12008cfb12e73e",
+    "scripts/sim/run_sim.tcl": "ce16e287a02fd410234eed91e001665e0be23e2aaae416dfe309136043a29f44",
+    "sim/cases.txt": "b1136ea94c92c5604df228f4f644afdc2e7099dee56e430255fba7046a2b19f1",
+    "tb/tb_fault_inject.svh": "b2007b613c7b3f8d355b135e35b3afd1051777b850762a9742e305d64962aa00",
+    "tb/tb_safety.svh": "5a5c084d716124e5e969dc0ce9b2f9c9575ed524d4bf849b3c78d251ca9a45ce",
+    "tb/tb_top.v": "f62b4161870a99200d4278e9101828b1a48317211395cfeaae4f387b0ba34d99"
+  },
+  "tests": [
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-add",
+      "image": "rv32ui-p-add",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-add_1_20261108.log",
+      "log_sha256": "7a9f187ce3ed34b06c1bedbe6a95835492d2321a0cc2287df8a88cfa746f82e6",
+      "image_sha256": "10f59d2b6e1333f9d947c561f94130267c6cf59f22e897fdb65fb1fd8943c14c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-add seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-addi",
+      "image": "rv32ui-p-addi",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-addi_1_20261108.log",
+      "log_sha256": "7d96ef49230d693eaeeea27ce0b9dd263df189198589dea68dd7fb0db79a56b8",
+      "image_sha256": "b05da5383ef460f68a4b96b2b7e166cfaa68f8f4ff0cf89750936431df065c1a",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-addi seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-and",
+      "image": "rv32ui-p-and",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-and_1_20261108.log",
+      "log_sha256": "b41bc3f647b7c942868a73d3910316107585c456d370b7c2fb0d562e5d2ef0b1",
+      "image_sha256": "3d167771416c6a860a4ea4842abc0ab3bb64a48d2ed92f02358983af22bed4e1",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-and seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-andi",
+      "image": "rv32ui-p-andi",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-andi_1_20261108.log",
+      "log_sha256": "1a511405a95eb7a6b894114e9a90ee5555c1841e097312b11dc6910b9bfa3ddb",
+      "image_sha256": "d1ce404f591d5431a3d7ce654f4abfbca12129cf68a04ddb98909abbab8bfad8",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-andi seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-auipc",
+      "image": "rv32ui-p-auipc",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-auipc_1_20261108.log",
+      "log_sha256": "d92dc91b5d7603f110f5fe1413947ae3ca9c06ca56af9d94bcc2b50e25facc5a",
+      "image_sha256": "5071589121c3466ea3f32e51fbaff73e4e10a3abea68a59f734b08a5de203ed2",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-auipc seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-beq",
+      "image": "rv32ui-p-beq",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-beq_1_20261108.log",
+      "log_sha256": "ac1e57b5fe23c49a39bf951625558615659fe1142db73d04b40431d6012aade5",
+      "image_sha256": "c4e2aa555537ce78c38c89da4c7e505a3a86888022be8860b17ec4a7a72084f2",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-beq seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-bge",
+      "image": "rv32ui-p-bge",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-bge_1_20261108.log",
+      "log_sha256": "aa56179a5eac7d5793ceb97aee86dbb2eb96ad33fb6a66cc9adbc263d764a1f0",
+      "image_sha256": "eaf70aa10df3e67380a80439e8b5bfe273103317c25725ef6e4d20859794abd3",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-bge seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-bgeu",
+      "image": "rv32ui-p-bgeu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-bgeu_1_20261108.log",
+      "log_sha256": "9de35f127de7a741420090a8743f2246e3b9bc1cece70a115cf982e28591d7ce",
+      "image_sha256": "1cc56d77fc29a45ea0866b2a3659ee6468f308d3b85a82757c62e47c2cbf2709",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-bgeu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-blt",
+      "image": "rv32ui-p-blt",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-blt_1_20261108.log",
+      "log_sha256": "08eb267677b9e78b260eded1e6caf734bb84b46c68141a0b59eb511c43bf5fd3",
+      "image_sha256": "f97e9652f3975286a6b1362d5895520ea6188c048013a2127593c2f33cd38b83",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-blt seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-bltu",
+      "image": "rv32ui-p-bltu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-bltu_1_20261108.log",
+      "log_sha256": "3e367e5181b06967ad821331b579f9a5f0b663e275741c01a0c8c13e961bd6f0",
+      "image_sha256": "e64a70655523027fe685c82e2e63bdb11675e5bb12bc305c9df768e7a567d05c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-bltu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-bne",
+      "image": "rv32ui-p-bne",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-bne_1_20261108.log",
+      "log_sha256": "b74f0c6c3e3780190c8964690ff6066e8d038f8602fed577ce52fb89578eed06",
+      "image_sha256": "84611ff1c926e26ab48dadcdcb4ff4febd1fb1274a03164008bf2e4904c0fd2d",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-bne seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-fence_i",
+      "image": "rv32ui-p-fence_i",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-fence_i_1_20261108.log",
+      "log_sha256": "903263057eb09100095283ddb710e59f5395922acafc9b5d39daf4fd52313e28",
+      "image_sha256": "945cc9f8930c02a719f05621f5c0768904bb9b48704ec3010d2baf8fdd3eed6e",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-fence_i seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-jal",
+      "image": "rv32ui-p-jal",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-jal_1_20261108.log",
+      "log_sha256": "176f77826326181465020bc0dbf318c57a71a915c141c42d02193a8c66df4ac4",
+      "image_sha256": "0f160cdcb69abd432628369e15c0575c7290a1a9921f98441acff028ce3d0228",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-jal seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-jalr",
+      "image": "rv32ui-p-jalr",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-jalr_1_20261108.log",
+      "log_sha256": "7f2832cd6ae05bc2ede377b1bf752971ba1232ec0be6839930a0ea36b436045c",
+      "image_sha256": "458384f741e20e99b4aa6c82d27d6c466d3c9c0736f36eea92949e267c155159",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-jalr seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lb",
+      "image": "rv32ui-p-lb",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-lb_1_20261108.log",
+      "log_sha256": "2e773605fe4a0ace56545e0ec5a8e936612015430d6859d2bd8d618f1d1a6548",
+      "image_sha256": "051e6578566399a4667c11346e3049a86619e42491618e9daafa80b2ff4e73b4",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lb seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lbu",
+      "image": "rv32ui-p-lbu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-lbu_1_20261108.log",
+      "log_sha256": "ecd228fa00234f54795c2f373951219d42ee95651ce9d8e35ab44061f77ab47e",
+      "image_sha256": "4c2785bce6bc393d54c48533545711d05bd02b7281bf647aa5a8625bd4569a1d",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lbu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lh",
+      "image": "rv32ui-p-lh",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-lh_1_20261108.log",
+      "log_sha256": "28560288d1f7eeedee46b7d1033c1eb132e6f3ca69d223d0a6080754791670ad",
+      "image_sha256": "c06a11afeb21e00f93ba3279963e321c6dd1ae1b96564ee73a15c85dbb48b86b",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lh seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lhu",
+      "image": "rv32ui-p-lhu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-lhu_1_20261108.log",
+      "log_sha256": "a06609aa8fbdca6058de17447b76a8098000c2a3ee6dc10ff4ed0f51dd318bc8",
+      "image_sha256": "5e4a3704e8f30d54627614cb2226caa5f3a27899c2e753aa127c451b06f4ff13",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lhu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lui",
+      "image": "rv32ui-p-lui",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-lui_1_20261108.log",
+      "log_sha256": "6c8f6ba54a435b86ff8b1a64b515f20df1b546a46303b5c5d474d42a91e751ee",
+      "image_sha256": "a378c9682a095825fa4e03a7e34c5e80edc77adbbe209e0d1e79e9371a2ca259",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lui seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-lw",
+      "image": "rv32ui-p-lw",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-lw_1_20261108.log",
+      "log_sha256": "064b24130bbb0384709f805b6613ba28d177c22e41422cfcf9f3451bd181b66c",
+      "image_sha256": "6733e228fe3a372d88f91225709fb2b1a51d9f9b4b202d22f5401fc3542c8046",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-lw seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-or",
+      "image": "rv32ui-p-or",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-or_1_20261108.log",
+      "log_sha256": "e81ef1e4590b868d7c1aa6ee6ebcb0118932f799c34d5cb5e74deae33a5a3728",
+      "image_sha256": "92ec3a55d396774dc622501a1f1bbf988003f8266d7585353d4f1dfb20e1d21f",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-or seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-ori",
+      "image": "rv32ui-p-ori",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-ori_1_20261108.log",
+      "log_sha256": "d80a6bcb76b4e0ee767bf8a3a701444700398c33fca7aacda4d2b66c87eae5d6",
+      "image_sha256": "f314e4c20ee09d9e82b72d53d3ae83604368e7cdb0afd47a9bdd9b564187eef2",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-ori seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sb",
+      "image": "rv32ui-p-sb",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-sb_1_20261108.log",
+      "log_sha256": "8639aec82b8b7fe24a89ff10d08545e1f578934719c9f0553f97378dac84f895",
+      "image_sha256": "f5d89143f69e13438c525288b79f8687f38ba75bde2d0524b2b527784964ab9f",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sb seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sh",
+      "image": "rv32ui-p-sh",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-sh_1_20261108.log",
+      "log_sha256": "707ceffd619a7692f6ac1bbb00a2f71649dc5accc23757257d10acaae036433a",
+      "image_sha256": "7a217e76efd9978465767e770045f726b7716548763a419ea971eb2b9fea10ce",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sh seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-simple",
+      "image": "rv32ui-p-simple",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-simple_1_20261108.log",
+      "log_sha256": "7e3a8c98b6115328afcb37f03725add58997045e27789b82b389c2c2ed90cf23",
+      "image_sha256": "44d4cee914f2c3904b9bf21fbe5beea37dd6200b8e94c95a52e43c04f44288e9",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-simple seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sll",
+      "image": "rv32ui-p-sll",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-sll_1_20261108.log",
+      "log_sha256": "a66f14dcc3a39891d5643f5830a05593d7269606e74f8f8ae54293ed59169644",
+      "image_sha256": "ba487304946bad2a53c43d464d2b73cf2388473600728d23c0e773ea0bad1a5e",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sll seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-slli",
+      "image": "rv32ui-p-slli",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-slli_1_20261108.log",
+      "log_sha256": "0e5eb6ff8d4826cf2918dbf04e8fa299cad6f4160bf98778b7cbca169d8a7495",
+      "image_sha256": "63eb6573b32eb6a8294db1527eda0d501f387a523832ad5a92bad8e563518637",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-slli seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-slt",
+      "image": "rv32ui-p-slt",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-slt_1_20261108.log",
+      "log_sha256": "38f9fb7cce64a54374c5f3756770885a947a99fc077fdf7c7b63814d3a0f9bd5",
+      "image_sha256": "e83ae2f34e6e7fef7944b7fe964094ce4a6658afea3a07d04863dc86167bdb0c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-slt seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-slti",
+      "image": "rv32ui-p-slti",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-slti_1_20261108.log",
+      "log_sha256": "c0224739b1f4e16d22e7d9d51bbc9726a6c80d92b0935242b82d599bbbf7cead",
+      "image_sha256": "6d0ede36384e26f0a0e895c15694a8cf8e768fdc09cdd61a20e87db7c03fc0e7",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-slti seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sltiu",
+      "image": "rv32ui-p-sltiu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-sltiu_1_20261108.log",
+      "log_sha256": "8faa9e419610e6e745783812a5c926c0880651936304c3153a22e265c8fcc61f",
+      "image_sha256": "8e1c39a7d665eba70b59bbb3614bb391747fc3ff7740b68a604acc7b6402f0bb",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sltiu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sltu",
+      "image": "rv32ui-p-sltu",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-sltu_1_20261108.log",
+      "log_sha256": "1f889c3b76d1d054041a9f6ec7a1bd9eff41e51b9ccaabbc72f82b2b1cafdca4",
+      "image_sha256": "aba7f7fce19f2518b1180c923ab5ef79efbbb7d98b61275429881d2ab70ebb04",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sltu seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sra",
+      "image": "rv32ui-p-sra",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-sra_1_20261108.log",
+      "log_sha256": "30e36dfb1c0e8a03b30bdcaf213efc54fef06202393785d17d75ca8853f1237c",
+      "image_sha256": "6540a1ca244b9b3fd404ce49afc51796d9ce57217fe1f7c4ab216b6e56910f47",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sra seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-srai",
+      "image": "rv32ui-p-srai",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-srai_1_20261108.log",
+      "log_sha256": "b6a76abc99289b90aef32c3be9ec790c543e68014ee80bd95d47740554fe968c",
+      "image_sha256": "1870d30f6ef367ff2895ee07b224f6b0329a85de531b20b23905453d0853fad9",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-srai seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-srl",
+      "image": "rv32ui-p-srl",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-srl_1_20261108.log",
+      "log_sha256": "41bb77ea174d718856274f2c6054924d82e22307c292fbcb472a0ee7dcb36d80",
+      "image_sha256": "aaa60b003800ad739af9043f85faa6fdc6cfaf525177450d323644b2501d3e1a",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-srl seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-srli",
+      "image": "rv32ui-p-srli",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-srli_1_20261108.log",
+      "log_sha256": "468fd100e9195dae017f84b25b9f718539e3bb2c7e92518ca90df567fe7aa460",
+      "image_sha256": "86a554cb3bc25408804dd57f703dc1e0eead5b78a3d7cd11059e6c3ae278e299",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-srli seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sub",
+      "image": "rv32ui-p-sub",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-sub_1_20261108.log",
+      "log_sha256": "eeed6f65cde4a9ca5ef5cd105132743797a5794ea2f1722c954a5e1b6ee69690",
+      "image_sha256": "5571a6dd1254a6875194b415623581f5743d1c52f96275353b850262921b916b",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sub seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-sw",
+      "image": "rv32ui-p-sw",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rv32ui-p-sw_1_20261108.log",
+      "log_sha256": "0e636772bfb3abc5ac628c45238e518ea452b5552e3df7743ade3934adcbf9f7",
+      "image_sha256": "b9741f4b974f42210ee92ada0e7873f526a904fcdcc3476c0b57d9540885fba6",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-sw seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-xor",
+      "image": "rv32ui-p-xor",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rv32ui-p-xor_1_20261108.log",
+      "log_sha256": "e00f009a58a919dcd0a69d3f2966dc217ca2895ae2854967900adb378c9bb78d",
+      "image_sha256": "d42970cb11b7c8c4fa89441305022b50f9b24d62eae62f52c5ef57c65a960d19",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-xor seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "isa",
+      "tag": "rv32ui-p-xori",
+      "image": "rv32ui-p-xori",
+      "plusargs": "",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rv32ui-p-xori_1_20261108.log",
+      "log_sha256": "8eda7f6b7a97095396d9939bd301d5844327886512a6147ff184634d7ca1648a",
+      "image_sha256": "4a31c2fe257e026bb5c4fa6a25e6c9bec5681d8c90afde0d38aaef3f93c17e6e",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-xori seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "rf-c0",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=0 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rf-c0_1_20261108.log",
+      "log_sha256": "37d607103c74d943cb9ca277f71b812b3154c1dfbe3a18cc26a36c7e4c43c723",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=rf core=0 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17031 det_lat=2 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x10 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "rf-c1",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rf-c1_1_20261108.log",
+      "log_sha256": "eda4cf7f205dd2a072ce7555bcb4bf1e0b625abd72544f7a071a0df44077ab23",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17031 det_lat=2 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "rf-c2",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=2 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/rf-c2_1_20261108.log",
+      "log_sha256": "ca025287de5efd4b73079f13c0cf814339649e32274ff93dd054d848ad6c8c72",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=rf core=2 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17031 det_lat=2 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x40 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "csr-mepc-c0",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=csr +FI_CORE=0 +FI_REG=mepc +FI_BIT=4 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/csr-mepc-c0_1_20261108.log",
+      "log_sha256": "309c0227644aafb774a82ed8a5e8114b3178f49eb60b951a3a3af615d71efff1",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=csr core=0 reg=mepc bit=4 mode=transient expect=recover inj_cyc=17029 det_cyc=17041 det_lat=12 rcv_start=17042 rcv_done=17082 rcv_fall=17083 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x10 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "csr-mepc-c1",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=csr +FI_CORE=1 +FI_REG=mepc +FI_BIT=4 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/csr-mepc-c1_1_20261108.log",
+      "log_sha256": "a35d3e9f65507295e3b8b2d23e5f13cfbe21c80387a6096bc0c03982b8376e74",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=csr core=1 reg=mepc bit=4 mode=transient expect=recover inj_cyc=17029 det_cyc=17041 det_lat=12 rcv_start=17042 rcv_done=17082 rcv_fall=17083 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "csr-mepc-c2",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=csr +FI_CORE=2 +FI_REG=mepc +FI_BIT=4 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/csr-mepc-c2_1_20261108.log",
+      "log_sha256": "fb0225adf788c0f434cf27430298c32b0c451cb87ee24476636bcade0b2ce72d",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=csr core=2 reg=mepc bit=4 mode=transient expect=recover inj_cyc=17029 det_cyc=17041 det_lat=12 rcv_start=17042 rcv_done=17082 rcv_fall=17083 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x40 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "pc-c0",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=0 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/pc-c0_1_20261108.log",
+      "log_sha256": "9e5dd625afd3051c3b15bd7560b1c5b7760aa45ab7f46bf7b1defd47ad48ec39",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=pc core=0 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17030 det_lat=1 rcv_start=17031 rcv_done=17072 rcv_fall=17073 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x10 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "pc-c1",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=1 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/pc-c1_1_20261108.log",
+      "log_sha256": "bb8c5187daf502d2e7b7dbf64f179ed17edf519a9dbbd1efa95cdb3bc06dd12a",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=pc core=1 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17030 det_lat=1 rcv_start=17031 rcv_done=17072 rcv_fall=17073 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "pc-c2",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=2 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/pc-c2_1_20261108.log",
+      "log_sha256": "86a15806b3165a5f22c330c406e8bba8f98df3507d2d22da0d39adb12c60d01f",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=pc core=2 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17030 det_lat=1 rcv_start=17031 rcv_done=17072 rcv_fall=17073 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x40 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "bus-dtcmwdata-c0",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=bus +FI_CORE=0 +FI_REG=dtcm_wdata +FI_BIT=5 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/bus-dtcmwdata-c0_1_20261108.log",
+      "log_sha256": "89aa53770a5c77e51fc6c7742313aea9b9200af6e69a5b6b79787b96b5ef0581",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=bus core=0 reg=dtcm_wdata bit=5 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x10 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "bus-dtcmwdata-c1",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=bus +FI_CORE=1 +FI_REG=dtcm_wdata +FI_BIT=5 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/bus-dtcmwdata-c1_1_20261108.log",
+      "log_sha256": "f9ba1e00d471e8782e40862fb45dd39c7c857a284ea6ffb706b3ce5b731a8a0e",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=bus core=1 reg=dtcm_wdata bit=5 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "bus-dtcmwdata-c2",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=bus +FI_CORE=2 +FI_REG=dtcm_wdata +FI_BIT=5 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/bus-dtcmwdata-c2_1_20261108.log",
+      "log_sha256": "bde83bfd5e98537fe727179d87171f7ee18eb44faac51203047dddd72a7d8fb1",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=bus core=2 reg=dtcm_wdata bit=5 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x40 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "perm-pcout-c0",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=pcout +FI_CORE=0 +FI_MODE=permanent +FI_VALUE=FFFFFFFF +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/perm-pcout-c0_1_20261108.log",
+      "log_sha256": "e88838b859f310b749e0cd422fe50d27f1d6adc825925fb7e7a0146923e291c0",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=pcout core=0 reg=inspect_pc bit=0 mode=permanent expect=permanent inj_cyc=17029 det_cyc=17030 det_lat=1 rcv_start=17031 rcv_done=17072 rcv_fall=17073 rcv_lat=41 rcv_count=3 exp_rcv=-1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x1011 fw_errcnt=1 fw_rcvcnt=3 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mask-rf-c2",
+      "image": "fi-p-mask2",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=2 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_EXPECT=masked +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mask-rf-c2_1_20261108.log",
+      "log_sha256": "45d6657364f6f130ec651295a01d2babd9dc70000a6f6b58747f5037b4c10e5a",
+      "image_sha256": "8b887aa592aa387c85005678e2c52cddc355408f544f25db90cf128639020833",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-mask2 seed=1 target=rf core=2 reg=x8 bit=3 mode=transient expect=masked inj_cyc=17029 det_cyc=17030 det_lat=1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=1042 err_pre=0 agree=0 err_x=0 x3=1 fw_status=0x44 fw_errcnt=0 fw_rcvcnt=0 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "cnt-rf-c1",
+      "image": "fi-p-cnt",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_CHECK_CNT +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/cnt-rf-c1_1_20261108.log",
+      "log_sha256": "e867e15f1a493528b2e1618c526a3d290daef8263e1c012e674130b926413a39",
+      "image_sha256": "d48c502986cec24c19cc6b387fdfb55a946f78fa8640f5c52806bed5e846ca7c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-cnt seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17029 det_cyc=17031 det_lat=2 rcv_start=17032 rcv_done=17073 rcv_fall=17074 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "nofi",
+      "image": "rv32ui-p-add",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/nofi_1_20261108.log",
+      "log_sha256": "1329dfec026d266eebaceef0633e24070a1f66d69a3c46666f83b6bca423b438",
+      "image_sha256": "10f59d2b6e1333f9d947c561f94130267c6cf59f22e897fdb65fb1fd8943c14c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-add seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "legacypcforce",
+      "image": "rv32ui-p-add",
+      "plusargs": "+LEGACY_PC_FORCE +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/legacypcforce_1_20261108.log",
+      "log_sha256": "c22a0100cb2ff97da1edb481212880e66766a3a75cf80ea725dc6b30cef910a0",
+      "image_sha256": "10f59d2b6e1333f9d947c561f94130267c6cf59f22e897fdb65fb1fd8943c14c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-add seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=1 err_pre=1 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-single-rf-c0",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=0 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irq-single-rf-c0_1_20261108.log",
+      "log_sha256": "2a91933666026442cb102b4137568d5ab4aa6f2cf2dad646497ad65c5952f104",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=rf core=0 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17034 det_lat=4 rcv_start=17057 rcv_done=17099 rcv_fall=17100 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-single-rf-c1",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irq-single-rf-c1_1_20261108.log",
+      "log_sha256": "674660bddaa3aae9566ed2e51a856061944f6027ee20b6dbdeb50fe2b7a3460f",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17034 det_lat=4 rcv_start=17057 rcv_done=17099 rcv_fall=17100 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-single-rf-c2",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=2 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irq-single-rf-c2_1_20261108.log",
+      "log_sha256": "0a18cb626a730b91e38b3d747fda764808d806c9fff4c2c85db69a2c4b8cbca0",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=rf core=2 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17034 det_lat=4 rcv_start=17057 rcv_done=17099 rcv_fall=17100 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-single-pc-c0",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=0 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irq-single-pc-c0_1_20261108.log",
+      "log_sha256": "710aad38af56c2b09b7181045a77d6e1c66579434720883560985f4ae2d0b37a",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=pc core=0 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=17055 rcv_done=17097 rcv_fall=17098 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-single-csr-c2",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=csr +FI_CORE=2 +FI_REG=mtvec +FI_BIT=4 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irq-single-csr-c2_1_20261108.log",
+      "log_sha256": "e70b33f84a24ea42c1c5d3ed15175f3007972fc71a36ca8dfbb3a467cc371a73",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=csr core=2 reg=mtvec bit=4 mode=transient expect=recover inj_cyc=17030 det_cyc=17039 det_lat=9 rcv_start=17063 rcv_done=17105 rcv_fall=17106 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=2 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-nested-rf-c1",
+      "image": "fi-irq-nested",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=7 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=900 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irq-nested-rf-c1_1_20261108.log",
+      "log_sha256": "539246e637dd1c2b9161c82d501438f2e595fc5265eecfc2458320e5ac6add3b",
+      "image_sha256": "2a8b038724e13639b144941720529f4939e0b320fefe293de7a7ced6c5606909",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-nested seed=1 target=rf core=1 reg=x7 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=17589 rcv_done=17631 rcv_fall=17632 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=256 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-prio-rf-c1",
+      "image": "fi-irq-prio",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irq-prio-rf-c1_1_20261108.log",
+      "log_sha256": "5a69e36559405d637d06ec0ad14c74bfd32873b200196882b2637ca301442a78",
+      "image_sha256": "af83a2ca433afb0fe5bbb38c16a6b0c12156f317aaba027c10f7c89655839aef",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-prio seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17041 det_lat=11 rcv_start=20629 rcv_done=20671 rcv_fall=20672 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=226 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-prioeq-rf-c1",
+      "image": "fi-irq-prioeq",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irq-prioeq-rf-c1_1_20261108.log",
+      "log_sha256": "f88f1f66401e6ae05ee767d5daa117b9ffc529de18aac124f2b3827a7e36deab",
+      "image_sha256": "8fca9cfd027e40e7b591dbeae8dfe28d148060a855f1026b20652374f7d7c6b9",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-prioeq seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17041 det_lat=11 rcv_start=19993 rcv_done=20035 rcv_fall=20036 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=226 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-tmo-rf-c1",
+      "image": "fi-irq-tmo",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irq-tmo-rf-c1_1_20261108.log",
+      "log_sha256": "79d754e489185cf6ccb3a8bb8731a41fd9423cdee5f4343d5e871c375a5d3178",
+      "image_sha256": "edcaaf8de154fea2d948a51530c8740ee3f5618ac29118350a37fc82eeca162c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-tmo seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17033 det_lat=3 rcv_start=27034 rcv_done=27080 rcv_fall=27081 rcv_lat=46 rcv_count=1 exp_rcv=1 err_events=494 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "wfi-pc-c1",
+      "image": "fi-irq-wfi",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=1 +FI_BIT=3 +FI_MODE=transient +FI_TIME=300 +FI_IO_IRQ=600 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/wfi-pc-c1_1_20261108.log",
+      "log_sha256": "f83b59b005e2be3d446374bffb8655fab3e0837c6dddedd7022965b46728082e",
+      "image_sha256": "e4b6b4e5380b2d5f199ca7280c66bc24afab79780a2dc33bd7b60d4680ac53a7",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-wfi seed=1 target=pc core=1 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=16330 det_cyc=16331 det_lat=1 rcv_start=16332 rcv_done=16371 rcv_fall=16372 rcv_lat=39 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irq-prio3-rf-c1",
+      "image": "fi-irq-prio3",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_UART_IRQ=1020 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irq-prio3-rf-c1_1_20261108.log",
+      "log_sha256": "09d5066fdc1c40c1fad86a77ea25e1a64edc43c3e50f1ddfa62534a933a3903d",
+      "image_sha256": "81cb2b2e86a3d3e6ae993bc458bfdadee2c5e13f59ff004ff439030720c9a295",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-prio3 seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17031 det_lat=1 rcv_start=20336 rcv_done=20378 rcv_fall=20379 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=221 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-single-rf-c0",
+      "image": "fi-irqc-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=0 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irqc-single-rf-c0_1_20261108.log",
+      "log_sha256": "aed2c595a52882b3f34ada42006e49c1e9f3e98fb25c32bf4c9ba9dcfb00947a",
+      "image_sha256": "56d9351e98b78ab4cb6f237ae25c71d8ea2147091f75558766ad8aaa1db4b693",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-single seed=1 target=rf core=0 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=17082 rcv_done=17126 rcv_fall=17127 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-single-rf-c1",
+      "image": "fi-irqc-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irqc-single-rf-c1_1_20261108.log",
+      "log_sha256": "04636abb3c1c02bb38bdd2fda30bcd71204772fb38d7a3d6fe61651df0db82aa",
+      "image_sha256": "56d9351e98b78ab4cb6f237ae25c71d8ea2147091f75558766ad8aaa1db4b693",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-single seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=17082 rcv_done=17126 rcv_fall=17127 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-single-rf-c2",
+      "image": "fi-irqc-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=2 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irqc-single-rf-c2_1_20261108.log",
+      "log_sha256": "efe98cba53d08c705625600b2b9448826bac678d1cfda4d674b7cb60b45ebe80",
+      "image_sha256": "56d9351e98b78ab4cb6f237ae25c71d8ea2147091f75558766ad8aaa1db4b693",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-single seed=1 target=rf core=2 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=17082 rcv_done=17126 rcv_fall=17127 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-single-pc-c0",
+      "image": "fi-irqc-single",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=0 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irqc-single-pc-c0_1_20261108.log",
+      "log_sha256": "47130cbc7e18e2f78a88013da6e58f105f5f231981cf95ef3c251493dd676a2e",
+      "image_sha256": "56d9351e98b78ab4cb6f237ae25c71d8ea2147091f75558766ad8aaa1db4b693",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-single seed=1 target=pc core=0 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=17082 rcv_done=17126 rcv_fall=17127 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-nested-rf-c1",
+      "image": "fi-irqc-nested",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=18 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=900 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irqc-nested-rf-c1_1_20261108.log",
+      "log_sha256": "ef2c3634a67c4f89456e7693d81e93715b8d242bcf81a45a2fa9a8408b275181",
+      "image_sha256": "2423cd971ba91ee79c684fc4f1edb20e9436b0dac458a7c8dc57d63ab121f626",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-nested seed=1 target=rf core=1 reg=x18 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17046 det_lat=3 rcv_start=17955 rcv_done=17999 rcv_fall=18000 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=277 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-prio-rf-c1",
+      "image": "fi-irqc-prio",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irqc-prio-rf-c1_1_20261108.log",
+      "log_sha256": "d522e6d8d5dd5f8f8c35f294e941fb172127a073456d7e4257287bcae14d522c",
+      "image_sha256": "75fa51761b3d3dddbe43aa5675bbbbdaeb626d60bfdf4fc313a491c56f4dfcdf",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-prio seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17049 det_lat=6 rcv_start=19800 rcv_done=19844 rcv_fall=19845 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=194 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-prioeq-rf-c1",
+      "image": "fi-irqc-prioeq",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irqc-prioeq-rf-c1_1_20261108.log",
+      "log_sha256": "3e41183cac89f560d4767aa4b710b7e723a0ddb3cf5e8b2511cf2c42b23054e8",
+      "image_sha256": "a33e0f8658dfc5f1a8c1ebb711b44d18cc693f6c7db2c4354265ba4432adc395",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-prioeq seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17047 det_lat=4 rcv_start=18528 rcv_done=18572 rcv_fall=18573 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=181 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-tmo-rf-c1",
+      "image": "fi-irqc-tmo",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/irqc-tmo-rf-c1_1_20261108.log",
+      "log_sha256": "db4b0a735d69ab3fee7f760b9a27bc117fc912b2865f04e7222143c78d901821",
+      "image_sha256": "5e5f9eaf0f948b5dd0cb57ac3af3a90d2907efd04f567f6e5857b44caa1eb6fb",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-tmo seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=27045 rcv_done=27086 rcv_fall=27087 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=464 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-wfi-pc-c1",
+      "image": "fi-irqc-wfi",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=1 +FI_BIT=3 +FI_MODE=transient +FI_TIME=300 +FI_IO_IRQ=600 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/irqc-wfi-pc-c1_1_20261108.log",
+      "log_sha256": "31d19ec4e3e3d0a31d3ed0758948b0a28f572515a3b5fafe94804e51c18fadc8",
+      "image_sha256": "567fa6193d4d0ea9a166e8b8beb2ddb234770c11407e0b5526530a5f98d0f29c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-wfi seed=1 target=pc core=1 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=16343 det_cyc=16344 det_lat=1 rcv_start=16345 rcv_done=16384 rcv_fall=16385 rcv_lat=39 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "irqc-prio3-rf-c1",
+      "image": "fi-irqc-prio3",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_UART_IRQ=1020 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/irqc-prio3-rf-c1_1_20261108.log",
+      "log_sha256": "560b399c44692cdb15b5c9d46c5a6708d57fd6c543ecd904ca8336cafd3ee298",
+      "image_sha256": "24024211c3320798f317aaf7ce10c05e343df833ec2101ca7ea68134957e379d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irqc-prio3 seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17043 det_cyc=17044 det_lat=1 rcv_start=19806 rcv_done=19850 rcv_fall=19851 rcv_lat=44 rcv_count=1 exp_rcv=1 err_events=182 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "imm-irq-restore-rf-c1",
+      "image": "fi-irq-immirq",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1012 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/imm-irq-restore-rf-c1_1_20261108.log",
+      "log_sha256": "1b3a5cb8cfa3256793c7f64f38d409e20fe3e30801eaa5bbaf7ca366e87741ca",
+      "image_sha256": "6fe03cef7749dc4a7a36be2f6783c70d3e2cf4a3f5869300814469e5c6cde749",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-immirq seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17030 det_cyc=17034 det_lat=4 rcv_start=17035 rcv_done=17076 rcv_fall=17077 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "rom-pc-c1-t6",
+      "image": "fi-rom",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=1 +FI_BIT=3 +FI_MODE=transient +FI_TIME=6 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/rom-pc-c1-t6_1_20261108.log",
+      "log_sha256": "74e076f3925c07526cbc9b598d01001be403bf6206f027470b2f1c41e61fad43",
+      "image_sha256": "3097c80ce254b0a332b02e07428fd29f5e290b6d9f002c895cb88a33f7e06b1a",
+      "fi_results": [
+        "[FI-RESULT] test=fi-rom seed=1 target=pc core=1 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=16044 det_cyc=16045 det_lat=1 rcv_start=16046 rcv_done=16093 rcv_fall=16094 rcv_lat=47 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "rom-pc-c1-t8",
+      "image": "fi-rom",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=1 +FI_BIT=3 +FI_MODE=transient +FI_TIME=8 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/rom-pc-c1-t8_1_20261108.log",
+      "log_sha256": "f781d66929492d86eaf05a1156bc914abddece191715c05a8fc09018fd31392f",
+      "image_sha256": "3097c80ce254b0a332b02e07428fd29f5e290b6d9f002c895cb88a33f7e06b1a",
+      "fi_results": [
+        "[FI-RESULT] test=fi-rom seed=1 target=pc core=1 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=16046 det_cyc=16047 det_lat=1 rcv_start=16048 rcv_done=16093 rcv_fall=16094 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "sum-nofi",
+      "image": "fi-p-sum",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/sum-nofi_1_20261108.log",
+      "log_sha256": "3ce37adcb75fdb99161492961edea370860054b16c98f705c767cd8201eea04c",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x0 fw_errcnt=0 fw_rcvcnt=0 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-itcm-code-c0",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=0 +FI_ADDR=800 +FI_BIT=20 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-itcm-code-c0_1_20261108.log",
+      "log_sha256": "c54d06bb1b89b998f9f7c80adfa2242a984719fde80586707e0380d7b0c947a6",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=itcm core=0 reg=offset_0x800 bit=20 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1025 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-itcm-code-c1",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=1 +FI_ADDR=800 +FI_BIT=20 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-itcm-code-c1_1_20261108.log",
+      "log_sha256": "3ac003c9651515d61f790a142b50d8277e21ceca368743bc1f651b60fc2162eb",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=itcm core=1 reg=offset_0x800 bit=20 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1026 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-itcm-code-c2",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=2 +FI_ADDR=800 +FI_BIT=20 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-itcm-code-c2_1_20261108.log",
+      "log_sha256": "8fc2719f8b42491e76b24169e30c5ee9e83762a09bca03fc57b4f68841304906",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=itcm core=2 reg=offset_0x800 bit=20 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1028 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-itcm-codehi-c2",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=2 +FI_ADDR=800 +FI_BIT=45 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-itcm-codehi-c2_1_20261108.log",
+      "log_sha256": "93f83ab694286cd34aa9851a1c13cdff6631b28e437d415ba468c7c35e7e6b45",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=itcm core=2 reg=offset_0x800 bit=45 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1028 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-itcm-const-c1",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=1 +FI_ADDR=900 +FI_BIT=4 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-itcm-const-c1_1_20261108.log",
+      "log_sha256": "75997c4d4fda4dc3f7c7320abfe85fbb545ab1f7ff101f8d1c124f51d9340a27",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=itcm core=1 reg=offset_0x900 bit=4 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2304 fw_rcvcnt=1026 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-dtcm-c0",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=dtcm +FI_CORE=0 +FI_ADDR=100 +FI_BIT=9 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-dtcm-c0_1_20261108.log",
+      "log_sha256": "3a79641ff7f57e8269ad3f591aa666b684ad8806fa97dd7f51aaea1cf4b660b4",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=dtcm core=0 reg=offset_0x100 bit=9 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=256 fw_rcvcnt=1040 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-dtcm-c1",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=dtcm +FI_CORE=1 +FI_ADDR=100 +FI_BIT=9 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-dtcm-c1_1_20261108.log",
+      "log_sha256": "94fccdcb18cc79078516482ec272081ab361b429e7c32ee48a103b13413a28b1",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=dtcm core=1 reg=offset_0x100 bit=9 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=256 fw_rcvcnt=1056 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-dtcm-c2",
+      "image": "fi-mem",
+      "plusargs": "+FI_TARGET=dtcm +FI_CORE=2 +FI_ADDR=100 +FI_BIT=9 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-dtcm-c2_1_20261108.log",
+      "log_sha256": "e2d5d8a43733d19142b44cd8d2e9e123c8e414244d83ce343b052101f608918e",
+      "image_sha256": "8a7fc07baf4bbe8bc1fcda2aa20205b43a74bc63de8fa55c953eddcc4c6b571c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem seed=1 target=dtcm core=2 reg=offset_0x100 bit=9 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=256 fw_rcvcnt=1088 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-scrub-c2",
+      "image": "fi-mem-scrub",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=2 +FI_ADDR=3000 +FI_BIT=13 +FI_TIME=1000 +TB_TIMEOUT_NS=6000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-scrub-c2_1_20261108.log",
+      "log_sha256": "d62e27d0732faac61c2672d9e0252ab2298d4a47ee99052aadc9d5b0a41c8efd",
+      "image_sha256": "8aacad0f5f1d1bec3604ea3730ce26a19320b2202f4380e77ca0f292eed24594",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-scrub seed=1 target=itcm core=2 reg=offset_0x3000 bit=13 mode=transient expect=mem inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=12288 fw_rcvcnt=1540 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-nofault",
+      "image": "fi-mem-nofault",
+      "plusargs": "+TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-nofault_1_20261108.log",
+      "log_sha256": "62be75ea8bca4ba309906dd00ed29e571ab2c647be742719807a7abb50ebb175",
+      "image_sha256": "2d76f881ccb4a329ffdd9c5735331270add68539ff114ce41c4bca780e26a4af",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-nofault seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x0 fw_errcnt=0 fw_rcvcnt=0 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-scrubclean",
+      "image": "fi-mem-scrubclean",
+      "plusargs": "+TB_TIMEOUT_NS=6000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-scrubclean_1_20261108.log",
+      "log_sha256": "fe5f23fef5e2ad4eba9c49d8b2fc51f69da0c5c67cc4be5903b8b5a6cb6ed8fe",
+      "image_sha256": "49a65a9b06d223a8d1fcad8b231a4313ffc11be6c81468d4195018c7d059d97a",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-scrubclean seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x0 fw_errcnt=0 fw_rcvcnt=0 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-holdup-c0",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=0 +FI_REG=holdup +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-ctl-holdup-c0_1_20261108.log",
+      "log_sha256": "d2f73fa53c69f5f7283aebf09adf97d6fea8071ec9726438faaf107973d16d92",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=0 reg=itcm_holdup bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3329 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-holdup-c1",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=1 +FI_REG=holdup +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-ctl-holdup-c1_1_20261108.log",
+      "log_sha256": "650551a8d48d15ce27a82d0aa588e157427bfaf38981e03ace44b41b16cb6773",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=itcm_holdup bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3330 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-holdup-c2",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=2 +FI_REG=holdup +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-ctl-holdup-c2_1_20261108.log",
+      "log_sha256": "d718610b597c54a6edc255e1d92f9e0ec2d74ecf441abdbcad3591e495221247",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=2 reg=itcm_holdup bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3332 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-irsp-c1",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=1 +FI_REG=irsp +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-ctl-irsp-c1_1_20261108.log",
+      "log_sha256": "c5b51ed246dbfef2eee8f5e6d3d64998b8653e180e40c6eb59c8f022c9129afc",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=itcm_rsp_valid bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3330 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-core-rf-c1-itcm-c2",
+      "image": "fi-mem-core",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000 +FI_MEM2=itcm +FI_MEM2_ADDR=800 +FI_MEM2_BIT=20 +FI_MEM2_COPY=2 +FI_MEM2_TIME=1000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-core-rf-c1-itcm-c2_1_20261108.log",
+      "log_sha256": "05e24f912baf1c55ac0ce4538ee263aaba3a97c69592e5d27bebac0316ddaf7b",
+      "image_sha256": "54bc436ab29932817235791f5454e06e448117f6eb63248ed121bceab00e32c8",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-core seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17033 det_cyc=17037 det_lat=4 rcv_start=17038 rcv_done=17079 rcv_fall=17080 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1028 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-core-rf-c1-itcm-c1",
+      "image": "fi-mem-core",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000 +FI_MEM2=itcm +FI_MEM2_ADDR=800 +FI_MEM2_BIT=20 +FI_MEM2_COPY=1 +FI_MEM2_TIME=1000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-core-rf-c1-itcm-c1_1_20261108.log",
+      "log_sha256": "032d5d84613f3fe190ea35cfdbf0e2a24a5fe38e1b84adb8b169eedb8e28457e",
+      "image_sha256": "54bc436ab29932817235791f5454e06e448117f6eb63248ed121bceab00e32c8",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-core seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17033 det_cyc=17037 det_lat=4 rcv_start=17038 rcv_done=17079 rcv_fall=17080 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1026 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-core-rf-c0-dtcm-c2-t1003",
+      "image": "fi-mem-core",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=0 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000 +FI_MEM2=dtcm +FI_MEM2_ADDR=100 +FI_MEM2_BIT=9 +FI_MEM2_COPY=2 +FI_MEM2_TIME=1003",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-core-rf-c0-dtcm-c2-t1003_1_20261108.log",
+      "log_sha256": "96ce0a04459342d722e0f80e15358f9b54dc6d699d7f3dd16683a9e7a108bea4",
+      "image_sha256": "54bc436ab29932817235791f5454e06e448117f6eb63248ed121bceab00e32c8",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-core seed=1 target=rf core=0 reg=x8 bit=3 mode=transient expect=recover inj_cyc=17033 det_cyc=17037 det_lat=4 rcv_start=17038 rcv_done=17079 rcv_fall=17080 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=256 fw_rcvcnt=1088 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-core-pc-c2-itcm-c0-t1010",
+      "image": "fi-mem-core",
+      "plusargs": "+FI_TARGET=pc +FI_CORE=2 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000 +FI_MEM2=itcm +FI_MEM2_ADDR=800 +FI_MEM2_BIT=20 +FI_MEM2_COPY=0 +FI_MEM2_TIME=1010",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-core-pc-c2-itcm-c0-t1010_1_20261108.log",
+      "log_sha256": "e2c0635327b1339aa6678ce52e76001bea9ff229d205a7435c1e8cd434c853b3",
+      "image_sha256": "54bc436ab29932817235791f5454e06e448117f6eb63248ed121bceab00e32c8",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-core seed=1 target=pc core=2 reg=pc_r bit=3 mode=transient expect=recover inj_cyc=17033 det_cyc=17034 det_lat=1 rcv_start=17035 rcv_done=17075 rcv_fall=17076 rcv_lat=40 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1025 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-drsp-c0",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=0 +FI_REG=drsp +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-ctl-drsp-c0_1_20261108.log",
+      "log_sha256": "8f1699372afed7fc52afb8550c8810ccc31a64056034e5fb47b1bbdbb38b15be",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=0 reg=dtcm_rsp_valid bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3344 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-drsp-c1",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=1 +FI_REG=drsp +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-ctl-drsp-c1_1_20261108.log",
+      "log_sha256": "df9dd3e100724d9bea6c466b959e1c69f08d40e6d78c991b74069ffad16532cf",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=dtcm_rsp_valid bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3360 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-drsp-c2",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=2 +FI_REG=drsp +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/mem-ctl-drsp-c2_1_20261108.log",
+      "log_sha256": "a5e2e47f7ad3b03c384f45234ef62a483ceba8be4cf2b12cb665d949cb39a6a6",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=2 reg=dtcm_rsp_valid bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3392 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-dfifo-c1",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=1 +FI_REG=dfifo +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/mem-ctl-dfifo-c1_1_20261108.log",
+      "log_sha256": "eeb0695811d49ca13a01124df39c8a7d58eddcb0b8eb68b6bda725f362b6ade8",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=dtcm_arbiter_outstanding bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=0 fw_rcvcnt=3360 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "fi",
+      "tag": "mem-ctl-ififo-c1",
+      "image": "fi-mem-ctl",
+      "plusargs": "+FI_TARGET=tcmctl +FI_CORE=1 +FI_REG=ififo +FI_TIME=1000 +TB_TIMEOUT_NS=1000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/mem-ctl-ififo-c1_1_20261108.log",
+      "log_sha256": "a746c38470b06c955c56861a7170a6ab31d397a1c09f267d87407d8b0d379a17",
+      "image_sha256": "3c8eb12af3d5d7ae6b87cf3def2aa9daa1834564a2be202231ce53d65dd1c524",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-ctl seed=1 target=tcmctl core=1 reg=itcm_arbiter_outstanding bit=0 mode=transient expect=memctl inj_cyc=17033 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=8208 fw_rcvcnt=3330 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-add",
+      "image": "rv32ui-p-add",
+      "plusargs": "+TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/spi-add_1_20261108.log",
+      "log_sha256": "06458f5950aeb57af98b6a1bad60f73e5ee9010157765603812c7ecdaddeebf9",
+      "image_sha256": "10f59d2b6e1333f9d947c561f94130267c6cf59f22e897fdb65fb1fd8943c14c",
+      "fi_results": [
+        "[FI-RESULT] test=rv32ui-p-add seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-sum-nofault",
+      "image": "fi-p-sum",
+      "plusargs": "+TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/spi-sum-nofault_1_20261108.log",
+      "log_sha256": "f08f7ab4a20630f790282391beacd78f73b75eccba3f847be7d322f604e30d54",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x0 fw_errcnt=0 fw_rcvcnt=0 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-sum-rf-c1",
+      "image": "fi-p-sum",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/spi-sum-rf-c1_1_20261108.log",
+      "log_sha256": "d74c577063a8b259878edcfd842cfe2e47ece8203c3b23b9165f622c7481d70c",
+      "image_sha256": "64ca5807e8f582986ff8ea87968a89e8a2642eb597e13b3a6ab5d5063ccf35fe",
+      "fi_results": [
+        "[FI-RESULT] test=fi-p-sum seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=481131 det_cyc=481133 det_lat=2 rcv_start=481134 rcv_done=481175 rcv_fall=481176 rcv_lat=41 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x20 fw_errcnt=1 fw_rcvcnt=1 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-irq-single-rf-c1",
+      "image": "fi-irq-single",
+      "plusargs": "+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/spi-irq-single-rf-c1_1_20261108.log",
+      "log_sha256": "65cc2ba69e9ec83079bdd341f9b706ec584e33f660fce3e72a857519c46ab0fb",
+      "image_sha256": "4a62ec59641133f05828482a44203b5009b65b0b925ceecf01e0627e182c796d",
+      "fi_results": [
+        "[FI-RESULT] test=fi-irq-single seed=1 target=rf core=1 reg=x8 bit=3 mode=transient expect=recover inj_cyc=481984 det_cyc=481988 det_lat=4 rcv_start=482011 rcv_done=482053 rcv_fall=482054 rcv_lat=42 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-mem-reload-itcm-c1",
+      "image": "fi-mem-reload",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=1 +FI_ADDR=800 +FI_BIT=20 +FI_TIME=1000 +TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/spi-mem-reload-itcm-c1_1_20261108.log",
+      "log_sha256": "e0b3c329a0f4713bec14af45de276c9123feaeecd99e999ed1ae6c364a73db41",
+      "image_sha256": "ad65557566f2b12e147967149e846d827b4f666586c1aa948eb255c467e4032c",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-reload seed=1 target=itcm core=1 reg=offset_0x800 bit=20 mode=transient expect=mem inj_cyc=481987 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1026 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "spi",
+      "tag": "spi-mem-reloadall-itcm-c2",
+      "image": "fi-mem-reloadall",
+      "plusargs": "+FI_TARGET=itcm +FI_CORE=2 +FI_ADDR=800 +FI_BIT=20 +FI_TIME=1000 +TB_TIMEOUT_NS=38000000",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/spi-mem-reloadall-itcm-c2_1_20261108.log",
+      "log_sha256": "315e935de805d0f2889dd5d5fb46a12f635b18807a5b7044df064453038718b6",
+      "image_sha256": "8511c6dc91b20eec3aae415b8798180fff1d0cd55ccd3ad66df9ee7a20421eb4",
+      "fi_results": [
+        "[FI-RESULT] test=fi-mem-reloadall seed=1 target=itcm core=2 reg=offset_0x800 bit=20 mode=transient expect=mem inj_cyc=481987 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=-1 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xe fw_errcnt=2048 fw_rcvcnt=1028 verdict=PASS reason=-"
+      ]
+    },
+    {
+      "group": "safety",
+      "tag": "safety-clean",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=0",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/safety-clean_1_20261108.log",
+      "log_sha256": "5742e4c86d65ceea6115649573f76d178280918a2b950e00b92a3c4931dd9137",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 0,
+        "checks": 16577,
+        "resets": 0,
+        "recoveries": 0,
+        "first": -1,
+        "fatal": -1,
+        "reset": -1,
+        "boot": -1,
+        "reset_len": 0
+      },
+      "trace_sha256": "c817165a7806ee674f22227b533f62ce2f6d936256616e83f50a25d9db90dcd4"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-single-c0",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=1",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/safety-single-c0_1_20261108.log",
+      "log_sha256": "b74cd8da8eea9214e94738de84e76483b77a81c79abed174e29040000694a180",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 1,
+        "checks": 22391,
+        "resets": 0,
+        "recoveries": 1,
+        "first": 16318,
+        "fatal": -1,
+        "reset": -1,
+        "boot": -1,
+        "reset_len": 0
+      },
+      "trace_sha256": "91fde7564e39e2608c6ed6635765394faddf4397ef7b7712134927c5dbd55836"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-single-c1",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=2",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/safety-single-c1_1_20261108.log",
+      "log_sha256": "7cfa3bfd3b101784739bff192d54ffce98e87531055b37f107a2379d6ea5b90a",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 2,
+        "checks": 22391,
+        "resets": 0,
+        "recoveries": 1,
+        "first": 16318,
+        "fatal": -1,
+        "reset": -1,
+        "boot": -1,
+        "reset_len": 0
+      },
+      "trace_sha256": "867fedc4370d501cdb45c4116f0461d18cbdd501014cf1f5bfaba93a9fa596cc"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-single-c2",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=3",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/safety-single-c2_1_20261108.log",
+      "log_sha256": "4110ec7290248970898c6b5e1d9ad97f72eb94dbabae54bf8e8bb5dd5f0ddf94",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 3,
+        "checks": 22391,
+        "resets": 0,
+        "recoveries": 1,
+        "first": 16318,
+        "fatal": -1,
+        "reset": -1,
+        "boot": -1,
+        "reset_len": 0
+      },
+      "trace_sha256": "3077845ea7f667c40a6db293fb6d27a12354a66f54a31878d75befb6be7cb61a"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-same-core",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=4",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/safety-same-core_1_20261108.log",
+      "log_sha256": "7ed297ea85146929eacd18811eb0e8bbf122b02ea123e1d6b2136be3091904cf",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 4,
+        "checks": 22392,
+        "resets": 0,
+        "recoveries": 1,
+        "first": 16318,
+        "fatal": -1,
+        "reset": -1,
+        "boot": -1,
+        "reset_len": 0
+      },
+      "trace_sha256": "a638861fcffc2a9d0e1829d1baa18e894b6b082935921a49b3e67ba4f5b4c9f6"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-double-c0-c1",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=5",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/safety-double-c0-c1_1_20261108.log",
+      "log_sha256": "dd21d92a5f3cc20dafb4aeaf6a2c6619db06a8836e7633533d825751e51569fc",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 5,
+        "checks": 81654,
+        "resets": 1,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 16331,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "4f7b55cd78b26cda56eb210e31ac938ccdf7f6db7a51d86c69d7d2d18680f4b9"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-double-c0-c2",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=6",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/safety-double-c0-c2_1_20261108.log",
+      "log_sha256": "9c410c29b2bb623a720b0ecf07fd5fe9ede38fd214f3a80f186d24b89fa4407f",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 6,
+        "checks": 81654,
+        "resets": 1,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 16331,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "35e5aad6acc58a830aa5d93456847e4c1ff7f50063f0921b44fdd61e3bbfd5b6"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-double-c1-c2",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=7",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/safety-double-c1-c2_1_20261108.log",
+      "log_sha256": "6e5cedc9decf4e9dd2725f9b0a22f153e4c60f8de5c34056d9e0fcfc6f1a870c",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 7,
+        "checks": 81654,
+        "resets": 1,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 16331,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "565585d8df49d9ade88f6d2894ea0b3c1018847bf66e2811c7c6c9a475f2c0b7"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-same-wrong-majority",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=8",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/safety-same-wrong-majority_1_20261108.log",
+      "log_sha256": "59b23e0702e19ae34fae58da8928dbcd23def34edf765130e293f39cbcbbf088",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 8,
+        "checks": 81654,
+        "resets": 1,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 16331,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "b3fd084831faae88494f49acbaf31ba07a8e16dd162ca9bf71e4943a305905c9"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-boot-noack",
+      "image": "safety-noack",
+      "plusargs": "+SAFETY_CASE=9",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/safety-boot-noack_1_20261108.log",
+      "log_sha256": "2590f6470cf692aff576db57b2c83c873c06b8191964f0e8ffe4fada4ead40cc",
+      "image_sha256": "277043e50800b0b71c0b7f29150e887b500a6d6b26397c9ee8aab9d9fd3129af",
+      "fi_results": [],
+      "metrics": {
+        "case": 9,
+        "checks": 278656,
+        "resets": 2,
+        "recoveries": 0,
+        "first": 16313,
+        "fatal": 16324,
+        "reset": 81878,
+        "boot": 16342,
+        "reset_len": 16
+      },
+      "trace_sha256": "e9eb4bedab9765434769f01860d238cab12f676630049108300f39699477c420"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-boot-badack",
+      "image": "safety-badack",
+      "plusargs": "+SAFETY_CASE=10",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-1/logs/safety-boot-badack_1_20261108.log",
+      "log_sha256": "9f619c11717f48f11fd700ed9b3c17e8234669ca6d168e3057a459974b74960d",
+      "image_sha256": "db0276517b4eee895249204e85ca9c406a7fcf78858fbacbfe0c0511d12958f7",
+      "fi_results": [],
+      "metrics": {
+        "case": 10,
+        "checks": 278661,
+        "resets": 2,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 81883,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "76765790c3121655d153e94e36da6844a77f29da2369f702179edcba0eab4edc"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-boot-disagree",
+      "image": "safety-control",
+      "plusargs": "+SAFETY_CASE=11",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-2/logs/safety-boot-disagree_1_20261108.log",
+      "log_sha256": "54a358b1829f97893a2987ccd1c475a2b1d36157c7c37e3f534cb7beb80dedb4",
+      "image_sha256": "365e9d6520c485d889b3f1bea3a5c5dc750d3091926659d4def357d4922df7c1",
+      "fi_results": [],
+      "metrics": {
+        "case": 11,
+        "checks": 16681,
+        "resets": 2,
+        "recoveries": 0,
+        "first": 16318,
+        "fatal": 16329,
+        "reset": 16388,
+        "boot": 16347,
+        "reset_len": 16
+      },
+      "trace_sha256": "d20130a9acf94b0aee3b2d36e64546d279489d41dd9413299c22665e176c0450"
+    },
+    {
+      "group": "safety",
+      "tag": "safety-aon-outstanding",
+      "image": "safety-aon",
+      "plusargs": "+SAFETY_CASE=12",
+      "passed": true,
+      "log": "build/f2-hardening-compat/shard-0-retry/logs/safety-aon-outstanding_1_20261108.log",
+      "log_sha256": "9aaef16f3771e5ca79578b055471b669dd813685e328403848ea7f46dc1e4a45",
+      "image_sha256": "a6f9df171b6f863791ea61dd6ddb4ef904eb0cd512d42a4815ba16f0a1de5a7b",
+      "fi_results": [],
+      "metrics": {
+        "case": 12,
+        "checks": 81771,
+        "resets": 1,
+        "recoveries": 0,
+        "first": 16341,
+        "fatal": 16354,
+        "reset": 16356,
+        "boot": 16372,
+        "reset_len": 16
+      },
+      "trace_sha256": "bf2476b4f41b94094c9c143dbfd748d0c017ab0d55c2a5008579f50149c73639"
+    }
+  ]
+}

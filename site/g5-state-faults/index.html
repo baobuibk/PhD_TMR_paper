@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>G5 — Lỗi RF, CSR và pipeline - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "G5 \u2014 L\u1ed7i RF, CSR v\u00e0 pipeline";
+        var mkdocs_page_input_path = "g5-state-faults.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">G5 — Lỗi RF, CSR và pipeline</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-ma-tran-a-trien-khai">1. Ma trận đã triển khai</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-reference-va-ieu-kien-anh-gia">2. Reference và điều kiện đánh giá</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#output-oc-lap-voi-dut">Output độc lập với DUT</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#xac-nhan-loi-thuc-su-uoc-chen">Xác nhận lỗi thực sự được chèn</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#phan-loai-ket-qua">Phân loại kết quả</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-tu-chay-tu-terminal">3. Tự chạy từ terminal</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#build-image">Build image</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chay-pilot-hoac-toan-bo-campaign">Chạy pilot hoặc toàn bộ campaign</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#phan-tich-va-xem-waveform">Phân tích và xem waveform</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-ket-qua-thuc-thi">4. Kết quả thực thi</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ket-qua-theo-workload-trong-tap-qualified">Kết quả theo workload trong tập qualified</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#phat-hien-ang-chu-y">Phát hiện đáng chú ý</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#latency-o-uoc-trong-tap-qualified">Latency đo được trong tập qualified</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#kiem-tra-va-artifact">Kiểm tra và artifact</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tai-lap-mot-loi-csr-tiem-an">Tái lập một lỗi CSR tiềm ẩn</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-gioi-han-va-buoc-tiep-theo">5. Giới hạn và bước tiếp theo</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">G5 — Lỗi RF, CSR và pipeline</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="g5-chen-loi-rf-csr-va-pipeline">G5 — Chèn lỗi RF, CSR và pipeline<a class="headerlink" href="#g5-chen-loi-rf-csr-va-pipeline" title="Permanent link">&para;</a></h1>
+<p>Trang này mở rộng <a href="../g5-benchmark/">G5 benchmark/recovery</a> từ lỗi PC output sang <strong>bit lưu trữ bên trong core</strong>, dùng lại bảy image và reference độc lập của G5. Mục tiêu là xác định output đúng hay sai, lỗi có được phát hiện/phục hồi hay còn tiềm ẩn. Không dùng tỷ lệ PASS của testbench làm tỷ lệ bao phủ SEU.</p>
+<h2 id="1-ma-tran-a-trien-khai">1. Ma trận đã triển khai<a class="headerlink" href="#1-ma-tran-a-trien-khai" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th>Target thực tế</th>
+<th style="text-align: right;">Bit</th>
+<th>Mô hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>RF</td>
+<td><code>x10/a0</code> hoặc <code>x14/a4</code>, cùng <code>x15/a5</code>, tại <code>rf_dffl.qout_r</code></td>
+<td style="text-align: right;">3</td>
+<td>Đảo một bit trạng thái của một core</td>
+</tr>
+<tr>
+<td>CSR</td>
+<td><code>mscratch</code>, <code>mtvec</code>, tại các DFF tương ứng</td>
+<td style="text-align: right;">4</td>
+<td>Đảo một bit trạng thái, giữ cho đến khi có ghi đè/restore</td>
+</tr>
+<tr>
+<td>Pipeline PC</td>
+<td><code>u_e203_ifu_ifetch.pc_dfflr.qout_r</code></td>
+<td style="text-align: right;">3</td>
+<td>PC fetch nội bộ, khác <code>inspect_pc</code> output của G5 cũ</td>
+</tr>
+<tr>
+<td>Pipeline instruction</td>
+<td>Hai nửa của <code>ifu_ir_r</code>; case hiện tại tác động nửa thấp</td>
+<td style="text-align: right;">5</td>
+<td>Đợi instruction valid rồi đảo bit trong <code>ifu_lo_ir_dfflr.qout_r</code></td>
+</tr>
+</tbody>
+</table>
+<p>Ma trận mặc định <code>--rf-plan qualified</code> dùng <code>a0/a5</code> cho CRC, FIR, matrix và CoreMark; dùng <code>a4/a5</code> cho sort, copy và periodic. Trong ba image sau, <code>a0</code> chưa được khởi tạo tại các offset sớm đã chọn. Kế hoạch ban đầu dùng <code>a0/a5</code> cho mọi workload vẫn tái lập được bằng <code>--rf-plan initial</code>; các trial tác động X được giữ thành invalid, không tính là lỗi đã chèn thành công.</p>
+<p>Các phép đảo là <strong>stored-state upset bằng deposit</strong>, không force một output trong một chu kỳ. Logic RTL có thể ghi đè giá trị sau đó; vì vậy lỗi không được phát hiện nhưng output vẫn đúng có thể là masking hoặc overwrite. Không coi tất cả trường hợp đó là recovery.</p>
+<ul>
+<li>CRC, FIR, matrix, sort, copy: 6 target × 3 core × các offset 64/128/256 chu kỳ = <strong>54 trial/workload</strong>.</li>
+<li>Periodic: cùng ma trận, offset 64/4000/8000 chu kỳ = <strong>54 trial</strong>.</li>
+<li>CoreMark một iteration: 6 target × 3 core × offset 128 = <strong>18 trial</strong>.</li>
+<li>Thêm một baseline TMR không lỗi cho mỗi workload: <strong>342 trial có lỗi + 7 baseline = 349 case</strong>.</li>
+</ul>
+<p>Tất cả dùng <strong>immediate recovery</strong>, seed 1, mỗi trial một lỗi. IRQ/watchdog của các target mới chưa nằm trong campaign này. Các offset tính từ marker đầu vùng benchmark; với IR, thời điểm thực tế có thể trễ hơn vì đợi <code>ifu_o_valid</code>, tối đa 2.000 chu kỳ. Log lưu cả cycle thực tế và trạng thái valid.</p>
+<h2 id="2-reference-va-ieu-kien-anh-gia">2. Reference và điều kiện đánh giá<a class="headerlink" href="#2-reference-va-ieu-kien-anh-gia" title="Permanent link">&para;</a></h2>
+<h3 id="output-oc-lap-voi-dut">Output độc lập với DUT<a class="headerlink" href="#output-oc-lap-voi-dut" title="Permanent link">&para;</a></h3>
+<p>Giữ nguyên <code>sw/benchmarks/build_benchmarks.py</code> và các thuật toán G5:</p>
+<ul>
+<li>CRC dùng <code>zlib.crc32</code> trên host; FIR/matrix dùng tính toán scalar Python; sort dùng <code>sorted</code>; copy so toàn bộ 128 word.</li>
+<li>CoreMark kiểm tra bộ CRC upstream đã pin; một iteration vẫn <strong>không phải điểm CoreMark/MHz hợp lệ</strong>.</li>
+<li>Mỗi signature được kiểm tra ở <strong>cả ba bản ITCM</strong>.</li>
+<li>Periodic bổ sung oracle <strong>từng job</strong>, không chỉ signature cuối: kiểm tra 4 CRC × 3 copy × 5 job = <strong>60 phép so sánh/trial</strong>, bằng giá trị Python từ <code>.reference</code>.</li>
+<li>CSR kiểm tra thêm giá trị cuối cả ba core: <code>mscratch=0</code> theo trạng thái khởi tạo; <code>mtvec=trap_entry</code> lấy từ symbol ELF. Hai CSR này không được workload ghi lại sau boot. Nhờ đó vẫn phát hiện lỗi tiềm ẩn khi signature thuật toán đúng.</li>
+</ul>
+<p>Bảy image được rebuild và đối chiếu SHA-256 với campaign G5 trước; không thay thuật toán hay chèn thêm instruction để ép lỗi phải được sử dụng. RF/CSR không được chương trình đọc tại thời điểm lỗi vẫn là kết quả có ý nghĩa và được giữ trong báo cáo.</p>
+<h3 id="xac-nhan-loi-thuc-su-uoc-chen">Xác nhận lỗi thực sự được chèn<a class="headerlink" href="#xac-nhan-loi-thuc-su-uoc-chen" title="Permanent link">&para;</a></h3>
+<p><code>[FI-INJECT]</code> ghi target, core, register, bit, giá trị trước/sau, giá trị đọc lại từ phần tử lưu trữ, cycle, <code>bench_active</code> và <code>ir_live</code>. Trial hợp lệ yêu cầu:</p>
+<pre><code class="language-text">pre XOR post == 1 &lt;&lt; bit
+observed == post
+pre/post/observed không chứa X/Z
+bench_active == 1
+</code></pre>
+<p>Không chèn được lỗi, không có instruction valid trong giới hạn hoặc lỗi công cụ được giữ thành <code>invalid</code>, không chuyển thành PASS.</p>
+<h3 id="phan-loai-ket-qua">Phân loại kết quả<a class="headerlink" href="#phan-loai-ket-qua" title="Permanent link">&para;</a></h3>
+<p>Campaign dùng <code>BENCH_EXPECT=0</code>: firmware hoàn tất workload mà không bắt buộc phải đợi một recovery xảy ra. Điều này cho phép đo cả lỗi không kích hoạt recovery; thời gian hoàn tất không nên so trực tiếp với cấu hình cũ bắt buộc đợi recovery.</p>
+<p>Case dùng <code>FI_EXPECT=any</code> để quan sát hành vi mà không giả định mọi lỗi phải được phát hiện. <strong>Runner campaign áp dụng tiêu chí riêng bên dưới</strong>, không chỉ lấy <code>TEST_PASS</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Phân loại</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clean</code></td>
+<td>Baseline đúng output, các monitor đạt</td>
+</tr>
+<tr>
+<td><code>detected_recovered</code></td>
+<td>Có detection, số lần start/fall/done khớp nhau, output đúng, voter cuối không báo lỗi, trạng thái cuối đồng thuận và CSR oracle đạt nếu áp dụng</td>
+</tr>
+<tr>
+<td><code>masked_or_overwritten</code></td>
+<td>Output đúng, không có detection/recovery và không còn sai lệch quan sát được ở cuối</td>
+</tr>
+<tr>
+<td><code>latent_state_error</code></td>
+<td>Output cuối đúng nhưng các core còn khác trạng thái hoặc CSR không khớp oracle</td>
+</tr>
+<tr>
+<td><code>detected_without_recovery</code></td>
+<td>Output đúng, có phát hiện nhưng không ghi nhận recovery hoàn tất</td>
+</tr>
+<tr>
+<td><code>detected_failure</code> / <code>silent_output_failure</code></td>
+<td>Output sai hoặc chương trình báo lỗi, có/không có detection quan sát được</td>
+</tr>
+<tr>
+<td><code>undetected_execution_failure</code></td>
+<td>Firmware báo kết thúc lỗi/trap nhưng không có detection từ monitor FI; không gọi trường hợp này là SDC</td>
+</tr>
+<tr>
+<td><code>timeout</code></td>
+<td>Không hoàn tất trong giới hạn mô phỏng</td>
+</tr>
+<tr>
+<td><code>timing_protocol_failure</code></td>
+<td>Periodic không có đủ 5 frame và 60 phép kiểm tra output theo giao thức marker</td>
+</tr>
+<tr>
+<td><code>state_or_monitor_failure</code></td>
+<td>Output đúng nhưng monitor bổ sung báo lỗi, ví dụ các bản bộ nhớ khác nhau</td>
+</tr>
+<tr>
+<td><code>invalid</code></td>
+<td>Thiếu bằng chứng injection, dữ liệu/log hoặc phép đo không nhất quán</td>
+</tr>
+</tbody>
+</table>
+<p><code>functional_pass</code> trong JSON biểu thị signature cuối và trạng thái kết thúc firmware đạt; mismatch output từng job cũng làm giá trị này false. <code>testbench_pass</code> là verdict log cộng checker signature, có thể vẫn true khi campaign phát hiện lỗi tiềm ẩn. Hãy đọc <strong>classification</strong>, không chỉ hai cột boolean. Lỗi protocol periodic được báo riêng; không xem output cuối đúng là bằng chứng cả năm job đã thực hiện đúng.</p>
+<p>Runner trả <strong>exit code 1 khi có finding</strong> ngoài ba nhóm <code>clean</code>, <code>detected_recovered</code>, <code>masked_or_overwritten</code>, hoặc khi worker lỗi. Vẫn xuất đầy đủ JSON/CSV; không bỏ trial có vấn đề để làm tăng tỷ lệ PASS.</p>
+<h2 id="3-tu-chay-tu-terminal">3. Tự chạy từ terminal<a class="headerlink" href="#3-tu-chay-tu-terminal" title="Permanent link">&para;</a></h2>
+<h3 id="build-image">Build image<a class="headerlink" href="#build-image" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">cd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr
+source /home/buildmachine/AMD/2026.1/Vivado/settings64.sh
+export LIBRARY_PATH=&quot;/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}&quot;
+export RISCV_PREFIX=/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+export E203_PYTHON=&quot;$(command -v python3)&quot;
+python3 sw/benchmarks/build_benchmarks.py
+</code></pre>
+<h3 id="chay-pilot-hoac-toan-bo-campaign">Chạy pilot hoặc toàn bộ campaign<a class="headerlink" href="#chay-pilot-hoac-toan-bo-campaign" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash"># Sáu target trên core 0, cùng offset đầu của CRC.
+python3 scripts/sim/run_state_faults.py \
+  --jobs 6 --only 'state-crc-*-c0-t64' --dump probes
+
+# Đủ 349 case; tám worker với snapshot và thư mục riêng.
+python3 scripts/sim/run_state_faults.py --jobs 8 --rf-plan qualified --dump probes
+state_status=$?
+printf 'State campaign exit status: %s\n' &quot;$state_status&quot;
+</code></pre>
+<p><code>--only 'state-periodic-*'</code> chọn toàn bộ periodic; <code>--only 'state-coremark-*'</code> chọn CoreMark. <code>--prepare-only</code> chỉ tạo case list và provenance, không mô phỏng. CoreMark dài hơn nhiều kernel còn lại; runner xếp các case này trước để chia tải. Giảm <code>--jobs</code> nếu máy thiếu tài nguyên.</p>
+<p>Mỗi lượt tạo <code>build/g5-state/runs/&lt;timestamp&gt;/</code> gồm:</p>
+<ul>
+<li><code>cases.txt</code>: toàn bộ cấu hình chèn lỗi đã chọn.</li>
+<li><code>provenance.json</code>: hash source, image <strong>và reference</strong>, compiler/flags, tùy chọn chạy.</li>
+<li><code>worker-*/logs/</code>, <code>waves/</code>, <code>signatures/</code>, summary và log runner.</li>
+<li><code>results.json</code>, <code>results.csv</code>: tất cả case và finding, kể cả lỗi/timeout/invalid.</li>
+</ul>
+<p>Runner xóa file signature đích của trial trước khi chạy và dùng tên riêng theo tag. Vì vậy trial timeout không thể lấy nhầm signature của trial trước trên cùng image.</p>
+<h3 id="phan-tich-va-xem-waveform">Phân tích và xem waveform<a class="headerlink" href="#phan-tich-va-xem-waveform" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">python3 -m venv build/g5/plot-venv
+build/g5/plot-venv/bin/python -m pip install -r sw/benchmarks/requirements-plots.txt
+STATE_RUN=build/g5-state/runs/20261104_212719
+build/g5/plot-venv/bin/python scripts/sim/analyze_state_faults.py \
+  &quot;$STATE_RUN/results.json&quot; --plots
+
+STATE_WDB=$(find &quot;$STATE_RUN&quot; -type f -name 'state-crc-rf-a0-c0-t64_*.wdb' -print -quit)
+vivado -mode gui -source scripts/vivado/open_isa_wave.tcl -tclargs &quot;$STATE_WDB&quot;
+</code></pre>
+<p>Đổi <code>STATE_RUN</code> theo lượt chạy của bạn. Có thể phân loại lại log mà không mô phỏng bằng <code>python3 scripts/sim/run_state_faults.py --collect "$STATE_RUN"</code>; report ghi hash phiên bản parser. Analyzer tạo <code>analysis/summary.json</code>, <code>trials.csv</code> và đồ thị SVG/PNG, giữ mọi nhóm kết quả. Có thể bỏ <code>--plots</code> để chỉ dùng Python standard library.</p>
+<p><code>--dump probes</code> lưu tín hiệu detection/recovery và PC. Muốn xem trực tiếp bit RF/CSR/IR bị đổi, chạy lại một case với <code>--dump all</code>, rồi thêm hierarchy <code>gen_cores[n].u_e203_core</code> trong GUI. Đối chiếu cycle injection/detection trong <code>[FI-INJECT]</code>, <code>[FI-RESULT]</code>; không mặc định detection chỉ trễ một chu kỳ như PC-output campaign cũ.</p>
+<p>Đã kiểm tra mở lại WDB đầy đủ của <code>state-crc-pipeline-ir-c0-t128</code> và tìm thấy <code>ifu_lo_ir_dfflr/qout_r</code> ở cả ba core. Để tạo waveform tương tự:</p>
+<pre><code class="language-bash">python3 scripts/sim/run_state_faults.py --jobs 1 \
+  --only state-crc-pipeline-ir-c0-t128 --dump all
+# Đổi đường dẫn bên dưới thành thư mục lượt chạy vừa tạo.
+STATE_RUN=build/g5-state/runs/20261104_215512
+STATE_WDB=$(find &quot;$STATE_RUN&quot; -type f -name '*.wdb' -print -quit)
+vivado -mode gui -source scripts/vivado/open_isa_wave.tcl -tclargs &quot;$STATE_WDB&quot;
+</code></pre>
+<h2 id="4-ket-qua-thuc-thi">4. Kết quả thực thi<a class="headerlink" href="#4-ket-qua-thuc-thi" title="Permanent link">&para;</a></h2>
+<p>Đã chạy <strong>376 lượt</strong>: 349 lượt theo kế hoạch ban đầu và 27 lượt bổ sung RF <code>a4</code>. Mọi lượt, kể cả invalid, được giữ trong dữ liệu. Ma trận <code>qualified</code> gồm <strong>349 case: 7 baseline và 342 trial có lỗi</strong>; các case được chọn theo tag <strong>và toàn bộ plusargs</strong>, không chọn theo PASS/FAIL.</p>
+<p>Trong tập qualified, xác nhận chèn thành công <strong>342/342</strong>. Signature/firmware đạt <strong>349/349</strong>, nhưng đây <strong>không phải</strong> verdict toàn bộ trạng thái đã đúng: xem nhóm latent bên dưới.</p>
+<table>
+<thead>
+<tr>
+<th>Phân loại</th>
+<th style="text-align: right;">Mọi lượt thực hiện</th>
+<th style="text-align: right;">Tập qualified</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>clean</code></td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td><code>detected_recovered</code></td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">186</td>
+</tr>
+<tr>
+<td><code>masked_or_overwritten</code></td>
+<td style="text-align: right;">42</td>
+<td style="text-align: right;">42</td>
+</tr>
+<tr>
+<td><code>latent_state_error</code></td>
+<td style="text-align: right;">114</td>
+<td style="text-align: right;">114</td>
+</tr>
+<tr>
+<td><code>invalid</code></td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p>Các lỗi CSR tiềm ẩn làm runner campaign trả <strong>exit code 1</strong>; chúng không bị đổi thành PASS dù signature đúng. Pilot ban đầu, kiểm tra periodic riêng và các kiểm tra tương thích không được cộng vào các bảng campaign này.</p>
+<h3 id="ket-qua-theo-workload-trong-tap-qualified">Kết quả theo workload trong tập qualified<a class="headerlink" href="#ket-qua-theo-workload-trong-tap-qualified" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">FI được xác nhận</th>
+<th style="text-align: right;">Recovered</th>
+<th style="text-align: right;">Masked/overwritten</th>
+<th style="text-align: right;">Latent</th>
+<th style="text-align: right;">Nhóm khác</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>crc</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>fir</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">36</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>matrix</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">33</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>sort</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>copy</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">30</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>periodic</td>
+<td style="text-align: right;">54/54</td>
+<td style="text-align: right;">27</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">18</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>coremark</td>
+<td style="text-align: right;">18/18</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Kết quả mọi lượt chèn lỗi, gồm invalid" src="../img/g5-state/state-outcomes.svg" /></p>
+<h3 id="phat-hien-ang-chu-y">Phát hiện đáng chú ý<a class="headerlink" href="#phat-hien-ang-chu-y" title="Permanent link">&para;</a></h3>
+<ol>
+<li><strong>Output đúng không đồng nghĩa không còn lỗi.</strong> Lỗi ở <code>mscratch</code>/<code>mtvec</code> có thể không được workload sử dụng, vì vậy không kích hoạt detection/recovery nhưng vẫn sai khi đối chiếu CSR cuối với oracle. Đây là lỗi tiềm ẩn, không phải recovery thành công.</li>
+<li><strong>Detection latency phụ thuộc việc sử dụng trạng thái.</strong> Pilot CRC <code>rf-a0-c0-t64</code> có detection latency 9.165 chu kỳ; thời gian <code>start → done</code> của cùng trial là 41 chu kỳ. Không suy detection latency của RF từ kết quả một chu kỳ của PC-output campaign.</li>
+<li><strong>RF chưa khởi tạo không tạo được phép FI hợp lệ.</strong> <code>a0</code> còn X trong một số trial sort/copy/periodic của kế hoạch ban đầu. Các lượt đó được giữ riêng; tập qualified dùng <code>a4</code> đã khởi tạo và vẫn yêu cầu xác nhận readback sau injection. Không gán giá trị giả vào DUT để làm trial hợp lệ.</li>
+</ol>
+<h3 id="latency-o-uoc-trong-tap-qualified">Latency đo được trong tập qualified<a class="headerlink" href="#latency-o-uoc-trong-tap-qualified" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Đại lượng</th>
+<th style="text-align: right;">Số trial có mốc đo</th>
+<th style="text-align: right;">Min</th>
+<th style="text-align: right;">Median</th>
+<th style="text-align: right;">Max</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>detection_cycles</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1.0</td>
+<td style="text-align: right;">47956</td>
+</tr>
+<tr>
+<td>recovery_cycles</td>
+<td style="text-align: right;">186</td>
+<td style="text-align: right;">40</td>
+<td style="text-align: right;">40.5</td>
+<td style="text-align: right;">53</td>
+</tr>
+</tbody>
+</table>
+<p>Đơn vị chu kỳ CPU, 4 ns/chu kỳ trong mô phỏng. Các trial không phát hiện hoặc không recovery <strong>không được gán latency 0</strong>; chúng nằm trong nhóm kết quả tương ứng. Range chỉ áp dụng tập directed này, không phải WCET hay khoảng tin cậy thống kê.</p>
+<h3 id="kiem-tra-va-artifact">Kiểm tra và artifact<a class="headerlink" href="#kiem-tra-va-artifact" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Periodic trong tập qualified: <strong>275/275 job đúng output</strong>, <strong>3.300/3.300 phép so sánh word đạt</strong>, <strong>0 deadline miss</strong>. Oracle kiểm tra từng job trên cả ba ITCM; dữ liệu nằm trong <code>frame_signatures</code> và <code>frames</code> của JSON.</li>
+<li>Kiểm tra tương thích: single-core CRC <strong>1/1 PASS</strong>; <code>nofi</code>, <code>rf-c1</code>, <code>spi-add</code> <strong>3/3 PASS</strong>.</li>
+<li>Kiểm tra signature cũ: case copy tốt PASS, case sau bị ép timeout FAIL và không có signature mới — đúng kỳ vọng.</li>
+<li>Tám kiểm tra âm cho parser PASS (<code>python3 scripts/sim/test_state_faults.py</code>).</li>
+</ul>
+<p>Tải dữ liệu: <a href="../data/g5-state/combined-results.json">mọi lượt thực hiện</a>, <a href="../data/g5-state/trials.csv">CSV mọi trial FI</a>, <a href="../data/g5-state/qualified-results.json">qualified JSON</a>, <a href="../data/g5-state/qualified-trials.csv">qualified CSV</a>, <a href="../data/g5-state/qualified-cases.txt">case list qualified</a>, <a href="../data/g5-state/initial-provenance.json">provenance lượt đầu</a>, <a href="../data/g5-state/supplement-provenance.json">provenance lượt bổ sung</a>, <a href="../data/g5-state/analysis-provenance.json">phiên bản phân tích</a>.</p>
+<p>Log/WDB gốc: <code>build/g5-state/runs/20261104_212719/</code> và <code>build/g5-state/runs/20261104_214413/</code>. Để tái lập đúng hai tập thu thập này:</p>
+<pre><code class="language-bash">python3 scripts/sim/run_state_faults.py --jobs 8 --rf-plan initial --dump probes
+python3 scripts/sim/run_state_faults.py --jobs 3 --rf-plan qualified \
+  --only 'state-*-rf-a4-*' --dump probes
+</code></pre>
+<p>Analyzer nhận nhiều report để giữ cả những lượt không hợp lệ của kế hoạch ban đầu:</p>
+<pre><code class="language-bash">build/g5/plot-venv/bin/python scripts/sim/analyze_state_faults.py \
+  build/g5-state/runs/20261104_212719/results.json \
+  build/g5-state/runs/20261104_214413/results.json --plots
+</code></pre>
+<h3 id="tai-lap-mot-loi-csr-tiem-an">Tái lập một lỗi CSR tiềm ẩn<a class="headerlink" href="#tai-lap-mot-loi-csr-tiem-an" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">python3 scripts/sim/run_state_faults.py --jobs 1 \
+  --only state-crc-csr-mscratch-c0-t64 --dump all
+</code></pre>
+<p>Trong thư mục lượt chạy vừa in ra, đọc <code>[FI-INJECT]</code>, <code>[FI-CSR]</code>, <code>[FI-RESULT]</code> và <code>[SIGNATURE]</code> của log. So giá trị CSR cuối với <code>FI_CSR_GOLD</code>, đồng thời kiểm tra <code>det_cyc</code>, <code>rcv_done</code>, <code>agree</code> và classification. Không đổi kỳ vọng sang “recovered” hoặc loại trial chỉ vì CSR chưa được workload sử dụng.</p>
+<h2 id="5-gioi-han-va-buoc-tiep-theo">5. Giới hạn và bước tiếp theo<a class="headerlink" href="#5-gioi-han-va-buoc-tiep-theo" title="Permanent link">&para;</a></h2>
+<p>Đây là một ma trận directed hữu hạn trên hai GPR được chọn theo workload, hai CSR và hai trạng thái pipeline. Chưa có quét toàn bộ bit RF/CSR/pipeline, ACE analysis, SET logic tổ hợp, lỗi configuration SRAM, nhiều lỗi nối tiếp hoặc chiếu xạ. Các nhóm không phát hiện không được quy thành xác suất masking cho toàn bộ processor.</p>
+<p>Oracle output không thay cho mô hình ISS của toàn bộ trạng thái kiến trúc. Ngoài hai CSR có giá trị mong đợi rõ ràng, đồng thuận ba core ở cuối chỉ là monitor bổ sung; nó không chứng minh mọi trạng thái kiến trúc đều đúng. Các finding phải được giữ để xây dựng bài kiểm tra tiếp theo, đặc biệt đọc lại CSR sau một thời gian hoặc dùng CSR đó khi xử lý trap.</p>
+<p>Xem thêm <a href="../control-formal-testing/">formal FI cho controller/recovery</a>: 25 query bounded và replay phản ví dụ, cùng các case CRC kiểm tra lỗi trong chính cơ chế recovery.</p>
+<p>Hướng mở rộng thống kê: <a href="../monte-carlo-fault-injection/">Monte Carlo phân tầng, ưu/nhược điểm và điều kiện áp dụng</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../g5-benchmark/" class="btn btn-neutral float-left" title="G5 — Benchmark và recovery"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../control-formal-testing/" class="btn btn-neutral float-right" title="Formal FI — Controller và recovery">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../g5-benchmark/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../control-formal-testing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

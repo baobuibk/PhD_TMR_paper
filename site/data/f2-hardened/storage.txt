@@ -1,0 +1,4 @@
+replica=0 flip_flops=138
+replica=1 flip_flops=138
+replica=2 flip_flops=138
+TEST_PASS supervisor storage: three preserved 138-bit banks

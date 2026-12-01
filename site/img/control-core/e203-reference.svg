@@ -1,0 +1,160 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1260" role="img" aria-labelledby="title desc">
+<title id="title">E203 reference: configured single-copy CPU datapath</title>
+<desc id="desc">REFERENCE: RV32IMAC, M-mode, 32 GPRs; NICE/FPU/cache/MMU absent in the reviewed configuration</desc>
+<defs>
+<marker id="data" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#27628d"/></marker>
+<marker id="recovery" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#7651a8"/></marker>
+<marker id="safety" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#ae641b"/></marker>
+<marker id="response" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 Z" fill="#21765e"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#fff"/>
+<text x="750.0" y="36" font-family="Arial,Helvetica,sans-serif" font-size="25" text-anchor="middle" font-weight="700" fill="#17324d">E203 reference: configured single-copy CPU datapath</text>
+<text x="750.0" y="65" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="middle" font-weight="400" fill="#17324d">REFERENCE: RV32IMAC, M-mode, 32 GPRs; NICE/FPU/cache/MMU absent in the reviewed configuration</text>
+<rect x="35" y="100" width="1030" height="90" rx="9" fill="#f0f3f5" stroke="#27628d" stroke-width="1.7"/>
+<text x="550.0" y="128" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Platform inputs / architectural control</text>
+<text x="49" y="154" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Clock, reset, reset vector; synchronized external / timer / software interrupts</text>
+<rect x="1110" y="100" width="350" height="90" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="128" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">CPU debug path</text>
+<text x="1124" y="154" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Debug IRQ / halt / step / CSR</text>
+<rect x="35" y="220" width="350" height="725" rx="9" fill="#f3f7fa" stroke="#27628d" stroke-width="1.7"/>
+<text x="210.0" y="248" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Stage 1: IFU</text>
+<rect x="65" y="285" width="290" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="210.0" y="313" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">PC selection / redirect</text>
+<text x="79" y="339" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Reset, branch, trap, mret</text>
+<text x="79" y="362" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Recovery resume PC</text>
+<rect x="65" y="455" width="290" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="210.0" y="483" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Instruction fetch</text>
+<text x="79" y="509" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">ICB request / response</text>
+<text x="79" y="532" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Fetch state and instruction buffer</text>
+<rect x="65" y="625" width="290" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="210.0" y="653" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Alignment / early decode</text>
+<text x="79" y="679" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">16 / 32-bit instructions</text>
+<text x="79" y="702" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Cross-word C instruction support</text>
+<rect x="65" y="795" width="290" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="210.0" y="823" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Lite branch prediction</text>
+<text x="79" y="849" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Static branch rule; JAL/JALR</text>
+<text x="79" y="872" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Register dependency checks</text>
+<rect x="430" y="220" width="635" height="725" rx="9" fill="#f2f8f4" stroke="#21765e" stroke-width="1.7"/>
+<text x="747.5" y="248" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Stage 2: EXU (decode / execute / write-back)</text>
+<rect x="460" y="285" width="575" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="747.5" y="313" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Decode / dispatch / dependency checks</text>
+<text x="474" y="339" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">RV32IMAC, CSR, trap and privileged instructions</text>
+<text x="474" y="362" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Hazard checks and ALU / LSU / CSR selection</text>
+<rect x="460" y="455" width="260" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="590.0" y="483" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Integer register file</text>
+<text x="474" y="509" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">32 x 32-bit GPR view</text>
+<text x="474" y="532" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">x0 fixed to zero</text>
+<rect x="770" y="455" width="265" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="902.5" y="483" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Machine CSRs</text>
+<text x="784" y="509" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Trap / IRQ / scratch state</text>
+<text x="784" y="532" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Cycle / instret counters</text>
+<rect x="460" y="625" width="260" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="590.0" y="653" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">ALU / branch / AGU</text>
+<text x="474" y="679" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Integer / shifts / compare</text>
+<text x="474" y="702" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Effective address calculation</text>
+<rect x="770" y="625" width="265" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="902.5" y="653" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Shared iterative M unit</text>
+<text x="784" y="679" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Multiply + divide retained</text>
+<text x="784" y="702" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">ALU adder / handshake</text>
+<rect x="460" y="795" width="260" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="590.0" y="823" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">OITF: 2 entries</text>
+<text x="474" y="849" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Pending destination / PC</text>
+<text x="474" y="872" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">RAW / WAW checks</text>
+<rect x="770" y="795" width="265" height="100" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="902.5" y="823" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Write-back / commit / trap</text>
+<text x="784" y="849" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Short + long-result handling</text>
+<text x="784" y="872" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Branch / trap redirects</text>
+<rect x="1110" y="240" width="350" height="110" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="268" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">ITCM controller + RAM</text>
+<text x="1124" y="294" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Instruction fetch; data / loader access</text>
+<text x="1124" y="317" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">64 KiB in the reviewed configuration</text>
+<rect x="1110" y="420" width="350" height="110" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="448" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">DTCM controller + RAM</text>
+<text x="1124" y="474" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Data / stack; no cache</text>
+<text x="1124" y="497" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">64 KiB in the reviewed configuration</text>
+<rect x="1110" y="600" width="350" height="110" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="628" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">LSU: one outstanding access</text>
+<text x="1124" y="654" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Load / store; response and error tracking</text>
+<text x="1124" y="677" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">AMO / LR-SC enabled</text>
+<rect x="1110" y="790" width="350" height="110" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="818" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">BIU / address decode</text>
+<text x="1124" y="844" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">ICB ready-valid; response buffering</text>
+<text x="1124" y="867" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Keep boot and active MMIO routes</text>
+<rect x="1110" y="985" width="350" height="110" rx="9" fill="#eaf2f8" stroke="#27628d" stroke-width="1.7"/>
+<text x="1285.0" y="1013" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Platform memory / MMIO</text>
+<text x="1124" y="1039" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">PLIC / CLINT / HMR / peripherals</text>
+<text x="1124" y="1062" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Boot ROM / QSPI loader path</text>
+<path d="M1460 145 H1480 V930 H1045 V850 H1035" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1035.0,850.0 1046.0,845.0 1046.0,855.0" fill="#27628d"/>
+<text x="1210" y="930" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">debug controls</text>
+<path d="M1065 145 H1085 V575 H900 V555" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="900.0,555.0 905.0,566.0 895.0,566.0" fill="#27628d"/>
+<text x="875" y="598" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">IRQ / reset control</text>
+<path d="M210 385 V455" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="210.0,455.0 205.0,444.0 215.0,444.0" fill="#27628d"/>
+<path d="M210 555 V625" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="210.0,625.0 205.0,614.0 215.0,614.0" fill="#27628d"/>
+<path d="M355 675 H405 V335 H460" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="460.0,335.0 449.0,340.0 449.0,330.0" fill="#27628d"/>
+<text x="220" y="410" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">instruction + PC</text>
+<path d="M210 725 V795" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="210.0,795.0 205.0,784.0 215.0,784.0" fill="#27628d"/>
+<path d="M65 845 H48 V335 H65" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="65.0,335.0 54.0,340.0 54.0,330.0" fill="#21765e"/>
+<path d="M1110 295 H1090 V430 H370 V505 H355" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="355.0,505.0 366.0,500.0 366.0,510.0" fill="#21765e"/>
+<text x="385" y="421" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#21765e">fetch response</text>
+<path d="M355 485 H390 V205 H1285 V240" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1285.0,240.0 1280.0,229.0 1290.0,229.0" fill="#27628d"/>
+<text x="600" y="202" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">fetch command</text>
+<path d="M590 385 V455" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="590.0,455.0 585.0,444.0 595.0,444.0" fill="#27628d"/>
+<path d="M900 385 V455" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="900.0,455.0 895.0,444.0 905.0,444.0" fill="#27628d"/>
+<path d="M590 555 V625" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="590.0,625.0 585.0,614.0 595.0,614.0" fill="#27628d"/>
+<path d="M720 675 H770" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="770.0,675.0 759.0,680.0 759.0,670.0" fill="#27628d"/>
+<text x="723" y="608" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">shared adder</text>
+<path d="M770 695 H720" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="720.0,695.0 731.0,690.0 731.0,700.0" fill="#27628d"/>
+<path d="M590 725 V795" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="590.0,795.0 585.0,784.0 595.0,784.0" fill="#27628d"/>
+<text x="460" y="780" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">pending / dependency metadata</text>
+<path d="M900 725 V795" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="900.0,795.0 895.0,784.0 905.0,784.0" fill="#27628d"/>
+<path d="M720 845 H770" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="770.0,845.0 759.0,850.0 759.0,840.0" fill="#27628d"/>
+<path d="M900 895 V925 H440 V505 H460" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="460.0,505.0 449.0,510.0 449.0,500.0" fill="#21765e"/>
+<text x="565" y="920" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#21765e">RF write / CSR update</text>
+<path d="M1035 845 H1075 V270 H400 V335 H355" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="355.0,335.0 366.0,330.0 366.0,340.0" fill="#21765e"/>
+<text x="760" y="265" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#21765e">flush / redirect</text>
+<path d="M720 700 H745 V750 H1090 V655 H1110" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1110.0,655.0 1099.0,660.0 1099.0,650.0" fill="#27628d"/>
+<text x="940" y="742" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#27628d">LSU dispatch</text>
+<path d="M1110 680 H1100 V770 H1020 V795" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="1020.0,795.0 1015.0,784.0 1025.0,784.0" fill="#21765e"/>
+<text x="1107" y="760" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" font-weight="400" fill="#21765e">load result / error</text>
+<path d="M1285 600 V530" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1285.0,530.0 1290.0,541.0 1280.0,541.0" fill="#27628d"/>
+<path d="M1310 530 V600" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="1310.0,600.0 1305.0,589.0 1315.0,589.0" fill="#21765e"/>
+<path d="M1285 710 V790" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1285.0,790.0 1280.0,779.0 1290.0,779.0" fill="#27628d"/>
+<path d="M1310 790 V710" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="1310.0,710.0 1315.0,721.0 1305.0,721.0" fill="#21765e"/>
+<path d="M1285 900 V985" fill="none" stroke="#27628d" stroke-width="2"/>
+<polygon points="1285.0,985.0 1280.0,974.0 1290.0,974.0" fill="#27628d"/>
+<path d="M1310 985 V900" fill="none" stroke="#21765e" stroke-width="2"/>
+<polygon points="1310.0,900.0 1315.0,911.0 1305.0,911.0" fill="#21765e"/>
+<rect x="35" y="985" width="1030" height="110" rx="9" fill="#f0f3f5" stroke="#27628d" stroke-width="1.7"/>
+<text x="550.0" y="1013" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">Existing E203-derived integration hooks</text>
+<text x="49" y="1039" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Reviewed RTL already exports HMR RF / CSR updates, quiet / resume and restore controls.</text>
+<text x="49" y="1062" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">V1 makes this contract explicit and reduces dependence on internal hierarchy.</text>
+<rect x="35" y="1140" width="1425" height="90" rx="9" fill="#fff5e5" stroke="#ae641b" stroke-width="1.7"/>
+<text x="747.5" y="1168" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" font-weight="700" fill="#17324d">How to read this reference</text>
+<text x="49" y="1194" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">Arrows group functional paths; blocks are not extra pipeline stages. Memory latency can span multiple cycles.</text>
+<text x="49" y="1217" font-family="Arial,Helvetica,sans-serif" font-size="16" text-anchor="start" font-weight="400" fill="#17324d">This is the single-copy reference view. Existing F-2H TMR and supervisor are documented separately.</text>
+</svg>

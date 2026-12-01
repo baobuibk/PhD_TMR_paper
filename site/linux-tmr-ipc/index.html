@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Linux–TMR — Giao thức thông điệp ứng dụng - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Linux\u2013TMR \u2014 Giao th\u1ee9c th\u00f4ng \u0111i\u1ec7p \u1ee9ng d\u1ee5ng";
+        var mkdocs_page_input_path = "linux-tmr-ipc.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-kien-truc-va-uong-bus">1. Kiến trúc và đường bus</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-inh-dang-frame">2. Định dạng frame</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-thanh-ghi-hai-endpoint">3. Thanh ghi hai endpoint</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-trinh-tu-gui-va-nhan">4. Trình tự gửi và nhận</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-reset-duplicate-va-gioi-han-thuc-thi-mot-lan">5. Reset, duplicate và giới hạn thực thi một lần</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-build-va-chay">6. Build và chạy</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-kiem-chung-va-artifact">7. Kiểm chứng và artifact</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Linux–TMR — Giao thức thông điệp ứng dụng</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="f-8-thong-iep-ung-dung-giua-mss-linux-va-cpu-tmr">F-8 — Thông điệp ứng dụng giữa MSS Linux và CPU TMR<a class="headerlink" href="#f-8-thong-iep-ung-dung-giua-mss-linux-va-cpu-tmr" title="Permanent link">&para;</a></h1>
+<p>Đã hiện thực mailbox hai chiều trong FPGA, firmware dịch vụ RV32 và client Linux RV64. Linux có thể gửi lệnh và nhận phản hồi khi CPU TMR đang chạy, không cần HOLD hoặc đọc/ghi TCM cho từng thông điệp. Phiên bản này phục vụ lệnh điều khiển và kết quả ngắn; không dùng shared DDR, RPMsg/OpenAMP hoặc streaming payload lớn.</p>
+<p><img alt="Kiến trúc IPC Linux–TMR" src="../img/polarfire-design/ipc.svg" /></p>
+<p>Phạm vi đã kiểm chứng: RTL module, thực thi firmware trên ba core trong SoC, software CRC/protocol, build RV64, SmartDesign API với vendor stubs và synthesis riêng khối IPC. Chưa chạy Linux/UIO trên kit, chưa route/timing closure toàn hệ thống mới. Các số liệu F-6/F-7 và Monte Carlo trước đó thuộc snapshot riêng, không được cộng thêm các test IPC vào mẫu số cũ.</p>
+<h2 id="1-kien-truc-va-uong-bus">1. Kiến trúc và đường bus<a class="headerlink" href="#1-kien-truc-va-uong-bus" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Hiện thực</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSS/Linux</td>
+<td><code>tmro_ipc_client.c</code>, UIO và FIC3 APB</td>
+</tr>
+<tr>
+<td>Router</td>
+<td>Lab tại <code>0x40010000</code>; IPC tại <code>0x40011000</code>; địa chỉ còn lại chuyển tới vendor peripherals</td>
+</tr>
+<tr>
+<td>CDC</td>
+<td>Request/ack toggle của <code>tmro_apb_cdc</code>, giữ bundle tới khi phản hồi</td>
+</tr>
+<tr>
+<td>Mailbox</td>
+<td><code>tmro_ipc.sv</code>, hai queue độc lập, mặc định 4 slot/queue</td>
+</tr>
+<tr>
+<td>Endpoint CPU TMR</td>
+<td><code>0x10012800–0x10012fff</code>, qua đường PPI/ICB/APB sau majority voter</td>
+</tr>
+<tr>
+<td>Firmware mẫu</td>
+<td><code>ipc_start.S</code>, <code>ipc_service.c</code>, <code>ipc.ld</code></td>
+</tr>
+<tr>
+<td>Thông báo CPU</td>
+<td>Level RX-nonempty, ghép vào PLIC source 16 dùng chung GPIO A/B, I2C1 và DMA</td>
+</tr>
+<tr>
+<td>Thông báo Linux</td>
+<td>Trạng thái RX-nonempty; client polling. IRQ tổng vẫn chưa nối tới MSS interrupt fabric</td>
+</tr>
+</tbody>
+</table>
+<p>Queue 0 có Linux là producer, CPU TMR là consumer; queue 1 có chiều ngược lại. Mỗi phía có vùng staging TX riêng, chỉ consumer của queue mới được POP. Không trao pointer hay địa chỉ DDR cho bên còn lại. Một write PUSH hợp lệ công bố toàn bộ frame tại một cạnh clock; ghi từng word vào staging chưa làm frame xuất hiện ở receiver.</p>
+<p>Khối IPC và CDC chạy trong miền lab/clock hiện có, nằm ngoài reset pipeline phục hồi thông thường. APB CPU sử dụng kết quả đã vote và bị chặn bởi safety isolation của CPU. IPC storage/control là khối dùng chung, <strong>không được triplicate</strong>; CRC phát hiện các lỗi frame được kiểm tra, không bảo vệ mọi lỗi control/voter hoặc cung cấp xác thực mật mã.</p>
+<h2 id="2-inh-dang-frame">2. Định dạng frame<a class="headerlink" href="#2-inh-dang-frame" title="Permanent link">&para;</a></h2>
+<p>Một slot gồm 9 word 32 bit, tổng 36 byte:</p>
+<table>
+<thead>
+<tr>
+<th>Word</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Epoch/session hiện tại</td>
+</tr>
+<tr>
+<td>1</td>
+<td>Sequence, bắt đầu từ 1, tăng dần trong phiên</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Opcode; bit31 chỉ response; bit30 cùng bit31 chỉ error response</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Độ dài payload có ý nghĩa, 0–16 byte</td>
+</tr>
+<tr>
+<td>4–7</td>
+<td>16 byte payload cố định</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CRC-32/IEEE: polynomial phản chiếu <code>0xEDB88320</code>, init/final XOR <code>0xffffffff</code></td>
+</tr>
+</tbody>
+</table>
+<p>CRC tính trên <strong>32 byte đầu</strong>, little-endian theo từng word; gồm cả các byte payload ngoài độ dài có ý nghĩa. Header chung ở <code>include/tmro_ipc_protocol.h</code>. Phần cứng kiểm tra epoch và giới hạn length trước PUSH; firmware/client kiểm tra CRC và nội dung trước khi sử dụng kết quả hoặc thực hiện lệnh.</p>
+<p>Service mẫu hỗ trợ:</p>
+<table>
+<thead>
+<tr>
+<th>Opcode</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1 — ECHO</td>
+<td>Trả lại payload và length</td>
+</tr>
+<tr>
+<td>2 — SUM</td>
+<td>Cộng tối đa 4 uint32 theo modulo 2^32; length phải chia hết cho 4</td>
+</tr>
+<tr>
+<td>3 — STATUS</td>
+<td>Trả số ECHO/SUM đã thực hiện trong phiên; request không có payload</td>
+</tr>
+</tbody>
+</table>
+<p>Error response giữ sequence, dùng opcode <code>request_opcode | 0xc0000000</code>, payload 4 byte chứa code: 1 CRC/epoch, 2 sequence trùng/không hợp lệ, 3 opcode không hỗ trợ, 4 length không phù hợp. Frame sai CRC hoặc sequence không làm tăng execution counter. Một frame hợp lệ CRC với opcode/length sai bị từ chối nhưng đã tiêu thụ sequence đó.</p>
+<p>Đây là service mẫu để tích hợp và kiểm tra transport; chưa phải chương trình điều khiển actuator của ứng dụng cụ thể.</p>
+<h2 id="3-thanh-ghi-hai-endpoint">3. Thanh ghi hai endpoint<a class="headerlink" href="#3-thanh-ghi-hai-endpoint" title="Permanent link">&para;</a></h2>
+<p>Cùng offset ở Linux base <code>0x40011000</code> và CPU base <code>0x10012800</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Thanh ghi / ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td>ID <code>0x54495043</code></td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td>ABI <code>0x00010000</code></td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td>EPOCH, chỉ đọc</td>
+</tr>
+<tr>
+<td><code>0x0c</code></td>
+<td>STATUS: bit0 link-up, bit1 TX có chỗ, bit2 RX có dữ liệu, bit3 host sync, bit4 CPU sync, bit5 operational reset đã nhả; bits15:8 TX free, bits23:16 RX count</td>
+</tr>
+<tr>
+<td><code>0x10</code></td>
+<td>SYNC: ghi epoch đang đọc được để xác nhận phiên</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td>IRQ_ENABLE, 0 hoặc 1</td>
+</tr>
+<tr>
+<td><code>0x18</code></td>
+<td>PUSH: ghi epoch; frame staging phải có cùng epoch và length ≤16</td>
+</tr>
+<tr>
+<td><code>0x1c</code></td>
+<td>POP: ghi epoch; ACK_SEQ phải khớp sequence của head hiện tại</td>
+</tr>
+<tr>
+<td><code>0x20</code></td>
+<td>ACK_SEQ: sequence dự định POP</td>
+</tr>
+<tr>
+<td><code>0x24</code></td>
+<td>ERRORS, sticky/W1C: bit0 truy cập không hợp lệ; bit1 PUSH bị từ chối; bit2 POP bị từ chối; bit3 SYNC không hợp lệ</td>
+</tr>
+<tr>
+<td><code>0x28</code></td>
+<td>NEW_SESSION: chỉ Linux, ghi <code>0x49504352</code> để hủy phiên cũ và mở phiên mới</td>
+</tr>
+<tr>
+<td><code>0x40–0x60</code></td>
+<td>9 word TX staging, đọc/ghi</td>
+</tr>
+<tr>
+<td><code>0x80–0xa0</code></td>
+<td>9 word RX head, chỉ đọc; đọc không tự POP</td>
+</tr>
+</tbody>
+</table>
+<p>Queue đầy hoặc epoch không khớp làm command bị từ chối và ghi ERRORS; không ghi đè frame cũ. Những lỗi giao thức này không phát APB bus error để Linux có thể xử lý race với reset. Sai địa chỉ, lệch alignment hoặc ghi thanh ghi read-only phát PSLVERR phía MSS; endpoint CPU ghi nhận sticky error vì APB bridge hiện không có đường trả bus error riêng. Đọc RX rỗng trả 0; caller phải kiểm tra STATUS.</p>
+<p>Khi full và POP/PUSH cùng cạnh, PUSH vẫn bị từ chối theo trạng thái full trước cạnh; POP hợp lệ vẫn giải phóng slot. Khi queue chưa đầy, PUSH và POP đồng thời được hạch toán đúng count, không mất frame.</p>
+<h2 id="4-trinh-tu-gui-va-nhan">4. Trình tự gửi và nhận<a class="headerlink" href="#4-trinh-tu-gui-va-nhan" title="Permanent link">&para;</a></h2>
+<p>Producer đọc epoch/status, tạo đủ 9 word, ghi TX staging, thực hiện I/O fence rồi PUSH. Receiver kiểm tra RX count, đọc head, kiểm tra lại epoch và CRC/sequence. ACK_SEQ + POP loại frame đã đọc. Linux chỉ POP response sau khi oracle xác nhận nội dung.</p>
+<p>Firmware kiểm tra còn slot response trước khi lấy request, vì vậy receiver chậm gây backpressure có giới hạn thay vì mất phản hồi. Service loại request không hợp lệ trước khi thực hiện chức năng ứng dụng. PLIC notification là level: nếu dùng ISR, phần mềm phải xử lý trạng thái IPC cùng các nguồn dùng chung source 16 và hoàn tất PLIC claim/complete đúng thứ tự. Firmware mẫu hiện polling với global machine interrupts tắt; test SoC kiểm tra đường doorbell thực sự tới shared PLIC input, không tuyên bố đã kiểm tra ISR IPC.</p>
+<p>Đường thông điệp không dùng cacheable DDR hay shared memory trực tiếp; hai phía truy cập MMIO 32 bit với fence. Không dùng <code>sleep</code> của Linux làm cơ chế đồng bộ word/slot.</p>
+<h2 id="5-reset-duplicate-va-gioi-han-thuc-thi-mot-lan">5. Reset, duplicate và giới hạn thực thi một lần<a class="headerlink" href="#5-reset-duplicate-va-gioi-han-thuc-thi-mot-lan" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Khôi phục core do một lỗi có thể sửa:</strong> operational reset không được assert; epoch và queue giữ nguyên. Test thực thi thêm lệnh sau mutation RF và kiểm tra epoch không đổi.</li>
+<li><strong>Reset toàn miền vận hành:</strong> bridge và epoch counter vẫn sống; epoch tăng một lần, hai queue/staging bị flush về mặt logic, cờ sync và IRQ-enable bị xóa. Firmware chạy lại và xác nhận epoch mới. Host phải đồng bộ lại trước khi gửi tiếp; dữ liệu cũ không được dùng làm phản hồi cho phiên mới.</li>
+<li><strong>Khởi động lại ứng dụng Linux:</strong> client độc quyền chủ động NEW_SESSION; firmware nhận epoch mới và xóa sequence/execution counter cục bộ. Mỗi lần gọi CLI là một phiên mới; <code>--count</code> gửi nhiều lệnh trong cùng phiên.</li>
+<li><strong>Global fabric reset:</strong> counter khởi tạo lại từ 1; epoch không phải ID duy nhất qua mọi power cycle. Cần lưu thêm boot/build identity trong log chiến dịch.</li>
+</ul>
+<p>Trong một phiên sống, firmware chỉ chấp nhận sequence tăng dần và không thực hiện lại lệnh trùng. Ứng dụng phải mở phiên mới trước khi sequence 32 bit wrap; epoch cũng là bộ đếm 32 bit có giới hạn, không phải định danh bền vững vô hạn. Không có bảo đảm exactly-once qua reset toàn miền: actuator có thể đã nhận lệnh trước khi phản hồi bị mất. Client báo lỗi khi timeout/epoch đổi, <strong>không tự phát lại lệnh</strong>; ứng dụng phải đối soát trạng thái trước khi quyết định gửi lệnh mới.</p>
+<p>Phần cứng dùng link-up hai phía để chặn PUSH/POP trong giai đoạn đồng bộ. Khi đọc nhiều word, kiểm tra epoch trước/sau bảo vệ khỏi reset giữa chừng; POP kèm epoch và sequence tránh tiêu thụ nhầm head của phiên mới. Không coi cơ chế này là cách ly Linux không tin cậy: Linux vẫn có quyền quản lý lab/loader trong profile hiện tại.</p>
+<h2 id="6-build-va-chay">6. Build và chạy<a class="headerlink" href="#6-build-va-chay" title="Permanent link">&para;</a></h2>
+<p>Các lệnh dưới chạy từ <code>RISCV/polarfire_tmr/</code>, mỗi output dùng thư mục mới.</p>
+<pre><code class="language-bash">python scripts/build_ipc_firmware.py \
+  --prefix /path/to/riscv64-unknown-elf- --work build/ipc-firmware-new
+python scripts/build_ipc_bundle.py \
+  --cc /path/to/riscv64-unknown-linux-gnu-gcc \
+  --firmware build/ipc-firmware-new/ipc.bin --work build/ipc-bundle-new
+python scripts/build_libero.py --top ipc --work build/ipc-synthesis-new
+</code></pre>
+<p><code>--top ipc</code> chỉ tổng hợp khối IPC/CDC. Full MSS dùng flow <code>prepare_mss.py</code> hiện có, nhận RTL IPC từ <code>filelist/lab.f</code>. Phải build lại full system, route và kiểm tra timing trước khi lập trình kit; không dùng programming file F-6/F-7 cũ để chạy F-8.</p>
+<p>Trên kit: dùng HSS/Linux đúng MSS configuration, áp DT có hai node <code>tmro-fi</code> và <code>tmro-ipc</code>, build <code>tmro_uio.ko</code> đúng kernel, giải nén <code>tmro-ipc-linux.tar.gz</code> vào <code>/opt/</code>. Chọn device bằng tên, không giả định số UIO:</p>
+<pre><code class="language-bash">insmod /lib/modules/$(uname -r)/extra/tmro_uio.ko
+cat /sys/class/uio/uio*/name
+# Ví dụ: /dev/uio0 = tmro-fi, /dev/uio1 = tmro-ipc
+/opt/tmro-ipc/tmro_ipc_client \
+  --lab-uio /dev/uio0 --firmware /opt/tmro-ipc/ipc.bin \
+  --uio /dev/uio1 --op sum --data 1,2,3,4 --count 10 \
+  &gt; /data/tmro/ipc-sum-001.jsonl
+</code></pre>
+<p>Client khóa endpoint IPC trước khi đụng loader, kiểm tra ID/ABI và hủy phiên cũ <strong>trước khi firmware mới được chạy</strong>, rồi nạp image và kiểm tra majority ITCM readback, xác nhận boot counter mới và READY, rồi trao đổi frame. Loader chỉ dùng trong bước triển khai firmware; những lệnh tiếp theo không cần HOLD. Ví dụ gửi ECHO khi firmware đã chạy:</p>
+<pre><code class="language-bash">/opt/tmro-ipc/tmro_ipc_client --uio /dev/uio1 \
+  --op echo --data 0x12345678,42 --count 100 \
+  &gt; /data/tmro/ipc-echo-001.jsonl
+</code></pre>
+<p>FIC3 và clock/reset của fabric phải hoạt động trước MMIO. Timeout của client chỉ giới hạn các vòng polling có phản hồi; nó không cứu một MMIO load bị kẹt vì bus không có clock.</p>
+<p>Mỗi dòng JSON chứa epoch, sequence, opcode, length, payload và <code>verified=true</code>. Client kiểm tra độc lập ECHO/SUM, response CRC và thứ tự. Nếu lỗi, exit khác 0 và ghi lý do ra stderr. Trước khi khởi chạy/handoff loader, ứng dụng có DMA tự trị phải dừng hoặc hoàn tất DMA như hợp đồng QUIET hiện có.</p>
+<h2 id="7-kiem-chung-va-artifact">7. Kiểm chứng và artifact<a class="headerlink" href="#7-kiem-chung-va-artifact" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python scripts/run_lab_tests.py --top tb_ipc --work build/ipc-unit-new
+python scripts/run_lab_tests.py --top tb_ipc_soc \
+  --image build/ipc-firmware-new/ipc.hex --work build/ipc-soc-new
+python -m unittest discover -s tests -p test_ipc_protocol.py -v
+</code></pre>
+<p>Các top IPC đăng ký trong <code>sim/lab-cases.txt</code>. Testbench SoC thực hiện nạp/readback firmware rồi chạy ba core thật, không thay CPU bằng behavioral model. Host MSS được mô hình hóa bằng APB master; đó không phải Linux chạy trên U54 trong simulator.</p>
+<!-- IPC_RESULTS_START -->
+<p>Đã PASS <strong>6 run RTL</strong> gồm module IPC, SoC chạy firmware thật, router và các kiểm tra tương thích lab/PI. Module có <strong>63</strong> kiểm tra; SoC có <strong>362</strong> kiểm tra, <strong>23 phản hồi</strong> qua hai epoch, bao gồm mutation RF được xác nhận và full operational reset.</p>
+<p>Software: <strong>7 unit test</strong> so với CRC độc lập <code>zlib</code> (512 frame, 288 single-bit mutation và 3 invalid header), native client self-test PASS; static RV64 Linux client build PASS. SmartDesign API với vendor stubs PASS. Synthesis riêng IPC/CDC: <strong>2,684 LUT, 2,881 SLE, 6 RAM64x12</strong> trước P&amp;R interface logic; không dùng số này làm overhead toàn MSS system. Chưa chạy kit hoặc xác nhận timing toàn hệ thống.</p>
+<!-- IPC_RESULTS_END -->
+
+<p>Thời gian trong CSV là nanosecond mô phỏng; clock stimulus 4 ns không phải tần số đã đạt trên FPGA.</p>
+<p><a href="../data/linux-tmr-ipc/validation.json">Dữ liệu kiểm chứng</a> và <a href="../data/linux-tmr-ipc/messages.csv">trace phản hồi</a> ghi riêng campaign F-8. Kết quả synthesis riêng IPC không thay số tài nguyên F-6/F-7 toàn hệ thống. Các lần chạy trước khi sửa linker startup và firmware error-mask được giữ trong <code>build/</code>, không tính là test PASS của revision cuối.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../mss-fault-injection/" class="btn btn-neutral float-left" title="MSS Linux — Điều khiển và thu thập FI"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../linux-board-test-procedure/" class="btn btn-neutral float-right" title="Linux trên kit — Quy trình nạp, console, campaign">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../mss-fault-injection/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../linux-board-test-procedure/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

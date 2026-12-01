@@ -1,0 +1,394 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Tổng quan tài liệu và hướng phát triển - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "T\u1ed5ng quan t\u00e0i li\u1ec7u v\u00e0 h\u01b0\u1edbng ph\u00e1t tri\u1ec3n";
+        var mkdocs_page_input_path = "literature-review.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Tổng quan tài liệu và hướng phát triển</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#inh-vi-ngan">Định vị ngắn</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#so-sanh-voi-cac-thiet-ke-a-cong-bo">So sánh với các thiết kế đã công bố</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iem-manh-cua-thiet-ke">Điểm mạnh của thiết kế</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iem-yeu-gioi-han-va-rui-ro-ve-claim">Điểm yếu, giới hạn và rủi ro về claim</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#claims-tiem-nang">Claims tiềm năng</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#huong-phat-trien-va-ke-hoach-benchmark">Hướng phát triển và kế hoạch benchmark</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#cac-cau-hinh-oi-chieu">Các cấu hình đối chiếu</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chi-so-va-chien-dich-loi">Chỉ số và chiến dịch lỗi</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Tổng quan tài liệu và hướng phát triển</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tong-quan-thiet-ke-literature-va-huong-phat-trien">Tổng quan thiết kế, literature và hướng phát triển<a class="headerlink" href="#tong-quan-thiet-ke-literature-va-huong-phat-trien" title="Permanent link">&para;</a></h1>
+<h2 id="inh-vi-ngan">Định vị ngắn<a class="headerlink" href="#inh-vi-ngan" title="Permanent link">&para;</a></h2>
+<p>E203 TMR lấy core Hummingbird E203 làm nền, giữ ISA và cấu trúc pipeline cốt lõi, rồi bổ sung ba core chạy lockstep, voter, shadow trạng thái và điều khiển phục hồi. Phần mở rộng đáng chú ý ở cấp SoC là nhân ba controller/RAM ITCM-DTCM, bỏ phiếu phản hồi TCM, báo lỗi bộ nhớ và scrub nền ITCM. Vì vậy, đóng góp nên được định vị là <strong>một hiện thực và đánh giá tích hợp trên E203</strong>, không phải phát minh TMR hay lockstep. Mô tả kỹ thuật chi tiết ở <code>RISCV/e203_tmr/e203_tmr/doc/e203_tmr_spec.md</code>.</p>
+<h2 id="so-sanh-voi-cac-thiet-ke-a-cong-bo">So sánh với các thiết kế đã công bố<a class="headerlink" href="#so-sanh-voi-cac-thiet-ke-a-cong-bo" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Công trình</th>
+<th>Cách tiếp cận và kết quả liên quan</th>
+<th>Khác biệt / câu hỏi cho E203 TMR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ARM Triple Core Lock-Step (TCLS), Iturbe et al. [2]</td>
+<td>Ba CPU lockstep, so sánh kết quả và đồng bộ lại sau lỗi; đây là tiền lệ trực tiếp cho TMR kết hợp phục hồi trạng thái.</td>
+<td>Không thể lấy “ba core và recovery” làm novelty. Nêu rõ khác biệt ở hiện thực RTL mở, cơ chế shadow RF/CSR/PC và bảo vệ TCM.</td>
+</tr>
+<tr>
+<td>Taiga và VexRiscv TMR trên FPGA, Wilson et al. [5, 6]</td>
+<td>Đánh giá bằng fault injection và neutron irradiation. Taiga báo cáo giảm cross-section neutron 33×, giảm Fmax 27% và khoảng 5.6× tài nguyên; VexRiscv báo cáo cải thiện mean fluence to failure 10× với khoảng 4× tài nguyên. Các phân tích cũng tìm thấy lỗi MBU, I/O không bảo vệ và RAM ngoài vùng giám sát.</td>
+<td>Cung cấp mốc so sánh trade-off và nhấn mạnh ranh giới vùng bảo vệ. Kết quả vật lý của họ không thể so trực tiếp với RTL FI E203 nếu board, FPGA, workload và fault model khác nhau.</td>
+</tr>
+<tr>
+<td>Fault-tolerant RISC-V SoC, Santos et al. [3, 4]</td>
+<td>Đánh giá độ tin cậy ở cấp processor lẫn SoC. Bài 2021 báo cáo xử lý 100% transient đơn được tiêm và hơn 65% transient đa điểm ngẫu nhiên; công trình sau nhấn mạnh quan sát và phân loại lỗi trong các chiến dịch thực nghiệm.</td>
+<td>Đối chiếu gần nhất về RISC-V chịu lỗi. E203 cần chỉ rõ fault model, lỗi ngoài processor, cách đếm thành công/thất bại và đóng góp riêng của TCM/recovery.</td>
+</tr>
+<tr>
+<td>Hardening chọn lọc NEORV32, Cora et al. [7] và Partial TMR RISC-V [8]</td>
+<td>So sánh hardening theo module hoặc theo mức độ TMR để cân bằng reliability và tài nguyên.</td>
+<td>Cần ablation: core-only, core+state recovery, thêm TCM, thêm scrubber. Chỉ so baseline và full design sẽ khó quy kết lợi ích cho từng khối.</td>
+</tr>
+<tr>
+<td>Bảo vệ lỗi trong pipeline, Mach et al. [9]</td>
+<td>Đề xuất cơ chế RTL khác TMR; báo cáo area/power tăng để đổi lấy bảo vệ và phục hồi nhanh.</td>
+<td>Dùng làm điểm đối chiếu kiến trúc, không so số liệu tuyệt đối giữa hai core/FPGA khác nhau.</td>
+</tr>
+<tr>
+<td>Scrubbing dữ liệu FPGA [10]</td>
+<td>Scrubbing nội dung BRAM là một lớp bảo vệ khác với scrubbing cấu hình FPGA.</td>
+<td>Scrubber ITCM của E203 xử lý dữ liệu ITCM; không được mô tả như configuration scrubber và không thay thế scrub CRAM.</td>
+</tr>
+<tr>
+<td>Fault-injection benchmarking [11]</td>
+<td>Chỉ ra benchmark chọn từ workload chung có thể thiếu tính trực giao cho nghiên cứu FI/FT.</td>
+<td>Xây workload theo loại lỗi và hành vi cần kích hoạt, rồi bổ sung CoreMark/Dhrystone cho hiệu năng thông thường.</td>
+</tr>
+<tr>
+<td>FTI-TMR cho multicore kết nối [12]</td>
+<td>Công trình 2026 nghiên cứu phân bổ tác vụ, chẩn đoán và cô lập lỗi vĩnh viễn giữa các node/core kết nối.</td>
+<td>Liên quan ở fault isolation cấp hệ thống, nhưng không cùng abstraction với một RTL SoC đơn E203; dùng làm bối cảnh, không lấy số workload làm baseline trực tiếp.</td>
+</tr>
+</tbody>
+</table>
+<p>Tham khảo đầy đủ và liên kết tới các bài trong thư mục xem <a href="../references/">Tài liệu tham khảo</a>.</p>
+<h2 id="iem-manh-cua-thiet-ke">Điểm mạnh của thiết kế<a class="headerlink" href="#iem-manh-cua-thiet-ke" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Phục hồi trạng thái kiến trúc có trình tự:</strong> shadow nhận cập nhật đã bỏ phiếu; khi lỗi xảy ra, thiết kế drain lệnh đang chạy, đóng băng shadow, reset pipeline, nạp lại RF/CSR và reload PC. Cách này tạo một giả thuyết kiểm chứng được về tiếp tục ở điểm lệnh nhất quán.</li>
+<li><strong>Bảo vệ TCM ở cả dữ liệu và controller:</strong> ba controller/RAM cùng nhận command đã bỏ phiếu; phản hồi được vote. Có cơ chế báo lệch controller và resynchronize khi bộ nhớ về trạng thái idle.</li>
+<li><strong>Có giao diện vận hành và quan sát lỗi:</strong> thanh ghi APB, PLIC, watchdog, bộ đếm và mask cho phép firmware điều khiển recovery và ghi nhận trạng thái.</li>
+<li><strong>Có cơ sở làm ablation:</strong> immediate recovery, interrupt-driven recovery, watchdog, TCM voter và ITCM scrubber có thể được đánh giá thành các cấu hình riêng.</li>
+</ul>
+<h2 id="iem-yeu-gioi-han-va-rui-ro-ve-claim">Điểm yếu, giới hạn và rủi ro về claim<a class="headerlink" href="#iem-yeu-gioi-han-va-rui-ro-ve-claim" title="Permanent link">&para;</a></h2>
+<ul>
+<li><strong>Khối đơn nằm trong đường tin cậy:</strong> voter, recovery controller/sequencer, TCM voter/scrubber, clock/reset, SoC fabric, PLIC và peripheral không được nhân ba. Cần phân biệt “một lỗi core được che/khôi phục” với “SoC chịu được một lỗi bất kỳ”.</li>
+<li><strong>Có cửa sổ dễ tổn thương:</strong> ở chế độ interrupt-driven, core lỗi chỉ bị vote-out cho tới khi firmware claim PLIC ID 15 hoặc watchdog kích hoạt recovery. Một lỗi thứ hai trong core khác trước khi phục hồi có thể phá giả thiết đa số.</li>
+<li><strong>Bảo vệ bộ nhớ không đồng đều:</strong> ITCM có scrubber nền; DTCM phát hiện lỗi dữ liệu khi word được đọc. Phần cứng báo lỗi nhưng firmware chịu trách nhiệm sửa. Nếu majority của ba bản sao sai hoặc lỗi nằm ở khối điều khiển đơn, cơ chế voter không đảm bảo phục hồi.</li>
+<li><strong>Fault injection RTL không phải thử nghiệm bức xạ:</strong> injection vào RF/CSR/PC/controller hữu ích để chứng minh hành vi logic, nhưng không đo cross-section, fluence, MBU vật lý hay lỗi cấu hình FPGA.</li>
+<li><strong>Recovery latency cần thống nhất:</strong> đặc tả ghi khoảng 40 chu kỳ immediate, 42 chu kỳ interrupt-driven và 46 chu kỳ watchdog; một mục tiêu cũ trong tài liệu là 20–30 chu kỳ. Chỉ công bố số đo mới sau khi chạy lại cùng testbench, định nghĩa start/stop và cấu hình.</li>
+<li><strong>Không nên công bố “low overhead” trước khi đo:</strong> TMR dự kiến tăng logic và có thể ảnh hưởng Fmax, công suất và throughput. Cần tổng hợp B0–B4 với cùng part, constraints và tool settings.</li>
+</ul>
+<h2 id="claims-tiem-nang">Claims tiềm năng<a class="headerlink" href="#claims-tiem-nang" title="Permanent link">&para;</a></h2>
+<p>Đây là claims cần kiểm chứng, không phải kết luận sẵn:</p>
+<ol>
+<li>Với lỗi transient đơn trong miền core được bảo vệ, thiết kế phát hiện bất đồng và khôi phục ba core về trạng thái kiến trúc nhất quán mà không reset toàn SoC.</li>
+<li>TCM voter và controller resynchronization giảm số lỗi ITCM/DTCM lan tới kết quả phần mềm; scrub ITCM phát hiện thêm lỗi latent so với chỉ kiểm tra theo truy cập.</li>
+<li>Immediate, interrupt-driven và watchdog recovery tạo các trade-off khác nhau về latency, downtime và cửa sổ dễ tổn thương.</li>
+<li>Mỗi lớp bảo vệ có mức đóng góp đo được vào fault coverage và overhead tài nguyên/hiệu năng.</li>
+</ol>
+<p>Tránh claim “novel TMR”, “space-qualified”, “radiation tolerant” hoặc “fault coverage 100%” khi chưa có bằng chứng, fault model và phạm vi tương ứng.</p>
+<h2 id="huong-phat-trien-va-ke-hoach-benchmark">Hướng phát triển và kế hoạch benchmark<a class="headerlink" href="#huong-phat-trien-va-ke-hoach-benchmark" title="Permanent link">&para;</a></h2>
+<h3 id="cac-cau-hinh-oi-chieu">Các cấu hình đối chiếu<a class="headerlink" href="#cac-cau-hinh-oi-chieu" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Cấu hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>B0</td>
+<td>E203 nguyên thủy, không hardening.</td>
+</tr>
+<tr>
+<td>B1</td>
+<td>Ba core + output voter; tắt recovery nếu khả thi để tách masking khỏi restoration.</td>
+</tr>
+<tr>
+<td>B2</td>
+<td>B1 + shadow RF/CSR/PC và recovery.</td>
+</tr>
+<tr>
+<td>B3</td>
+<td>B2 + ITCM/DTCM nhân ba và TCM voter/resynchronization.</td>
+</tr>
+<tr>
+<td>B4</td>
+<td>B3 + ITCM scrubber; sweep <code>SCRUB_INTERVAL</code>.</td>
+</tr>
+</tbody>
+</table>
+<p>Giữ nguyên ISA/config, binary firmware, FPGA part, tool version, timing constraints và build settings. Nếu không thể tạo các variant từ cùng source base, ghi rõ sai khác và tránh kết luận nhân quả.</p>
+<h3 id="chi-so-va-chien-dich-loi">Chỉ số và chiến dịch lỗi<a class="headerlink" href="#chi-so-va-chien-dich-loi" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>Chi phí:</strong> LUT/FF/BRAM/DSP; Fmax/slack; công suất ước lượng và đo trên board (ghi riêng hai loại); overhead tương đối với B0.</li>
+<li><strong>Hiệu năng thường:</strong> cycles, wall time, CoreMark/MHz hoặc Dhrystone DMIPS/MHz; throughput và latency TCM; overhead scrubber khi không có lỗi.</li>
+<li><strong>Độ tin cậy:</strong> detection latency, recovery latency, downtime, tỷ lệ lỗi được che/phục hồi, lỗi không phục hồi, crash/timeout, silent data corruption (SDC), trạng thái PC/RF/CSR sau phục hồi.</li>
+<li><strong>Fault matrix:</strong> RF, PC, CSR, pipeline/control, bus, dữ liệu ITCM/DTCM, controller TCM, voter/recovery control; transient/permanent; một bit và sau đó nhiều bit; trước/trong/sau interrupt, lệnh multi-cycle, memory request, WFI, drain/restore.</li>
+<li><strong>Workload:</strong> riscv-tests cho chức năng; workload ALU, branch, memory, IRQ/trap, WFI và lệnh multi-cycle cho FI; CoreMark/Dhrystone cho baseline hiệu năng. Công bố seeds, số mẫu, timeout và định nghĩa thành công.</li>
+<li><strong>Phân tích thống kê:</strong> báo tử số/mẫu số cho từng nhóm, khoảng tin cậy và sensitivity theo workload/fault location. Không gộp tất cả lỗi thành một tỷ lệ duy nhất.</li>
+</ul>
+<p>Ưu tiên tiếp theo: khóa B0 có thể build; dựng B1–B4; chuẩn hóa recovery latency; chạy synthesis/timing; mở rộng FI vào single-point blocks; sau đó mới cân nhắc CRAM/BRAM injection trên FPGA và irradiation. Chỉ bước cuối mới hỗ trợ claim định lượng về radiation tolerance.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../test-implementation-plan/" class="btn btn-neutral float-left" title="Lộ trình triển khai kiểm thử"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../paper/draft/" class="btn btn-neutral float-right" title="Paper — IEEE Access">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../test-implementation-plan/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../paper/draft/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

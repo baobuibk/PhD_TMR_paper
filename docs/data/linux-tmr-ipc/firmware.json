@@ -1,0 +1,41 @@
+{
+  "command": [
+    "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+    "-march=rv32imc_zicsr_zifencei",
+    "-mabi=ilp32",
+    "-Os",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-pic",
+    "-ffixed-s5",
+    "-ffixed-s6",
+    "-ffixed-s8",
+    "-ffixed-s9",
+    "-ffixed-s10",
+    "-msmall-data-limit=0",
+    "-nostdlib",
+    "-nostartfiles",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/include",
+    "-Wl,-T,/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc.ld",
+    "-Wl,--build-id=none",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_start.S",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_service.c",
+    "-o",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-firmware-04/ipc.elf"
+  ],
+  "bytes": 744,
+  "source_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/include/tmro_ipc_protocol.h": "21cfcaad51b83b3afaf3b0d55946d15618f874b5e67e8848d7f23efc822891d5",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/build_ipc_firmware.py": "9b5e698515613d426e65fc53b71c1f2093b21424f96e262eaad21316b1996fd0",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc.ld": "8f29b2b8ec7f9630a9d853c8d2d34a0782413a2a28c2637ff9e0b2b87a2ec8f1",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_service.c": "dcb22bf8eb2fe738db720d645746250271f9bb8fe56ef0600a8ce5039a384078",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_start.S": "ed5ae3ce60e732e65e6578d86d0432c4951645fa2ae443e4722f79b39328ed76"
+  },
+  "image_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-firmware-04/ipc.bin": "f6e896d4df6a6a0fc51950335714273f53cbbc4c85399979f0cc108f9fc885f8",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-firmware-04/ipc.hex": "3ef62186354820e84aea63eab173790bfa437bff878bc95d1bb10e81a69d2064"
+  }
+}

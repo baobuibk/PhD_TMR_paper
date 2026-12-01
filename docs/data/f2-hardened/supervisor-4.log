@@ -1,0 +1,3 @@
+[SUPERVISOR-INJECT] case=4 target=state-isolate pre=00000001 post=00000000
+[SUPERVISOR-RESULT] case=4 injections=1 violations=0 reset_samples=16
+TEST_PASS [SUPERVISOR]

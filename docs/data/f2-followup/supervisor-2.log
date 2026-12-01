@@ -1,0 +1,4 @@
+[SUPERVISOR-INJECT] case=2 target=suspect pre=00000001 post=00000003
+[SUPERVISOR-VIOLATION] case=2 cycle=16 SECOND_DISAGREEMENT_NOT_CONTAINED_WITHIN_3_EDGES
+[SUPERVISOR-RESULT] case=2 injections=1 violations=1 reset_samples=0
+TEST_FAIL [SUPERVISOR] hardware contract violated

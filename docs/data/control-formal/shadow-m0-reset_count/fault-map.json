@@ -1,0 +1,9 @@
+{
+  "target": "crst_cnt_q",
+  "width": 2,
+  "ff_cells": {
+    "0": "$procdff$1153",
+    "1": "$procdff$1153"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

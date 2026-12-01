@@ -1,0 +1,1 @@
+profile=tmro mode=single definitions=FPGA_SOURCE TRIPLE_CASE

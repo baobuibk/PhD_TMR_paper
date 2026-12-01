@@ -15,6 +15,8 @@
  */
 
 module sirv_aon(
+  // HMR/TMR F-2: independently clear the bus response queue.
+  input bus_reset,
   input   clock,
   input   reset,
   input   erst,
@@ -3713,7 +3715,7 @@ module sirv_aon(
   assign T_1028_bits_mask = T_953_bits_mask;
   assign T_1028_bits_extra = T_953_bits_extra;
   assign Queue_1_clock = clock;
-  assign Queue_1_reset = reset;
+  assign Queue_1_reset = reset | bus_reset;
   assign Queue_1_io_enq_valid = T_1028_valid;
   assign Queue_1_io_enq_bits_read = T_1028_bits_read;
   assign Queue_1_io_enq_bits_index = T_1028_bits_index;

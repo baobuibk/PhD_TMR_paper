@@ -1,0 +1,102 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 04:42:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-crc -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg TOHOST_PC=80000034 -testplusarg SIG_BEGIN=8000f000 -testplusarg SIG_END=8000f200 -testplusarg SIG_FILE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/e203-tmr/signatures/crc-irq-c1-t128_1_20261109.sig -testplusarg BENCH -testplusarg BENCH_START=800000a0 -testplusarg BENCH_END=800000a4 -testplusarg FRAME_START=800000a8 -testplusarg FRAME_END=800000ac -testplusarg TB_TIMEOUT_NS=10000000 -testplusarg BENCH_MODE=2 -testplusarg BENCH_EXPECT=1 -testplusarg FI_TARGET=pcout -testplusarg FI_CORE=1 -testplusarg FI_BIT=3 -testplusarg FI_ARM=bench -testplusarg FI_TIME=128 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/e203-tmr/waves/crc-irq-c1-t128_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/e203-tmr/snap_base/dump_crc-irq-c1-t128.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/benchmarks/e203-tmr/snap_base/dump_crc-irq-c1-t128.tcl
+## log_wave [get_objects /tb_top/pw_*]
+## run -all
+TOHOST_PC overridden: 0x80000034
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                               /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-crc
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 3004707330401073
+ITCM 0x01: fe81011310010117
+ITCM 0x02: 0282829300000297
+ITCM 0x03: 9073428d30529073
+ITCM 0x04: 0097bff01073bfe2
+ITCM 0x05: 418508a080e70000
+ITCM 0x06: 0001a001418dc111
+ITCM 0x07: c41ac216c0067119
+ITCM 0x16: 6605900007371141
+ITCM 0x20: a0230c2007b7c398
+[FI] ==================== fault-injection configuration ====================
+[FI] TEST=bench-crc SEED=1
+[FI] TARGET=pcout CORE=1 REG=inspect_pc BIT=3 MODE=transient EXPECT=recover
+[FI] TIME=128 cycles after arm event 'bench'            
+[FI] probes: voter error (FI_ERR_SIG), recover_en (FI_RCV_SIG), done=              o_recover_done
+[FI] =======================================================================
+[FI] WARNING voter error_o has X/Z (0bxxx) first at 17410.0 ns, cycle 1; groups: ppi=xxx plic=xxx clint=xxx fio=xxx mem=xxx 
+[BENCH-START] tick=888 period_ns=4.000
+[FI] armed at 20958.0 ns (cycle 888, event 'bench')
+[FI] INJECT pcout core1 inspect_pc bit3 (transient) at 21472.0 ns, cycle 1016: 0x8000014e -> 0x80000146
+[FI] voter error 0x2 at 21474.0 ns (cycle 1017)                   
+[FI] DETECT voter error_o=0b010 at 21474.0 ns, cycle 1017 (+1 cycles after injection)
+[FI] RELEASE net force at 21476.0 ns
+[FI] HMR-IRQ asserted (PLIC ID 15) at 21478.0 ns, cycle 1017
+[FI] TRAP #1 at cycle 1022: mcause 0x8000000b, epc 0x8000015a, bad address 0x00000000, instruction 0x40f016fd
+[FI] HMR-CLAIM ID 15 claimed by the CPU at 21606.0 ns, cycle 1049 (IRQ->claim 32 cycles)
+[FI] RECOVERY START (recover_en 0->1) #1 at 21610.0 ns, cycle 1051
+[FI] RECOVERY DONE  (o_recover_done)   #1 at 21790.0 ns, cycle 1096
+[FI] RECOVERY END   (recover_en 1->0) #1 at 21794.0 ns, cycle 1097
+[FI] TRAP #2 at cycle 1118: mcause 0x8000000b, epc 0x8000015a, bad address 0x00000000, instruction 0x302016fd
+[BENCH-RESULT] cycles=37092 retire_events=31364 elapsed_ns=148368.000 period_ns=4.000 frames=0
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~ Test Result Summary ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TESTCASE:                                                                                                                                                                                                /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/bench-images/images/bench-crc ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~Total cycle_count value:      42325 ~~~~~~~~~~~~~
+~~~~~~~~~~The valid Instruction Count:      32587 ~~~~~~~~~~~~~
+~~~~~The test ending reached at cycle:      42315 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~The final x3 Reg value:          1 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~SEED: 1 ~~~~~~~~~~~~~
+[FI] ========================= fault-injection report =========================
+[FI] TEST=bench-crc SEED=1
+[FI] fault     : pcout core1 inspect_pc bit3 transient, expect=recover
+[FI] clock     : FI_CLK period 4.000 ns (cycle counts below are FI_CLK cycles since reset)
+[FI] injected  : yes at 21472.0 ns, cycle 1016 (arm cycle 888)
+[FI] detection : yes cycle 1017, latency 1 cycles
+[FI] recovery  : first start cycle 1051, done pulse cycle 1096, recover_en fall cycle 1097
+[FI] recovery  : latency 45 cycles (start ->      done pulse)
+[FI] counts    : error events 1 (before injection 0), error cycles 1, last error cycle 1017
+[FI] counts    : recover_en rises 1 (expected from schedule: 1, -1 = not predicted), falls 1, done pulses 1
+[FI] clocks    : regfile clk edges while recover_en=1: core0 46 core1 46 core2 46; csr clk edges: 46 46 46 (recover_en high for 46 FI_CLK cycles in total)
+[FI] end state : cores agree=1 (diffs 0), non-target cores agree=1, error_o now=0b000
+[FI] end state : voter groups with error/X now: none (first X on error_o at cycle 1)
+[FI] X on error_o (controller out of reset): 0 cycles with the cores NOT identical (failure), 8 cycles with identical cores (simulation X-pessimism)
+[FI] end state : csr voter inputs core0=000000000000 core1=000000000000 core2=000000000000
+[FI] memories  : error cycles on the injected copy 0 (first at cycle -1), elsewhere 0, with X 0
+[FI] memories  : HMR_MEM_STATUS itcm_err=0b000 dtcm_err=0b000 ctrl_err=0 scrub_hit=0, HMR_MEM_ERR_CNT=0, HMR_SCRUB_CNT=0, itcm_err_addr=0x0000 dtcm_err_addr=0x0000
+[FI] memories  : words that differ between the three copies at the end: itcm 0, dtcm 0
+[FI] memories  : controller-mismatch cycles 0, controller resyncs 0, last memory error event at cycle -1 (test end at cycle 38003)
+[FI] x3       : core0=1 core1=1 core2=1
+[FI] firmware  : HMR_STATUS=0xxxxxxxxx HMR_ERR_CNT=x HMR_RCV_CNT=x (core0 s8/s9/s10; only valid for fi-p-* firmware)
+[FI-RESULT] test=bench-crc seed=1 target=pcout core=1 reg=inspect_pc bit=3 mode=transient expect=recover inj_cyc=1016 det_cyc=1017 det_lat=1 rcv_start=1051 rcv_done=1096 rcv_fall=1097 rcv_lat=45 rcv_count=1 exp_rcv=1 err_events=1 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0xxxxxxxxx fw_errcnt=x fw_rcvcnt=x verdict=PASS reason=-
+[FI] =========================================================================
+[ARCH-STATE] s0=00000000 s1=xxxxxxxx s2=xxxxxxxx s3=xxxxxxxx
+[SIGNATURE] dumped 128 words per ITCM copy
+~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #   #  #   #       #     ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #  #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####   ######       #       #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #  #    #  #    #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$finish called at time : 169430 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_top.v" Line 277
+run: Time (s): cpu = 00:00:00.28 ; elapsed = 00:00:52 . Memory (MB): peak = 1523.656 ; gain = 8.004 ; free physical = 2437 ; free virtual = 30196
+## quit
+INFO: xsimkernel Simulation Memory Usage: 331820 KB (Peak: 370760 KB), Simulation CPU Usage: 52560 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 04:43:32 2026...
+[SIGNATURE] PASS words=128 copies=3

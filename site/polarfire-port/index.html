@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>PolarFire — Libero và Questa - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "PolarFire \u2014 Libero v\u00e0 Questa";
+        var mkdocs_page_input_path = "polarfire-port.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">PolarFire — Libero và Questa</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#thay-oi-can-thiet">Thay đổi cần thiết</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chay-build-va-regression">Chạy build và regression</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chuyen-cac-chien-dich-mo-rong">Chuyển các chiến dịch mở rộng</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-chuyen-tool-a-thuc-hien">Kết quả chuyển tool đã thực hiện</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pham-vi-ban-nap-board">Phạm vi bản nạp board</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">PolarFire — Libero và Questa</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="chuyen-cpu-tmr-sang-polarfire-va-libero">Chuyển CPU TMR sang PolarFire và Libero<a class="headerlink" href="#chuyen-cpu-tmr-sang-polarfire-va-libero" title="Permanent link">&para;</a></h1>
+<p><strong>Revision F-5 (15-11-2026):</strong> <a href="../tmr-open-soc/">SoC với ngoại vi mã nguồn mở và DMA</a> bổ sung bus/DMA và khôi phục APB GPIO-A. Các kết quả baseline/MSS bên dưới thuộc revision được ghi trong manifest tương ứng; không đại diện cho synthesis hay chạy board của F-5.</p>
+<p>Hướng dẫn từng bước: <a href="../polarfire-install-simulation/">Cài đặt Libero/IP và chạy mô phỏng</a>.</p>
+<p>Thư mục triển khai mới là <code>RISCV/polarfire_tmr/</code>, nhắm tới fabric của PolarFire SoC Discovery Kit, chip <strong>MPFS095T-1FCSG325E</strong>. CPU mềm tiếp tục sử dụng ba replica, PLIC, shadow state, TCM triplication, retained fail-safe supervisor và peripheral isolation. Hard CPU MSS của PolarFire SoC không thay thế CPU mềm trong bản tích hợp này.</p>
+<p>RTL, firmware, testbench và danh sách test được dùng chung với <code>RISCV/e203_tmr/e203_tmr/</code>. Phần mới chứa wrapper I/O, constraints, build Libero/Synplify và runner Questa. Kết quả mới nằm trong <code>RISCV/polarfire_tmr/build/</code>; các kết quả Xilinx đã công bố vẫn thuộc công cụ và thiết bị đã đo.</p>
+<h2 id="thay-oi-can-thiet">Thay đổi cần thiết<a class="headerlink" href="#thay-oi-can-thiet" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phần</th>
+<th>Cách chuyển</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Synthesis</td>
+<td>Libero 2026.1 + Synplify Pro, MPFS095T/FCSG325/−1</td>
+</tr>
+<tr>
+<td>Simulation</td>
+<td>QuestaSim Pro Microchip Edition 2025.3 thay cho XSim</td>
+</tr>
+<tr>
+<td>RTL</td>
+<td>Bổ sung include/import tự chứa ở SoC top, triple unit và voter để không phụ thuộc macro của compilation unit khác</td>
+</tr>
+<tr>
+<td>Fault injection</td>
+<td>Bật <code>TB_FAULT_INJECT</code> trực tiếp; giữ stored-bit mutation, force/release và kiểm tra DUT</td>
+</tr>
+<tr>
+<td>Signature</td>
+<td>Tiếp tục so sánh từng bản sao với reference của ISA/architectural test</td>
+</tr>
+<tr>
+<td>PI control</td>
+<td>Host oracle độc lập kiểm tra 32 lệnh điều khiển, GPIO thực, CSR echoes và checksum của cả ba bản sao</td>
+</tr>
+<tr>
+<td>RAM</td>
+<td>Giữ giao diện RAM và byte write mask; dùng inference của Synplify cho LSRAM</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>Bản synthesis dùng <code>FPGA_SOURCE</code> để bypass clock gating trong core; có chế độ simulation kiểm tra nhánh FPGA</td>
+</tr>
+<tr>
+<td>Pad</td>
+<td>Wrapper mới dùng tri-state suy diễn, không bật nhánh <code>FPGA_BOARD</code> chứa Xilinx IOBUF</td>
+</tr>
+<tr>
+<td>TMR preservation</td>
+<td>Source staging thêm thuộc tính Synplify tại các vị trí DONT_TOUCH; checker kiểm tra instance và storage thực sau mapping</td>
+</tr>
+<tr>
+<td>Formal</td>
+<td>Giữ Yosys/SMT/Icarus; Libero synthesis không thay thế kiểm chứng formal</td>
+</tr>
+</tbody>
+</table>
+<p>Libero từng gặp xung đột C++ runtime trên Debian 12. Các script mới đặt <code>LD_PRELOAD</code> tới runtime đi kèm Synplify trong riêng tiến trình tool, đồng thời cấu hình các biến license, gồm <code>SALT_LICENSE_SERVER</code> cho Questa. Không sửa thư viện hệ thống hoặc đặt preload toàn cục trong shell. Debian vẫn có cảnh báo hệ điều hành ngoài danh sách hỗ trợ của bộ cài.</p>
+<p>Questa chẩn đoán việc testbench cố ý ghi vào trạng thái khai báo <code>always_ff</code> là lỗi 7061. Runner chỉ suppress diagnostic này để hỗ trợ fault injection, đồng thời giữ các lỗi compile/elaboration khác, exit code và các oracle. Đây là thao tác kiểm thử trạng thái lỗi, không phải cho phép nhiều driver trong phần cứng synthesis.</p>
+<h2 id="chay-build-va-regression">Chạy build và regression<a class="headerlink" href="#chay-build-va-regression" title="Permanent link">&para;</a></h2>
+<p>Chạy từ thư mục mới:</p>
+<pre><code class="language-bash">cd RISCV/polarfire_tmr
+python scripts/build_images.py --prefix riscv64-unknown-elf- --work build/images
+python scripts/run_questa.py --check --images build/images/firmware/images --work build/check
+python scripts/run_questa.py --images build/images/firmware/images --work build/tmr --timeout 900
+python scripts/run_questa.py --core single --groups isa cpu arch \
+  --images build/images/firmware/images --work build/single --timeout 900
+python scripts/run_supervisor.py --work build/supervisor
+python scripts/build_libero.py --top soc --work build/soc
+</code></pre>
+<p><code>--prefix</code> nhận đường dẫn tuyệt đối tới GNU RISC-V toolchain. Server hiện có một toolchain nằm trong bộ AMD; sử dụng compiler đó không gọi Vivado và không làm firmware phụ thuộc vào FPGA Xilinx.</p>
+<p><code>--check</code> chỉ xác nhận danh sách và input đầy đủ, không tính là test PASS. Với profile TMR-oriented, danh sách hiện có 232 case TMR và 127 case single-core; 10 bài RV32A dương tính được tách sang profile legacy. Có thể lọc bằng <code>--groups</code>, <code>--only</code> hoặc thay danh sách qua <code>--cases</code>. Các thư mục output phải mới. Với license một seat, nên chạy các chiến dịch mô phỏng tuần tự.</p>
+<p>Bản chọn đại diện <code>sim/qualification.txt</code> bao phủ các nhóm chính, dùng cùng plusargs của danh sách gốc. Nó không thay thế full regression:</p>
+<pre><code class="language-bash">python scripts/run_questa.py --cases sim/qualification.txt \
+  --images build/images/firmware/images --dump probes --timeout 900 --work build/qualification
+</code></pre>
+<p>Mỗi case cần tool exit thành công, có <code>TEST_PASS</code>, không có <code>TEST_FAIL</code> và signature đúng nếu có metadata. Host timeout được ghi là incomplete/failure của lượt chạy; không suy thành CPU sai hoặc bỏ case khỏi mẫu. Log raw, log chuẩn hóa, CSV, signature và VCD/WLF tùy chọn được giữ trong output. Bật <code>--fpga-model</code> để kiểm tra thêm nhánh RTL <code>FPGA_SOURCE</code>; đây chưa phải mô phỏng netlist sau place-and-route.</p>
+<h2 id="chuyen-cac-chien-dich-mo-rong">Chuyển các chiến dịch mở rộng<a class="headerlink" href="#chuyen-cac-chien-dich-mo-rong" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">python scripts/generate_cases.py --benchmarks build/images/benchmarks --out build/plans
+python scripts/run_questa.py --cases build/plans/matched-tmr.txt \
+  --images build/images/benchmarks/images --work build/bench-tmr --timeout 900
+python scripts/run_questa.py --core single --cases build/plans/matched-single.txt \
+  --images build/images/benchmarks/images --work build/bench-single --timeout 900
+python scripts/run_questa.py --cases build/plans/stored-state.txt \
+  --images build/images/benchmarks/images --work build/state --timeout 900
+python scripts/run_questa.py --cases build/plans/control-fi.txt \
+  --images build/images/benchmarks/images --work build/control --timeout 900
+</code></pre>
+<p>Generator tái sử dụng kế hoạch stored-state đã có, đồng thời xuất matched workload cho cả profile mới và legacy. Có thể đưa trực tiếp danh sách benchmark đầy đủ do builder tạo vào <code>--cases</code>. Những campaign tìm counterexample có thể chứa DUT failure dự kiến; cần giữ và phân loại kết quả, không đổi thành PASS chỉ vì tool chạy xong. Các case stored-state được đưa qua classifier gốc: latent state error vẫn là finding và làm aggregate thất bại dù signature ứng dụng đúng.</p>
+<h2 id="ket-qua-chuyen-tool-a-thuc-hien">Kết quả chuyển tool đã thực hiện<a class="headerlink" href="#ket-qua-chuyen-tool-a-thuc-hien" title="Permanent link">&para;</a></h2>
+<p><strong>55/55 lượt CPU/SoC/benchmark được chọn đã PASS trên Questa</strong>, trong đó có 32 lượt benchmark. Hai testbench supervisor cũng PASS. Số này không bao gồm lần scrub host-timeout đã được chạy lại, và không bao gồm các case chỉ được kiểm tra input. Hai case stored-state bổ sung đã qua classifier gốc (<code>clean</code>, <code>detected_recovered</code>).</p>
+<p><a href="../data/polarfire/port-results.json">Chi tiết kết quả và provenance</a>, <a href="../data/polarfire/soc-netlist-check.json">netlist SoC</a> và <a href="../data/polarfire/supervisor-netlist-check.json">netlist supervisor</a> ghi lại phạm vi và hash của artifact.</p>
+<p><img alt="Waveform đo trên Questa: lỗi RF thứ hai, fail-safe và boot release" src="../img/polarfire/double-fault-questa.svg" /></p>
+<p>Waveform trên được vẽ từ <a href="../data/polarfire/double-fault-questa.csv.gz">CSV đo thực</a>, không phải timing sketch. Bài lỗi thứ hai đưa hệ thống qua safe reset rồi chạy lại tác vụ sau boot; bài lỗi đơn giữ kết quả điều khiển đúng trước restoration.</p>
+<p>Full SoC đã synthesis thành công bằng Libero 2026.1 / Synplify Y-2026.03M. Kiểm tra netlist thực xác nhận:</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ba core replica</td>
+<td>1.764 SLE mỗi core, ba instance riêng</td>
+</tr>
+<tr>
+<td>Ba nhóm SRAM</td>
+<td>64 RAM1K20 mỗi nhóm, tổng 192</td>
+</tr>
+<tr>
+<td>TCM controller</td>
+<td>Ba ITCM và ba DTCM controller riêng</td>
+</tr>
+<tr>
+<td>Supervisor storage</td>
+<td>Ba bank, mỗi bank 138 bit</td>
+</tr>
+<tr>
+<td>Tổng SoC sau synthesis</td>
+<td>42.515 LUT, 16.969 SLE, 192 RAM1K20, 11 RAM64x12, 0 DSP</td>
+</tr>
+<tr>
+<td>Pad suy diễn</td>
+<td>20 BIBUF, 7 INBUF, 6 OUTBUF</td>
+</tr>
+</tbody>
+</table>
+<p>Đây là số liệu <strong>toàn SoC sau synthesis</strong>, không cùng boundary với số liệu CPU OOC trên Kintex trong paper. Phần interface logic bổ sung mà synthesis dự báo cho P&amp;R chưa phải tài nguyên sau route đã đo.</p>
+<p><strong>Timing chưa đạt mục tiêu:</strong> báo cáo synthesis có worst slack −13,509 ns với constraints clock tạm thời. Báo cáo chứa các đường giữa HF/LF/debug clock và đường rise-to-fall; cần phân tích clock/CDC, generated-clock và đường dữ liệu trước khi kết luận timing. Không dùng kết quả mapping thành công để claim Fmax hay đạt 50 MHz, và không thêm false path hàng loạt để che vi phạm.</p>
+<p>Các bài đã chạy trên Questa gồm ISA/profile/architectural signature, RF fault, ưu tiên PLIC, watchdog, scrub bộ nhớ, SPI loader, lỗi thứ hai/fail-safe, PI sau recovery và reboot; có kiểm tra thêm nhánh FPGA, single-core, legacy controls, benchmark và hai testbench supervisor. Một lần scrub bị host timeout 180 giây; lần chạy lại với ngân sách phù hợp đã PASS và log cũ được giữ lại. Firmware rebuild tạo 160 image; 159 byte-identical với bộ frozen V1, khác biệt <code>cpu-csr-id</code> là oracle ISA đã được sửa trong source. Cả bảy benchmark image byte-identical với bộ matched benchmark trước đó.</p>
+<p>Full regression 232/127 case và campaign stored-state đầy đủ chưa được chạy lại toàn bộ trong lượt port này. <code>--check</code> xác nhận input của chúng đầy đủ; không cộng các case chỉ kiểm tra input vào số PASS. Hai bài tương thích XSim (ISA add và PI/RF) đã PASS sau thay đổi include/import.</p>
+<h2 id="pham-vi-ban-nap-board">Phạm vi bản nạp board<a class="headerlink" href="#pham-vi-ban-nap-board" title="Permanent link">&para;</a></h2>
+<p><code>polarfire_tmr_top</code> đưa ra tám chân thấp của mỗi GPIO bank, bốn QSPI DQ, QSPI SCK/CS, reset, boot selection, clock cao/thấp và debug JTAG của soft CPU. Clock constraints hiện là mục tiêu 50 MHz/32.768 kHz và clock debug giả định; chưa phải kết quả đo board.</p>
+<p>Trước khi tạo bản nạp, cần PDC đã đối chiếu revision board: chân package, điện áp bank, clock-capable pin, reset và quyền truy cập flash. Không được mặc định rằng QSPI nối với MSS trên kit có thể nối trực tiếp vào soft SPI master trong fabric. SPI flash model hiện chứng minh protocol/loader của SoC, không chứng minh đường dây của board.</p>
+<pre><code class="language-bash">python scripts/build_libero.py --top soc --stage route \
+  --pdc /absolute/path/reviewed-discovery-kit.pdc --work build/route
+python scripts/build_libero.py --top soc --stage bitstream \
+  --pdc /absolute/path/reviewed-discovery-kit.pdc --work build/bitstream
+</code></pre>
+<p>Script chặn physical stages nếu chưa cung cấp PDC. Không tự gọi programmer. Timing closure, bitstream, chạy board, công suất và radiation testing cần các kết quả riêng. NVM configuration của PolarFire không loại bỏ lỗi trong user RAM, flip-flop hoặc shared control.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../polarfire-install-simulation/" class="btn btn-neutral float-left" title="PolarFire — Cài đặt IP và mô phỏng"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tmr-open-soc/" class="btn btn-neutral float-right" title="SoC TMR — Ngoại vi mã nguồn mở">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../polarfire-install-simulation/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tmr-open-soc/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,180 @@
+{
+ "date": "2026-11-24",
+ "rtl_change": "K-31",
+ "regression": {
+  "single": {
+   "logs": 127,
+   "passed": 127
+  },
+  "tmr": {
+   "logs": 236,
+   "passed": 236
+  },
+  "legacy": {
+   "logs": 12,
+   "passed": 12
+  }
+ },
+ "regression_note": "driver exit 1 only because a comment label (K-29 to K-31) in csr_triple_controller.sv was edited during the run; no logic change",
+ "earlier_failing_run": {
+  "tmr_pass": 214,
+  "tmr_fail": 22,
+  "also_failed_with_previous_controller": 22,
+  "causes": [
+   "legacy gpioA force pulse in tb_top.v reached PLIC ID 16 after shared-source integration",
+   "fi_irq_c firmware used uninitialised registers; unknown values propagated through DTCM ECC in simulation"
+  ],
+  "fixes": [
+   "tb/tb_top.v pulse removed",
+   "sw/riscv-tests/env/p/rvtest_crt.S zeroes registers"
+  ]
+ },
+ "reference_profile_e203": [
+  {
+   "core": "single",
+   "tag": "copy-single",
+   "cycles": 6333,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "7e34a4fa787a9e797e81bf3dc1373c45158f140c66c9eba7cc7ad9d7948e7c57"
+  },
+  {
+   "core": "single",
+   "tag": "crc-single",
+   "cycles": 36932,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "aa488686563accd3346192da793f8ce1b7a2630f0a9f7e6fad273687ed58befc"
+  },
+  {
+   "core": "single",
+   "tag": "fir-single",
+   "cycles": 12626,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "28d395318859970e6f3db2a49452ac19f3521c1125f07c42b7f851e0d5caa97e"
+  },
+  {
+   "core": "single",
+   "tag": "matrix-single",
+   "cycles": 13206,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "7c9c1a94afe11057a38dc9126c3448617e0a8936bf857c68be40899eb85b13fd"
+  },
+  {
+   "core": "single",
+   "tag": "periodic-single",
+   "cycles": 48274,
+   "passed": true,
+   "frame_responses": [
+    8268,
+    8258,
+    8256,
+    8258,
+    8256
+   ],
+   "log_sha256": "2733514fea9bf5641d320555d86c7a97855d1abbcca073d639dca2c397d4d9de"
+  },
+  {
+   "core": "single",
+   "tag": "sort-single",
+   "cycles": 10576,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "e04491d5c8d2e829fa1ced39b71ab5c2d52e65e5d17cc0e4de584be512e7c9ce"
+  },
+  {
+   "core": "tmr",
+   "tag": "copy-tmr",
+   "cycles": 6333,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "11b781b5d2e38ae3c25dbd189e494177ce548c17b17070fc3835cf727e9ba8c4"
+  },
+  {
+   "core": "tmr",
+   "tag": "crc-immediate-c0-t64",
+   "cycles": 36984,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "7e71378a01872c0e749b6be5d0594a62ac4d0b275152d5338ea6ba22353cf8f4"
+  },
+  {
+   "core": "tmr",
+   "tag": "crc-irq-c1-t128",
+   "cycles": 37038,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "3f4eb6290ec0f0d24492c29e43fe1285047a43c99a14807ed2b749f8165ee0bd"
+  },
+  {
+   "core": "tmr",
+   "tag": "crc-tmr",
+   "cycles": 36932,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "8b07ea3c9ae377192b3782e4eec695394c0257573735fa61fb92bd5a394d8849"
+  },
+  {
+   "core": "tmr",
+   "tag": "crc-watchdog-c2-t256",
+   "cycles": 36984,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "fa28e5bf98ab1e6628fbc973dac22791897f749d0629df97bee384ded1e8e1af"
+  },
+  {
+   "core": "tmr",
+   "tag": "fir-tmr",
+   "cycles": 12626,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "6e4d62af3e0ee2e78810ebf756252638e8bdbef444f1268af199cea7e9a1a39f"
+  },
+  {
+   "core": "tmr",
+   "tag": "matrix-tmr",
+   "cycles": 13206,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "efe4495acb943119c1759b8f90d07b8d27a2e66ff9344751f4f5280389d7c809"
+  },
+  {
+   "core": "tmr",
+   "tag": "periodic-irq-c0-t4000",
+   "cycles": 48284,
+   "passed": true,
+   "frame_responses": [
+    8364,
+    8258,
+    8256,
+    8258,
+    8256
+   ],
+   "log_sha256": "2beb923245e920be8046fdddd18115ef58b8e8ad3cae4616ce1b2d7ee983346b"
+  },
+  {
+   "core": "tmr",
+   "tag": "periodic-tmr",
+   "cycles": 48274,
+   "passed": true,
+   "frame_responses": [
+    8268,
+    8258,
+    8256,
+    8258,
+    8256
+   ],
+   "log_sha256": "ca34119e17ee8099e90dfb862772a7bf516800f7a6b1f2279bed65a0cf04300c"
+  },
+  {
+   "core": "tmr",
+   "tag": "sort-tmr",
+   "cycles": 10576,
+   "passed": true,
+   "frame_responses": [],
+   "log_sha256": "2c648c8914a323395371d664584198aae053bb0153a614e9bef5bcb317c97af1"
+  }
+ ]
+}

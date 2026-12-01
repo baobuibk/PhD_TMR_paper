@@ -16,7 +16,15 @@
 
 `include "e203_defines.v"
 
-module e203_subsys_top(
+// HMR/TMR F-2: board-specific actuator-safe pad configuration.
+module e203_subsys_top #(
+  parameter [31:0] SAFE_GPIOA_VALUE = 0,
+  parameter [31:0] SAFE_GPIOB_VALUE = 0,
+  parameter [31:0] SAFE_GPIOA_OE = 32'hffffffff,
+  parameter [31:0] SAFE_GPIOB_OE = 32'hffffffff
+) (
+`include "tmro_fi_bus_ports.vh"
+`include "tmro_fi_observe_ports.vh"
 
   input  hfextclk,
   output hfxoscen,
@@ -202,6 +210,8 @@ module e203_subsys_top(
   wire hfclk;
   wire hfclkrst;
   wire corerst;
+  // HMR/TMR F-2: reset operational debug state; retain the AON domain.
+  wire safety_reset_req;
 
   wire [`E203_HART_NUM-1:0] dbg_irq;
 
@@ -263,7 +273,14 @@ module e203_subsys_top(
 
   wire  [`E203_PC_SIZE-1:0] pc_rtvec;
 
-  e203_subsys_main  u_e203_subsys_main(
+  e203_subsys_main #(
+    .SAFE_GPIOA_VALUE(SAFE_GPIOA_VALUE), .SAFE_GPIOB_VALUE(SAFE_GPIOB_VALUE),
+    .SAFE_GPIOA_OE(SAFE_GPIOA_OE), .SAFE_GPIOB_OE(SAFE_GPIOB_OE)
+  ) u_e203_subsys_main(
+`include "tmro_fi_bus_connect.vh"
+`include "tmro_fi_observe_connect.vh"
+
+    .safety_reset_req(safety_reset_req),
     .pc_rtvec        (pc_rtvec),
 
     .inspect_mode    (inspect_mode    ),
@@ -511,10 +528,11 @@ module e203_subsys_top(
     .o_fullreset             (),
 
     .hfclk           (hfclk),
-    .corerst         (corerst)
+    .corerst         (corerst | safety_reset_req)
   );
 
   sirv_aon_top u_sirv_aon_top(
+    .safety_reset_req(safety_reset_req),
     .pc_rtvec                (pc_rtvec),
 
     .jtagpwd_iso             (),

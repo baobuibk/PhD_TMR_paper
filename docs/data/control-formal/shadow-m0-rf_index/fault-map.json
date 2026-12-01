@@ -1,0 +1,12 @@
+{
+  "target": "u_regfile_shadow.wr_cnt",
+  "width": 5,
+  "ff_cells": {
+    "0": "$flatten\\u_regfile_shadow.$procdff$1140",
+    "1": "$flatten\\u_regfile_shadow.$procdff$1140",
+    "2": "$flatten\\u_regfile_shadow.$procdff$1140",
+    "3": "$flatten\\u_regfile_shadow.$procdff$1140",
+    "4": "$flatten\\u_regfile_shadow.$procdff$1140"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

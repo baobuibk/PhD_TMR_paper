@@ -1,0 +1,30 @@
+{
+  "kit": "MPFS-DISCO-KIT",
+  "device": "MPFS095T-1FCSG325E",
+  "profile": "Bank 0 UART/LED",
+  "official_schematic_revision": "2.0, 2023-09-04",
+  "actual_user_pcb_revision": "Not established by reseller product link",
+  "schematic_url": "https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/BoardDesignFiles/PolarFire_SoC_Discovery_Kit_Schematics.zip",
+  "user_guide": "https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/UserGuides/PolarFire_SoC_FPGA_Discovery_Kit_User_Guide.pdf",
+  "reseller_confirmation": "https://www.digikey.vn/en/products/detail/microchip-technology/MPFS-DISCO-KIT/22194301",
+  "reference_sha256": {
+    "schematics.zip": "fd2fc3e092671b8dd03a0e90b4c0b1a0aa2a3903b489efbd3ec5cc4a5a7555d2",
+    "PolarFire_SoC_Discovery_Kit_Rev2_SCH_090423_01.pdf": "046df19d718a5cdb5adb63a119adc17496cd10dafd06cc3080fe4850f28a6701"
+  },
+  "pins": {
+    "ref_clk_50mhz": "R18",
+    "reset_button_n": "U18",
+    "uart_rx": "W21",
+    "uart_tx": "Y21",
+    "leds[0]": "T18",
+    "leds[1]": "V17",
+    "leds[2]": "U20",
+    "leds[3]": "U21",
+    "leds[4]": "AA18",
+    "leds[5]": "V16",
+    "leds[6]": "U15"
+  },
+  "bank": "Bank0",
+  "vcci": 1.8,
+  "bank1_used": false
+}

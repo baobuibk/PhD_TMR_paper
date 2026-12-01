@@ -16,11 +16,15 @@
 
 module sirv_gnrl_ram
 #(parameter DP = 32,
+  parameter ECC_ENABLE = 0,
   parameter DW = 32,
   parameter FORCE_X2ZERO = 1,
   parameter MW = 4,
   parameter AW = 15
   ) (
+  input            ecc_raw,
+  output           ecc_single,
+  output           ecc_double,
   input            sd,
   input            ds,
   input            ls,
@@ -37,12 +41,16 @@ module sirv_gnrl_ram
 
 `ifdef FPGA_SOURCE
 sirv_sim_ram #(
+    .ECC_ENABLE (ECC_ENABLE),
     .FORCE_X2ZERO (1'b0),
     .DP (DP),
     .AW (AW),
     .MW (MW),
     .DW (DW)
 )u_sirv_sim_ram (
+    .ecc_raw(ecc_raw),
+    .ecc_single(ecc_single),
+    .ecc_double(ecc_double),
     .clk   (clk),
     .din   (din),
     .addr  (addr),
@@ -54,12 +62,16 @@ sirv_sim_ram #(
 `else
 
 sirv_sim_ram #(
+    .ECC_ENABLE (ECC_ENABLE),
     .FORCE_X2ZERO (FORCE_X2ZERO),
     .DP (DP),
     .AW (AW),
     .MW (MW),
     .DW (DW)
 )u_sirv_sim_ram (
+    .ecc_raw(ecc_raw),
+    .ecc_single(ecc_single),
+    .ecc_double(ecc_double),
     .clk   (clk),
     .din   (din),
     .addr  (addr),

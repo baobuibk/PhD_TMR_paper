@@ -1,0 +1,59 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 04:38:44 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-privilege-ebreak -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg TOHOST_PC=80000678 -testplusarg SIG_BEGIN=80000710 -testplusarg SIG_END=80000730 -testplusarg SIG_FILE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/single/shard-0/signatures/arch-privilege-ebreak_1_20261109.sig -testplusarg TB_TIMEOUT_NS=3000000 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/single/shard-0/waves/arch-privilege-ebreak_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/single/shard-0/snap_base/dump_arch-privilege-ebreak.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/single/shard-0/snap_base/dump_arch-privilege-ebreak.tcl
+WARNING: [Simtcl 6-168] No object found for the given pattern.
+## log_wave [get_objects /tb_top/pw_*]
+WARNING: [Simtcl 6-55] No matching HDL object or HDL scope found
+## run -all
+TOHOST_PC overridden: 0x80000678
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                                /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-privilege-ebreak
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 3004707330401073
+ITCM 0x01: 65c2829300000297
+ITCM 0x02: 0000001330529073
+ITCM 0x03: 0000001300000013
+ITCM 0x04: 1340809300000097
+ITCM 0x05: feedc0b7000080e7
+ITCM 0x06: ff76e137ead08093
+ITCM 0x07: 7fbb71b7f5610113
+ITCM 0x16: df570937eed88893
+ITCM 0x20: ddb7de37b7fd8d93
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~ Test Result Summary ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TESTCASE:                                                                                                                                                                                                 /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-privilege-ebreak ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~Total cycle_count value:       4672 ~~~~~~~~~~~~~
+~~~~~~~~~~The valid Instruction Count:        248 ~~~~~~~~~~~~~
+~~~~~The test ending reached at cycle:       4662 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~The final x3 Reg value:          1 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~SEED: 1 ~~~~~~~~~~~~~
+[ARCH-STATE] s0=00000008 s1=00000000 s2=00000000 s3=00000008
+[SIGNATURE] dumped 8 words per ITCM copy
+~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #   #  #   #       #     ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #  #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####   ######       #       #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #  #    #  #    #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$finish called at time : 18818 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_top.v" Line 277
+## quit
+INFO: xsimkernel Simulation Memory Usage: 315436 KB (Peak: 361036 KB), Simulation CPU Usage: 2160 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 04:38:48 2026...
+[SIGNATURE] PASS words=8 copies=1

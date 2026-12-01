@@ -1,0 +1,77 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 04:59:14 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-i-srli-01 -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg TOHOST_PC=80000698 -testplusarg SIG_BEGIN=80000810 -testplusarg SIG_END=80000970 -testplusarg SIG_FILE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-1/signatures/arch-i-srli-01_1_20261109.sig -testplusarg TB_TIMEOUT_NS=3000000 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-1/waves/arch-i-srli-01_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-1/snap_base/dump_arch-i-srli-01.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-1/snap_base/dump_arch-i-srli-01.tcl
+## log_wave [get_objects /tb_top/pw_*]
+## run -all
+TOHOST_PC overridden: 0x80000698
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                                       /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-i-srli-01
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 3004707330401073
+ITCM 0x01: 67c2829300000297
+ITCM 0x02: 0000001330529073
+ITCM 0x03: 0000001300000013
+ITCM 0x04: ead08093feedc0b7
+ITCM 0x05: f5610113ff76e137
+ITCM 0x06: fab181937fbb71b7
+ITCM 0x07: 7d520213bfddb237
+ITCM 0x16: fbb989936fab89b7
+ITCM 0x20: adfe8e93eedbfeb7
+[FI] ==================== fault-injection configuration ====================
+[FI] TEST=arch-i-srli-01 SEED=1
+[FI] fault injection DISABLED (no +FI_TARGET)
+[FI] =======================================================================
+[FI] WARNING voter error_o has X/Z (0bxxx) first at 17410.0 ns, cycle 1; groups: ppi=xxx plic=xxx clint=xxx fio=xxx mem=xxx 
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~ Test Result Summary ~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~TESTCASE:                                                                                                                                                                                                        /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/arch-i-srli-01 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~Total cycle_count value:       5746 ~~~~~~~~~~~~~
+~~~~~~~~~~The valid Instruction Count:       1106 ~~~~~~~~~~~~~
+~~~~~The test ending reached at cycle:       5736 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~The final x3 Reg value:          1 ~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~SEED: 1 ~~~~~~~~~~~~~
+[FI] ========================= fault-injection report =========================
+[FI] TEST=arch-i-srli-01 SEED=1
+[FI] fault injection disabled
+[FI] end state : cores agree=1 (diffs 0), non-target cores agree=1, error_o now=0b000
+[FI] end state : voter groups with error/X now: none (first X on error_o at cycle 1)
+[FI] X on error_o (controller out of reset): 0 cycles with the cores NOT identical (failure), 2 cycles with identical cores (simulation X-pessimism)
+[FI] end state : csr voter inputs core0=000000000000 core1=000000000000 core2=000000000000
+[FI] memories  : error cycles on the injected copy 0 (first at cycle -1), elsewhere 0, with X 0
+[FI] memories  : HMR_MEM_STATUS itcm_err=0b000 dtcm_err=0b000 ctrl_err=0 scrub_hit=0, HMR_MEM_ERR_CNT=0, HMR_SCRUB_CNT=0, itcm_err_addr=0x0000 dtcm_err_addr=0x0000
+[FI] memories  : words that differ between the three copies at the end: itcm 0, dtcm 0
+[FI] memories  : controller-mismatch cycles 0, controller resyncs 0, last memory error event at cycle -1 (test end at cycle 1424)
+[FI] x3       : core0=1 core1=1 core2=1
+[FI] firmware  : HMR_STATUS=0x03ffffff HMR_ERR_CNT=4096 HMR_RCV_CNT=0 (core0 s8/s9/s10; only valid for fi-p-* firmware)
+[FI-RESULT] test=arch-i-srli-01 seed=1 target=none core=0 reg=- bit=0 mode=transient expect=recover inj_cyc=-1 det_cyc=-1 det_lat=-1 rcv_start=-1 rcv_done=-1 rcv_fall=-1 rcv_lat=-1 rcv_count=0 exp_rcv=0 err_events=0 err_pre=0 agree=1 err_x=0 x3=1 fw_status=0x3ffffff fw_errcnt=4096 fw_rcvcnt=0 verdict=PASS reason=-
+[FI] =========================================================================
+[ARCH-STATE] s0=00000058 s1=00000000 s2=00000000 s3=00000058
+[SIGNATURE] dumped 88 words per ITCM copy
+~~~~~~~~~~~~~~~~ TEST_PASS ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####     ##     ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #   #  #   #       #     ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #    #  #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~ #####   ######       #       #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #  #    #  #    #~~~~~~~~~~~~~~~~
+~~~~~~~~~ #       #    #   ####    #### ~~~~~~~~~~~~~~~~
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+$finish called at time : 23114 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_top.v" Line 277
+## quit
+INFO: xsimkernel Simulation Memory Usage: 331788 KB (Peak: 370728 KB), Simulation CPU Usage: 2920 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 04:59:20 2026...
+[SIGNATURE] PASS words=88 copies=3

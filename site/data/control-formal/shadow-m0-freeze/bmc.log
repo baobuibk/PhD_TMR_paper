@@ -1,0 +1,14 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking assertions in step 0..
+##   0:00:00  Checking assertions in step 1..
+##   0:00:00  Checking assertions in step 2..
+##   0:00:00  Checking assertions in step 3..
+##   0:00:00  Checking assertions in step 4..
+##   0:00:00  Checking assertions in step 5..
+##   0:00:00  Checking assertions in step 6..
+##   0:00:00  Checking assertions in step 7..
+##   0:00:00  BMC failed!
+##   0:00:00  Assert failed in formal_top: /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-freeze/common.svh:21.17-21.35 ($assert$/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-freeze/common.svh:21$1746)
+##   0:00:00  Writing trace to VCD file: /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-freeze/trace.vcd
+##   0:00:01  Writing trace to Verilog testbench: /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-freeze/trace_tb.v
+##   0:00:01  Status: FAILED

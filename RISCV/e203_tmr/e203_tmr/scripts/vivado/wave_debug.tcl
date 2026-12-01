@@ -6,6 +6,7 @@ set _cfgf [file join $_repo build vivado tmr_sim_cfg.tcl]
 if {[info exists ::env(TMR_SIM_CFG)]} { set _cfgf $::env(TMR_SIM_CFG) }
 if {[file exists $_cfgf]} { source $_cfgf ; array set _cfg [array get ::tmr_cfg] }
 if {[info exists ::wave_debug_run]} { set _cfg(run) $::wave_debug_run ; set _cfg(dump) none }
+if {[info exists ::wave_debug_tag]} { set _cfg(tag) $::wave_debug_tag }
 
 set T   /tb_top
 set SOC $T/u_e203_soc_top/u_e203_subsys_top/u_e203_subsys_main
@@ -26,6 +27,10 @@ if {$_cfg(dump) eq "vcd"} {
 
 set g [_grp "1 Clock / reset"]
 foreach s {clk rst_n pw_clk} { _w $g $T/$s }
+
+set g [_grp "ISA result / completion (core 0)"]
+foreach s {pc tohost_pc x3} { _w $g $T/$s hex }
+foreach s {pc_vld pc_write_to_host_cnt cycle_count valid_ir_cycle fi_ok spi_ok} { _w $g $T/$s }
 
 set g [_grp "2 Cores (PC, MIE)"]
 foreach s {pw_pc_core0 pw_pc_core1 pw_pc_core2} { _w $g $T/$s hex }

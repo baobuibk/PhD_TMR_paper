@@ -7,6 +7,7 @@
 `define FI_CORE_P(c)  `U_CPU.gen_cores[c].u_e203_core
 `define FI_RFQ(c,r)   `FI_CORE_P(c).u_e203_exu.u_e203_exu_regfile.regfile[r].rfno0.rf_dffl.qout_r
 `define FI_CSRP(c)    `FI_CORE_P(c).u_e203_exu.u_e203_exu_csr
+`define FI_IFETCH(c)  `FI_CORE_P(c).u_e203_ifu.u_e203_ifu_ifetch
 `define FI_PCQ(c)     `FI_CORE_P(c).u_e203_ifu.u_e203_ifu_ifetch.pc_dfflr.qout_r
 
 `ifndef FI_ERR_SIG
@@ -25,7 +26,7 @@
 `endif
 
   localparam int FI_T_NONE = -1, FI_T_RF = 0, FI_T_CSR = 1, FI_T_PC = 2,
-                 FI_T_BUS  = 3,  FI_T_PCOUT = 4, FI_T_ITCM = 5, FI_T_DTCM = 6, FI_T_TCMCTL = 7;
+                 FI_T_BUS  = 3,  FI_T_PCOUT = 4, FI_T_ITCM = 5, FI_T_DTCM = 6, FI_T_TCMCTL = 7, FI_T_IR = 8;
   localparam int FI_E_RECOVER = 0, FI_E_MASKED = 1, FI_E_PERM = 2, FI_E_ANY = 3,
                  FI_E_MEM = 4, FI_E_MEMDET = 5,
                  FI_E_MEMCTL = 6;
@@ -151,6 +152,7 @@
       FI_T_RF:    return "rf";
       FI_T_CSR:   return "csr";
       FI_T_PC:    return "pc";
+      FI_T_IR:    return "ir";
       FI_T_BUS:   return "bus";
       FI_T_PCOUT: return "pcout";
       FI_T_ITCM:  return "itcm";
@@ -166,6 +168,7 @@
       FI_T_CSR:   return (fi_reg == 0) ? "mscratch" : (fi_reg == 1) ? "mepc" : "mtvec";
       FI_T_BUS:   return (fi_reg == 1) ? "wbck_wdat" : "dtcm_wdata";
       FI_T_PC:    return "pc_r";
+      FI_T_IR:    return "ifu_ir_r";
       FI_T_PCOUT: return "inspect_pc";
       FI_T_ITCM, FI_T_DTCM: return $sformatf("offset_0x%0h", fi_addr);
       FI_T_TCMCTL: return (fi_reg == 0) ? "itcm_holdup" : (fi_reg == 1) ? "itcm_rsp_valid" : (fi_reg == 2) ? "dtcm_rsp_valid" :
@@ -202,13 +205,14 @@
         "rf":    fi_target = FI_T_RF;
         "csr":   begin fi_target = FI_T_CSR; fi_reg = 1; end
         "pc":    fi_target = FI_T_PC;
+        "ir":    fi_target = FI_T_IR;
         "bus":   begin fi_target = FI_T_BUS; fi_reg = 0; end
         "pcout": fi_target = FI_T_PCOUT;
         "itcm":  fi_target = FI_T_ITCM;
         "dtcm":  fi_target = FI_T_DTCM;
         "tcmctl": begin fi_target = FI_T_TCMCTL; fi_reg = 0; end
         default: begin
-          $display("[FI] ERROR: unknown +FI_TARGET=%s (rf|csr|pc|bus|pcout|itcm|dtcm|tcmctl)", fi_target_s);
+          $display("[FI] ERROR: unknown +FI_TARGET=%s (rf|csr|pc|ir|bus|pcout|itcm|dtcm|tcmctl)", fi_target_s);
           $fatal(1, "bad FI_TARGET");
         end
       endcase
@@ -303,7 +307,7 @@
     $display("[FI] =======================================================================");
   end
 
-  `define FI_PLIC_MAN tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_plic.u_sirv_plic_top.u_sirv_plic_man
+  `define FI_PLIC_MAN tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_plic.u_sirv_plic_top.g_copy[0].u_sirv_plic_man
   `define FI_PLIC_SUBW tb_top.u_e203_soc_top.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_plic
   `define FI_SHDW `U_CPU.u_triple_unit.u_shadow_register
 
@@ -668,7 +672,7 @@
                fi_trap_n, fi_cyc, `FI_CMT0.cmt_cause, `FI_CMT0.cmt_epc, `FI_CMT0.cmt_badaddr, `FI_CMT0.alu_cmt_i_instr);
     end
 
-    if ($test$plusargs("FI_CMT_TRACE") && fi_injected && (fi_rcv_end_cyc < 0 || fi_cyc < fi_rcv_end_cyc + 30)) begin
+    if ($test$plusargs("FI_CMT_TRACE") && fi_injected && (fi_rcv_end_cyc < 0 || fi_cyc < fi_rcv_end_cyc + ($test$plusargs("FI_CMT_LONG") ? 130 : 30))) begin
       if (`FI_CMT0.alu_cmt_i_valid === 1'b1 && `FI_CMT0.alu_cmt_i_ready === 1'b1)
         $display("[FI] commit at cycle %0d: pc 0x%08h instr 0x%08h", fi_cyc, `FI_CMT0.alu_cmt_i_pc, `FI_CMT0.alu_cmt_i_instr);
       if (pw_pc_reload === 1'b1)
@@ -713,6 +717,24 @@
                fi_cyc, `FI_SCRUB.word_q, fi_scr_reads, fi_scr_idle, fi_scr_req, fi_scr_rsp, `FI_SCRUB.gap_q, `FI_CTRL.scrub_cnt_q);
   end
 
+  // HMR/TMR: state campaign evidence; IR upset targets stored instruction bits.
+  wire [31:0] fi_ir_w [0:2];
+  wire [2:0] fi_ir_live_w;
+  for (genvar ic = 0; ic < 3; ic++) begin : g_fi_ir_observe
+    assign fi_ir_w[ic] = {`FI_IFETCH(ic).ifu_hi_ir_dfflr.qout_r,
+                         `FI_IFETCH(ic).ifu_lo_ir_dfflr.qout_r};
+    assign fi_ir_live_w[ic] = `FI_IFETCH(ic).ifu_o_valid;
+  end
+  function automatic logic [31:0] fi_state_value();
+    case (fi_target)
+      FI_T_RF: return fi_rf_w[fi_core][fi_reg];
+      FI_T_CSR: return fi_reg == 0 ? fi_mscr_w[fi_core] : fi_reg == 1 ? fi_mepc_w[fi_core] : fi_mtvec_w[fi_core];
+      FI_T_PC: return fi_pc_w[fi_core];
+      FI_T_IR: return fi_ir_w[fi_core];
+      default: return 32'bx;
+    endcase
+  endfunction
+
   initial begin : fi_main
     #1;
     if (!fi_en) disable fi_main;
@@ -720,6 +742,7 @@
       #(fi_time_val * 1ns);
     end else begin
       if (fi_arm_s == "reset") @(posedge rst_n);
+      else if (fi_arm_s == "bench") @(posedge bench_active);
       else @(posedge fi_clk_w iff (fi_hmr_en_wr === 1'b1));
       fi_arm_cyc = fi_cyc;
       $display("[FI] armed at %0t (cycle %0d, event '%s')", $realtime, fi_cyc, fi_arm_s);
@@ -739,16 +762,34 @@
       else
         $display("[FI] WARNING bus fault: no valid transfer within 2000 cycles, injecting anyway");
     end
+    if (fi_target == FI_T_IR) begin : fi_ir_sync
+      int waited;
+      waited = 0;
+      while (fi_ir_live_w[fi_core] !== 1'b1 && waited < 2000) begin
+        @(negedge fi_clk_w);
+        waited++;
+      end
+      if (fi_ir_live_w[fi_core] !== 1'b1) $fatal(1, "[FI] no live pipeline instruction");
+    end
+    if ($test$plusargs("FI_STATE_AUDIT") && !bench_active)
+      $fatal(1, "[FI] state injection outside benchmark region");
     fi_inj_time = $realtime;
     fi_inj_cyc  = fi_cyc;
     case (fi_target)
-      FI_T_RF, FI_T_CSR, FI_T_PC: -> fi_ev_flop;
+      FI_T_RF, FI_T_CSR, FI_T_PC, FI_T_IR: -> fi_ev_flop;
       FI_T_ITCM, FI_T_DTCM:       fi_mem_flip();
       FI_T_TCMCTL:                fi_tcmctl_flip();
       default:                    -> fi_ev_net_force;
     endcase
     #0.01;
     fi_injected = 1'b1;
+    if ($test$plusargs("FI_STATE_AUDIT")) begin
+      $display("[FI-INJECT] target=%s core=%0d reg=%s bit=%0d pre=%08h post=%08h observed=%08h confirmed=%0d bench_active=%0d cycle=%0d ir_live=%0d",
+               fi_target_name(fi_target), fi_core, fi_reg_name(), fi_bit,
+               fi_pre_val, fi_post_val, fi_state_value(),
+               (!$isunknown({fi_pre_val,fi_post_val,fi_state_value()}) && ((fi_pre_val ^ fi_post_val) == fi_mask) && (fi_state_value() === fi_post_val)),
+               bench_active, fi_cyc, fi_ir_live_w[fi_core]);
+    end
     if (fi_target == FI_T_ITCM || fi_target == FI_T_DTCM)
       $display("[FI] INJECT %s copy%0d %s (word %0d) bit%0d (stored bit flip) at %0t, cycle %0d: 0x%016h -> 0x%016h",
                fi_target_name(fi_target), fi_core, fi_reg_name(), fi_mem_idx(), fi_bit,
@@ -794,6 +835,12 @@
         fi_post_val = (fi_perm && fi_value_set) ? fi_value : (fi_pre_val ^ fi_mask);
         if (fi_perm) force `FI_PCQ(gc) = fi_post_val;
         else         `FI_PCQ(gc) = fi_post_val;
+      end else if (fi_target == FI_T_IR) begin
+        fi_pre_val = fi_ir_w[gc];
+        fi_post_val = fi_pre_val ^ fi_mask;
+        if (fi_perm) $fatal(1, "[FI] permanent IR injection is not supported");
+        if (fi_bit < 16) `FI_IFETCH(gc).ifu_lo_ir_dfflr.qout_r = fi_post_val[15:0];
+        else `FI_IFETCH(gc).ifu_hi_ir_dfflr.qout_r = fi_post_val[31:16];
       end else if (fi_target == FI_T_CSR && fi_reg == 0) begin
         fi_pre_val = `FI_CSRP(gc).mscratch_dfflr.qout_r;
         fi_post_val = (fi_perm && fi_value_set) ? fi_value : (fi_pre_val ^ fi_mask);
@@ -979,6 +1026,7 @@
     end
     ok = 1'b1;
     fi_report_done = 1'b1;
+    if ($test$plusargs("MC_OBSERVE")) mc_final_report();
     fw_status = fi_rf_w[0][24];
     fw_errcnt = fi_rf_w[0][25];
     fw_rcvcnt = fi_rf_w[0][26];
@@ -1018,6 +1066,11 @@
     rcv_lat      = (fi_rcv_start_cyc >= 0 && end_cyc >= 0) ? end_cyc - fi_rcv_start_cyc : -1;
     det_lat      = detected ? fi_det_cyc - fi_inj_cyc : -1;
 
+    if ($test$plusargs("FI_STATE_AUDIT") && fi_target == FI_T_CSR)
+      $display("[FI-CSR] reg=%s c0=%08h c1=%08h c2=%08h", fi_reg_name(),
+               fi_reg == 0 ? fi_mscr_w[0] : fi_reg == 1 ? fi_mepc_w[0] : fi_mtvec_w[0],
+               fi_reg == 0 ? fi_mscr_w[1] : fi_reg == 1 ? fi_mepc_w[1] : fi_mtvec_w[1],
+               fi_reg == 0 ? fi_mscr_w[2] : fi_reg == 1 ? fi_mepc_w[2] : fi_mtvec_w[2]);
     reason = "";
     if (!x3_ok) begin ok = 1'b0; reason = {reason, "x3!=1;"}; end
     if (timed_out) begin ok = 1'b0; reason = {reason, "timeout;"}; end

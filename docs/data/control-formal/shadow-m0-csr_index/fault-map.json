@@ -1,0 +1,12 @@
+{
+  "target": "u_csr_shadow.wr_cnt",
+  "width": 5,
+  "ff_cells": {
+    "0": "$flatten\\u_csr_shadow.$procdff$1144",
+    "1": "$flatten\\u_csr_shadow.$procdff$1144",
+    "2": "$flatten\\u_csr_shadow.$procdff$1144",
+    "3": "$flatten\\u_csr_shadow.$procdff$1144",
+    "4": "$flatten\\u_csr_shadow.$procdff$1144"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

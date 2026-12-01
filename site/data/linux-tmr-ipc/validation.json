@@ -1,0 +1,54 @@
+{
+  "passed": true,
+  "board_executed": false,
+  "rtl_runs": 6,
+  "module_checks": 63,
+  "soc_checks": 362,
+  "responses": 23,
+  "epochs": [
+    1,
+    2
+  ],
+  "protocol_unit_tests": 7,
+  "independent_crc_frames": 512,
+  "single_bit_mutation_frames": 288,
+  "invalid_header_frames": 3,
+  "native_client_selftest": true,
+  "rv64_linux_build": true,
+  "ipc_synthesis": {
+    "lut": 2684,
+    "sle": 2881,
+    "ram64x12": 6
+  },
+  "full_system_current_route_or_timing": false,
+  "vendor_mss_stubbed_in_api_check": true,
+  "source_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/include/tmro_ipc_protocol.h": "21cfcaad51b83b3afaf3b0d55946d15618f874b5e67e8848d7f23efc822891d5",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro-lab.dts": "ef169dfece755c04caa9ae8b9525a2918b049a0e3f1765303f4ba34155546e7b",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro_ipc_client.c": "d34380c9a7b34e7099753395accd5692664c2f64918e7a5a707a086b440617bc",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro_uio.c": "284fdef984def2ce0634b52f547c0ea9e3faf5a1e850e59ee5b7626edb9b0f4e",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_apb_router.sv": "3a25b9c4a21144017302b8ef7312d4009ef570832cdcb5cae028225a64b5587c",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_ipc.sv": "8ece609f911847c5e7501390b61c2eaa4ab618858320060bfa31f7cc7f917aad",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_mss_lab_top.sv": "e29b2b150e92cf59c69fb6514998db7d6bade09f98268bc16539b53cf8b224fb",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/report_ipc.py": "542cfda94d791933c894f10ae35477bba10f25f2e955bec9d24842f532c37804",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc.ld": "8f29b2b8ec7f9630a9d853c8d2d34a0782413a2a28c2637ff9e0b2b87a2ec8f1",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_service.c": "dcb22bf8eb2fe738db720d645746250271f9bb8fe56ef0600a8ce5039a384078",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/sw/ipc_start.S": "ed5ae3ce60e732e65e6578d86d0432c4951645fa2ae443e4722f79b39328ed76",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/tb/tb_ipc.sv": "d6f2fbcbf300ea137fdb00e5fa1442634fc0f4c3de486abbc75e451d320f81c8",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/tb/tb_ipc_soc.sv": "66bf69f871fe33550b124f6d418e36d0d730a775e6239f4c216c4711a9db70af",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/tests/test_ipc_protocol.py": "a9528162f2d696ce36d79e7da30f87d31cdd98ea74ee7851704a5290f8575811"
+  },
+  "published_sha256": {
+    "linux-bundle.json": "2c3dbd145f44ab54dbdfeed0c7e617d663b13e261dd5ec6706d9a06dc1fdebd1",
+    "regression-3.json": "df84e2a33f966665b0d51bae9b9bf513283ee5c36d2c69aaa7847b4861ab5b16",
+    "regression-1.json": "1ba7203171c09fbf0f189436e0b27bee64072465d8ec4203c2d2f2288974324d",
+    "messages.csv": "a93150d30c604c27cc06eadad18ac8dfa9db80c8bad131580f5bddb14e28dc98",
+    "soc.json": "81b2d8a38cd680ca8672c576282896a15901a58a2e3b4c53debd37e7bbaea793",
+    "regression-2.json": "bef5844193ec34091333c52a778af22c999c4a9732a067719afa6b81180e75b1",
+    "firmware.json": "cb220cd3d41555275935e91b69805b9357ae4ca513c41670fd25e6a97226dedc",
+    "regression-0.json": "c423705334e8e5ba348e206ade2fa6d6492c44abcecc3eb241cf8b77d9af645b",
+    "synthesis.json": "6be6e03d3c6be38ca3398cdd33c8372aadbba916bd9e63c16bb78782c376bd70",
+    "unit.json": "0285cd6d31d08ce907052a1497d83b7a03a35f19ce681de5596389f161046f90",
+    "smartdesign-api.json": "5b96542802d2a93d44d5dfe2f59f90892d9dfed08bfd2d1816cb25be4a96d468"
+  }
+}

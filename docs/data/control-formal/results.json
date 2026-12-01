@@ -1,0 +1,672 @@
+{
+  "queries": 25,
+  "counts": {
+    "BOUNDED_PASS": 7,
+    "COUNTEREXAMPLE": 18
+  },
+  "baselines": 5,
+  "fault_queries": 20,
+  "covers_reached": 25,
+  "counterexamples_replayed": 18,
+  "sources": {
+    "build/formal/runs/20261105_112923_final/controller": "aff41cb7123f525f4336a2bfc71abef4756d3e5e94cf9c5518dbbb0a6b0baaaf",
+    "build/formal/runs/20261105_112923_final/shadow": "88a03f285eeead7e0dbb2c2bd741f4c91a215ec0dfe3d26bf6cfa8c38447b07b",
+    "build/formal/runs/20261105_112923_final/scrubber": "d968a04e408edf19398fd0917f318f9401083670038a0e50edb65c71240c06c8"
+  },
+  "tests": [
+    {
+      "tag": "controller-m0-clean",
+      "block": "controller",
+      "target": "state_q",
+      "fault": false,
+      "width": 2,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 1.668,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m0-clean/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": []
+    },
+    {
+      "tag": "controller-m0-state",
+      "block": "controller",
+      "target": "state_q",
+      "fault": true,
+      "width": 2,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 0.566,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m0-state/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 8,
+            "bit": 0,
+            "target": "state_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 1
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "recovery_dropped"
+      ]
+    },
+    {
+      "tag": "controller-m0-watchdog",
+      "block": "controller",
+      "target": "wd_cnt_q",
+      "fault": true,
+      "width": 32,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 1.769,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m0-watchdog/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": []
+    },
+    {
+      "tag": "controller-m0-enable",
+      "block": "controller",
+      "target": "hmr_enable_q",
+      "fault": true,
+      "width": 1,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 1.468,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m0-enable/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": []
+    },
+    {
+      "tag": "controller-m1-clean",
+      "block": "controller",
+      "target": "state_q",
+      "fault": false,
+      "width": 2,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 2.119,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m1-clean/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": []
+    },
+    {
+      "tag": "controller-m1-state",
+      "block": "controller",
+      "target": "state_q",
+      "fault": true,
+      "width": 2,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 0.615,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m1-state/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 1,
+            "target": "state_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 16
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "recovery_before_trigger"
+      ]
+    },
+    {
+      "tag": "controller-m1-watchdog",
+      "block": "controller",
+      "target": "wd_cnt_q",
+      "fault": true,
+      "width": 32,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 0.716,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m1-watchdog/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 7,
+            "target": "wd_cnt_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 16
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "recovery_before_trigger"
+      ]
+    },
+    {
+      "tag": "controller-m1-enable",
+      "block": "controller",
+      "target": "hmr_enable_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.017,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m1-enable/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 0,
+            "target": "hmr_enable_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 2
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "request_missing"
+      ]
+    },
+    {
+      "tag": "controller-m2-clean",
+      "block": "controller",
+      "target": "state_q",
+      "fault": false,
+      "width": 2,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 2.07,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m2-clean/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": []
+    },
+    {
+      "tag": "controller-m2-state",
+      "block": "controller",
+      "target": "state_q",
+      "fault": true,
+      "width": 2,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 0.715,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m2-state/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 1,
+            "target": "state_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 16
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "recovery_before_trigger"
+      ]
+    },
+    {
+      "tag": "controller-m2-watchdog",
+      "block": "controller",
+      "target": "wd_cnt_q",
+      "fault": true,
+      "width": 32,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 0.716,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m2-watchdog/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 15,
+            "target": "wd_cnt_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 16
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "recovery_before_trigger"
+      ]
+    },
+    {
+      "tag": "controller-m2-enable",
+      "block": "controller",
+      "target": "hmr_enable_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.016,
+      "log": "build/formal/runs/20261105_112923_final/controller/controller-m2-enable/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 7,
+            "bit": 0,
+            "target": "hmr_enable_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 2
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/controller",
+      "violations": [
+        "request_missing"
+      ]
+    },
+    {
+      "tag": "shadow-m0-clean",
+      "block": "shadow",
+      "target": "freeze_q",
+      "fault": false,
+      "width": 1,
+      "status": "BOUNDED_PASS",
+      "depth": 64,
+      "seconds": 78.047,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-clean/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": []
+    },
+    {
+      "tag": "shadow-m0-freeze",
+      "block": "shadow",
+      "target": "freeze_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.167,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-freeze/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 0,
+            "target": "freeze_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 1
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "freeze_before_quiet"
+      ]
+    },
+    {
+      "tag": "shadow-m0-reset_count",
+      "block": "shadow",
+      "target": "crst_cnt_q",
+      "fault": true,
+      "width": 2,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.167,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-reset_count/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 0,
+            "target": "crst_cnt_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 1
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "freeze_before_quiet"
+      ]
+    },
+    {
+      "tag": "shadow-m0-restore_go",
+      "block": "shadow",
+      "target": "restore_go_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.316,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-restore_go/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 0,
+            "target": "restore_go_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 2
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "reset_length"
+      ]
+    },
+    {
+      "tag": "shadow-m0-rf_done",
+      "block": "shadow",
+      "target": "rf_done_seen_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 29.117,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-rf_done/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 29,
+            "bit": 0,
+            "target": "rf_done_seen_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 8
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "incomplete_restore_at_pc"
+      ]
+    },
+    {
+      "tag": "shadow-m0-csr_done",
+      "block": "shadow",
+      "target": "csr_done_seen_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 79.922,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-csr_done/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 35,
+            "bit": 0,
+            "target": "csr_done_seen_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 64
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "completion_missing"
+      ]
+    },
+    {
+      "tag": "shadow-m0-pc_issued",
+      "block": "shadow",
+      "target": "pc_reload_issued_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 86.113,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-pc_issued/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 34,
+            "bit": 0,
+            "target": "pc_reload_issued_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 64
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "completion_missing"
+      ]
+    },
+    {
+      "tag": "shadow-m0-rf_index",
+      "block": "shadow",
+      "target": "u_regfile_shadow.wr_cnt",
+      "fault": true,
+      "width": 5,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.97,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-rf_index/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 9,
+            "bit": 0,
+            "target": "u_regfile_shadow.wr_cnt"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 4
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "duplicate_or_invalid_write"
+      ]
+    },
+    {
+      "tag": "shadow-m0-csr_index",
+      "block": "shadow",
+      "target": "u_csr_shadow.wr_cnt",
+      "fault": true,
+      "width": 5,
+      "status": "COUNTEREXAMPLE",
+      "depth": 64,
+      "seconds": 1.919,
+      "log": "build/formal/runs/20261105_112923_final/shadow/shadow-m0-csr_index/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 9,
+            "bit": 0,
+            "target": "u_csr_shadow.wr_cnt"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 4
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/shadow",
+      "violations": [
+        "duplicate_or_invalid_write"
+      ]
+    },
+    {
+      "tag": "scrubber-m0-clean",
+      "block": "scrubber",
+      "target": "state_q",
+      "fault": false,
+      "width": 2,
+      "status": "BOUNDED_PASS",
+      "depth": 32,
+      "seconds": 13.751,
+      "log": "build/formal/runs/20261105_112923_final/scrubber/scrubber-m0-clean/bmc.log",
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/scrubber",
+      "violations": []
+    },
+    {
+      "tag": "scrubber-m0-state",
+      "block": "scrubber",
+      "target": "state_q",
+      "fault": true,
+      "width": 2,
+      "status": "COUNTEREXAMPLE",
+      "depth": 32,
+      "seconds": 0.215,
+      "log": "build/formal/runs/20261105_112923_final/scrubber/scrubber-m0-state/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 1,
+            "target": "state_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 2
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/scrubber",
+      "violations": [
+        "lost_cpu_response"
+      ]
+    },
+    {
+      "tag": "scrubber-m0-outstanding",
+      "block": "scrubber",
+      "target": "x_outs_q",
+      "fault": true,
+      "width": 1,
+      "status": "COUNTEREXAMPLE",
+      "depth": 32,
+      "seconds": 0.365,
+      "log": "build/formal/runs/20261105_112923_final/scrubber/scrubber-m0-outstanding/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 0,
+            "target": "x_outs_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 32
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/scrubber",
+      "violations": [
+        "response_timeout"
+      ]
+    },
+    {
+      "tag": "scrubber-m0-address",
+      "block": "scrubber",
+      "target": "word_q",
+      "fault": true,
+      "width": 14,
+      "status": "COUNTEREXAMPLE",
+      "depth": 32,
+      "seconds": 0.265,
+      "log": "build/formal/runs/20261105_112923_final/scrubber/scrubber-m0-address/bmc.log",
+      "replay": {
+        "status": "PASS",
+        "events": [
+          {
+            "step": 4,
+            "bit": 13,
+            "target": "word_q"
+          }
+        ],
+        "returncode": 0,
+        "violation_mask": 16
+      },
+      "cover": "REACHED",
+      "source_run": "build/formal/runs/20261105_112923_final/scrubber",
+      "violations": [
+        "wrong_scrub_address"
+      ]
+    }
+  ],
+  "soc": [
+    {
+      "tag": "control-crc-clean",
+      "signature_pass": true,
+      "runner_pass": true,
+      "injected": 0,
+      "violations": 0,
+      "pending": 0,
+      "timeout": false,
+      "injection_confirmed": false
+    },
+    {
+      "tag": "control-crc-pc_issued",
+      "signature_pass": false,
+      "runner_pass": false,
+      "injected": 1,
+      "violations": 1,
+      "pending": 1,
+      "timeout": true,
+      "injection_confirmed": true
+    },
+    {
+      "tag": "control-crc-reset_count",
+      "signature_pass": true,
+      "runner_pass": false,
+      "injected": 1,
+      "violations": 32,
+      "pending": 0,
+      "timeout": false,
+      "injection_confirmed": true
+    },
+    {
+      "tag": "control-crc-state",
+      "signature_pass": true,
+      "runner_pass": false,
+      "injected": 1,
+      "violations": 1,
+      "pending": 0,
+      "timeout": false,
+      "injection_confirmed": true
+    },
+    {
+      "tag": "control-crc-trigger-only",
+      "signature_pass": true,
+      "runner_pass": true,
+      "injected": 0,
+      "violations": 0,
+      "pending": 0,
+      "timeout": false,
+      "injection_confirmed": false
+    }
+  ]
+}

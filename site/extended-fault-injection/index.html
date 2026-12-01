@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>F-7 — CSR, TCM và hard MSS injection - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "F-7 \u2014 CSR, TCM v\u00e0 hard MSS injection";
+        var mkdocs_page_input_path = "extended-fault-injection.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">F-7 — CSR, TCM và hard MSS injection</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#pham-vi-va-cach-xac-nhan">Phạm vi và cách xác nhận</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#csr-injector">CSR injector</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ram-injector-va-quiescence">RAM injector và quiescence</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#apb-abi-va-event-format">APB ABI và event format</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#lenh-linux">Lệnh Linux</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#hard-mss-debugger-tu-pc">Hard MSS: debugger từ PC</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#mss-l2-ecc">MSS L2 ECC</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#evidence-va-tai-lap">Evidence và tái lập</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">F-7 — CSR, TCM và hard MSS injection</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="f-7-tiem-loi-csr-itcmdtcm-va-hard-mss">F-7 — Tiêm lỗi CSR, ITCM/DTCM và hard MSS<a class="headerlink" href="#f-7-tiem-loi-csr-itcmdtcm-va-hard-mss" title="Permanent link">&para;</a></h1>
+<p>Revision này mở rộng lab F-6 trên cùng giao diện FIC3 tại <code>0x40010000</code>. Linux U54 điều khiển CSR/RAM injector của CPU TMR; hard MSS sử dụng luồng debug/ECC riêng. CPU TMR vẫn chạy firmware bare-metal. Các kết quả F-6 là snapshot lịch sử, không đại diện cho RTL F-7 đã thay đổi.</p>
+<p><img alt="Các đường tiêm lỗi F-7 và phân chia bộ điều khiển" src="../img/mss-lab/extended-state-fi.svg" /></p>
+<p>Sơ đồ dựng bằng <code>scripts/draw_extended_fi.py</code>.</p>
+<h2 id="pham-vi-va-cach-xac-nhan">Phạm vi và cách xác nhận<a class="headerlink" href="#pham-vi-va-cach-xac-nhan" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Đối tượng</th>
+<th>Cơ chế đã hiện thực</th>
+<th>Xác nhận</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>GPR</td>
+<td>XOR tại storage, giữ cơ chế F-6</td>
+<td>ACK và pre/post</td>
+</tr>
+<tr>
+<td>CSR</td>
+<td>XOR sau cập nhật CSR/trap/restore bình thường, riêng từng replica</td>
+<td>Mask whitelist, ACK/error và pre/post trạng thái thực</td>
+</tr>
+<tr>
+<td>ITCM/DTCM</td>
+<td>Quiesce, drain TCM, RMW tại cổng RAM riêng từng replica</td>
+<td>Đọc lại chính replica; mask=0 là probe chỉ đọc</td>
+</tr>
+<tr>
+<td>Hard U54 GPR/CSR</td>
+<td>Công cụ PC điều khiển OpenOCD Tcl RPC: halt/read/XOR/write/forced-read/resume</td>
+<td>So sánh forced readback; chưa chạy kit</td>
+</tr>
+<tr>
+<td>MSS L2</td>
+<td>Công cụ Linux yêu cầu ECC injection qua debugfs của BSP, chạy workload và đọc counter</td>
+<td>Tách request khỏi ECC event; chưa chạy kit</td>
+</tr>
+</tbody>
+</table>
+<p>Các hook fabric chỉ dành cho profile <code>TMRO_BOARD_FI</code> + <code>FPGA_SOURCE</code>, RF dùng flip-flop, ITCM 64 bit và DTCM 32 bit. Snapshot F-7 ban đầu chưa có ECC cho TCM; bản mở rộng <a href="../dtcm-ecc/">DTCM ECC</a> giữ raw readback và bỏ qua cập nhật check bits khi <code>fi_dtcm_busy</code>, để mutation không trở thành một lần ghi dữ liệu hợp lệ kèm ECC mới. Clock core/AON/RAM trong profile FPGA này cùng nguồn, clock gate E203 được bypass. Không suy rộng sang cấu hình latch, gated-clock ASIC hoặc cơ chế tiêm mọi bit ECC/codeword qua MSS mà chưa kiểm chứng riêng. Macro tắt giữ đường chức năng bình thường.</p>
+<h2 id="csr-injector">CSR injector<a class="headerlink" href="#csr-injector" title="Permanent link">&para;</a></h2>
+<p>Hook đặt trong <code>rtl/core/e203_exu_csr.v</code>, đi qua các interface FI sẵn có tới đúng replica. Nó không giả lập một lệnh CSR ghi từ Linux; nó thay đổi trạng thái flop ngay cả khi CSR đang giữ giá trị. Cập nhật CSR/trap/restore bình thường được chọn trước XOR. Reset có ưu tiên cao hơn mutation.</p>
+<p>Whitelist trong <code>tmro_fi_csr_masks.vh</code>:</p>
+<table>
+<thead>
+<tr>
+<th>CSR</th>
+<th>Mask trạng thái cho phép</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>mstatus</code> <code>0x300</code></td>
+<td><code>0x88</code>: MIE/MPIE</td>
+</tr>
+<tr>
+<td><code>mie</code>, <code>mip</code> <code>0x304/344</code></td>
+<td><code>0x888</code>: MEI/MTI/MSI</td>
+</tr>
+<tr>
+<td><code>mtvec</code>, <code>mscratch</code>, <code>mtval</code> <code>0x305/340/343</code></td>
+<td>32 bit storage của cấu hình này</td>
+</tr>
+<tr>
+<td><code>mepc</code> <code>0x341</code></td>
+<td><code>0xFFFFFFFE</code></td>
+</tr>
+<tr>
+<td><code>mcause</code> <code>0x342</code></td>
+<td><code>0x8000000F</code></td>
+</tr>
+<tr>
+<td><code>mcycle/h</code>, <code>minstret/h</code></td>
+<td>32 bit mỗi half</td>
+</tr>
+<tr>
+<td><code>counterstop</code> <code>0xBFF</code></td>
+<td><code>0x7</code></td>
+</tr>
+<tr>
+<td><code>mcgstop</code> <code>0xBFE</code></td>
+<td><code>0x3</code></td>
+</tr>
+<tr>
+<td><code>itcmnohold</code>, <code>mdvnob2b</code> <code>0xBFD/BF0</code></td>
+<td><code>0x1</code></td>
+</tr>
+</tbody>
+</table>
+<p>Không nhận <code>misa</code> hoặc bit nối hằng/reserved nằm ngoài whitelist. <code>mip</code> bị cập nhật từ input mỗi chu kỳ nên mutation có thể chỉ tồn tại đến lần lấy mẫu tiếp theo; counters cũng tiếp tục thay đổi. Pre/post tại ACK được kiểm tra đúng thời điểm, không suy luận thời gian tồn tại từ một lần đọc muộn. CSR không được ứng dụng sử dụng có thể chứa lỗi tiềm ẩn mà chưa tạo disagreement.</p>
+<p>Unit test thực hiện 17 mutation trên 16 địa chỉ CSR, reject mask/CSR không hợp lệ, kiểm tra held state, trùng normal write và reset. Hai case PI bổ sung tiêm <code>mscratch</code> khi critical-active; oracle kiểm tra signature PI/CSR, recovery cho một lỗi, safe/reset và job mới sau reboot cho hai lỗi.</p>
+<h2 id="ram-injector-va-quiescence">RAM injector và quiescence<a class="headerlink" href="#ram-injector-va-quiescence" title="Permanent link">&para;</a></h2>
+<p><code>tmro_tcm_fi.sv</code> chèn giữa mỗi TCM controller và RAM thật. Khi chọn ITCM/DTCM và HOLD:</p>
+<ol>
+<li>Chặn yêu cầu IFU/LSU/external mới tới TCM và ngừng phát scrub mới; backpressure giữ các yêu cầu chưa được chấp nhận.</li>
+<li>Để giao dịch đã được chấp nhận hoàn tất; QUIET chỉ lên khi CPU quiet và các TCM controller idle.</li>
+<li>Injector đọc replica được chọn, XOR word 32 bit rồi ghi lại. ITCM chọn lane 32 bit theo address bit2 và giữ nguyên lane còn lại của word 64 bit.</li>
+<li>Đọc riêng replica để xác nhận <code>post = pre XOR mask</code>, rồi ACK.</li>
+<li>RAM busy tiếp tục giữ chặn TCM và kéo QUIET xuống đến khi RMW kết thúc, kể cả nếu controller FI đã nhận ABORT hoặc software đổi domain. ABORT không hủy một ghi RAM đã được chấp nhận.</li>
+<li>Software trả domain về 0 trước loader bình thường hoặc launch. Một yêu cầu scrub đang bị backpressure được tiếp tục sau đó.</li>
+</ol>
+<p>Địa chỉ FI là <strong>byte offset 0..65532</strong>, căn chỉnh 4 byte; không phải địa chỉ CPU <code>0x80000000/0x90000000</code>. Mask=0 thực hiện probe độc lập không ghi RAM; ACK count khi đó là số operation, không phải số upset. Ghi loader thông thường vẫn broadcast và đọc majority. Injector reject ARM khi địa chỉ sai hoặc chưa HOLD/QUIET.</p>
+<p>Case RAM xác nhận 15 operation: lỗi ITCM ở lane cao, giữ lane thấp, probe từng replica, lỗi DTCM trên hai replica khác nhau, address guards và majority ITCM sau lỗi một replica. Monitor kiểm tra không có truy cập RAM bình thường và không báo QUIET khi RMW đang busy. Hai lỗi DTCM trong case này xác nhận trạng thái lưu riêng từng bản sao; chưa chứng minh ứng dụng tiếp tục hoặc fail-safe cho mọi lỗi RAM. Chế độ runtime không quiesce chưa hiện thực.</p>
+<h2 id="apb-abi-va-event-format">APB ABI và event format<a class="headerlink" href="#apb-abi-va-event-format" title="Permanent link">&para;</a></h2>
+<p>ABI 1.0 được mở rộng bằng capabilities; collector F-7 yêu cầu cả bốn bit trước mọi MMIO write:</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0xCC</code></td>
+<td><code>0xF</code>: bit0 baseline, bit1 loader watchdog, bit2 CSR FI, bit3 quiesced TCM FI</td>
+</tr>
+<tr>
+<td><code>0xD0</code></td>
+<td>Domain chung cho hai slot: 0 GPR, 1 CSR, 2 ITCM, 3 DTCM; không đổi khi FI busy</td>
+</tr>
+<tr>
+<td><code>0xD4/0xD8</code></td>
+<td>Object address slot0/slot1: CSR address hoặc TCM byte offset</td>
+</tr>
+<tr>
+<td><code>0x20/0x30</code></td>
+<td>Descriptor cũ: replica bits1:0, GPR index bits12:8; GPR index bỏ qua cho CSR/RAM</td>
+</tr>
+<tr>
+<td><code>0x24/0x34</code></td>
+<td>XOR mask slot0/slot1</td>
+</tr>
+</tbody>
+</table>
+<p>Hai slot có thể khác replica/object address/mask nhưng dùng chung domain; chưa hỗ trợ cặp lỗi trộn domain trong một ARM.</p>
+<p>Event vẫn 32 byte little-endian. Flags bits9:8 ghi domain tại ACK; bit10 ghi hook error. Descriptor bits31:16 trong ACK là <code>(GPR&lt;&lt;8)|replica</code> cho GPR, <code>(CSR_address&lt;&lt;2)|replica</code> cho CSR, <code>(byte_offset &amp; 0xFFFC)|replica</code> cho RAM. Hai payload vẫn là pre/post. Các event không ACK không dùng domain bits để tránh tạo capture liên tục. Host decoder kiểm tra domain/target/mask/error và tách <code>confirmed_operations</code> khỏi <code>confirmed_mutations</code> khi có probe.</p>
+<h2 id="lenh-linux">Lệnh Linux<a class="headerlink" href="#lenh-linux" title="Permanent link">&para;</a></h2>
+<p>Collector thêm <code>-d DOMAIN -a ADDRESS -A SECOND_ADDRESS -M MASK -K SECOND_MASK</code>. RAM yêu cầu trigger immediate (<code>-t 0</code>) và không dùng <code>-I</code> trong trial đang quiesce.</p>
+<pre><code class="language-sh"># Critical PI: dùng cùng collector/verifier, CSR campaign thay cho RF campaign.
+python3 /opt/tmro/run_campaign.py --collector /opt/tmro/tmro_collect \
+  --verifier /opt/tmro/analyze_events.py --plan /opt/tmro/csr-plan.example.json \
+  --uio /dev/uioN --out /data/tmro/csr-001
+
+# Giữ DUT, đảo bit4 tại DTCM offset0x100 của replica1.
+/opt/tmro/tmro_collect -u /dev/uioN -o /data/tmro/dtcm-001 \
+  -d 3 -a 0x100 -c 1 -M 0x10 -t 0 -s 0.1
+
+# Probe replica1, không mutation; bộ nhớ phải đã được khởi tạo.
+/opt/tmro/tmro_collect -u /dev/uioN -o /data/tmro/dtcm-probe-001 \
+  -d 3 -a 0x100 -c 1 -M 0 -t 0 -s 0.1
+
+# Chạy lại image đang giữ trong ITCM; -L không nạp lại/ghi đè lỗi RAM.
+# Firmware phải thực hiện boot-counter/READY contract; chọn workload phù hợp.
+/opt/tmro/tmro_collect -u /dev/uioN -o /data/tmro/post-memory-001 -L -N -I
+</code></pre>
+<p>Trial RAM không tự chạy chương trình và không tạo PI snapshot 66 word có thể gây đọc/scrub ngoài ý muốn. Nó ghi ACK/events, giữ DUT để người thử quyết định probe, repair hoặc launch. <code>-L</code> đọc boot counter trong DTCM và chờ giá trị boot mới, rồi READY; khác với <code>-l</code> nạp lại firmware. Việc chương trình ghi đè ô nhớ lỗi trước khi dùng phải được phân loại riêng. QUIET mặc định ở domain GPR/CSR vẫn chỉ qualify CPU; firmware dùng DMA phải hoàn tất/abort DMA trước loader/snapshot thông thường.</p>
+<h2 id="hard-mss-debugger-tu-pc">Hard MSS: debugger từ PC<a class="headerlink" href="#hard-mss-debugger-tu-pc" title="Permanent link">&para;</a></h2>
+<p>Công cụ <code>host/mss_debug_inject.py</code> sử dụng <a href="https://openocd.org/doc/html/General-Commands.html">OpenOCD Tcl RPC</a>, không chèn RTL vào silicon:</p>
+<pre><code class="language-sh">python3 host/mss_debug_inject.py --host 127.0.0.1 --port 6666 \
+  --target VERIFIED_HARD_U54_TARGET --register x21 --mask 0x8 --out mss-debug-001.json
+</code></pre>
+<p>Cần OpenOCD đã kết nối kit, target name đúng hard U54 và debug được enable. Halt scope phụ thuộc cấu hình SMP của OpenOCD; tên target không chứng minh các hart khác vẫn chạy. Dùng PC làm orchestrator/logger, ưu tiên U54 dành riêng cho firmware thử nghiệm và Linux trên hart khác. CPU offline trong Linux chưa đủ để bàn giao hart cho bare-metal; cần cấu hình boot/HSS/BSP phù hợp.</p>
+<p>Tool tạo và fsync report dự kiến trước khi tác động target, rồi cập nhật kết quả sau phép thử. Tool đọc bằng <code>get_reg -force</code>, ghi XOR rồi forced-read trước resume. WARL hoặc write caching khiến readback không khớp được báo UNCONFIRMED. Report ghi <code>mutation_confirmed</code>, <code>resumed</code>, pre/post và thời gian sequence ở host; không gọi đó là số chu kỳ DUT. Khi có lỗi sau halt, tool cố resume và ghi riêng lỗi resume. Nó không tự reset toàn chip. <code>dut_functional_pass</code> vẫn null; cần oracle ứng dụng/heartbeat độc lập. Các test server dùng mock RPC và test socket framing, không phải một phép tiêm lỗi trên U54 thật.</p>
+<h2 id="mss-l2-ecc">MSS L2 ECC<a class="headerlink" href="#mss-l2-ecc" title="Permanent link">&para;</a></h2>
+<p>Microchip mô tả <code>ECCInjectError</code> của L2 có thể tác động data/metadata SRAM, và việc chèn lỗi gắn với ghi. Đây là bộ nhớ trong MSS dùng chung, khác với GPR/CSR của một hart. Xem <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/ReferenceManuals/PolarFire_SoC_FPGA_MSS_Technical_Reference_Manual_VC.pdf">MSS TRM, mục 3.1.6.3.3</a> và <a href="https://github.com/torvalds/linux/blob/master/drivers/cache/sifive_ccache.c">driver Linux SiFive cache</a>.</p>
+<p><code>linux/mss_ecc_campaign.py</code> chỉ sử dụng injection file do BSP cache driver cung cấp dưới <code>/sys/kernel/debug/</code>; không tự đoán địa chỉ MMIO. Xác định hook/counter đúng trên kernel board trước khi chạy:</p>
+<pre><code class="language-sh">python3 /opt/tmro/mss_ecc_campaign.py \
+  --inject-file /sys/kernel/debug/ACTUAL_CACHE_DRIVER/ACTUAL_INJECT_FILE \
+  --bit 3 --counter /path/to/monotonic_ce_counter \
+  --out /data/tmro/mss-ecc-001.json --workload /opt/tmro/mss_cache_workload
+</code></pre>
+<p>Cache workload ghi/đọc 4 MiB có mlock và checksum độc lập. Tool ghi request, workload output, counter trước/sau và delta; counter reset/wrap làm observation không hợp lệ. Nếu không có counter hoặc counter không tăng, không kết luận đã tiêm thành công; CLI trả lỗi. Checksum đúng không chứng minh ECC injection đã xảy ra. Shared L2 và các ghi từ kernel/hart khác có thể làm lỗi xuất hiện ngoài workload; counter tăng không xác định chính xác hart/địa chỉ bị lỗi. Metadata injection dùng <code>--metadata</code>, cần chiến dịch riêng. Chưa có kết quả hardware MSS.</p>
+<h2 id="evidence-va-tai-lap">Evidence và tái lập<a class="headerlink" href="#evidence-va-tai-lap" title="Permanent link">&para;</a></h2>
+<p><a href="../data/extended-fi/validation.json">Kết quả F-7</a> ghi các run, hash nguồn, oracle CSR/RF, RAM operations và phạm vi tổng hợp. Không cộng các số này vào mẫu số V1 hoặc F-6. Test tops và biến thể nằm trong <code>RISCV/polarfire_tmr/sim/lab-cases.txt</code>; chạy từ project port bằng <code>scripts/run_lab_tests.py</code> và <code>scripts/verify_lab_trial.py</code>.</p>
+<p>Kết quả hiện tại: <strong>12 case lab PASS</strong>, <strong>3 selected compatibility case PASS khi tắt instrumentation</strong>, và <strong>21 kiểm tra phần mềm PASS</strong>. CSR PI một lỗi có recovery-done sau ACK 1.920 chu kỳ DUT. Với hai lỗi CSR, hai ACK cách 131 chu kỳ; safe-active/reset-request xuất hiện sau ACK thứ hai 14/16 chu kỳ. Đây là kết quả RTL của fixture cụ thể.</p>
+<p><strong>Libero/Synplify block synthesis PASS:</strong> 62.668 LUT, 20.099 SLE, 192 RAM1K20 và 100 RAM64x12 trước P&amp;R. Netlist audit giữ ba core, ba nhóm RAM 64 RAM1K20 và ba bank supervisor 138 bit. Phạm vi là block lab + SoC TMR, chưa bao gồm hard MSS và vendor reference platform. Full-MSS synthesis F-6 dùng source snapshot khác; không lấy số F-6 đại diện cho F-7.</p>
+<p>Gói triển khai mới nằm ở <code>build/f7-linux-bundle-03/tmro-linux.tar.gz</code>. Để chạy đủ kiểm tra software, cung cấp <code>TMRO_RTL_EVENTS</code>, <code>TMRO_COLLECTOR</code>, <code>TMRO_PI_BASELINE/SINGLE/DOUBLE</code> như hướng dẫn cũ và thêm <code>TMRO_CSR_TRIAL</code> trỏ đến acquisition CSR RTL đã verify. Không có các fixture này, các test tương ứng skip rõ ràng; report F-7 yêu cầu không có skip. Hard-MSS protocol tests dùng mock, workload native không chèn ECC. Việc cross-build workload RV64 cũng không phải kết quả U54.</p>
+<p>Các phép thử board, debug thật, kernel/BSP-matched ECC event, timing signoff và runtime memory injection vẫn chưa được xác nhận. Gói Linux và binary cache workload được cross-build RV64; việc build không chứng minh đã chạy trên hard MSS.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../linux-board-test-procedure/" class="btn btn-neutral float-left" title="Linux trên kit — Quy trình nạp, console, campaign"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../fail-safe-testing/" class="btn btn-neutral float-right" title="Fail-safe tích hợp và waveform SoC">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../linux-board-test-procedure/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../fail-safe-testing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

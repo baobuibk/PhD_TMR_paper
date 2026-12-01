@@ -14,7 +14,11 @@
  limitations under the License.
  */
 
-module sirv_LevelGateway(
+module sirv_LevelGateway #(
+  parameter TMR = 0   // 1: use and refresh from the externally voted inFlight bit
+)(
+  input   io_inflight_vote,
+  output  io_inflight_raw,
   input   clock,
   input   reset,
   input   io_interrupt,
@@ -23,6 +27,8 @@ module sirv_LevelGateway(
   input   io_plic_complete
 );
   reg  inFlight;
+  wire inFlight_use = TMR ? io_inflight_vote : inFlight;
+  assign io_inflight_raw = inFlight;
   reg [31:0] GEN_2;
   wire  T_12;
   wire  GEN_0;
@@ -31,9 +37,9 @@ module sirv_LevelGateway(
   wire  T_17;
   assign io_plic_valid = T_17;
   assign T_12 = io_interrupt & io_plic_ready;
-  assign GEN_0 = T_12 ? 1'h1 : inFlight;
+  assign GEN_0 = T_12 ? 1'h1 : inFlight_use;
   assign GEN_1 = io_plic_complete ? 1'h0 : GEN_0;
-  assign T_16 = inFlight == 1'h0;
+  assign T_16 = inFlight_use == 1'h0;
   assign T_17 = io_interrupt & T_16;
 
   always @(posedge clock or posedge reset) begin
@@ -45,6 +51,8 @@ module sirv_LevelGateway(
       end else begin
         if (T_12) begin
           inFlight <= 1'h1;
+        end else if (TMR) begin
+          inFlight <= io_inflight_vote;
         end
       end
     end

@@ -1,5 +1,9 @@
 // Bitwise majority vote of the three core output structs with per-core error flags.
 
+// HMR/TMR portability: do not rely on another source's compilation-unit scope.
+`include "e203_defines.v"
+import e203_in_out_pkg::*;
+
 `default_nettype none
 
 module voter_logic (
@@ -7,7 +11,8 @@ module voter_logic (
     input  wire e203_output_t i_core1_outputs_core,
     input  wire e203_output_t i_core2_outputs_core,
     output e203_output_t    o_majority_output   ,
-    output logic [2:0] error_o
+    output logic [2:0] error_o,
+    output wire [2:0] pair_diff
 );
 
 `define K19_ICB_QUAL(p) \
@@ -744,6 +749,12 @@ assign o_majority_output = '{
     cmt_status_ena         : cmt_sig_op[CMT_STATUS],
     cmt_mret_ena           : cmt_sig_op[CMT_MRET]
 };
+
+
+// HMR/TMR F-2: pair checks use exactly the qualified voting groups.
+assign pair_diff[0] = ({misc_sig_0, ifu2_sig_0, lsuitcm_sig_0, lsudtcm_sig_0, ppi_sig_0, plic_sig_0, clint_sig_0, fio_sig_0, mem_sig_0, wbck_sig_0, csr_sig_0, hmr_sig_0, cmt_sig_0} != {misc_sig_1, ifu2_sig_1, lsuitcm_sig_1, lsudtcm_sig_1, ppi_sig_1, plic_sig_1, clint_sig_1, fio_sig_1, mem_sig_1, wbck_sig_1, csr_sig_1, hmr_sig_1, cmt_sig_1});
+assign pair_diff[1] = ({misc_sig_0, ifu2_sig_0, lsuitcm_sig_0, lsudtcm_sig_0, ppi_sig_0, plic_sig_0, clint_sig_0, fio_sig_0, mem_sig_0, wbck_sig_0, csr_sig_0, hmr_sig_0, cmt_sig_0} != {misc_sig_2, ifu2_sig_2, lsuitcm_sig_2, lsudtcm_sig_2, ppi_sig_2, plic_sig_2, clint_sig_2, fio_sig_2, mem_sig_2, wbck_sig_2, csr_sig_2, hmr_sig_2, cmt_sig_2});
+assign pair_diff[2] = ({misc_sig_1, ifu2_sig_1, lsuitcm_sig_1, lsudtcm_sig_1, ppi_sig_1, plic_sig_1, clint_sig_1, fio_sig_1, mem_sig_1, wbck_sig_1, csr_sig_1, hmr_sig_1, cmt_sig_1} != {misc_sig_2, ifu2_sig_2, lsuitcm_sig_2, lsudtcm_sig_2, ppi_sig_2, plic_sig_2, clint_sig_2, fio_sig_2, mem_sig_2, wbck_sig_2, csr_sig_2, hmr_sig_2, cmt_sig_2});
 
 endmodule
 

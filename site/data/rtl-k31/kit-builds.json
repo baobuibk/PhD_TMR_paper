@@ -1,0 +1,45 @@
+{
+  "date": "2026-11-25",
+  "board_programmed": false,
+  "standalone": {
+    "path": "RISCV/polarfire_tmr/build/discovery-k31-02/export2/programming/discovery_tmr_top.job",
+    "bytes": 5740231,
+    "sha256": "b40af4d7fd28bca9e2d3c5e9027b5f5a35146b65a27bedd1e2620c8394391827",
+    "dut_clock_mhz": 12.5,
+    "components": "FABRIC",
+    "lut4_synthesis": 52074,
+    "lsram": 252,
+    "setup_met": true,
+    "hold_met": true,
+    "constraint_coverage": "100.00%"
+  },
+  "mss": {
+    "path": "RISCV/polarfire_tmr/build/b-mss-12m5/export/programming/MPFS_DISCOVERY_KIT.job",
+    "bytes": 5740832,
+    "sha256": "dfb3ad100a1f1ad12109deab11e8918a2969dec09c89ba55863de1a8752357ba",
+    "dut_clock_mhz": 12.5,
+    "components": "FABRIC SNVM",
+    "envm_hss_included": false,
+    "lut4_post_layout": 87207,
+    "lut4_capacity": 93516,
+    "lsram": 275,
+    "lsram_capacity": 308,
+    "worst_setup_slack_ns": {
+      "tmro_core": 14.233,
+      "fic3": 3.698,
+      "mss_out0": 3.914,
+      "ref_clk_50mhz": 7.305
+    },
+    "worst_hold_slack_ns_min": 0.004,
+    "setup_met": true,
+    "hold_met": true,
+    "constraint_coverage": "99.96%",
+    "unconstrained_inside_TMRO": 0,
+    "assumption": "tmro_core/tmro_lf are declared asynchronous to FIC3 OUT3; crossings rely on the APB/IPC bridges and reset resynchronization"
+  },
+  "simulation": {
+    "discovery_boot": "PASS",
+    "lab_cases_board_clock_ratio": "15/15 PASS",
+    "lab_cases_default_clocks": "15/15 PASS"
+  }
+}

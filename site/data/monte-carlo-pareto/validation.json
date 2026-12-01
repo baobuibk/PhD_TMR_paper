@@ -1,0 +1,32 @@
+{
+  "analysis_valid": true,
+  "counts": {
+    "adverse": 48,
+    "attempted": 96,
+    "recorded": 96,
+    "valid": 96
+  },
+  "empirical_pareto": [
+    "immediate"
+  ],
+  "exact_rational_pareto": [
+    "immediate"
+  ],
+  "golden_passed": 6,
+  "publication_sha256": {
+    "cases.txt": "4cad7f2d23fe035917ea705957a1ba51bb351c7150192231065f6fed09909251",
+    "golden-manifest.json": "c596b5113a140d9683d8e3a74f686e2a2b6a23bb50be0fbd7d9e701fc41afc52",
+    "golden-results.json": "a4a54c948f6a128f472e7b0da9c68c578dce44727d04ee0c2fe7c0fe55f4e46d",
+    "manifest.json": "314f82376c6dac40045c4abd165e150ab4f7d2ce5907027e9781b87209edc454",
+    "populations.json.gz": "0e029ed2b55bf86a39ba507602a6a381b07c3f34c6b1c58b4ff14f2fd34c404a",
+    "reference-signatures.json": "de75c7b78ceba05f615a3ef239eb4a1552873f08990afb6e2387b1bfa3457517",
+    "results.json": "c47ed645d1de0f8f01714fa7aa0a010700a7124aaa82e2cb50e6777b025921ff",
+    "run-manifest.json": "7c9390977378eb25d84475acaae662b29a868dafb579c64353c2d59eca08ada0",
+    "run-results.json": "c2585625e916f7116d5fce6fd1407d69af6720dfc363407248eb194ce3c60a18",
+    "signatures.json": "758839289e68f213f5b473b92d93aa1bf3471850469d96de38909dc3b218c087",
+    "trial-evidence.json": "bc957eef72e6d8dfe456c0b9aa36f3fb8c8b940423535c34657cfdef4aeade02",
+    "trials.csv": "361e910d7857fbe413694897ceb7fed84a8e8c31e8bbb4cf5af39f7d9e1aeba8"
+  },
+  "reporter_sha256": "e8c3620082489b6b1ceeca495c25eb1477840626d7987be847cbaa86f553610c",
+  "scope": "96 RTL policy trials / 32 paired draws, not radiation measurements or mission reliability"
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 870" role="img">
+<title>Integrated fail-safe/reset/boot state machine</title>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0 L8 4 L0 8Z" fill="#365c9b"/></marker></defs>
+<rect width="100%" height="100%" fill="white"/>
+<text x="600" y="32" font-family="Arial,Helvetica,sans-serif" font-size="23" text-anchor="middle" fill="#172b4d" font-weight="bold">Integrated fail-safe/reset/boot state machine</text>
+<rect x="35" y="105" width="480" height="150" rx="9" fill="#e9f0ff" stroke="#486581" stroke-width="1.5"/>
+<text x="275.0" y="134" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">RUN (0)</text>
+<text x="51" y="162" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">External/AON reset enters legacy normal operation</text>
+<text x="51" y="187" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">First outlier: retain suspect, allow PLIC recovery</text>
+<text x="51" y="212" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Recovery done: clear suspect; 8-cycle settle</text>
+<text x="51" y="237" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Remaining pair differs / all-pairs ambiguity → fatal</text>
+<rect x="700" y="105" width="460" height="150" rx="9" fill="#fff4df" stroke="#486581" stroke-width="1.5"/>
+<text x="930.0" y="134" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">ISOLATE (1): 2 hfclk cycles</text>
+<text x="716" y="162" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">GPIO forced safe; QSPI inactive</text>
+<text x="716" y="187" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">CPU command valid / ready blocked</text>
+<text x="716" y="212" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Fatal cause and event count retained</text>
+<path d="M515 180 H700" fill="none" stroke="#365c9b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="540" y="162" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#172b4d" font-weight="normal">Detected fatal</text>
+<rect x="700" y="325" width="460" height="125" rx="9" fill="#e9f0ff" stroke="#486581" stroke-width="1.5"/>
+<text x="930.0" y="354" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">RESET (2): 16 hfclk cycles</text>
+<text x="716" y="382" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Request reset: CPU / bus / PLIC / peripherals / debug</text>
+<text x="716" y="407" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Reset catcher adds 20-edge release synchronization</text>
+<text x="716" y="432" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Retain AON / RAM; flush bus CDC / response queue</text>
+<path d="M930 255 V325" fill="none" stroke="#365c9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="700" y="520" width="460" height="155" rx="9" fill="#e9f0ff" stroke="#486581" stroke-width="1.5"/>
+<text x="930.0" y="549" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">BOOT (3)</text>
+<text x="716" y="577" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Release operational reset and CPU command gate</text>
+<text x="716" y="602" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Keep GPIO safe; allow QSPI bootstrap traffic</text>
+<text x="716" y="627" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Firmware: scratch-RAM / mtvec check, then keyed ACK</text>
+<text x="716" y="652" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Require 8 healthy cycles before accepting ACK</text>
+<path d="M930 450 V520" fill="none" stroke="#365c9b" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="35" y="520" width="480" height="155" rx="9" fill="#fff4df" stroke="#486581" stroke-width="1.5"/>
+<text x="275.0" y="549" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">LOCKED (4)</text>
+<text x="51" y="577" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Boot timeout (65,536 cycles), or boot disagreement</text>
+<text x="51" y="602" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Hold operational reset and safe outputs</text>
+<text x="51" y="627" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Do not repeatedly reset/release</text>
+<text x="51" y="652" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">External/AON-originated reset is required to exit</text>
+<path d="M700 610 H515" fill="none" stroke="#365c9b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="545" y="594" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#172b4d" font-weight="normal">Boot fails</text>
+<path d="M1160 600 H1180 V82 H275 V105" fill="none" stroke="#365c9b" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="525" y="77" font-family="Arial,Helvetica,sans-serif" font-size="14" text-anchor="start" fill="#172b4d" font-weight="normal">Valid boot ACK → RUN; retain diagnostic cause/count</text>
+<rect x="35" y="730" width="1125" height="110" rx="9" fill="#f0f4f8" stroke="#486581" stroke-width="1.5"/>
+<text x="597.5" y="759" font-family="Arial,Helvetica,sans-serif" font-size="18" text-anchor="middle" fill="#172b4d" font-weight="bold">Detection coverage</text>
+<text x="51" y="787" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Monitor compares qualified outputs, not physical fault events; latent and common-mode faults can remain invisible.</text>
+<text x="51" y="812" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">Comparison is suppressed during intentional shadow restoration and its settle interval.</text>
+<text x="51" y="837" font-family="Arial,Helvetica,sans-serif" font-size="15" text-anchor="start" fill="#172b4d" font-weight="normal">After detection: safe outputs at the next sampled edge; isolation precedes operational reset.</text>
+</svg>

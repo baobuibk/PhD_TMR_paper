@@ -1,0 +1,32 @@
+{
+  "passed": true,
+  "rv64_linux_elf": true,
+  "board_executed": false,
+  "command": [
+    "/home/buildmachine/Microchip/Libero_SoC_2026.1/SmartHLS/SmartHLS/swtools/binutils/riscv-gnu-toolchain/bin/riscv64-unknown-linux-gnu-gcc",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-std=c11",
+    "-march=rv64gc",
+    "-mabi=lp64d",
+    "-static",
+    "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/include",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro_ipc_client.c",
+    "-o",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-linux-bundle-04/tmro-ipc/tmro_ipc_client"
+  ],
+  "source_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/include/tmro_ipc_protocol.h": "21cfcaad51b83b3afaf3b0d55946d15618f874b5e67e8848d7f23efc822891d5",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro-lab.dts": "ef169dfece755c04caa9ae8b9525a2918b049a0e3f1765303f4ba34155546e7b",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro_ipc_client.c": "d34380c9a7b34e7099753395accd5692664c2f64918e7a5a707a086b440617bc",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/linux/tmro_uio.c": "284fdef984def2ce0634b52f547c0ea9e3faf5a1e850e59ee5b7626edb9b0f4e",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/build_ipc_bundle.py": "1e103955f8502cbb98f43abc27d91b3975e1347fdd9ed4d8cbc96cac20cba735",
+    "RISCV/polarfire_tmr/build/ipc-firmware-04/ipc.bin": "f6e896d4df6a6a0fc51950335714273f53cbbc4c85399979f0cc108f9fc885f8"
+  },
+  "artifact_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-linux-bundle-04/tmro-ipc/tmro_ipc_client": "301ea8bf24c839b6d4e06b466057bbd0adacc9970aea02ec65aa5b33738e5cf2",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-linux-bundle-04/tmro-ipc-linux.tar.gz": "11b1dd054234c62d4e2dca65214eeb0f21b25516ddb5440875eab769f3635f06"
+  }
+}

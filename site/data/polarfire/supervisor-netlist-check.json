@@ -1,0 +1,28 @@
+{
+  "passed": true,
+  "scope": "supervisor",
+  "netlist": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/supervisor-synth-01/project/synthesis/safety_supervisor.vm",
+  "netlist_sha256": "706f353e63e48a71b78b1d00301bb348c7cd886379664299e36d2f64e4c822eb",
+  "cores": {},
+  "memory_replicas": {},
+  "tcm_controllers": {},
+  "supervisor_stored_bits": {
+    "1": 138,
+    "0": 138,
+    "2": 138
+  },
+  "resources": {
+    "CFG1": 1,
+    "INBUF": 9,
+    "OUTBUF": 44,
+    "ARI1": 82,
+    "CFG3": 150,
+    "CFG4": 144,
+    "CFG2": 65,
+    "CLKINT": 1,
+    "SLE": 414,
+    "GND": 9,
+    "VCC": 9
+  },
+  "errors": []
+}

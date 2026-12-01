@@ -8,8 +8,7 @@
 #          <GEN_DIR>/spi-loader.verilog   byte image, addresses from 0 (flash
 #                                         offset), read by tb_top.v through
 #                                         +SPI_LOADER=<file>
-# GEN_DIR = 02_tb/sw/riscv-tools/riscv-tests/isa/generated (same place as the
-# test images).
+# GEN_DIR defaults to sw/images; override with FI_IMAGE_DIR for an isolated build.
 #
 # Usage: ./build_spi_loader.sh [SPI_SCKDIV]     (default 2: SPI clock = clk/6)
 # Toolchain: same as 02_tb/sw/fi_tests/build_fi_tests.sh; override with
@@ -20,7 +19,7 @@ set -euo pipefail
 winpwd() { pwd -W 2>/dev/null || pwd; }
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && winpwd)"
 HB_DIR="$(cd "${SCRIPT_DIR}/../.." && winpwd)"
-GEN_DIR="${HB_DIR}/sw/images"
+GEN_DIR="${FI_IMAGE_DIR:-${HB_DIR}/sw/images}"
 TC_BIN="${HB_DIR}/02_tb/sw/toolchain/riscv64-unknown-elf-toolchain-10.2.0-2020.12.8-x86_64-w64-mingw32/riscv64-unknown-elf-toolchain-10.2.0-2020.12.8-x86_64-w64-mingw32/bin"
 RISCV_PREFIX="${RISCV_PREFIX:-riscv64-unknown-elf-}"
 
@@ -34,7 +33,7 @@ out="${GEN_DIR}/spi-loader"
 mkdir -p "${GEN_DIR}"
 
 echo "==> spi-loader (SPI_SCKDIV=${SCKDIV})"
-"${GCC}" -march=rv32i -mabi=ilp32 -static -mcmodel=medany \
+"${GCC}" -march=rv32i_zicsr_zifencei -mabi=ilp32 -static -mcmodel=medany \
   -nostdlib -nostartfiles -mno-relax \
   -Wl,-Ttext=0x20000000 -Wl,-e,_start -Wl,--build-id=none \
   -DSPI_SCKDIV="${SCKDIV}" \

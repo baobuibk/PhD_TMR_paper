@@ -1,0 +1,97 @@
+{
+  "cases": 349,
+  "fault_trials": 342,
+  "counts": {
+    "clean": 7,
+    "detected_recovered": 186,
+    "masked_or_overwritten": 42,
+    "latent_state_error": 114
+  },
+  "by_target": {
+    "rf-x10": {
+      "detected_recovered": 30
+    },
+    "rf-x15": {
+      "masked_or_overwritten": 18,
+      "detected_recovered": 39
+    },
+    "csr-mscratch": {
+      "latent_state_error": 57
+    },
+    "csr-mtvec": {
+      "latent_state_error": 57
+    },
+    "pc-pc_r": {
+      "detected_recovered": 57
+    },
+    "ir-ifu_ir_r": {
+      "masked_or_overwritten": 12,
+      "detected_recovered": 45
+    },
+    "rf-x14": {
+      "masked_or_overwritten": 12,
+      "detected_recovered": 15
+    }
+  },
+  "by_workload": {
+    "crc": {
+      "clean": 1,
+      "detected_recovered": 18,
+      "masked_or_overwritten": 18,
+      "latent_state_error": 18
+    },
+    "fir": {
+      "clean": 1,
+      "detected_recovered": 36,
+      "latent_state_error": 18
+    },
+    "matrix": {
+      "clean": 1,
+      "detected_recovered": 33,
+      "latent_state_error": 18,
+      "masked_or_overwritten": 3
+    },
+    "sort": {
+      "clean": 1,
+      "masked_or_overwritten": 6,
+      "detected_recovered": 30,
+      "latent_state_error": 18
+    },
+    "copy": {
+      "clean": 1,
+      "detected_recovered": 30,
+      "masked_or_overwritten": 6,
+      "latent_state_error": 18
+    },
+    "periodic": {
+      "clean": 1,
+      "detected_recovered": 27,
+      "masked_or_overwritten": 9,
+      "latent_state_error": 18
+    },
+    "coremark": {
+      "clean": 1,
+      "detected_recovered": 12,
+      "latent_state_error": 6
+    }
+  },
+  "timing": [
+    {
+      "metric": "detection_cycles",
+      "samples": 186,
+      "min": 1,
+      "median": 1.0,
+      "max": 47956
+    },
+    {
+      "metric": "recovery_cycles",
+      "samples": 186,
+      "min": 40,
+      "median": 40.5,
+      "max": 53
+    }
+  ],
+  "confirmed": 342,
+  "functional_pass": 349,
+  "testbench_pass": 349
+}

@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Lợi ích và chi phí của defer recovery - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "L\u1ee3i \u00edch v\u00e0 chi ph\u00ed c\u1ee7a defer recovery";
+        var mkdocs_page_input_path = "defer-latency-testing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Lợi ích và chi phí của defer recovery</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#thiet-ke-thi-nghiem">Thiết kế thí nghiệm</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-1010-pass">Kết quả (10/10 PASS)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dien-giai">Diễn giải</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#phan-tich-truot-deadline-cua-chinh-sach-claim-monte-carlo-periodic">Phân tích trượt deadline của chính sách claim (Monte Carlo periodic)</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#thu-cac-cach-sua-va-o-lai">Thử các cách sửa và đo lại</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Lợi ích và chi phí của defer recovery</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="loi-ich-va-chi-phi-cua-tri-hoan-recovery-defer">Lợi ích và chi phí của trì hoãn recovery (defer)<a class="headerlink" href="#loi-ich-va-chi-phi-cua-tri-hoan-recovery-defer" title="Permanent link">&para;</a></h1>
+<p>Trang này ghi lại thực nghiệm trực tiếp đo xem việc <strong>trì hoãn recovery sau PLIC claim</strong> (RCV_MODE=1) mang lại gì so với <strong>recovery tức thì</strong> (RCV_MODE=0), và phải trả giá gì. Số liệu do RTL simulation <code>e203_soc_top</code> sinh ra; chưa có kết quả trên kit.</p>
+<h2 id="thiet-ke-thi-nghiem">Thiết kế thí nghiệm<a class="headerlink" href="#thiet-ke-thi-nghiem" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Cùng một firmware PI (<code>sw/fi_tests/critical_control.S</code>), dựng hai bản: mặc định ghi <code>HMR_ENABLE=7</code> (claim), bản <code>-DRCV_IMMEDIATE</code> ghi <code>HMR_ENABLE=1</code> (tức thì).</li>
+<li>Một lỗi lưu trữ duy nhất: đảo bit 0 của RF x21 (setpoint) ở core 0, tại 0, 300, 600, 1200 chu kỳ hfclk sau khi job critical được release (<code>+FOLLOWUP_DELAY</code>).</li>
+<li>Mười ca trong <code>sim/defer_cases.txt</code> (2 ca không lỗi, 8 ca có lỗi); testbench <code>tb/tb_followup.svh</code> (case 16 = immediate) in thêm <code>inject_delay</code>, <code>done_first</code>, <code>max_cmd_gap</code>.</li>
+<li>Mỗi ca phải có chữ ký PI đúng, 32 lệnh actuator và không reset vận hành.</li>
+</ul>
+<p>Chạy lại (từ thư mục dự án):</p>
+<pre><code class="language-sh">export XILINX_VIVADO=&lt;vivado&gt; RISCV_PREFIX=$XILINX_VIVADO/gnu/riscv/lin/bin/riscv64-unknown-elf-
+mkdir -p build/defer-latency/images
+CRITICAL_IMAGE_DIR=$PWD/build/defer-latency/images bash sw/fi_tests/build_critical_control.sh
+vivado -mode batch -nojournal -nolog -source scripts/sim/run_sim.tcl -tclargs -group all \
+  -cases sim/defer_cases.txt -images build/defer-latency/images -work build/defer-latency/run -dump probes
+python3 scripts/sim/report_defer_latency.py build/defer-latency/run   # ghi docs/data/defer-latency/
+</code></pre>
+<p>Chỉ chạy <strong>một</strong> phiên Vivado tại một thời điểm với cùng work dir; hai phiên song song va chạm snapshot xsim (<code>shm_open: File exists</code>).</p>
+<h2 id="ket-qua-1010-pass">Kết quả (10/10 PASS)<a class="headerlink" href="#ket-qua-1010-pass" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Chính sách</th>
+<th style="text-align: right;">Offset lỗi</th>
+<th style="text-align: right;">Response</th>
+<th style="text-align: right;">Khoảng cách lệnh tối đa</th>
+<th style="text-align: right;">Exposure</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không lỗi</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1885</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Defer (claim)</td>
+<td style="text-align: right;">0 / 300 / 600 / 1200</td>
+<td style="text-align: right;">1885</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">1922 / 1622 / 1322 / 722</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1927</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td style="text-align: right;">300 / 600 / 1200</td>
+<td style="text-align: right;">1927</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">93 / 83 / 63</td>
+</tr>
+</tbody>
+</table>
+<p>Dữ liệu: <a href="../data/defer-latency/results.csv">results.csv</a>, <a href="../data/defer-latency/results.json">results.json</a>. Đơn vị là chu kỳ hfclk; tần số thực chưa được chứng minh nên không quy đổi sang micro giây.</p>
+<h2 id="dien-giai">Diễn giải<a class="headerlink" href="#dien-giai" title="Permanent link">&para;</a></h2>
+<ol>
+<li><strong>Lợi ích:</strong> defer loại hẳn 42 chu kỳ restoration (2,2% response; khoảng cách giữa hai lệnh actuator từ 58 lên 100 khi recovery rơi giữa hai lệnh) khỏi đường critical. Lợi ích bị chặn trên bởi thời gian restoration (~40–45 chu kỳ) và không phụ thuộc offset lỗi trong các ca này.</li>
+<li><strong>Chi phí:</strong> cửa sổ exposure (chỉ còn hai replica tin cậy) kéo dài từ 45–93 lên 722–1922 chu kỳ, bằng thời gian còn lại của job cộng ~54 chu kỳ phục vụ claim. Lỗi quan sát được thứ hai trong cửa sổ này dẫn tới isolate và reboot (xem <a href="../fail-safe-testing/">fail-safe</a>).</li>
+<li><strong>Khi nào đáng dùng defer:</strong> chỉ khi deadline hoặc giới hạn khoảng cách lệnh nằm trong khoảng giữa hai giá trị đo (response 1885–1927, khoảng cách 58–100) và ứng dụng chấp nhận exposure dài hơn. Với ràng buộc lỏng hơn, immediate đạt yêu cầu với exposure ngắn hơn.</li>
+<li><strong>Phạm vi:</strong> một workload, một mục tiêu, tất định; không phải ước lượng thống kê. Rủi ro bổ sung = tốc độ upset thứ hai × exposure; chưa có tốc độ upset đo được. Benchmark Monte Carlo trước đó cho thấy chính sách claim là chính sách duy nhất trượt deadline ở workload periodic (nguyên nhân chưa được tách riêng).</li>
+</ol>
+<h2 id="phan-tich-truot-deadline-cua-chinh-sach-claim-monte-carlo-periodic">Phân tích trượt deadline của chính sách claim (Monte Carlo periodic)<a class="headerlink" href="#phan-tich-truot-deadline-cua-chinh-sach-claim-monte-carlo-periodic" title="Permanent link">&para;</a></h2>
+<p>Trong pilot Monte Carlo, chính sách <code>claim</code> là chính sách duy nhất trượt deadline periodic (3/16 trial: <code>periodic-rf-0003/0005/0007</code>, đều là lỗi x14/x15 trong frame 0). Đã tái tạo trên xsim (<code>mc-bench-periodic</code>, core 2, x14 bit 24, offset 389) với commit trace; kết quả khớp số liệu Questa: frame 0 = 8398 chu kỳ (response 8419 &gt; 8350) cho claim, 8289 (response 8310) cho immediate. Trace: <a href="../data/defer-latency/claim-trace.txt">claim-trace.txt</a>.</p>
+<p><strong>Slack rất mỏng.</strong> Frame sạch 8247 chu kỳ, response 8256–8268 (jitter lên tới 21 ở frame 0) so với deadline tổng hợp 8350, tức slack 82 chu kỳ ở frame 0 (khoảng 94 ở các frame sau). Lỗi trong pilot chỉ rơi vào frame 0 (offset &lt; 512).</p>
+<p><strong>151 chu kỳ của đường claim</strong> (trap đầu ở chu kỳ 1193, chương trình chính chạy lại ở 1344):</p>
+<table>
+<thead>
+<tr>
+<th>Chặng</th>
+<th style="text-align: right;">Chu kỳ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISR1 trước khi claim có hiệu lực (vào ngắt, lưu 16 thanh ghi, đọc claim)</td>
+<td style="text-align: right;">29</td>
+</tr>
+<tr>
+<td>Restoration (drain + reset pipeline + restore RF/CSR + nạp PC)</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>ISR1 sau khi resume (khôi phục 16 thanh ghi, <code>mret</code>)</td>
+<td style="text-align: right;">22</td>
+</tr>
+<tr>
+<td>Vào lại ngắt</td>
+<td style="text-align: right;">2</td>
+</tr>
+<tr>
+<td>ISR2: lần gọi handler thứ hai, không recovery</td>
+<td style="text-align: right;">55</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>151</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Immediate chỉ tốn restoration: 42 chu kỳ.</p>
+<p><strong>Nguyên nhân của ISR2.</strong> <code>irq_pend_q</code> (<code>csr_triple_controller.sv</code>) chỉ bị xóa khi <code>recover_complete</code>, tức 45 chu kỳ sau claim. ISR1 ghi PLIC complete ngay trước lúc core bị freeze (lệnh <code>sw</code> đã commit trước resume PC), khi nguồn còn mức cao, nên gateway PLIC đặt pending lại. Sau <code>mret</code>, MIE bật và ngắt thứ hai xảy ra; không có lần restore thứ hai (<code>rcv_count=1</code>). Đây là suy luận từ trace (giá trị trả về của lần claim thứ hai không được in), nhất quán với tổng 151.</p>
+<p><strong>Kết luận.</strong>
+1. Trượt deadline không phải do defer: workload không có ngắt cạnh tranh nên claim chạy sau khoảng 5 chu kỳ. Đường claim chỉ là immediate cộng chi phí phần mềm (≈51 chu kỳ mỗi lần handler, vì lưu/khôi phục 16 thanh ghi).
+2. Có hai nguyên nhân độc lập: overhead handler vốn có (tổng ≈96 với một lần gọi, vẫn vượt slack 82) và lần gọi thừa ISR2 (55).
+3. Các cách sửa đã được thử và đo (mục bên dưới): chỉ sửa ISR2 hoặc chỉ rút gọn handler đều chưa đủ; cần cả hai và khi đó chỉ đạt deadline với biên 1 chu kỳ.
+4. Chính sách watchdog và immediate không chạy handler nên chỉ cộng đúng khoảng restoration; watchdog đổi lại exposure khoảng 10 000 chu kỳ.
+5. Chi phí handler chỉ biến mất khỏi đường critical khi claim thực sự bị trì hoãn sau công việc critical, như thí nghiệm PI ở trên.</p>
+<h2 id="thu-cac-cach-sua-va-o-lai">Thử các cách sửa và đo lại<a class="headerlink" href="#thu-cac-cach-sua-va-o-lai" title="Permanent link">&para;</a></h2>
+<p>Phân tích ở trên thực hiện trên controller <strong>trước K-31</strong>. K-31 sửa RTL: <code>irq_pend_q</code> hạ ngay khi firmware claim. Đo lại bằng <code>scripts/sim/run_claim_fix.py</code> trên cùng ba lỗi (rf-0003/0005/0007):</p>
+<table>
+<thead>
+<tr>
+<th>Biến thể</th>
+<th>Mô tả</th>
+<th>Trước K-31 (thêm / response)</th>
+<th style="text-align: right;">Sau K-31: frame 0</th>
+<th style="text-align: right;">Sau K-31: thêm</th>
+<th style="text-align: right;">Response</th>
+<th>Trượt (deadline 8350)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>imm</code></td>
+<td>immediate, không handler</td>
+<td>+42 / 8310</td>
+<td style="text-align: right;">8289</td>
+<td style="text-align: right;">+42</td>
+<td style="text-align: right;">8310</td>
+<td>không</td>
+</tr>
+<tr>
+<td><code>claim-base</code></td>
+<td>handler lưu 16 thanh ghi</td>
+<td>+151 / 8419</td>
+<td style="text-align: right;">8344</td>
+<td style="text-align: right;">+97</td>
+<td style="text-align: right;">8365</td>
+<td><strong>có (15)</strong></td>
+</tr>
+<tr>
+<td><code>claim-clearpend</code></td>
+<td>thêm ghi W1C <code>HMR_STATUS[9]</code></td>
+<td>+105 / 8373</td>
+<td style="text-align: right;">8352</td>
+<td style="text-align: right;">+105</td>
+<td style="text-align: right;">8373</td>
+<td>có</td>
+</tr>
+<tr>
+<td><code>claim-min</code></td>
+<td>handler chỉ lưu 4 thanh ghi</td>
+<td>+103 / 8371</td>
+<td style="text-align: right;">8320</td>
+<td style="text-align: right;">+73</td>
+<td style="text-align: right;">8341</td>
+<td>không (biên 9)</td>
+</tr>
+<tr>
+<td><code>claim-min-clearpend</code></td>
+<td>cả hai</td>
+<td>+81 / 8349</td>
+<td style="text-align: right;">8328</td>
+<td style="text-align: right;">+81</td>
+<td style="text-align: right;">8349</td>
+<td>không (biên 1)</td>
+</tr>
+</tbody>
+</table>
+<p>Giá trị là của rf-0003; rf-0005 và rf-0007 lệch tối đa 1 chu kỳ. Số lần vào handler của mọi biến thể sau K-31 là 1. Dữ liệu: <a href="../data/defer-latency/claim-fix.csv">sau K-31</a>, <a href="../data/defer-latency/claim-fix-prefix.csv">trước K-31</a>.</p>
+<p>Ghi chú:</p>
+<ul>
+<li>Với RTL mới, việc ghi xóa pending bằng phần mềm là thừa và còn tốn thêm khoảng 8 chu kỳ.</li>
+<li><code>claim-holdcomplete</code> làm thay đổi bố trí mã (ca sạch cũng tăng khoảng 1024 chu kỳ), nên không dùng để so sánh.</li>
+<li>Đường claim tốt nhất (+73) vẫn chậm hơn immediate (+42) 31 chu kỳ. Chi phí handler chỉ biến mất khỏi đường critical khi claim thực sự bị trì hoãn sau công việc critical.</li>
+<li>Kết quả này là đo có định hướng trên ba tuple lỗi, không phải cận trên xấu nhất.</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../monte-carlo-pareto-testing/" class="btn btn-neutral float-left" title="Monte Carlo và Pareto — Pilot và tái lập"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../power-estimation/" class="btn btn-neutral float-right" title="Ước lượng công suất TMR và một core">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../monte-carlo-pareto-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../power-estimation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

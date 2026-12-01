@@ -1,0 +1,111 @@
+{
+  "sources": {
+    "formal/common.svh": "52694c8138aaea605320b0a0dcd12cfcb2cbd046e60d5346e85e21ca6faafd1c",
+    "formal/controller.sv": "5c67deb24f5bdfeac507735596cc39c8475d6f1bc1a38d2a4e3380b4ffba5ff6",
+    "formal/scrubber.sv": "740bb3bf19d633d4006a7c27835c9edfcc6b90f433ef9cbd181d878b02c8f85b",
+    "formal/shadow.sv": "96cd677029db9b3913c0c311e4b32cc83781976fb80fc5edf3d3fbc55de86edd",
+    "rtl/core/config.v": "fa7aa413c46d713fca899cc81f1a958d691a484bddbe76343c096de1841dad60",
+    "rtl/core/e203_defines.v": "5293e1f75d4cf19b7f4eef9db5933e2d74d3870e2107410a0a227fe6e6e4acbb",
+    "rtl/general/sirv_gnrl_dffs.v": "c24bb091aa8645b0396060be96cf314bd7bc76ccb8bf97524a49324edaa973e5",
+    "rtl/redundancy_cell/csr_triple_controller.sv": "677c7c0f4c3e6a11531e1840ed37a126e927df5ddf5b5c7fc5d52501c0747b41",
+    "rtl/redundancy_cell/e023_rf_shadow.sv": "c40d3a7d04d46ffd3c9cf12dcd319235aeaa027f98941a887ce439af869c95be",
+    "rtl/redundancy_cell/e203_csr_shadow.sv": "b636ece38b1e576d00a71a0df56fe2e6c4cd0a35a03d96845f826ffc15998341",
+    "rtl/redundancy_cell/shadow_reg.sv": "d875753176a3ebe0e1903dbf71908cb097aadc24c68346636897b77c22982fb0",
+    "rtl/redundancy_cell/tcm_scrubber.sv": "04a126af2708432d9082485b0d4f50c6e2c7b4ac226ebd91d59fee53184ef83c",
+    "rtl/redundancy_cell/voter/TMR_voter.sv": "6be2cfc52ac6e4791f8bd3689d2cf3c25af62dfb46fb0ba191020b1f34eece72",
+    "rtl/redundancy_cell/voter/TMR_voter_detect.sv": "6e08e3b570645dd3078d9e4381f25196b79037c3f4e7e33b6d681b3e8984a8cc",
+    "rtl/redundancy_cell/voter/bitwise_TMR_voter.sv": "6f59bed14c2540ce4a8a0a4acbdda0d3c53ea6880306bbb874b5a36abd966558",
+    "scripts/formal/run_control_fi.py": "561eae0f445ea22a8343e5528f5745f3fc77cdc1c38ebd4182da6fd537e0926d"
+  },
+  "tools": {
+    "yosys": "Yosys 0.23 (git sha1 7ce5011c24b)",
+    "z3": "Z3 version 4.8.12 - 64 bit"
+  },
+  "cases": [
+    [
+      "controller-m0-clean",
+      "controller",
+      "state",
+      false,
+      0
+    ],
+    [
+      "controller-m0-state",
+      "controller",
+      "state",
+      true,
+      0
+    ],
+    [
+      "controller-m0-watchdog",
+      "controller",
+      "watchdog",
+      true,
+      0
+    ],
+    [
+      "controller-m0-enable",
+      "controller",
+      "enable",
+      true,
+      0
+    ],
+    [
+      "controller-m1-clean",
+      "controller",
+      "state",
+      false,
+      1
+    ],
+    [
+      "controller-m1-state",
+      "controller",
+      "state",
+      true,
+      1
+    ],
+    [
+      "controller-m1-watchdog",
+      "controller",
+      "watchdog",
+      true,
+      1
+    ],
+    [
+      "controller-m1-enable",
+      "controller",
+      "enable",
+      true,
+      1
+    ],
+    [
+      "controller-m2-clean",
+      "controller",
+      "state",
+      false,
+      2
+    ],
+    [
+      "controller-m2-state",
+      "controller",
+      "state",
+      true,
+      2
+    ],
+    [
+      "controller-m2-watchdog",
+      "controller",
+      "watchdog",
+      true,
+      2
+    ],
+    [
+      "controller-m2-enable",
+      "controller",
+      "enable",
+      true,
+      2
+    ]
+  ],
+  "scope": "bounded, reset reachable, one edge-aligned SEU; no monolithic SoC proof"
+}

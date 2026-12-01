@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>F-2H — Sửa supervisor và kiểm thử - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "F-2H \u2014 S\u1eeda supervisor v\u00e0 ki\u1ec3m th\u1eed";
+        var mkdocs_page_input_path = "supervisor-hardening.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">F-2H — Sửa supervisor và kiểm thử</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#thay-oi-rtl">Thay đổi RTL</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-xac-minh">Kết quả xác minh</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tai-lap">Tái lập</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gioi-han-con-lai">Giới hạn còn lại</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">F-2H — Sửa supervisor và kiểm thử</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="f-2h-sua-supervisor-va-kiem-thu-lai">F-2H: sửa supervisor và kiểm thử lại<a class="headerlink" href="#f-2h-sua-supervisor-va-kiem-thu-lai" title="Permanent link">&para;</a></h1>
+<p>Bản sửa tập trung vào <code>rtl/redundancy_cell/safety_supervisor.sv</code>, giữ giao diện HMR và trình tự RUN → ISOLATE → RESET → BOOT. Hai phản ví dụ <a href="../f2-followup-testing/">trước sửa</a> được giữ nguyên trong dữ liệu lịch sử; lần chạy sau sửa có artifact riêng dưới <code>data/f2-hardened/</code>.</p>
+<h2 id="thay-oi-rtl">Thay đổi RTL<a class="headerlink" href="#thay-oi-rtl" title="Permanent link">&para;</a></h2>
+<p>Toàn bộ 138 bit trạng thái supervisor được lưu thành ba bản: FSM, suspect, cause, fatal count, timer, settle counter, healthy counter và latch giữ safe. Mỗi nhóm dùng majority vote; logic bước kế tiếp đọc giá trị đã vote và ghi lại cả ba bản ở cạnh clock tiếp theo. Một SEU trong một bản vì vậy bị che ngay ở đầu ra và được sửa trong một cạnh clock. <code>DONT_TOUCH</code>/<code>KEEP</code> giữ các FF riêng khi synthesis.</p>
+<p>GPIO được giữ safe bằng <strong>latch có TMR</strong>, ngoài điều kiện <code>state != RUN</code>. Fatal đặt latch; operational reset không xóa latch. Chỉ nhánh BOOT với keyed ACK, domain ready, comparison valid, cặp so sánh đồng thuận và đủ tám mẫu healthy mới được xóa latch. External/AON reset vẫn giữ hành vi cold boot như trước.</p>
+<p>Timer so sánh <code>&gt;=</code> và dừng tăng ở giới hạn timeout BOOT. Điều kiện này giúp tránh bỏ qua ngưỡng, nhưng cơ chế bảo vệ chính là TMR cho counter: chỉ đổi <code>==</code> thành <code>&gt;=</code> có thể làm reset kết thúc sớm khi bit counter lật lên cao. Trạng thái bất hợp lệ yêu cầu isolation/reset và đi vào LOCKED.</p>
+<p><img alt="Kiến trúc F-2H" src="../img/f2-hardened/architecture.svg" /></p>
+<p><img alt="Trình tự F-2H và safe latch" src="../img/f2-hardened/flow.svg" /></p>
+<p>Đây là <strong>bảo vệ trạng thái lưu của supervisor</strong>, chưa phải triplicate mọi logic của khối. Majority voter, logic bước kế tiếp, clock/reset và đường mux cuối vẫn là phần dùng chung.</p>
+<h2 id="ket-qua-xac-minh">Kết quả xác minh<a class="headerlink" href="#ket-qua-xac-minh" title="Permanent link">&para;</a></h2>
+<p><strong>97/97 CPU/arch và 20/20 ca SoC PASS</strong>, không có ca bỏ dở hoặc lỗi oracle. Trong 20 PASS có 19 kiểm tra hành vi và một ca quan sát CSR tiềm ẩn; ca quan sát này vẫn không phát hiện hoặc sửa CSR. <a href="../data/f2-hardened/results.json">Manifest sau sửa</a> giữ hash nguồn, ảnh, log và trace; <a href="../data/f2-hardened/cpu-arch.json">manifest CPU/arch</a> giữ từng kết quả signature.</p>
+<p><strong>Regression tương thích và safety hoàn tất: 124/124 PASS</strong>, gồm 39 ISA, 66 FI, sáu SPI và 13 ca safety ban đầu. <a href="../data/f2-hardened/compatibility.json">Manifest tương thích sau sửa</a> giữ kết quả từng tag và hash ảnh/log/nguồn. Không cộng các campaign trước sửa vào mẫu số này.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm sau sửa</th>
+<th style="text-align: right;">Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CPU / architectural</td>
+<td style="text-align: right;">97/97 PASS</td>
+</tr>
+<tr>
+<td>Follow-up toàn SoC</td>
+<td style="text-align: right;">20/20 PASS, gồm một ca quan sát CSR tiềm ẩn</td>
+</tr>
+<tr>
+<td>ISA / FI / SPI tương thích</td>
+<td style="text-align: right;">111/111 PASS</td>
+</tr>
+<tr>
+<td>Safety ban đầu</td>
+<td style="text-align: right;">13/13 PASS</td>
+</tr>
+<tr>
+<td>Supervisor unit</td>
+<td style="text-align: right;">Control PASS; 17/17 SEU không vi phạm</td>
+</tr>
+<tr>
+<td>Sweep bit lưu</td>
+<td style="text-align: right;">453/453 PASS; hai ACK guards PASS</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Phản ví dụ</th>
+<th>Trước sửa</th>
+<th>Sau sửa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>State bit 0: ISOLATE 1 → RUN 0 trong một bản lưu</td>
+<td>GPIO mở lại 160 trước ACK</td>
+<td>Raw state đổi 1 → 0; state voted giữ ISOLATE, GPIO giữ 0; reboot/task mới PASS</td>
+</tr>
+<tr>
+<td>Timer bit 8: 2 → 258 trong một bản lưu</td>
+<td>RESET chưa kết thúc sau thêm 40 cạnh</td>
+<td>Majority che lỗi; reset request đủ 16 cạnh, reboot/task mới PASS</td>
+</tr>
+<tr>
+<td>17 SEU supervisor unit</td>
+<td>15 ca có vi phạm</td>
+<td>17/17 không có vi phạm; control không lỗi cũng PASS</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="State SEU sau sửa" src="../img/f2-hardened/supervisor-state-seu.svg" /></p>
+<p><img alt="Timer SEU sau sửa" src="../img/f2-hardened/supervisor-timer-seu.svg" /></p>
+<p>Hai ca SoC vẫn chèn hai lỗi RF trong critical handler trước khi chèn SEU vào một bản supervisor. Task bị fatal được hủy; task mới sau boot được kiểm tra đủ 32 GPIO command, ba bản signature và deadline tổng hợp 2.400 cạnh. Cả hai task mới hoàn thành trong 1.884 cạnh. Không thay failure stimulus bằng force đường voted hoặc bỏ qua chèn lỗi.</p>
+<p><img alt="Healthy counter và ACK sớm" src="../img/f2-hardened/supervisor-early-ack.svg" /></p>
+<p>Unit trace ghi cả healthy counter raw và voted: raw bị đổi 0 → 8 nhưng voted vẫn 0, ACK sớm bị từ chối. Release chỉ xảy ra sau đủ healthy samples và ACK mới. Giá trị ở mép phải là snapshot cuối, không phải dữ liệu kéo dài sau mô phỏng.</p>
+<p>Đã kiểm tra riêng 17 ca SEU supervisor cũ cùng một control không lỗi: không ghi nhận vi phạm. Phép quét bổ sung gồm <strong>453 SEU xác nhận một bit</strong>, bao phủ mỗi bit của ba bản lưu (414 lần) và thêm 39 lần cho FSM ở các trạng thái còn lại cùng safe latch khi chưa kích hoạt. Mỗi lần chèn đều bắt đầu từ reset riêng; kiểm tra giá trị voted ngay giữa hai cạnh clock, so với một instance không lỗi, rồi kiểm tra cả ba bản đã hội tụ ở cạnh kế tiếp. Hai kiểm tra ACK riêng chứng minh không release khi <code>compare_valid=0</code> hoặc <code>domain_ready=0</code>, dù trước đó đã đủ healthy samples.</p>
+<p>Đây là quét đầy đủ bit lưu trong các điều kiện pha đã chọn, không phải quét mọi bit tại mọi chu kỳ/pha. Reference không lỗi kiểm tra tính không ảnh hưởng của SEU; 17 ca cũ kiểm tra riêng các yêu cầu safe hold, số mẫu reset, boot progress và diagnostic.</p>
+<p>Synthesis riêng supervisor trên <code>xc7k325tffg900-2</code> xác nhận <strong>ba bank × 138 FF = 414 FF</strong>, <strong>398 LUT</strong>. Đây là số của riêng khối, chưa đo overhead toàn SoC hoặc timing/power sau place-and-route. <a href="../data/f2-hardened/synthesis.json">Manifest synthesis</a> và <a href="../data/f2-hardened/utilization.rpt">báo cáo tài nguyên</a> ghi cấu hình và hash RTL.</p>
+<h2 id="tai-lap">Tái lập<a class="headerlink" href="#tai-lap" title="Permanent link">&para;</a></h2>
+<p>Chạy từ <code>RISCV/e203_tmr/e203_tmr/</code> với output mới:</p>
+<pre><code class="language-bash">export XILINX_VIVADO=/home/buildmachine/AMD/2026.1/Vivado
+export PATH=&quot;$XILINX_VIVADO/bin:$PATH&quot;
+export LIBRARY_PATH=/usr/lib/x86_64-linux-gnu
+python scripts/sim/run_f2_followup.py --hardened \
+  --work build/f2-hardened-repeat --jobs 3
+</code></pre>
+<p>Lệnh chạy 97 CPU/arch, 20 ca SoC, 17 SEU unit + control, 453 lần sweep và hai ACK guards. Cần ảnh CPU/arch đã build, toolchain RISC-V và Icarus ở đường dẫn trong runner. Nhóm 20 ca vẫn giữ một ca quan sát lỗi CSR tiềm ẩn: PASS của ca này không có nghĩa lỗi CSR đã được sửa.</p>
+<p>Regression tương thích và safety ban đầu có thể chạy bằng runner chung, với thư mục image đủ ảnh ISA/FI/SPI và bốn ảnh safety (gồm <code>safety-aon</code>):</p>
+<pre><code class="language-bash">python scripts/sim/run_cpu_arch.py --groups isa fi spi safety \
+  --images build/f2-hardening-compat/images \
+  --work build/f2-hardened-compat-repeat --jobs 3 --dump probes
+vivado -mode batch -nojournal -nolog \
+  -source scripts/vivado/check_safety_supervisor.tcl
+</code></pre>
+<p>Các run đã hoàn tất: <code>build/f2-hardened-run/cpu/20261108_233155_018664/</code>, <code>build/f2-hardened-run/shard-{0,1,2}/</code> và <code>build/f2-hardened-run/supervisor/</code>. Sweep được thực hiện riêng ở <code>build/f2-hardening/</code> rồi đưa log/CSV vào campaign; bước xuất báo cáo được chạy lại sau khi bổ sung sweep. Báo cáo cuối ở <code>build/f2-hardening/report-final.log</code>; lỗi thiếu file sweep trong lần xuất đầu không phải DUT FAIL. RTL supervisor giữ nguyên từ trước synthesis và mọi lần chạy này. Regression tương thích ở <code>build/f2-hardening-compat/</code> dùng shard 0 chạy lại trong <code>shard-0-retry</code> sau khi bổ sung ảnh <code>safety-aon</code> thiếu ở lần preflight đầu; không có DUT test nào bị bỏ qua. Ảnh của các shard còn lại giống từng byte với bộ image được ghi trong manifest.</p>
+<p>Chỉ tái tạo báo cáo từ các run đã hoàn tất:</p>
+<pre><code class="language-bash">python scripts/sim/report_f2_followup.py --hardened \
+  --work build/f2-hardened-run \
+  --cpu-work build/f2-hardened-run/cpu/20261108_233155_018664 \
+  --supervisor-work build/f2-hardened-run/supervisor \
+  --images build/f2-hardened-run/images
+python scripts/sim/report_supervisor_compat.py
+</code></pre>
+<p><code>filelist/supervisor_unit.f</code> cung cấp source cho hai top unit độc lập. Dữ liệu cũ trước sửa vẫn nằm ở <a href="../f2-followup-testing/">báo cáo follow-up</a>; không chạy báo cáo cũ trên RTL mới để thay thế kết quả lịch sử.</p>
+<h2 id="gioi-han-con-lai">Giới hạn còn lại<a class="headerlink" href="#gioi-han-con-lai" title="Permanent link">&para;</a></h2>
+<p>Bản sửa nhắm đến một bản lưu bị SEU trong mỗi triplet trước khi được sửa. Hai bản của cùng triplet cùng sai trước cạnh sửa có thể phá majority. G5/formal chưa được chạy lại trên F-2H. Chưa xác minh lỗi logic dùng chung, clock/reset, lỗi cấu hình FPGA, lỗi permanent/common-mode, bố trí vật lý chống multi-cell upset, irradiation hoặc timing/power toàn hệ thống. Lỗi CSR tiềm ẩn trong core vẫn là hạn chế riêng; hardening supervisor không tự phát hiện dữ liệu core chưa được sử dụng.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../f2-followup-testing/" class="btn btn-neutral float-left" title="F-2 — Chạy lại và lỗi supervisor"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../isa-testing/" class="btn btn-neutral float-right" title="Chạy kiểm thử ISA trên terminal">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../f2-followup-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../isa-testing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

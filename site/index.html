@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" /><meta name="description" content="Literature review, design analysis, and paper draft for the E203 TMR project" />
+      <link rel="shortcut icon" href="img/favicon.ico" />
+    <title>E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="css/theme.css" />
+    <link rel="stylesheet" href="css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Trang ch\u1ee7";
+        var mkdocs_page_input_path = "index.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="./search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Trang chủ</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#noi-dung">Nội dung</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pham-vi-va-quy-uoc">Phạm vi và quy ước</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href=".">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Trang chủ</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="e203-tmr-research-notes">E203 TMR: Research Notes<a class="headerlink" href="#e203-tmr-research-notes" title="Permanent link">&para;</a></h1>
+<p><strong>Cập nhật F-2H:</strong> đã sửa trạng thái lưu và latch giữ safe của supervisor. <a href="supervisor-hardening/">Kết quả sau sửa</a>: 97/97 CPU/arch và 20/20 ca SoC PASS; hai phản ví dụ supervisor đã vượt qua. <a href="f2-followup-testing/">Kết quả trước sửa</a> được giữ riêng để đối chiếu.</p>
+<p>Tài liệu này tập hợp phân tích thiết kế E203 TMR, đối chiếu với các công trình về TMR/lockstep RISC-V, hardening chọn lọc, fault injection và scrubbing, cùng bản thảo mở đầu cho một paper.</p>
+<h2 id="noi-dung">Nội dung<a class="headerlink" href="#noi-dung" title="Permanent link">&para;</a></h2>
+<ul>
+<li>
+<p><a href="polarfire-system-design/">Thiết kế chi tiết PolarFire SoC: Linux MSS, CPU TMR, DTCM ECC, ngoại vi và fail-safe</a></p>
+</li>
+<li>
+<p><a href="block-diagram/">Sơ đồ khối thiết kế: mức SoC và mức CPU TMR</a></p>
+</li>
+<li><a href="control-core-architecture/">Đề xuất lõi điều khiển mới: baseline một core và kiến trúc TMR chi tiết</a></li>
+<li><a href="fail-safe-testing/">Fail-safe tích hợp: kiến trúc, testbench toàn SoC và waveform</a></li>
+<li><a href="isa-testing/">Chạy kiểm thử ISA trên terminal: image, mô phỏng, log và waveform</a></li>
+<li><a href="cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test: source, signature và kết quả</a></li>
+<li><a href="testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench E203 TMR</a></li>
+<li><a href="test-implementation-plan/">Lộ trình triển khai: ISA mở rộng, recovery, fault injection và benchmark</a></li>
+<li><a href="literature-review/">Tổng quan tài liệu, điểm mạnh/yếu và lộ trình benchmark</a></li>
+<li><a href="paper/draft/">Bản thảo paper: Introduction, Related Work, Design và khung đánh giá</a></li>
+<li><a href="references/">Danh mục tài liệu tham khảo</a></li>
+</ul>
+<h2 id="pham-vi-va-quy-uoc">Phạm vi và quy ước<a class="headerlink" href="#pham-vi-va-quy-uoc" title="Permanent link">&para;</a></h2>
+<p>Đối tượng là thiết kế trong <code>RISCV/e203_tmr/e203_tmr/</code>; đặc tả thiết kế chính là <code>RISCV/e203_tmr/e203_tmr/doc/e203_tmr_spec.md</code>. Bài báo được soạn bằng tiếng Anh; ghi chú nghiên cứu bằng tiếng Việt. Các mục <code>[PLACEHOLDER: ...]</code> là dữ liệu hoặc diễn giải cần bổ sung sau khi hoàn tất benchmark. Chúng không phải kết quả đã đo.</p>
+<p>Các kết quả fault injection ở RTL, mô phỏng FPGA và thử nghiệm chiếu xạ là những cấp bằng chứng khác nhau. Không suy rộng từ một cấp sang cấp khác nếu chưa có thí nghiệm tương ứng.</p>
+<ul>
+<li>
+<p><a href="g5-benchmark/">G5 — Benchmark hiệu năng và recovery</a>: flow terminal, baseline single/TMR, deadline, số liệu và đối chiếu literature.</p>
+</li>
+<li>
+<p><a href="g5-state-faults/">G5 — Chèn lỗi RF, CSR và pipeline</a>: ma trận trạng thái, oracle độc lập và phân loại lỗi tiềm ẩn.</p>
+</li>
+<li>
+<p><a href="control-formal-testing/">Formal FI cho controller/recovery</a>: bounded checking, replay phản ví dụ và kiểm tra SoC với CRC.</p>
+</li>
+<li>
+<p><a href="monte-carlo-fault-injection/">Áp dụng Monte Carlo vào fault injection</a>: lấy mẫu phân tầng, tiêu chí thống kê, ưu/nhược điểm và lộ trình triển khai.</p>
+</li>
+</ul>
+<p><a href="tmro-v1-testing/">TMR-oriented CPU V1: hiện thực, regression và đối chứng FPGA</a>.</p>
+<p>Bản chuyển sang PolarFire có thư mục triển khai riêng và dùng chung RTL/test: <a href="polarfire-port/">Libero và Questa</a>.</p>
+<ul>
+<li>
+<p><a href="monte-carlo-pareto-testing/">Monte Carlo phân tầng và Pareto: phương pháp, pilot và tái lập</a>.</p>
+</li>
+<li>
+<p><a href="linux-tmr-ipc/">F-8: thông điệp ứng dụng MSS Linux–CPU TMR</a>.</p>
+</li>
+</ul>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="block-diagram/" class="btn btn-neutral float-right" title="Sơ đồ khối thiết kế">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+    
+      <span><a href="block-diagram/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = ".";</script>
+    <script src="js/theme_extra.js"></script>
+    <script src="js/theme.js"></script>
+      <script src="javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>
+
+<!--
+MkDocs version : 1.6.1
+Build Date UTC : 2026-12-01 07:40:23.994080+00:00
+-->

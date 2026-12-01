@@ -1,0 +1,38 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Sun Nov  8 00:18:31 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/images/safety-control -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg SAFETY_CSV=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/safety-verified-20261108/safety/safety-single-c1.csv -testplusarg SAFETY_CASE=2 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/safety-verified-20261108/waves/safety-single-c1_1_20261108.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/safety-verified-20261108/snap_safety/dump_safety-single-c1.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/safety-verified-20261108/snap_safety/dump_safety-single-c1.tcl
+## log_wave [get_objects /tb_top/pw_*]
+## open_vcd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/safety-verified-20261108/waves/safety-single-c1.vcd
+## log_vcd [get_objects /tb_top/pw_safety_*]
+## run -all
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                                                  /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/images/safety-control
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ITCM 0x00: 340510730001a235
+ITCM 0x01: ff85051300002517
+ITCM 0x02: 01f5222301e52023
+ITCM 0x03: 040f416334202f73
+ITCM 0x04: 4fa505ff0f634fa1
+ITCM 0x05: 09634fad05ff0c63
+ITCM 0x06: 0bff02634f8505ff
+ITCM 0x07: 4f9d0bff0d634f95
+ITCM 0x16: 00452f8300052f03
+ITCM 0x20: 3430257300452f83
+[SAFETY-RESULT] case=2 checks=22391 resets=0 recoveries=1 first=16318 fatal=-1 reset=-1 boot=-1 reset_len=0
+TEST_PASS [SAFETY]
+$finish called at time : 235160 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_safety.svh" Line 188
+run: Time (s): cpu = 00:00:00.08 ; elapsed = 00:00:22 . Memory (MB): peak = 1523.656 ; gain = 8.004 ; free physical = 3210 ; free virtual = 35258
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 325720 KB (Peak: 369396 KB), Simulation CPU Usage: 23770 ms
+INFO: [Common 17-206] Exiting xsim at Sun Nov  8 00:18:58 2026...

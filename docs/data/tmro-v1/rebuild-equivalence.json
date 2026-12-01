@@ -1,0 +1,688 @@
+{
+  "v1_images": [
+    {
+      "image": "arch-c-cadd-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-caddi-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-caddi16sp-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-caddi4spn-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cand-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-candi-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cbeqz-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cbnez-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cebreak-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cj-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cjal-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cjalr-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cjr-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cli-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-clui-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-clw-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-clwsp-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cmv-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cnop-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cor-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cslli-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-csrai-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-csrli-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-csub-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-csw-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cswsp-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-c-cxor-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-add-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-addi-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-and-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-andi-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-auipc-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-fence-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lb-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lbu-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lh-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lhu-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lui-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-lw-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-or-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-ori-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sb-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sh-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sll-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-slli-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-slt-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-slti-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sltiu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sltu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sra-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-srai-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-srl-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-srli-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sub-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-sw-align-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-xor-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-i-xori-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-div-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-divu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-mul-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-mulh-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-mulhsu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-mulhu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-rem-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-m-remu-01.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-privilege-ebreak.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-privilege-ecall.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "arch-zifencei-fencei.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-compressed-hints.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-counters.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-csr-access.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-csr-id.riscv.verilog",
+      "identical": false
+    },
+    {
+      "image": "cpu-csr-readonly.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-csr-rw.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-csr-unimplemented.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-misaligned.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-pipeline.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-tmro-profile.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "cpu-traps.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "critical-control.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "critical-latent.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-immirq.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-nested.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-prio.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-prio3.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-prioeq.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-single.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-tmo.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irq-wfi.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-nested.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-prio.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-prio3.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-prioeq.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-single.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-tmo.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-irqc-wfi.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-core.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-ctl.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-nofault.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-reload.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-reloadall.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-scrub.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem-scrubclean.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-mem.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-p-cnt.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-p-mask2.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-p-sum.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "fi-rom.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32uc-p-rvc.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-add.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-addi.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-and.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-andi.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-auipc.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-beq.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-bge.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-bgeu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-blt.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-bltu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-bne.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-fence_i.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-jal.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-jalr.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lb.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lbu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lh.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lhu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lui.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-lw.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-or.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-ori.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sb.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sh.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-simple.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sll.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-slli.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-slt.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-slti.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sltiu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sltu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sra.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-srai.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-srl.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-srli.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sub.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-sw.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-xor.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ui-p-xori.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-div.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-divu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-mul.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-mulh.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-mulhsu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-mulhu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-rem.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32um-p-remu.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "safety-aon.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "safety-badack.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "safety-control.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "safety-noack.riscv.verilog",
+      "identical": true
+    }
+  ],
+  "legacy_atomic": [
+    {
+      "image": "rv32ua-p-amoadd_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amoand_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amomax_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amomaxu_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amomin_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amominu_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amoor_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amoswap_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-amoxor_w.riscv.verilog",
+      "identical": true
+    },
+    {
+      "image": "rv32ua-p-lrsc.riscv.verilog",
+      "identical": true
+    }
+  ],
+  "hardware_unchanged": true,
+  "spi_loader_identical": true
+}

@@ -1,0 +1,5338 @@
+{
+  "15": {
+    "original": "**NASA Small Spacecraft Technology State of the Art Report: SmallSat Avionics, 2024.** [Report PDF](https://www.nasa.gov/wp-content/uploads/2025/02/8-soa-small-spacecraft-avionics-2024.pdf). Tổng quan về kiến trúc COTS/hybrid, lợi ích và rủi ro radiation-mitigation cho avionics vệ tinh nhỏ."
+  },
+  "16": {
+    "original": "**NASA Engineering and Safety Center. “Mitigating Risks of Single-Event Effects in Space Applications,” Technical Bulletin 19-01-1.** [NASA NTRS](https://ntrs.nasa.gov/citations/20210024100). Nêu SEE risks của EEE parts và sự cần thiết phải xét đến môi trường/nhiệm vụ và biện pháp giảm thiểu."
+  },
+  "18": {
+    "original": "**Microchip FPGA Developer Help. “Why Use an FPGA?”** [Technical overview](https://developerhelp.microchip.com/xwiki/bin/view/products/fpga/hello-fpga/why-use/). Nguồn hãng về FPGA reprogrammability, tránh NRE ASIC ban đầu và lợi ích của vòng lặp phát triển nhanh; dùng làm nguồn hỗ trợ lựa chọn nền tảng, không dùng làm bằng chứng định lượng độc lập."
+  },
+  "17": {
+    "original": "**B. J. LaMeres, G. A. Crum, and A. Martinez. “Radiation Tolerant, FPGA-Based SmallSat Computer System.” NASA, 2015.** [NASA NTRS](https://ntrs.nasa.gov/citations/20150021840). Ví dụ nền tảng SmallSat dùng COTS FPGA cùng partial reconfiguration để cải thiện khả năng cập nhật và fault mitigation."
+  },
+  "1": {
+    "original": "**Hummingbirdv2 E203 Core and SoC documentation.** Mô tả core E203 nguyên thủy, pipeline hai giai đoạn chính và module hierarchy. [Tài liệu core](https://github.com/riscv-mcu/e203_hbirdv2/blob/master/doc/source/core/core.rst). Dùng để xác định phần nền E203 được giữ lại."
+  },
+  "2": {
+    "original": "**X. Iturbe et al. “The Arm Triple Core Lock-Step (TCLS) Processor.” ACM Transactions on Computer Systems, 2019.** [DOI](https://doi.org/10.1145/3323917). File lưu: `The_Arm_Triple_Core_Lock-Step_TCLS_Processor.pdf`. Tiền lệ trực tiếp cho ba core lockstep, vote, phát hiện core sai và recovery.",
+    "doi": "10.1145/3323917",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            24
+          ]
+        ],
+        "date-time": "2026-10-24T19:28:03Z",
+        "timestamp": 1792870083811,
+        "version": "4.5.0"
+      },
+      "reference-count": 52,
+      "publisher": "Association for Computing Machinery (ACM)",
+      "issue": "3",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2018,
+                8,
+                31
+              ]
+            ],
+            "date-time": "2018-08-31T00:00:00Z",
+            "timestamp": 1535673600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://www.acm.org/publications/policies/copyright_policy#Background"
+        }
+      ],
+      "funder": [
+        {
+          "name": "European Union's Horizon 2020 research and innovation program",
+          "award": [
+            "640354"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "640354"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Union's FP7 Marie-Curie international outgoing fellowship program",
+          "award": [
+            "627579"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "627579"
+              ]
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [
+          "dl.acm.org"
+        ],
+        "crossmark-restriction": true
+      },
+      "short-container-title": [
+        "ACM Trans. Comput. Syst."
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2018,
+            8,
+            31
+          ]
+        ]
+      },
+      "abstract": "<jats:p>The Arm Triple Core Lock-Step (TCLS) architecture is the natural evolution of Arm Cortex-R Dual Core Lock-Step (DCLS) processors to increase dependability, predictability, and availability in safety-critical and ultra-reliable applications. TCLS is simple, scalable, and easy to deploy in applications where Arm DCLS processors are widely used (e.g., automotive), as well as in new sectors where the presence of Arm technology is incipient (e.g., enterprise) or almost non-existent (e.g., space). Specifically in space, COTS Arm processors provide optimal power-to-performance, extensibility, evolvability, software availability, and ease of use, especially in comparison with the decades old rad-hard computing solutions that are still in use. This article discusses the fundamentals of an Arm Cortex-R5 based TCLS processor, providing key functioning and implementation details. The article shows that the TCLS architecture keeps the use of rad-hard technology to a minimum, namely, using rad-hard by design standard cell libraries only to protect the critical parts that account for less than 4% of the entire TCLS solution. Moreover, when exposure to radiation is relatively low, such as in terrestrial applications or even satellites operating in Low Earth Orbits (LEO), the system could be implemented entirely using commercial cell libraries, relying on the radiation mitigation methods implemented on the TCLS to cope with sporadic soft errors in its critical parts. The TCLS solution allows thus to significantly reduce chip manufacturing costs and keep pace with advances in low power consumption and high density integration by leveraging commercial semiconductor processes, while matching the reliability levels and improving availability that can be achieved using extremely expensive rad-hard semiconductor processes. Finally, the article describes a TRL4 proof-of-concept TCLS-based System-on-Chip (SoC) that has been prototyped and tested to power the computer on-board an Airbus Defence and Space telecom satellite. When compared to the currently used processor solution by Airbus, the TCLS-based SoC results in a more than 5× performance increase and cuts power consumption by more than half.</jats:p>",
+      "DOI": "10.1145/3323917",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2019,
+            6,
+            18
+          ]
+        ],
+        "date-time": "2019-06-18T12:14:26Z",
+        "timestamp": 1560860066000
+      },
+      "page": "1-30",
+      "update-policy": "https://doi.org/10.1145/crossmark-policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 50,
+      "title": [
+        "The Arm Triple Core Lock-Step (TCLS) Processor"
+      ],
+      "prefix": "10.1145",
+      "volume": "36",
+      "author": [
+        {
+          "given": "Xabier",
+          "family": "Iturbe",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Ikerlan, Arrasate-Mondragon, Basque Country (Spain)"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Balaji",
+          "family": "Venu",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Arm Ltd., UK, Cambridge, UK"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Emre",
+          "family": "Ozer",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Arm Ltd., UK, Cambridge, UK"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jean-Luc",
+          "family": "Poupat",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Airbus Defence 8 Space, Elancourt, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Gregoire",
+          "family": "Gimenez",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Dolphin Integration, Meylan, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Hans-Ulrich",
+          "family": "Zurek",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Atmel Corp., Garching bei München, Germany"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "320",
+      "published-online": {
+        "date-parts": [
+          [
+            2019,
+            6,
+            17
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "e_1_2_1_2_1",
+          "volume-title": "Proceedings of the Military and Aerospace Programmable Logic Devices Workshop.",
+          "author": "Amort T."
+        },
+        {
+          "key": "e_1_2_1_3_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.819140"
+        },
+        {
+          "key": "e_1_2_1_6_1",
+          "unstructured": "Atmel Corp. 2005. ATC18RHA Rad-Hard 0.18m CMOS Cell-Based ASIC Family for Space Use. Technical Report.  Atmel Corp. 2005. ATC18RHA Rad-Hard 0.18m CMOS Cell-Based ASIC Family for Space Use. Technical Report."
+        },
+        {
+          "key": "e_1_2_1_8_1",
+          "volume-title": "Proceedings of the European Space Components Conference.",
+          "author": "Atmel Corp.",
+          "year": "2016"
+        },
+        {
+          "key": "e_1_2_1_9_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TDSC.2004.2"
+        },
+        {
+          "key": "e_1_2_1_12_1",
+          "volume-title": "Proceedings of the Microelectronics Reliability and Qualification Working Meeting.",
+          "author": "Berg M.",
+          "year": "2013"
+        },
+        {
+          "key": "e_1_2_1_13_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.556880"
+        },
+        {
+          "key": "e_1_2_1_15_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/JSSC.1976.1050759"
+        },
+        {
+          "key": "e_1_2_1_16_1",
+          "volume-title": "Proceedings of the SPIE Europe Remote Sensing Conference.",
+          "author": "DeCoursey R."
+        },
+        {
+          "key": "e_1_2_1_17_1",
+          "first-page": "1",
+          "article-title": "Effect of Power Optimizations on Soft Error Rate. Springer",
+          "volume": "1",
+          "author": "Degalahal V.",
+          "year": "2006",
+          "journal-title": "Chapter"
+        },
+        {
+          "key": "e_1_2_1_18_1",
+          "volume-title": "Proceedings of the International Symposium on Artificial Intelligence, Robotics, and Automation in Space.",
+          "author": "Doyle R."
+        },
+        {
+          "key": "e_1_2_1_19_1",
+          "volume-title": "Statement of Work: Arm-based MCU (TEC/2016.43). Retrieved",
+          "author": "ESTEC.",
+          "year": "2018"
+        },
+        {
+          "key": "e_1_2_1_20_1",
+          "volume-title": "This is the Year Internet from Space gets Really Serious. Retrieved",
+          "author": "ESTEC.",
+          "year": "2019"
+        },
+        {
+          "key": "e_1_2_1_21_1",
+          "volume-title": "Proceedings of the Workshop on Manufacturable and Dependable Multi-core Architectures at Nanoscale.",
+          "author": "Ghahroodi M. M."
+        },
+        {
+          "key": "e_1_2_1_22_1",
+          "volume-title": "Proceedings of the Data Systems in Aerospace Conference.",
+          "author": "Ginosar R.",
+          "year": "2012"
+        },
+        {
+          "key": "e_1_2_1_23_1",
+          "volume-title": "Proceedings of the Conference on Design, Automation and Test in Europe.",
+          "author": "Gizopoulos D."
+        },
+        {
+          "key": "e_1_2_1_25_1",
+          "unstructured": "L. Hansen. 2016. Unleash the Unparalleled Power and Flexibility of Zynq UltraScale+ MPSoCs - WP470.  L. Hansen. 2016. Unleash the Unparalleled Power and Flexibility of Zynq UltraScale+ MPSoCs - WP470."
+        },
+        {
+          "key": "e_1_2_1_26_1",
+          "volume-title": "Proceedings of the IEEE International Reliability Physics Symposium.",
+          "author": "Hargrove M. J."
+        },
+        {
+          "key": "e_1_2_1_27_1",
+          "volume-title": "Proceedings of the European Conference on Radiation and Its Effects on Components and Systems.",
+          "author": "Hillman R."
+        },
+        {
+          "key": "e_1_2_1_28_1",
+          "volume-title": "Proceedings of the Data Systems in Aerospace Conference.",
+          "author": "Hjorth M."
+        },
+        {
+          "key": "e_1_2_1_29_1",
+          "volume-title": "Tricore: Highly Integrated and Performance Optimized 32-bit Microcontrollers for Automotive and Industrial Applications. Technical Report.",
+          "author": "Tech Infineon",
+          "year": "2012"
+        },
+        {
+          "key": "e_1_2_1_30_1",
+          "first-page": "1",
+          "article-title": "On the Use of System-on-Chip Technology in Next-Generation Instruments Avionics for Space Exploration. Springer",
+          "volume": "1",
+          "author": "Iturbe X.",
+          "year": "2016",
+          "journal-title": "Chapter"
+        },
+        {
+          "key": "e_1_2_1_31_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/MDAT.2018.2799799"
+        },
+        {
+          "key": "e_1_2_1_32_1",
+          "volume-title": "Proceedings of the IEEE International Symposium on Defect and Fault Tolerance in VLSI and Nanotechnology Systems.",
+          "author": "Iturbe X."
+        },
+        {
+          "key": "e_1_2_1_33_1",
+          "volume-title": "Proceedings of the IEEE/IFIP International Conference on Dependable Systems and Networks.",
+          "author": "Iturbe X."
+        },
+        {
+          "key": "e_1_2_1_34_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TDSC.2010.53"
+        },
+        {
+          "key": "e_1_2_1_35_1",
+          "volume-title": "Proceedings of the Annual Research Conference on Reliability.",
+          "author": "Johnston A. H.",
+          "year": "2000"
+        },
+        {
+          "key": "e_1_2_1_36_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/3079856.3080225"
+        },
+        {
+          "key": "e_1_2_1_37_1",
+          "volume-title": "Proceedings of the AIAA/USU Conference on Small Satellites.",
+          "author": "Kanekal S."
+        },
+        {
+          "key": "e_1_2_1_38_1",
+          "volume-title": "Proceedings of the Conference on Design, Automation and Test in Europe.",
+          "author": "Koebel F."
+        },
+        {
+          "key": "e_1_2_1_39_1",
+          "volume-title": "Proceedings of the SAE World Congress Conference.",
+          "author": "Koopman P."
+        },
+        {
+          "key": "e_1_2_1_40_1",
+          "volume-title": "Proceedings of the HiPEAC Workshop on Design for Reliability.",
+          "author": "Kuschel T."
+        },
+        {
+          "key": "e_1_2_1_41_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.903774"
+        },
+        {
+          "key": "e_1_2_1_42_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/106972.106981"
+        },
+        {
+          "key": "e_1_2_1_43_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TVLSI.2010.2043271"
+        },
+        {
+          "key": "e_1_2_1_48_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.556861"
+        },
+        {
+          "key": "e_1_2_1_49_1",
+          "volume-title": "Radiation Effects in Spacecraft and Aircraft. Retrieved",
+          "author": "Normand E.",
+          "year": "2019"
+        },
+        {
+          "key": "e_1_2_1_51_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.5555/1870926.1871219"
+        },
+        {
+          "key": "e_1_2_1_52_1",
+          "volume-title": "Proceedings of the IEEE International Conference on Space Mission Challenges for Information Technology.",
+          "author": "Poupat J. L.",
+          "year": "2017"
+        },
+        {
+          "key": "e_1_2_1_53_1",
+          "volume-title": "Proceedings of the Conference on Data Systems in Aerospace.",
+          "author": "Poupat J. L."
+        },
+        {
+          "key": "e_1_2_1_55_1",
+          "volume-title": "Proceedings of the SASSUR International Workshop on Next Generation of System Assurance Approaches for Safety-Critical Systems.",
+          "author": "Resch S."
+        },
+        {
+          "key": "e_1_2_1_56_1",
+          "volume-title": "BAE Systems moves into Third Generation Rad-Hard Processors. Retrieved",
+          "author": "Rhea J.",
+          "year": "2019"
+        },
+        {
+          "key": "e_1_2_1_57_1",
+          "unstructured": "T. Romanko and B. Clegg. 2005. SOI Eases Radiation-Hardened ASIC Designs. Retrieved January 7 2019 from https://www.design-reuse.com/articles/10962/soi-eases-radiation-hardened-asic-designs.html.  T. Romanko and B. Clegg. 2005. SOI Eases Radiation-Hardened ASIC Designs. Retrieved January 7 2019 from https://www.design-reuse.com/articles/10962/soi-eases-radiation-hardened-asic-designs.html."
+        },
+        {
+          "key": "e_1_2_1_58_1",
+          "volume-title": "Proceedings of the AIAA/USU Conference on Small Satellites.",
+          "author": "Rudolph D."
+        },
+        {
+          "key": "e_1_2_1_59_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/S0094-5765(01)00079-0"
+        },
+        {
+          "key": "e_1_2_1_60_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.1974.6498921"
+        },
+        {
+          "key": "e_1_2_1_61_1",
+          "unstructured": "T. Scholastique and L. Hili. 2017. A 65nm Hardened ASIC Technology for Space Applications. Retrieved January 7 2019 from http://indico.esa.int/indico/event/165/contribution/13/material/1/1.pdf.  T. Scholastique and L. Hili. 2017. A 65nm Hardened ASIC Technology for Space Applications. Retrieved January 7 2019 from http://indico.esa.int/indico/event/165/contribution/13/material/1/1.pdf."
+        },
+        {
+          "key": "e_1_2_1_62_1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.736501"
+        },
+        {
+          "key": "e_1_2_1_64_1",
+          "volume-title": "Proceedings of the IEEE International Workshop on Automotive Reliability and Test.",
+          "author": "Venu B."
+        },
+        {
+          "key": "e_1_2_1_65_1",
+          "doi-asserted-by": "crossref",
+          "volume-title": "The Rise of Private Actors in the Space Sector",
+          "author": "Vernile A.",
+          "DOI": "10.1007/978-3-319-73802-4"
+        },
+        {
+          "key": "e_1_2_1_67_1",
+          "volume-title": "NASA’s Orion Spacecraft runs on a 12 Year-old Single-Core Processor from the iBook G3. Retrieved",
+          "author": "Whitwam R.",
+          "year": "2019"
+        },
+        {
+          "key": "e_1_2_1_68_1",
+          "volume-title": "Proceedings of the AIAA/USU Conference on Small Satellites.",
+          "author": "Wilson C."
+        }
+      ],
+      "container-title": [
+        "ACM Transactions on Computer Systems"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://dl.acm.org/doi/10.1145/3323917",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://dl.acm.org/doi/pdf/10.1145/3323917",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            6,
+            17
+          ]
+        ],
+        "date-time": "2025-06-17T23:54:12Z",
+        "timestamp": 1750204452000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://dl.acm.org/doi/10.1145/3323917"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2018,
+            8,
+            31
+          ]
+        ]
+      },
+      "references-count": 52,
+      "journal-issue": {
+        "issue": "3",
+        "published-print": {
+          "date-parts": [
+            [
+              2018,
+              8,
+              31
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "10.1145/3323917"
+      ],
+      "URL": "https://doi.org/10.1145/3323917",
+      "relation": {},
+      "ISSN": [
+        "0734-2071",
+        "1557-7333"
+      ],
+      "issn-type": [
+        {
+          "value": "0734-2071",
+          "type": "print"
+        },
+        {
+          "value": "1557-7333",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2018,
+            8,
+            31
+          ]
+        ]
+      },
+      "assertion": [
+        {
+          "value": "2017-10-01",
+          "order": 0,
+          "name": "received",
+          "label": "Received",
+          "group": {
+            "name": "publication_history",
+            "label": "Publication History"
+          }
+        },
+        {
+          "value": "2019-11-01",
+          "order": 1,
+          "name": "accepted",
+          "label": "Accepted",
+          "group": {
+            "name": "publication_history",
+            "label": "Publication History"
+          }
+        },
+        {
+          "value": "2019-06-17",
+          "order": 2,
+          "name": "published",
+          "label": "Published",
+          "group": {
+            "name": "publication_history",
+            "label": "Publication History"
+          }
+        }
+      ]
+    }
+  },
+  "3": {
+    "original": "**D. A. Santos et al. “Reliability Analysis of a Fault-Tolerant RISC-V System-on-Chip.” Microelectronics Reliability, 2021, 114346.** [DOI](https://doi.org/10.1016/j.microrel.2021.114346). File lưu: `2021_MICREL____HAL_Version____Reliability_Analysis_of_Fault_Tolerant_RISC_V_SoC.pdf`. Đối chiếu fault injection ở processor và SoC.",
+    "doi": "10.1016/j.microrel.2021.114346",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            29
+          ]
+        ],
+        "date-time": "2026-09-29T13:22:30Z",
+        "timestamp": 1790688150902,
+        "version": "4.1.0"
+      },
+      "reference-count": 33,
+      "publisher": "Elsevier BV",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/legal/tdmrep-license"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                9,
+                3
+              ]
+            ],
+            "date-time": "2023-09-03T00:00:00Z",
+            "timestamp": 1693699200000
+          },
+          "content-version": "am",
+          "delay-in-days": 702,
+          "URL": "http://www.elsevier.com/open-access/userlicense/1.0/"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-017"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-012"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                10,
+                1
+              ]
+            ],
+            "date-time": "2021-10-01T00:00:00Z",
+            "timestamp": 1633046400000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-004"
+        }
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100014184",
+          "name": "Région Occitanie Pyrénées-Méditerranée",
+          "doi-asserted-by": "publisher",
+          "id": [
+            {
+              "id": "10.13039/501100014184",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003593",
+          "name": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "315287/2018-7"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "315287/2018-7"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003593",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003593",
+          "name": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "436982/2018-8"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "436982/2018-8"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003593",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003593",
+          "name": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "UM-181386"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "UM-181386"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003593",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003593",
+          "name": "Conselho Nacional de Desenvolvimento Científico e Tecnológico",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "20007368/ALDOCT-000932"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "20007368/ALDOCT-000932"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100003593",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100008222",
+          "name": "University of Montpellier",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "UM-181387"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "UM-181387"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100008222",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [
+          "elsevier.com",
+          "sciencedirect.com"
+        ],
+        "crossmark-restriction": true
+      },
+      "short-container-title": [
+        "Microelectronics Reliability"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            10
+          ]
+        ]
+      },
+      "DOI": "10.1016/j.microrel.2021.114346",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2021,
+            9,
+            3
+          ]
+        ],
+        "date-time": "2021-09-03T06:57:33Z",
+        "timestamp": 1630652253000
+      },
+      "page": "114346",
+      "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 24,
+      "special_numbering": "C",
+      "title": [
+        "Reliability analysis of a fault-tolerant RISC-V system-on-chip"
+      ],
+      "prefix": "10.1016",
+      "volume": "125",
+      "author": [
+        {
+          "given": "Douglas Almeida",
+          "family": "Santos",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Lucas Matana",
+          "family": "Luza",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Luigi",
+          "family": "Dilillo",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Cesar Albenes",
+          "family": "Zeferino",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Douglas Rossi",
+          "family": "Melo",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "78",
+      "reference": [
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0005",
+          "series-title": "Fault-tolerance Techniques for Spacecraft Control Computers",
+          "author": "Yang",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0010",
+          "series-title": "Synthesis Lectures on Computer Architecture",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1007/978-3-031-01723-0_1",
+          "article-title": "Fault tolerant computer architecture",
+          "volume": "4 (1)",
+          "author": "Sorin",
+          "year": "2009"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0015",
+          "series-title": "Base User-level ISA, Tech. Rep. UCB/EECS-2011-62",
+          "article-title": "The RISC-V instruction set manual",
+          "volume": "volume I",
+          "author": "Waterman",
+          "year": "2011"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0020",
+          "series-title": "2017 27th International Symp. on Power and Timing Modeling, Optimization and Simulation (PATMOS)",
+          "first-page": "1",
+          "article-title": "Slow and steady wins the race? a comparison of ultra-low-power RISC-V cores for Internet-of-Things applications",
+          "author": "Schiavone",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0025",
+          "author": "Wolf"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0035",
+          "series-title": "Tech. Rep. UCB/EECS-2017-157",
+          "article-title": "BOOMv2: an open-source out-of-order RISC-V core",
+          "author": "Celio",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0040",
+          "first-page": "1",
+          "article-title": "RI5CY: user manual",
+          "volume": "1",
+          "author": "Traber",
+          "year": "2019",
+          "journal-title": "Tech. Rep."
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0045",
+          "series-title": "Tech. Rep. UCB/EECS-2016-17",
+          "article-title": "The rocket chip generator",
+          "author": "Asanovic",
+          "year": "2016"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0050",
+          "series-title": "2017 27th International Conf. on Field Programmable Logic and Applications (FPL)",
+          "first-page": "1",
+          "article-title": "TAIGA: A new RISC-V soft-processor framework enabling high performance CPU architectural features",
+          "author": "Matthews",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0055",
+          "author": "Duran"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0060",
+          "author": "Samsoniuk"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0065",
+          "series-title": "International Conference on Applications in Electronics Pervading Industry, Environment and Society, APPLEPIES 2018; Conference date: 26-09-2018 Through 27-09-2018",
+          "first-page": "319",
+          "article-title": "The case for RISC-V in space, Lecture Notes in Electrical Engineering 550 (9783030119720)",
+          "author": "Mascio",
+          "year": "2019"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0070",
+          "series-title": "2020 15th Design Technology of Integrated Systems in Nanoscale Era (DTIS)",
+          "first-page": "1",
+          "article-title": "A low-cost fault-tolerant RISC-V processor for space systems",
+          "author": "Santos",
+          "year": "2020"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0075",
+          "series-title": "The RISC-V Instruction Set Manual Volume I: Unprivileged ISA",
+          "author": "Waterman",
+          "year": "2019"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0080",
+          "series-title": "Computer Organization and Design RISC-V Edition: The Hardware Software Interface",
+          "author": "Patterson",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0085",
+          "series-title": "DASIA 2015-DAta Systems in Aerospace",
+          "article-title": "GR740: Rad-hard quad-core LEON4FT system-on-chip",
+          "volume": "Vol. 732",
+          "author": "Hijorth",
+          "year": "2015"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0090",
+          "series-title": "2004 IEEE Aerospace Conf. Proc. (IEEE Cat. No.04TH8720)",
+          "first-page": "2269",
+          "article-title": "Configurable fault-tolerant processor (CFTP) for spacecraft onboard processing",
+          "volume": "Vol. 4",
+          "author": "Hulme",
+          "year": "2004"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0095",
+          "series-title": "2015 IEEE International Conf. on Electronics, Circuits, and Systems (ICECS)",
+          "first-page": "442",
+          "article-title": "Fault tolerant register file design for MIPS AES-crypto microprocessor",
+          "author": "Ustaoglu",
+          "year": "2015"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0100",
+          "series-title": "2010 15th CSI International Symp. on Computer Architecture and Digital Systems",
+          "first-page": "151",
+          "article-title": "Reducing of soft error effects on a MIPS-based dual-core processor",
+          "author": "Didehban",
+          "year": "2010"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0105",
+          "series-title": "Proceedings of the 2016 ACM/SIGDA International Symposium on Field-Programmable Gate Arrays, FPGA ’16, Association for Computing Machinery, New York, NY, USA",
+          "first-page": "205",
+          "article-title": "SEU mitigation and validation of the LEON3 soft processor using triple modular redundancy for space processing",
+          "author": "Wirthlin",
+          "year": "2016"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0110",
+          "series-title": "Microelectronics Reliability",
+          "first-page": "214",
+          "article-title": "An efficient EDAC approach for handling multiple bit upsets in memory array",
+          "volume": "88-90",
+          "author": "Goerl",
+          "year": "2018"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0115",
+          "series-title": "Towards a Fault Tolerant RISC-V Softcore",
+          "author": "Heida",
+          "year": "2016"
+        },
+        {
+          "issue": "2",
+          "key": "10.1016/j.microrel.2021.114346_bb0120",
+          "doi-asserted-by": "crossref",
+          "first-page": "299",
+          "DOI": "10.1109/TC.2017.2737996",
+          "article-title": "Efficient protection of the register file in soft-processors implemented on xilinx FPGAs",
+          "volume": "67",
+          "author": "Ramos",
+          "year": "2018",
+          "journal-title": "IEEE Trans. Comput."
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0125",
+          "series-title": "2019 IEEE Space Computing Conf. (SCC)",
+          "first-page": "25",
+          "article-title": "Neutron radiation testing of fault tolerant RISC-V soft processor on Xilinx SRAM-based FPGAs",
+          "author": "Wilson",
+          "year": "2019"
+        },
+        {
+          "issue": "9",
+          "key": "10.1016/j.microrel.2021.114346_bb0130",
+          "doi-asserted-by": "crossref",
+          "first-page": "1404",
+          "DOI": "10.1109/TC.2019.2907238",
+          "article-title": "An ALU protection methodology for soft processors on SRAM-based FPGAs",
+          "volume": "68",
+          "author": "Ramos",
+          "year": "2019",
+          "journal-title": "IEEE Trans. Comput."
+        },
+        {
+          "issue": "1",
+          "key": "10.1016/j.microrel.2021.114346_bb0135",
+          "doi-asserted-by": "crossref",
+          "first-page": "175",
+          "DOI": "10.3390/electronics9010175",
+          "article-title": "Analysis of the critical bits of a RISC-V processor implemented in an SRAM-based FPGA for space applications",
+          "volume": "9",
+          "author": "Aranda",
+          "year": "2020",
+          "journal-title": "Electronics"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0140",
+          "series-title": "The RISC-V Instruction Set Manual-volume I: User-level ISA-document Version 2.2",
+          "author": "Waterman",
+          "year": "2017"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0145",
+          "series-title": "2018 IEEE 19th Latin-American Test Symp. (LATS)",
+          "first-page": "1",
+          "article-title": "Processor core profiling for SEU effect analysis",
+          "author": "Travessini",
+          "year": "2018"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0150",
+          "unstructured": "RISC-V:Organization, Gnu toolchain for RISC-V, including GCC (2019). URL https://github.com/riscv/riscv-gnu-toolchain."
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0155",
+          "series-title": "2019 IEEE International Symp. on Circuits and Systems (ISCAS)",
+          "first-page": "1",
+          "article-title": "A low-cost hardware accelerator for CCSDS 123 predictor in FPGA",
+          "author": "Pereira",
+          "year": "2019"
+        },
+        {
+          "issue": "6",
+          "key": "10.1016/j.microrel.2021.114346_bb0160",
+          "doi-asserted-by": "crossref",
+          "first-page": "2547",
+          "DOI": "10.1109/TNS.2015.2498313",
+          "article-title": "Using benchmarks for radiation testing of microprocessors and FPGAs",
+          "volume": "62",
+          "author": "Quinn",
+          "year": "2015",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0165",
+          "series-title": "Proceedings of the 50th Annual Design Automation Conference, DAC ’13, Association for Computing Machinery, New York, NY, USA",
+          "article-title": "Quantitative evaluation of soft error injection techniques for robust system design",
+          "author": "Cho",
+          "year": "2013"
+        },
+        {
+          "key": "10.1016/j.microrel.2021.114346_bb0170",
+          "unstructured": "HARV, HArdened Risc-V (2020). URL http://xarc.org/harv."
+        }
+      ],
+      "container-title": [
+        "Microelectronics Reliability"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0026271421003127?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0026271421003127?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2026,
+            4,
+            29
+          ]
+        ],
+        "date-time": "2026-04-29T03:06:29Z",
+        "timestamp": 1777431989000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0026271421003127"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2021,
+            10
+          ]
+        ]
+      },
+      "references-count": 33,
+      "alternative-id": [
+        "S0026271421003127"
+      ],
+      "URL": "https://doi.org/10.1016/j.microrel.2021.114346",
+      "relation": {},
+      "ISSN": [
+        "0026-2714"
+      ],
+      "issn-type": [
+        {
+          "value": "0026-2714",
+          "type": "print"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            10
+          ]
+        ]
+      },
+      "assertion": [
+        {
+          "value": "Elsevier",
+          "name": "publisher",
+          "label": "This article is maintained by"
+        },
+        {
+          "value": "Reliability analysis of a fault-tolerant RISC-V system-on-chip",
+          "name": "articletitle",
+          "label": "Article Title"
+        },
+        {
+          "value": "Microelectronics Reliability",
+          "name": "journaltitle",
+          "label": "Journal Title"
+        },
+        {
+          "value": "https://doi.org/10.1016/j.microrel.2021.114346",
+          "name": "articlelink",
+          "label": "CrossRef DOI link to publisher maintained version"
+        },
+        {
+          "value": "article",
+          "name": "content_type",
+          "label": "Content Type"
+        },
+        {
+          "value": "© 2021 Elsevier Ltd. All rights reserved.",
+          "name": "copyright",
+          "label": "Copyright"
+        }
+      ],
+      "article-number": "114346"
+    }
+  },
+  "4": {
+    "original": "**D. A. Santos et al. “Enhancing Fault Awareness and Reliability of a Fault-Tolerant RISC-V System-on-Chip.” Electronics, 2023, 12(12), 2557.** [DOI](https://doi.org/10.3390/electronics12122557). Bản mở: [publisher](https://www.mdpi.com/2079-9292/12/12/2557). Bổ sung góc nhìn về observability, phân loại lỗi và thử nghiệm chiếu xạ.",
+    "doi": "10.3390/electronics12122557",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            2
+          ]
+        ],
+        "date-time": "2026-10-02T17:15:36Z",
+        "timestamp": 1790961336100,
+        "version": "4.1.0"
+      },
+      "reference-count": 32,
+      "publisher": "MDPI AG",
+      "issue": "12",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                6,
+                6
+              ]
+            ],
+            "date-time": "2023-06-06T00:00:00Z",
+            "timestamp": 1686009600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "funder": [
+        {
+          "name": "European Union’s Horizon 2020 research and innovation programme",
+          "award": [
+            "101008126"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "101008126"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Union’s Horizon 2020 research and innovation programme",
+          "award": [
+            "20007368/ALDOCT-000932"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "20007368/ALDOCT-000932"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Union’s Horizon 2020 research and innovation programme",
+          "award": [
+            "FAPESC-2021TR001907"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "FAPESC-2021TR001907"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Region d’Occitanie and the École Doctorale I2S from the University of Montpellier",
+          "award": [
+            "101008126"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "101008126"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Region d’Occitanie and the École Doctorale I2S from the University of Montpellier",
+          "award": [
+            "20007368/ALDOCT-000932"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "20007368/ALDOCT-000932"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Region d’Occitanie and the École Doctorale I2S from the University of Montpellier",
+          "award": [
+            "FAPESC-2021TR001907"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "FAPESC-2021TR001907"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Foundation for Support of Research and Innovation, Santa Catarina",
+          "award": [
+            "101008126"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "101008126"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Foundation for Support of Research and Innovation, Santa Catarina",
+          "award": [
+            "20007368/ALDOCT-000932"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "20007368/ALDOCT-000932"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Foundation for Support of Research and Innovation, Santa Catarina",
+          "award": [
+            "FAPESC-2021TR001907"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "FAPESC-2021TR001907"
+              ]
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "Electronics"
+      ],
+      "abstract": "<jats:p>Recent research has shown interest in adopting the RISC-V processors for high-reliability electronics, such as aerospace applications. The openness of this architecture enables the implementation and customization of the processor features to increase their reliability. Studies on hardened RISC-V processors facing harsh radiation environments apply fault tolerance techniques in the processor core and peripherals, exploiting system redundancies. In prior work, we present a hardened RISC-V System-on-Chip (SoC), which could detect and correct radiation-induced faults with limited fault awareness. Therefore, in this work, we propose solutions to extend the fault observability of the SoC implementation by providing error detection and monitoring. For this purpose, we introduce observation features in the redundant structures of the system, enabling the report of valuable information that supports enhanced radiation testing and support the application to perform actions to recover from critical failures. Thus, the main contribution of this work is a solution to improve fault awareness and the analysis of the fault models in the system. In order to validate this solution, we performed complementary experiments in two irradiation facilities, comprehending atmospheric neutrons and a mixed-field environment, in which the system proved to be valuable for analyzing the radiation effects on the processor core and its peripherals. In these experiments, we were able to obtain a range of error reports that allowed us to gain a deeper understanding of the faults mechanisms, as well as improve the characterization of the SoC.</jats:p>",
+      "DOI": "10.3390/electronics12122557",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            6
+          ]
+        ],
+        "date-time": "2023-06-06T02:08:15Z",
+        "timestamp": 1686017295000
+      },
+      "page": "2557",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 22,
+      "title": [
+        "Enhancing Fault Awareness and Reliability of a Fault-Tolerant RISC-V System-on-Chip"
+      ],
+      "prefix": "10.3390",
+      "volume": "12",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0002-6502-4682",
+          "authenticated-orcid": false,
+          "given": "Douglas A.",
+          "family": "Santos",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "LIRMM, University of Montpellier, CNRS, 34095 Montpellier, France"
+            },
+            {
+              "name": "IES, University of Montpellier, CNRS, 34095 Montpellier, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-9872-2199",
+          "authenticated-orcid": false,
+          "given": "André M. P.",
+          "family": "Mattos",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "LIRMM, University of Montpellier, CNRS, 34095 Montpellier, France"
+            },
+            {
+              "name": "IES, University of Montpellier, CNRS, 34095 Montpellier, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-5791-6958",
+          "authenticated-orcid": false,
+          "given": "Douglas R.",
+          "family": "Melo",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "LEDS, University of Vale do Itajaí, Itajaí 88302-901, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-1295-2688",
+          "authenticated-orcid": false,
+          "given": "Luigi",
+          "family": "Dilillo",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "IES, University of Montpellier, CNRS, 34095 Montpellier, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            6
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "doi-asserted-by": "crossref",
+          "first-page": "5629",
+          "DOI": "10.1109/TII.2020.2978889",
+          "article-title": "Recent Advances and Future Trends for Automotive Functional Safety Design Methodologies",
+          "volume": "16",
+          "author": "Xie",
+          "year": "2020",
+          "journal-title": "IEEE Trans. Ind. Inform."
+        },
+        {
+          "key": "ref_2",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Gallina, B., Skavhaug, A., and Bitsch, F. (2018, January 19–21). Assurance Benefits of ISO 26262 Compliant Microcontrollers for Safety-Critical Avionics. Proceedings of the SAFECOMP 2018: The 37th International Conference on Computer Safety, Reliability and Security, Västerås, Sweden.",
+          "DOI": "10.1007/978-3-319-99130-6"
+        },
+        {
+          "key": "ref_3",
+          "unstructured": "European Cooperation for Space Standardization (2020). Description, Implementation and General Requirement, European Space Agency. Available online: https://ecss.nl/home/ecss-s-st-00c-rev-1-description-implementation-and-general-requirement-15-june-2020/."
+        },
+        {
+          "key": "ref_4",
+          "doi-asserted-by": "crossref",
+          "first-page": "40",
+          "DOI": "10.1109/MAES.2013.6559380",
+          "article-title": "A case study on U.S. government military standard development",
+          "volume": "28",
+          "author": "Gangl",
+          "year": "2013",
+          "journal-title": "IEEE Aerosp. Electron. Syst. Mag."
+        },
+        {
+          "key": "ref_5",
+          "first-page": "454",
+          "article-title": "Leveraging the Openness and Modularity of RISC-V in Space",
+          "volume": "16",
+          "author": "Menicucci",
+          "year": "2019",
+          "journal-title": "J. Aerosp. Inf. Syst."
+        },
+        {
+          "key": "ref_6",
+          "unstructured": "Cannon, P., Angling, M., and Barclay, L. (2013). Extreme Space Weather: Impacts on Engineered Systems and Infrastructure, Royal Academy of Engineering."
+        },
+        {
+          "key": "ref_7",
+          "unstructured": "Boudenot, J.C. (2007). Radiation Effects on Embedded Systems, Springer."
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Yang, M., Hua, G., Feng, Y., and Gong, J. (2017). Fault-Tolerance Techniques for Spacecraft Control Computers, Wiley Publishing. [1st ed.].",
+          "DOI": "10.1002/9781119107392"
+        },
+        {
+          "key": "ref_9",
+          "unstructured": "Cho, H., Mirkhani, S., Cher, C.Y., Abraham, J.A., and Mitra, S. (June, January 29). Quantitative Evaluation of Soft Error Injection Techniques for Robust System Design. Proceedings of the 50th Annual Design Automation Conference, DAC ’13, Austin, TX, USA."
+        },
+        {
+          "key": "ref_10",
+          "first-page": "1",
+          "article-title": "Fault tolerant computer architecture",
+          "volume": "4",
+          "author": "Sorin",
+          "year": "2009",
+          "journal-title": "Synth. Lect. Comput. Archit."
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "first-page": "299",
+          "DOI": "10.1109/TC.2017.2737996",
+          "article-title": "Efficient Protection of the Register File in Soft-Processors Implemented on Xilinx FPGAs",
+          "volume": "67",
+          "author": "Ramos",
+          "year": "2018",
+          "journal-title": "IEEE Trans. Comput."
+        },
+        {
+          "key": "ref_12",
+          "doi-asserted-by": "crossref",
+          "first-page": "1404",
+          "DOI": "10.1109/TC.2019.2907238",
+          "article-title": "An ALU Protection Methodology for Soft Processors on SRAM-Based FPGAs",
+          "volume": "68",
+          "author": "Ramos",
+          "year": "2019",
+          "journal-title": "IEEE Trans. Comput."
+        },
+        {
+          "key": "ref_13",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Wilson, A.E., and Wirthlin, M. (August, January 30). Neutron Radiation Testing of Fault Tolerant RISC-V Soft Processor on Xilinx SRAM-based FPGAs. Proceedings of the 2019 IEEE Space Computing Conference (SCC), Pasadena, CA, USA.",
+          "DOI": "10.1109/SpaceComp.2019.00008"
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "first-page": "1054",
+          "DOI": "10.1109/TNS.2021.3068835",
+          "article-title": "Neutron Radiation Testing of a TMR VexRiscv Soft Processor on SRAM-Based FPGAs",
+          "volume": "68",
+          "author": "Wilson",
+          "year": "2021",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Sim, M.T., and Zhuang, Y. (2020, January 18–21). A Dual Lockstep Processor System-on-a-Chip for Fast Error Recovery in Safety-Critical Applications. Proceedings of the IECON 2020 the 46th Annual Conference of the IEEE Industrial Electronics Society, Singapore.",
+          "DOI": "10.1109/IECON43393.2020.9255188"
+        },
+        {
+          "key": "ref_16",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Gupta, S., Gala, N., Madhusudan, G.S., and Kamakoti, V. (2015, January 22–25). SHAKTI-F: A Fault Tolerant Microprocessor Architecture. Proceedings of the 2015 IEEE 24th Asian Test Symposium (ATS), Mumbai, India.",
+          "DOI": "10.1109/ATS.2015.35"
+        },
+        {
+          "key": "ref_17",
+          "doi-asserted-by": "crossref",
+          "first-page": "1503",
+          "DOI": "10.1109/TNS.2020.2995729",
+          "article-title": "Evaluating Soft Core RISC-V Processor in SRAM-Based FPGA Under Radiation Effects",
+          "volume": "67",
+          "author": "Tambara",
+          "year": "2020",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_18",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Li, J., Zhang, S., and Bao, C. (2022). DuckCore: A Fault-Tolerant Processor Core Architecture Based on the RISC-V ISA. Electronics, 11.",
+          "DOI": "10.3390/electronics11010122"
+        },
+        {
+          "key": "ref_19",
+          "doi-asserted-by": "crossref",
+          "first-page": "114346",
+          "DOI": "10.1016/j.microrel.2021.114346",
+          "article-title": "Reliability analysis of a fault-tolerant RISC-V system-on-chip",
+          "volume": "125",
+          "author": "Santos",
+          "year": "2021",
+          "journal-title": "Microelectron. Reliab."
+        },
+        {
+          "key": "ref_20",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Santos, D.A., Mattos, A.M.P., Luza, L.M., Cazzaniga, C., Kastriotou, M., Melo, D.R., and Dilillo, L. (2022, January 19–21). Neutron Irradiation Testing and Analysis of a Fault-Tolerant RISC-V System-on-Chip. Proceedings of the 2022 IEEE International Symposium on Defect and Fault Tolerance in VLSI and Nanotechnology Systems (DFT), Austin, TX, USA.",
+          "DOI": "10.1109/DFT56152.2022.9962335"
+        },
+        {
+          "key": "ref_21",
+          "doi-asserted-by": "crossref",
+          "first-page": "313",
+          "DOI": "10.1109/TC.2010.262",
+          "article-title": "Soft Error Sensitivity Evaluation of Microprocessors by Multilevel Emulation-Based Fault Injection",
+          "volume": "61",
+          "author": "Entrena",
+          "year": "2012",
+          "journal-title": "IEEE Trans. Comput."
+        },
+        {
+          "key": "ref_22",
+          "doi-asserted-by": "crossref",
+          "first-page": "2547",
+          "DOI": "10.1109/TNS.2015.2498313",
+          "article-title": "Using Benchmarks for Radiation Testing of Microprocessors and FPGAs",
+          "volume": "62",
+          "author": "Quinn",
+          "year": "2015",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_23",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Aranda, L.A., Wessman, N.J., Santos, L., Sánchez-Macián, A., Andersson, J., Weigand, R., and Maestro, J.A. (2020). Analysis of the Critical Bits of a RISC-V Processor Implemented in an SRAM-Based FPGA for Space Applications. Electronics, 9.",
+          "DOI": "10.3390/electronics9010175"
+        },
+        {
+          "key": "ref_24",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Santos, D.A., Luza, L.M., Zeferino, C.A., Dilillo, L., and Melo, D.R. (2020, January 1–3). A Low-Cost Fault-Tolerant RISC-V Processor for Space Systems. Proceedings of the 2020 15th Design Technology of Integrated Systems in Nanoscale Era (DTIS), Marrakech, Morocco.",
+          "DOI": "10.1109/DTIS48698.2020.9081185"
+        },
+        {
+          "key": "ref_25",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Luza, L.M., Söderström, D., Pio de Mattos, A.M., Bezerra, E.A., Cazzaniga, C., Kastriotou, M., Poivey, C., and Dilillo, L. (2021, January 28–30). Technology Impact on Neutron-Induced Effects in SDRAMs: A Comparative Study. Proceedings of the 2021 16th International Conference on Design & Technology of Integrated Systems in Nanoscale Era (DTIS), Montpellier, France.",
+          "DOI": "10.1109/DTIS53253.2021.9505143"
+        },
+        {
+          "key": "ref_26",
+          "doi-asserted-by": "crossref",
+          "first-page": "012037",
+          "DOI": "10.1088/1742-6596/1021/1/012037",
+          "article-title": "Progress of the Scientific Commissioning of a fast neutron beamline for Chip Irradiation",
+          "volume": "1021",
+          "author": "Cazzaniga",
+          "year": "2018",
+          "journal-title": "J. Phys. Conf. Ser."
+        },
+        {
+          "key": "ref_27",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Dsilva, D., Wang, J.J., Rezzak, N., and Jat, N. (2015, January 13–17). Neutron SEE Testing of the 65nm SmartFusion2 Flash-Based FPGA. Proceedings of the 2015 IEEE Radiation Effects Data Workshop (REDW), Boston, MA, USA.",
+          "DOI": "10.1109/REDW.2015.7336722"
+        },
+        {
+          "key": "ref_28",
+          "unstructured": "Gal-On, S., and Levy, M. (2012). Exploring CoreMark a Benchmark Maximizing Simplicity and Efficacy, Embedded Microprocessor Benchmark Consortium."
+        },
+        {
+          "key": "ref_29",
+          "unstructured": "Bennett, J., Garlati, C., Madhusudan, G.S., Mudge, T., and Patterson, D. (2019, January 11–13). Embench™: An Evolving Benchmark Suite for Embedded IoT Computers from an Academic-Industrial Cooperative. Proceedings of the RISC-V Workshop Zurich Proceedings, Zurich, Switzerland."
+        },
+        {
+          "key": "ref_30",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Santos, D.A., Luza, L.M., Kastriotou, M., Cazzaniga, C., Zeferino, C.A., Melo, D.R., and Dilillo, L. (2021, January 28–30). Characterization of a RISC-V System-on-Chip under Neutron Radiation. Proceedings of the 2021 16th International Conference on Design Technology of Integrated Systems in Nanoscale Era (DTIS), Montpellier, France.",
+          "DOI": "10.1109/DTIS53253.2021.9505054"
+        },
+        {
+          "key": "ref_31",
+          "doi-asserted-by": "crossref",
+          "first-page": "3442",
+          "DOI": "10.1109/TNS.2004.839131",
+          "article-title": "An atmospheric radiation model based on response matrices generated by detailed Monte Carlo Simulations of cosmic ray interactions",
+          "volume": "51",
+          "author": "Lei",
+          "year": "2004",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_32",
+          "doi-asserted-by": "crossref",
+          "first-page": "42",
+          "DOI": "10.1016/S0168-9002(01)01386-9",
+          "article-title": "Measurement of the energy spectrum of cosmic-ray induced neutrons aboard an ER-2 high-altitude airplane",
+          "volume": "476",
+          "author": "Goldhagen",
+          "year": "2002",
+          "journal-title": "Nucl. Instrum. Methods Phys. Res. Sect. A"
+        }
+      ],
+      "container-title": [
+        "Electronics"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/2079-9292/12/12/2557/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            10
+          ]
+        ],
+        "date-time": "2025-10-10T19:48:57Z",
+        "timestamp": 1760125737000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/2079-9292/12/12/2557"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            6
+          ]
+        ]
+      },
+      "references-count": 32,
+      "journal-issue": {
+        "issue": "12",
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              6
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "electronics12122557"
+      ],
+      "URL": "https://doi.org/10.3390/electronics12122557",
+      "relation": {},
+      "ISSN": [
+        "2079-9292"
+      ],
+      "issn-type": [
+        {
+          "value": "2079-9292",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            6,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "5": {
+    "original": "**A. E. Wilson and M. Wirthlin. “Neutron Radiation Testing of Fault Tolerant RISC-V Soft Processors on Xilinx SRAM-based FPGAs.” IEEE Space Computing Conference, 2019.** [DOI](https://doi.org/10.1109/SpaceComp.2019.00008). Bản mở: [SHREC PDF](https://www.nsf-shrec.org/sites/default/files/2024-03/Neutron_Radiation_Testing_of_Fault_Tolerant_RISC-V_Soft_Processor_on_Xilinx_SRAM-based_FPGAs.pdf). Nguồn benchmark TMR Taiga và overhead thực nghiệm.",
+    "doi": "10.1109/SpaceComp.2019.00008",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            7
+          ]
+        ],
+        "date-time": "2026-10-07T17:49:15Z",
+        "timestamp": 1791395355000,
+        "version": "4.3.3"
+      },
+      "reference-count": 31,
+      "publisher": "IEEE",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                7,
+                1
+              ]
+            ],
+            "date-time": "2019-07-01T00:00:00Z",
+            "timestamp": 1561939200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                7,
+                1
+              ]
+            ],
+            "date-time": "2019-07-01T00:00:00Z",
+            "timestamp": 1561939200000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2019,
+                7,
+                1
+              ]
+            ],
+            "date-time": "2019-07-01T00:00:00Z",
+            "timestamp": 1561939200000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [],
+      "published-print": {
+        "date-parts": [
+          [
+            2019,
+            7
+          ]
+        ]
+      },
+      "DOI": "10.1109/spacecomp.2019.00008",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2019,
+            10,
+            3
+          ]
+        ],
+        "date-time": "2019-10-03T20:29:50Z",
+        "timestamp": 1570134590000
+      },
+      "page": "25-32",
+      "source": "Crossref",
+      "is-referenced-by-count": 42,
+      "title": [
+        "Neutron Radiation Testing of Fault Tolerant RISC-V Soft Processor on Xilinx SRAM-based FPGAs"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Andrew Elbert",
+          "family": "Wilson",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Michael",
+          "family": "Wirthlin",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref31",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2018.2877579"
+        },
+        {
+          "key": "ref30",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FCCM.2018.00031"
+        },
+        {
+          "key": "ref10",
+          "year": "2019",
+          "journal-title": "Orca"
+        },
+        {
+          "key": "ref11",
+          "year": "2019",
+          "journal-title": "Vexriscv"
+        },
+        {
+          "key": "ref12",
+          "author": "corporation",
+          "year": "2019",
+          "journal-title": "Swerv eh1"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FCCM.2018.00010"
+        },
+        {
+          "key": "ref14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/2847263.2847278"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2016.2636574"
+        },
+        {
+          "key": "ref16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/DFT.2014.6962076"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2016.2635028"
+        },
+        {
+          "key": "ref18",
+          "first-page": "aai3506158",
+          "article-title": "Hardware and software fault-tolerance of softcore processors implemented in sram-based fpgas",
+          "author": "rollins",
+          "year": "2012",
+          "journal-title": "Provo UT USA"
+        },
+        {
+          "key": "ref19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPL.2012.6339177"
+        },
+        {
+          "key": "ref28",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.13182/NSE90-A27471"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FCCM.2010.16"
+        },
+        {
+          "key": "ref27",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AUTEST.2016.7589601"
+        },
+        {
+          "key": "ref3",
+          "article-title": "An introduction to radiation-induced failure modes and related mitigation methods for xilinx sram fpgas",
+          "author": "quinn",
+          "year": "2008",
+          "journal-title": "ERSA"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/RELPHY.2006.251221"
+        },
+        {
+          "key": "ref29",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2014.2302432"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.23919/FPL.2017.8056766"
+        },
+        {
+          "key": "ref8",
+          "article-title": "Members at a glance",
+          "year": "2019",
+          "journal-title": "RISC-V Foundation"
+        },
+        {
+          "key": "ref7",
+          "author": "waterman",
+          "year": "2011",
+          "journal-title": "The RISC-V Instruction Set Manual Volume I Base User-Level ISA EECS Department"
+        },
+        {
+          "key": "ref2",
+          "article-title": "Consequences and categories of sram fpga configuration seus",
+          "author": "graham",
+          "year": "0",
+          "journal-title": "Proc 5th Annu Int Conf Military Aerosp Program Logic Devices"
+        },
+        {
+          "key": "ref9",
+          "author": "wolf",
+          "year": "2019",
+          "journal-title": "Picorv32"
+        },
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICM.2006.373294"
+        },
+        {
+          "key": "ref20",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICACCCT.2014.7019254"
+        },
+        {
+          "key": "ref22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/1723112.1723154"
+        },
+        {
+          "key": "ref21",
+          "year": "2018",
+          "journal-title": "Microblaze Triple Modular Redundancy (TMR) Subsystem v1 0"
+        },
+        {
+          "key": "ref24",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPL.2009.5272543"
+        },
+        {
+          "key": "ref23",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/NASNIT.2011.6111144"
+        },
+        {
+          "key": "ref26",
+          "year": "2019",
+          "journal-title": "riscv-tests"
+        },
+        {
+          "key": "ref25",
+          "author": "matthews",
+          "year": "2018",
+          "journal-title": "taiga"
+        }
+      ],
+      "event": {
+        "name": "2019 IEEE Space Computing Conference (SCC)",
+        "location": "Pasadena, CA, USA",
+        "start": {
+          "date-parts": [
+            [
+              2019,
+              7,
+              30
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2019,
+              8,
+              1
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2019 IEEE Space Computing Conference (SCC)"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/8848568/8853649/08853676.pdf?arnumber=8853676",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2022,
+            7,
+            18
+          ]
+        ],
+        "date-time": "2022-07-18T11:37:30Z",
+        "timestamp": 1658144250000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/8853676/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2019,
+            7
+          ]
+        ]
+      },
+      "references-count": 31,
+      "URL": "https://doi.org/10.1109/spacecomp.2019.00008",
+      "relation": {},
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2019,
+            7
+          ]
+        ]
+      }
+    }
+  },
+  "6": {
+    "original": "**A. E. Wilson et al. “Neutron Radiation Testing of a TMR VexRiscv Soft Processor on SRAM-Based FPGAs.” IEEE Transactions on Nuclear Science, 2021.** [DOI](https://doi.org/10.1109/TNS.2021.3068835). Bản mở: [SHREC](https://www.nsf-shrec.org/publications/neutron-radiation-testing-tmr-vexriscv-soft-processor-sram-based-fpgas). Phân tích reliability, tài nguyên và các lỗi sau chiếu xạ.",
+    "doi": "10.1109/TNS.2021.3068835",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            7
+          ]
+        ],
+        "date-time": "2026-10-07T17:49:16Z",
+        "timestamp": 1791395356375,
+        "version": "4.3.3"
+      },
+      "reference-count": 33,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "issue": "5",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ],
+            "date-time": "2021-05-01T00:00:00Z",
+            "timestamp": 1619827200000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ],
+            "date-time": "2021-05-01T00:00:00Z",
+            "timestamp": 1619827200000
+          },
+          "content-version": "am",
+          "delay-in-days": 0,
+          "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ],
+            "date-time": "2021-05-01T00:00:00Z",
+            "timestamp": 1619827200000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2021,
+                5,
+                1
+              ]
+            ],
+            "date-time": "2021-05-01T00:00:00Z",
+            "timestamp": 1619827200000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "funder": [
+        {
+          "DOI": "10.13039/501100001321",
+          "name": "National Science Foundation through the Industry-University Cooperative Research Centers (I/UCRC) Program",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "1738550"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "1738550"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100001321",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "IEEE Trans. Nucl. Sci."
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2021,
+            5
+          ]
+        ]
+      },
+      "DOI": "10.1109/tns.2021.3068835",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2021,
+            3,
+            24
+          ]
+        ],
+        "date-time": "2021-03-24T15:51:23Z",
+        "timestamp": 1616601083000
+      },
+      "page": "1054-1060",
+      "source": "Crossref",
+      "is-referenced-by-count": 33,
+      "title": [
+        "Neutron Radiation Testing of a TMR VexRiscv Soft Processor on SRAM-Based FPGAs"
+      ],
+      "prefix": "10.1109",
+      "volume": "68",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0003-3421-5766",
+          "authenticated-orcid": false,
+          "given": "Andrew E.",
+          "family": "Wilson",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Sam",
+          "family": "Larsen",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Christopher",
+          "family": "Wilson",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Corbin",
+          "family": "Thurlow",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-0328-6713",
+          "authenticated-orcid": false,
+          "given": "Michael",
+          "family": "Wirthlin",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref33",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2014.2302432"
+        },
+        {
+          "key": "ref32",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/RADECS.2007.5205603"
+        },
+        {
+          "key": "ref31",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.1088/1742-6596/1021/1/012037",
+          "article-title": "Progress of the scientific commissioning of a fast neutron beamline for chip irradiation",
+          "volume": "1021",
+          "author": "cazzaniga",
+          "year": "2018",
+          "journal-title": "J Phys Conf Ser"
+        },
+        {
+          "key": "ref30",
+          "year": "2019",
+          "journal-title": "ISIS ChipIr Technical Information"
+        },
+        {
+          "key": "ref10",
+          "year": "2019",
+          "journal-title": "Linux on LiteX VexRiscv"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/1723112.1723154"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2016.2635028"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/2847263.2847278"
+        },
+        {
+          "key": "ref14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2016.2636574"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/DFT.2014.6962076"
+        },
+        {
+          "key": "ref16",
+          "article-title": "Hardware and software fault-tolerance of softcore processors implemented in SRAM-based FPGAs",
+          "author": "rollins",
+          "year": "2012"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPL.2012.6339177"
+        },
+        {
+          "key": "ref18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ICACCCT.2014.7019254"
+        },
+        {
+          "key": "ref19",
+          "year": "2018",
+          "journal-title": "Microblaze Triple Modular Redundancy (TMR) Subsystem v1 0"
+        },
+        {
+          "key": "ref28",
+          "year": "2020",
+          "journal-title": "Buildroot Dhrystone Package"
+        },
+        {
+          "key": "ref4",
+          "article-title": "Consequences and categories of SRAM FPGA configuration SEUs",
+          "author": "graham",
+          "year": "2003",
+          "journal-title": "Proc 5th Annu Int Conf Mil Aerosp Program Log Devices (MAPLD)"
+        },
+        {
+          "key": "ref27",
+          "year": "2020",
+          "journal-title": "Delivering a Generation Ahead at 20 nm and 16 nm"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FCCM.2010.16"
+        },
+        {
+          "key": "ref6",
+          "first-page": "356",
+          "article-title": "Fault injection testing of fault tolerant RISC-V soft processors on Xilinx SRAM-based FPGAs",
+          "volume": "39",
+          "author": "wilson",
+          "year": "2021",
+          "journal-title": "J Radiat Effects Res Eng"
+        },
+        {
+          "key": "ref29",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ReConFig48160.2019.8994782"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/SpaceComp.2019.00008"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FCCM.2018.00010"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/ReConFig48160.2019.8994796"
+        },
+        {
+          "key": "ref2",
+          "first-page": "139",
+          "article-title": "An introduction to radiation-induced failure modes and related mitigation methods for Xilinx SRAM FPGAS",
+          "author": "quinn",
+          "year": "2008",
+          "journal-title": "Proc Int Conf Eng Reconfigurable Syst Algorithms (ERSA)"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.23919/FPL.2017.8056766"
+        },
+        {
+          "key": "ref1",
+          "year": "2019",
+          "journal-title": "Vexriscv"
+        },
+        {
+          "key": "ref20",
+          "year": "2020",
+          "journal-title": "rocket-chip"
+        },
+        {
+          "key": "ref22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.3390/electronics9010175"
+        },
+        {
+          "key": "ref21",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.microrel.2017.09.007"
+        },
+        {
+          "key": "ref24",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2020.2995729"
+        },
+        {
+          "key": "ref23",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LATW.2018.8349668"
+        },
+        {
+          "key": "ref26",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AUTEST.2016.7589601"
+        },
+        {
+          "key": "ref25",
+          "article-title": "Protection and characterization of an open source soft core against radiation effects",
+          "author": "minnella",
+          "year": "2018"
+        }
+      ],
+      "container-title": [
+        "IEEE Transactions on Nuclear Science"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "https://ieeexplore.ieee.org/ielam/23/9434988/9386126-aam.pdf",
+          "content-type": "application/pdf",
+          "content-version": "am",
+          "intended-application": "syndication"
+        },
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/23/9434988/09386126.pdf?arnumber=9386126",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2022,
+            5,
+            10
+          ]
+        ],
+        "date-time": "2022-05-10T10:48:27Z",
+        "timestamp": 1652179707000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/9386126/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2021,
+            5
+          ]
+        ]
+      },
+      "references-count": 33,
+      "journal-issue": {
+        "issue": "5"
+      },
+      "URL": "https://doi.org/10.1109/tns.2021.3068835",
+      "relation": {},
+      "ISSN": [
+        "0018-9499",
+        "1558-1578"
+      ],
+      "issn-type": [
+        {
+          "value": "0018-9499",
+          "type": "print"
+        },
+        {
+          "value": "1558-1578",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2021,
+            5
+          ]
+        ]
+      }
+    }
+  },
+  "7": {
+    "original": "**G. Cora et al. “Selective hardening of RISC-V soft-processors for space applications.” Microelectronics Reliability, 2025, 167, 115667.** [DOI](https://doi.org/10.1016/j.microrel.2025.115667). File lưu: `Selective hardening of RISCV soft-processors for space applications.pdf`. So sánh hardening chọn lọc với full TMR trên NEORV32.",
+    "doi": "10.1016/j.microrel.2025.115667",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            9,
+            4
+          ]
+        ],
+        "date-time": "2026-09-04T00:26:22Z",
+        "timestamp": 1788481582018,
+        "version": "build-2803163510"
+      },
+      "reference-count": 18,
+      "publisher": "Elsevier BV",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2025-04-01T00:00:00Z",
+            "timestamp": 1743465600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/tdm/userlicense/1.0/"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2025-04-01T00:00:00Z",
+            "timestamp": 1743465600000
+          },
+          "content-version": "tdm",
+          "delay-in-days": 0,
+          "URL": "https://www.elsevier.com/legal/tdmrep-license"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2025,
+                3,
+                5
+              ]
+            ],
+            "date-time": "2025-03-05T00:00:00Z",
+            "timestamp": 1741132800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "http://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "content-domain": {
+        "domain": [
+          "elsevier.com",
+          "sciencedirect.com"
+        ],
+        "crossmark-restriction": true
+      },
+      "short-container-title": [
+        "Microelectronics Reliability"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2025,
+            4
+          ]
+        ]
+      },
+      "DOI": "10.1016/j.microrel.2025.115667",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2025,
+            3,
+            4
+          ]
+        ],
+        "date-time": "2025-03-04T06:25:08Z",
+        "timestamp": 1741069508000
+      },
+      "page": "115667",
+      "update-policy": "https://doi.org/10.1016/elsevier_cm_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 10,
+      "special_numbering": "C",
+      "title": [
+        "Selective hardening of RISCV soft-processors for space applications"
+      ],
+      "prefix": "10.1016",
+      "volume": "167",
+      "author": [
+        {
+          "given": "G.",
+          "family": "Cora",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "C.",
+          "family": "De Sio",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "S.",
+          "family": "Azimi",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "L.",
+          "family": "Sterpone",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "78",
+      "reference": [
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0005",
+          "series-title": "A European Roadmap to Leverage RISC-V in Space Applications",
+          "author": "Furano",
+          "year": "2022"
+        },
+        {
+          "issue": "4",
+          "key": "10.1016/j.microrel.2025.115667_bb0010",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.1088/1361-6641/aa57f6",
+          "article-title": "Radiation effects in reconfigurable FPGAs",
+          "volume": "32",
+          "author": "Quinn",
+          "year": "2017",
+          "journal-title": "Semicond. Sci. Technol."
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0015",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.1016/j.microrel.2022.114778",
+          "article-title": "Failure rate analysis of radiation tolerant design techniques on SRAM-based FPGA",
+          "volume": "138",
+          "author": "Vacca",
+          "year": "2022",
+          "journal-title": "Microelectron. Reliab."
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0020",
+          "series-title": "Development of a NOEL-V RISC-V SoC Targeting Space Applications",
+          "first-page": "66",
+          "author": "Andersson",
+          "year": "2020"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0025",
+          "series-title": "A Low-Cost Fault-Tolerant RISC-V Processor for Space Systems",
+          "first-page": "1",
+          "author": "Santos",
+          "year": "2020"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0030",
+          "series-title": "Applications in Electronics Pervading Industry, Environment and Society",
+          "first-page": "319",
+          "article-title": "The case for RISC-V in space",
+          "author": "Di Mascio",
+          "year": "2019"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0035",
+          "series-title": "European Conference on Radiation and Its Effects on Components and Systems (RADECS)",
+          "article-title": "Investigation into SEU effects and hardening strategies in SRAM based FPGA",
+          "author": "Li",
+          "year": "2017"
+        },
+        {
+          "issue": "7",
+          "key": "10.1016/j.microrel.2025.115667_bb0040",
+          "doi-asserted-by": "crossref",
+          "first-page": "1503",
+          "DOI": "10.1109/TNS.2020.2995729",
+          "article-title": "Evaluating soft core RISC-V processor in SRAM-based FPGA under radiation effects",
+          "volume": "67",
+          "author": "de Oliveira",
+          "year": "2020",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0045",
+          "series-title": "2022 IEEE International Symposium on Defect and Fault Tolerance in VLSI and Nanotechnology Systems (DFT), Austin, TX, USA",
+          "first-page": "1",
+          "article-title": "Neutron irradiation testing and analysis of a fault-tolerant RISC-V system-on-chip",
+          "author": "Santos",
+          "year": "2022"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0050",
+          "doi-asserted-by": "crossref",
+          "first-page": "175",
+          "DOI": "10.3390/electronics9010175",
+          "article-title": "Analysis of the critical bits of a RISC-V processor implemented in an SRAM-based FPGA for space applications",
+          "volume": "9",
+          "author": "Aranda",
+          "year": "2020",
+          "journal-title": "Electronics"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0055",
+          "series-title": "2021 IEEE International Symposium on Defect and Fault Tolerance in VLSI and Nanotechnology Systems (DFT), Athens, Greece",
+          "first-page": "1",
+          "article-title": "SEU evaluation of hardened-by-replication software in RISC-V soft processor",
+          "author": "De Sio",
+          "year": "2021"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0060",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.3390/electronics12122557",
+          "article-title": "Enhancing fault awareness and reliability of a fault-tolerant RISC-V system-on-chip",
+          "volume": "12",
+          "author": "Santos",
+          "year": "2023",
+          "journal-title": "Electronics"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0065",
+          "series-title": "New Domain Based Isolation Design Flow for Reconfigurable SoCs",
+          "author": "Portaluri",
+          "year": "2021"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0070",
+          "series-title": "International Conference on Synthesis, Modeling, Analysis and Simulation Methods and Applications to Circuit Design",
+          "article-title": "PyXEL: exploring bitstream analysis to assess and enhance the robustness of designs on FPGAs",
+          "author": "De Sio",
+          "year": "2023"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0075",
+          "doi-asserted-by": "crossref",
+          "DOI": "10.1016/j.microrel.2022.114733",
+          "article-title": "A comparative radiation analysis of reconfigurable memory technologies: FinFET versus bulk CMOS",
+          "volume": "138",
+          "author": "Azimi",
+          "year": "2022",
+          "journal-title": "Microelectronics Reliability"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0080",
+          "article-title": "The NEORV32 RISC-V processor",
+          "author": "S. Nolting and All the Awesome Contributors",
+          "year": "2024",
+          "journal-title": "Zenodo"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0085",
+          "doi-asserted-by": "crossref",
+          "unstructured": "E. Vacca et al. “Layout-oriented radiation effects mitigation in RISC-V soft processor”. In Proceedings of the 19th ACM International Conference on Computing Frontiers (CF '22), Association for Computing Machinery, New York, NY, USA, 215–220. https://doi.org/10.1145/3528416.3530984.",
+          "DOI": "10.1145/3528416.3530984"
+        },
+        {
+          "key": "10.1016/j.microrel.2025.115667_bb0090",
+          "series-title": "Soft Error Mitigation Controller v4.1,(PG036)",
+          "author": "AMD",
+          "year": "2018"
+        }
+      ],
+      "container-title": [
+        "Microelectronics Reliability"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0026271425000800?httpAccept=text/xml",
+          "content-type": "text/xml",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        },
+        {
+          "URL": "https://api.elsevier.com/content/article/PII:S0026271425000800?httpAccept=text/plain",
+          "content-type": "text/plain",
+          "content-version": "vor",
+          "intended-application": "text-mining"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            4,
+            22
+          ]
+        ],
+        "date-time": "2025-04-22T15:17:42Z",
+        "timestamp": 1745335062000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://linkinghub.elsevier.com/retrieve/pii/S0026271425000800"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2025,
+            4
+          ]
+        ]
+      },
+      "references-count": 18,
+      "alternative-id": [
+        "S0026271425000800"
+      ],
+      "URL": "https://doi.org/10.1016/j.microrel.2025.115667",
+      "relation": {},
+      "ISSN": [
+        "0026-2714"
+      ],
+      "issn-type": [
+        {
+          "value": "0026-2714",
+          "type": "print"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2025,
+            4
+          ]
+        ]
+      },
+      "assertion": [
+        {
+          "value": "Elsevier",
+          "name": "publisher",
+          "label": "This article is maintained by"
+        },
+        {
+          "value": "Selective hardening of RISCV soft-processors for space applications",
+          "name": "articletitle",
+          "label": "Article Title"
+        },
+        {
+          "value": "Microelectronics Reliability",
+          "name": "journaltitle",
+          "label": "Journal Title"
+        },
+        {
+          "value": "https://doi.org/10.1016/j.microrel.2025.115667",
+          "name": "articlelink",
+          "label": "CrossRef DOI link to publisher maintained version"
+        },
+        {
+          "value": "article",
+          "name": "content_type",
+          "label": "Content Type"
+        },
+        {
+          "value": "© 2025 The Authors. Published by Elsevier Ltd.",
+          "name": "copyright",
+          "label": "Copyright"
+        }
+      ],
+      "article-number": "115667"
+    }
+  },
+  "8": {
+    "original": "**E. Marañon Aguilar et al. “Impact of Partial TMR on RISC-V Processor Reliability.” IEEE Design & Test, 43(2), 36–45, 2026.** [DOI](https://doi.org/10.1109/MDAT.2025.3608640). File lưu: `Impact_of_Partial_TMR_on_RISC-V_Processor_Reliability.pdf`. Công trình mới trong workspace về mức độ/độ hạt TMR; cần đọc bảng kết quả trực tiếp trước khi trích số.",
+    "doi": "10.1109/MDAT.2025.3608640",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            7
+          ]
+        ],
+        "date-time": "2026-10-07T17:49:15Z",
+        "timestamp": 1791395355179,
+        "version": "4.3.3"
+      },
+      "reference-count": 12,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "issue": "2",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2026-04-01T00:00:00Z",
+            "timestamp": 1775001600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2026-04-01T00:00:00Z",
+            "timestamp": 1775001600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                4,
+                1
+              ]
+            ],
+            "date-time": "2026-04-01T00:00:00Z",
+            "timestamp": 1775001600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "funder": [
+        {
+          "name": "CNPq Universal",
+          "award": [
+            "404054/2023-4"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "404054/2023-4"
+              ]
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100001807",
+          "name": "Funda??o de Amparo ? Pesquisa do Estado de S?o Paulo",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "2023/16053-8"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "2023/16053-8"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100001807",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100002322",
+          "name": "Coordena??o de Aperfei?oamento de Pessoal de N?vel Superior",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "Finance Code 001"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "Finance Code 001"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100002322",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/100000006",
+          "name": "Office of Naval Research",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "N629092212014"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "N629092212014"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/100000006",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "name": "CNPq UNIESPA?O Program",
+          "award": [
+            "407302/2022-0"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "407302/2022-0"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "PADIS through HT Micron Semicondutores"
+        },
+        {
+          "DOI": "10.13039/501100004263",
+          "name": "Funda??o de Amparo ? Pesquisa do Estado do Rio Grande do Sul",
+          "doi-asserted-by": "publisher",
+          "id": [
+            {
+              "id": "10.13039/501100004263",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100003593",
+          "name": "Conselho Nacional de Desenvolvimento Cient?fico e Tecnol?gico",
+          "doi-asserted-by": "publisher",
+          "id": [
+            {
+              "id": "10.13039/501100003593",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "IEEE Des. Test"
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2026,
+            4
+          ]
+        ]
+      },
+      "DOI": "10.1109/mdat.2025.3608640",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2025,
+            9,
+            10
+          ]
+        ],
+        "date-time": "2025-09-10T17:47:35Z",
+        "timestamp": 1757526455000
+      },
+      "page": "36-45",
+      "source": "Crossref",
+      "is-referenced-by-count": 3,
+      "title": [
+        "Impact of Partial TMR on RISC-V Processor Reliability"
+      ],
+      "prefix": "10.1109",
+      "volume": "43",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0009-0007-0629-4002",
+          "authenticated-orcid": false,
+          "given": "Eduardo",
+          "family": "Marañon",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Federal University of Rio Grande do Sul, Porto Alegre, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-0996-9470",
+          "authenticated-orcid": false,
+          "given": "Fabio",
+          "family": "Benevenuti",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Federal University of Rio Grande do Sul, Porto Alegre, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-5767-8582",
+          "authenticated-orcid": false,
+          "given": "Fernanda",
+          "family": "Kastensmidt",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Federal University of Rio Grande do Sul, Porto Alegre, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0003-0650-6507",
+          "authenticated-orcid": false,
+          "given": "Nilberto",
+          "family": "Medina",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of S&#x00E3;o Paulo, S&#x00E3;o Paulo, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-9611-8721",
+          "authenticated-orcid": false,
+          "given": "Nemitala",
+          "family": "Added",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of S&#x00E3;o Paulo, S&#x00E3;o Paulo, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-6199-0800",
+          "authenticated-orcid": false,
+          "given": "Vitor",
+          "family": "Aguiar",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of S&#x00E3;o Paulo, S&#x00E3;o Paulo, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0001-7110-7241",
+          "authenticated-orcid": false,
+          "given": "Marcilei",
+          "family": "Guazzelli",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University Center of FEI, S&#x00E3;o Bernardo do Campo, Brazil"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/scc49971.2021.00013"
+        },
+        {
+          "key": "ref2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/tns.2020.2995729"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.3390/electronics9010175"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/radecs55911.2022.10412477"
+        },
+        {
+          "key": "ref5",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/tns.2023.3235582"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/aero55745.2023.10115689"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.29292/jics.v17i2.548"
+        },
+        {
+          "key": "ref8",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/sbcci62366.2024.10703996"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/978-3-031-71723-9"
+        },
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/tns.2019.2921796"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/latw.2018.8349668"
+        },
+        {
+          "key": "ref12",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/1723112.1723154"
+        }
+      ],
+      "container-title": [
+        "IEEE Design &amp; Test"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx8/6221038/11411758/11156123.pdf?arnumber=11156123",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2026,
+            2,
+            27
+          ]
+        ],
+        "date-time": "2026-02-27T20:50:18Z",
+        "timestamp": 1772225418000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/11156123/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2026,
+            4
+          ]
+        ]
+      },
+      "references-count": 12,
+      "journal-issue": {
+        "issue": "2"
+      },
+      "URL": "https://doi.org/10.1109/mdat.2025.3608640",
+      "relation": {},
+      "ISSN": [
+        "2168-2356",
+        "2168-2364"
+      ],
+      "issn-type": [
+        {
+          "value": "2168-2356",
+          "type": "print"
+        },
+        {
+          "value": "2168-2364",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2026,
+            4
+          ]
+        ]
+      }
+    }
+  },
+  "21": {
+    "original": "**X. Iturbe, B. Venu, E. Ozer, and S. Das. “A Triple Core Lock-Step (TCLS) ARM Cortex-R5 Processor for Safety-Critical and Ultra-Reliable Applications.” IEEE/IFIP DSN Workshops, 2016.** [DOI](https://doi.org/10.1109/DSN-W.2016.57). File lưu: `iturbe2016.pdf`. §IV, trang PDF 3: immediate hoặc software-initiated resynchronization để tránh ngắt critical real-time task, cùng fail-safe khi lỗi không thể sửa. Đây là bản sớm của dòng nghiên cứu TCLS ở mục 2, không phải một kiến trúc độc lập. Bản 2019, §4, trang 7:14–7:15 và §4.2, trang 7:20, mô tả chi tiết on-demand recovery, fail-safe và divergence bổ sung trong khi lưu trạng thái.",
+    "doi": "10.1109/DSN-W.2016.57",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            10,
+            28
+          ]
+        ],
+        "date-time": "2026-10-28T16:42:01Z",
+        "timestamp": 1793205721644,
+        "version": "4.5.0"
+      },
+      "reference-count": 17,
+      "publisher": "IEEE",
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [],
+      "published-print": {
+        "date-parts": [
+          [
+            2016,
+            6
+          ]
+        ]
+      },
+      "DOI": "10.1109/dsn-w.2016.57",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2016,
+            10,
+            3
+          ]
+        ],
+        "date-time": "2016-10-03T21:32:10Z",
+        "timestamp": 1475530330000
+      },
+      "page": "246-249",
+      "source": "Crossref",
+      "is-referenced-by-count": 45,
+      "title": [
+        "A Triple Core Lock-Step (TCLS) ARM® Cortex®-R5 Processor for Safety-Critical and Ultra-Reliable Applications"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Xabier",
+          "family": "Iturbe",
+          "sequence": "first",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Balaji",
+          "family": "Venu",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Emre",
+          "family": "Ozer",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Shidhartha",
+          "family": "Das",
+          "sequence": "additional",
+          "affiliation": [],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref10",
+          "article-title": "Infineon Tricore: Highly Integrated and Performance Optimized 32-bit Microcontrollers for Automotive and Industrial Applications",
+          "year": "2012",
+          "journal-title": "Infineon"
+        },
+        {
+          "key": "ref11",
+          "article-title": "Software Composability and Mixed Criticality for Triple Modular Redundant Architectures",
+          "author": "resch",
+          "year": "2013",
+          "journal-title": "Proc of the International Conference on Computer Safety Reliability and Security"
+        },
+        {
+          "key": "ref12",
+          "article-title": "A Flexible Microcontroller Architecture for Fail-Safe and Fail-Operational Systems",
+          "author": "mariani",
+          "year": "2010",
+          "journal-title": "Proc of the HiPEAC Workshop on Design for Reliability"
+        },
+        {
+          "key": "ref13",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TDSC.2010.53"
+        },
+        {
+          "key": "ref14",
+          "year": "0"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/DATE.2011.5763096"
+        },
+        {
+          "key": "ref16",
+          "year": "0"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/23.556861"
+        },
+        {
+          "key": "ref4",
+          "article-title": "RAD7S0 Radiation-Hardened PowerPC Microprocessor",
+          "year": "2008",
+          "journal-title": "BAE Systems PIc"
+        },
+        {
+          "key": "ref3",
+          "article-title": "TCLS ARM for Space",
+          "author": "poupat",
+          "year": "2016",
+          "journal-title": "Proceedings of Data Systems on Aerospace"
+        },
+        {
+          "key": "ref6",
+          "article-title": "GR740 Quad Core LEON4 SPARC V8 Processor",
+          "year": "2016",
+          "journal-title": "Cobham"
+        },
+        {
+          "key": "ref5",
+          "article-title": "UT699E 32-bit Fault-Tolerant SPARC V8 LEON 3FT Processor",
+          "year": "2013",
+          "journal-title": "Aeroflex Gaisler"
+        },
+        {
+          "key": "ref8",
+          "article-title": "5C5750 Single Board Computer for Space",
+          "year": "0",
+          "journal-title": "Maxwell Technologies"
+        },
+        {
+          "key": "ref7",
+          "article-title": "SEU and SET-Tolerant ARM Cortex-R4 CPU for Space and Avionics Applications",
+          "author": "ghahroodi",
+          "year": "2013",
+          "journal-title": "Proc of the Workshop on Manufacturable and Dependable Multi-core Architectures at Nanoscale"
+        },
+        {
+          "key": "ref2",
+          "article-title": "Statement of Work (SOW) For the Development of The High Performance Space Computing (HPSC) Processor",
+          "year": "0"
+        },
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1002/9781118776353"
+        },
+        {
+          "key": "ref9",
+          "article-title": "Cortex-RS and Cortex-RSF. Technical Reference Manual",
+          "year": "2011",
+          "journal-title": "ARM Ltd"
+        }
+      ],
+      "event": {
+        "name": "2016 46th Annual IEEE/IFIP International Conference on Dependable Systems and Networks Workshop (DSN-W)",
+        "location": "Toulouse, France",
+        "start": {
+          "date-parts": [
+            [
+              2016,
+              6,
+              28
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2016,
+              7,
+              1
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2016 46th Annual IEEE/IFIP International Conference on Dependable Systems and Networks Workshop (DSN-W)"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/7575326/7575327/07575387.pdf?arnumber=7575387",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2016,
+            10,
+            20
+          ]
+        ],
+        "date-time": "2016-10-20T23:57:01Z",
+        "timestamp": 1477007821000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "http://ieeexplore.ieee.org/document/7575387/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2016,
+            6
+          ]
+        ]
+      },
+      "references-count": 17,
+      "URL": "https://doi.org/10.1109/dsn-w.2016.57",
+      "relation": {},
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2016,
+            6
+          ]
+        ]
+      }
+    }
+  },
+  "22": {
+    "original": "**E. C. Yaman. “RISC-V Based Triple Modular Redundant CPU Design for Space Applications.” Master's thesis, Sabancı University, December 2022.** File lưu: `trippleCPU.pdf`. §5.3, trang in 32–33 (PDF 46–47): đề xuất TMR controller báo lỗi, reset/disable core và cho phần mềm chờ critical task hoàn tất trước reset. Trang in 39–40 (PDF 53–54) mô tả controller là conceptual; không dùng luận văn này làm bằng chứng đã đo priority PLIC, claim-triggered hardware restoration hoặc fail-safe GPIO."
+  },
+  "23": {
+    "original": "**P. Munk. “A Software Fault-Tolerance Mechanism for Mixed-Critical Real-Time Applications on Consumer-Grade Many-Core Processors.” Doctoral dissertation, Technische Universität Berlin, 2016.** File lưu: `manycoreTMR.pdf`. Chương 5, trang in 81–83 (PDF 93–95): Code Duplication Service sửa task replica dùng thời gian còn lại và có thể bị mọi core-local real-time task preempt; priority của ví dụ task set được gán theo deadline và criticality. Đây là scheduling/repair trên many-core, không phải cơ chế PLIC–shadow recovery hoặc bằng chứng fail-safe pad của E203."
+  },
+  "24": {
+    "original": "**F. Ratti. “HeterogeneousRTOS: A CPU-FPGA Fault-Tolerant Real-Time Operating System.” Master's thesis, academic year 2021–2022.** File lưu: `2023_05_Ratti_Tesi_01.pdf`. §6.1–6.3, trang in 57–59 (PDF 77–79): fault recovery bằng re-execution và mixed-criticality EDF-VD; khi recovery vượt ngân sách hiện tại, bỏ job có criticality thấp để dành thời gian. Đối chiếu ở mức scheduler, không phải claim-triggered shadow restoration hay giữ GPIO safe xuyên reset.\n"
+  },
+  "13": {
+    "original": "**E203 TMR Design Specification.** `RISCV/e203_tmr/e203_tmr/doc/e203_tmr_spec.md`. Nguồn nội bộ cho kiến trúc, fault model, thanh ghi, recovery sequence và các kết quả mô phỏng đã ghi nhận. Các số liệu trong paper draft cần được tái chạy và trích log/flow tương ứng."
+  },
+  "10": {
+    "original": "**J. Gómez-Cornejo et al. “Data Content Scrubbing Approach for SRAM Based FPGA Designs.” IEEE ISIE, 2022, pp. 649–654.** [DOI](https://doi.org/10.1109/ISIE51582.2022.9831467). File lưu: `Data content scrubbing approach for SRAM based.pdf`. Phân biệt scrub nội dung RAM với scrub cấu hình FPGA.",
+    "doi": "10.1109/ISIE51582.2022.9831467",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2024,
+            8,
+            19
+          ]
+        ],
+        "date-time": "2024-08-19T15:09:43Z",
+        "timestamp": 1724080183466
+      },
+      "reference-count": 34,
+      "publisher": "IEEE",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                6,
+                1
+              ]
+            ],
+            "date-time": "2022-06-01T00:00:00Z",
+            "timestamp": 1654041600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2022,
+                6,
+                1
+              ]
+            ],
+            "date-time": "2022-06-01T00:00:00Z",
+            "timestamp": 1654041600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [],
+      "published-print": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            1
+          ]
+        ]
+      },
+      "DOI": "10.1109/isie51582.2022.9831467",
+      "type": "proceedings-article",
+      "created": {
+        "date-parts": [
+          [
+            2022,
+            7,
+            25
+          ]
+        ],
+        "date-time": "2022-07-25T20:19:13Z",
+        "timestamp": 1658780353000
+      },
+      "source": "Crossref",
+      "is-referenced-by-count": 2,
+      "title": [
+        "Data content scrubbing approach for SRAM based FPGA designs"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "J.",
+          "family": "Gomez-Cornejo",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "University of the Basque Country UPV/EHU,Dept. of Electrical Engineering,Bilbao,Spain"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "I.",
+          "family": "Villalta",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of the Basque Country UPV/EHU,Dept. of Electronic Technology,Bilbao,Spain"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "I.",
+          "family": "Aranzabal",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of the Basque Country UPV/EHU,Dept. of Electrical Engineering,Bilbao,Spain"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "I.",
+          "family": "Lopez",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of the Basque Country UPV/EHU,Dept. of Electrical Engineering,Bilbao,Spain"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "A.",
+          "family": "Zuloaga",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "University of the Basque Country UPV/EHU,Dept. of Electronic Technology,Bilbao,Spain"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "reference": [
+        {
+          "key": "ref1",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPT.2011.6132703"
+        },
+        {
+          "key": "ref2",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPL.2009.5272543"
+        },
+        {
+          "key": "ref3",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/360276.360344"
+        },
+        {
+          "key": "ref4",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2008.2001422"
+        },
+        {
+          "key": "ref5",
+          "first-page": "1",
+          "article-title": "On-demand fault scrubbing using adaptive modular redundancy",
+          "volume-title": "International Conference on Engineering of Reconfigurable Systems and Algorithms (ERSA)",
+          "author": "Imran"
+        },
+        {
+          "key": "ref6",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/OLT.2004.1319674"
+        },
+        {
+          "key": "ref7",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2012.2211617"
+        },
+        {
+          "key": "ref8",
+          "volume-title": "Correcting single-event upsets in Virtex-4 FPGA configuration memory",
+          "author": "Carmichael",
+          "year": "2009"
+        },
+        {
+          "key": "ref9",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AERO.2008.4526471"
+        },
+        {
+          "key": "ref10",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/INDICON.2016.7838971"
+        },
+        {
+          "key": "ref11",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/DFT.2009.35"
+        },
+        {
+          "key": "ref12",
+          "article-title": "Soft error mitigation controller. PG036 (v4. 1)",
+          "volume-title": "Xilinx Documentation",
+          "year": "2014"
+        },
+        {
+          "key": "ref13",
+          "article-title": "SEU strategies for Virtex-5",
+          "author": "Chapman",
+          "year": "2009",
+          "journal-title": "Application Note: Virtex-5 Family"
+        },
+        {
+          "key": "ref14",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.2514/1.54972"
+        },
+        {
+          "key": "ref15",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/VTS.2005.75"
+        },
+        {
+          "key": "ref16",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1007/s10836-013-5420-x"
+        },
+        {
+          "key": "ref17",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/VTS.2013.6548910"
+        },
+        {
+          "key": "ref18",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/HASE.2007.68"
+        },
+        {
+          "key": "ref19",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/FPL.2009.5272410"
+        },
+        {
+          "key": "ref20",
+          "first-page": "74",
+          "article-title": "An efficient and low-cost design methodology to improve SRAM-based FPGA robustness in space and avionics applications",
+          "volume-title": "International Workshop on Reconfigurable Computing: Architectures, Tools and Applications",
+          "author": "Palmer"
+        },
+        {
+          "key": "ref21",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TC.2011.31"
+        },
+        {
+          "key": "ref22",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/LES.2011.2167213"
+        },
+        {
+          "key": "ref23",
+          "first-page": "35",
+          "article-title": "Improving the soft-error tolerability of a soft-core processor on an FPGA using triple modular redundancy and partial reconfiguration",
+          "author": "Ichinomiya",
+          "year": "2011",
+          "journal-title": "Journal of Next Generation Information Technology"
+        },
+        {
+          "key": "ref24",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2005.860743"
+        },
+        {
+          "key": "ref25",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/EIT48999.2020.9208275"
+        },
+        {
+          "key": "ref26",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/TNS.2019.2921796"
+        },
+        {
+          "key": "ref27",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1109/AERO.2010.5446661"
+        },
+        {
+          "key": "ref28",
+          "volume-title": "Hardware and software fault-tolerance of softcore processors implemented in SRAM-based FPGAs",
+          "author": "Rollins",
+          "year": "2012"
+        },
+        {
+          "key": "ref29",
+          "article-title": "7 series FPGAs memory resources UG473 (v1. 14)",
+          "volume-title": "Xilinx Documentation",
+          "year": "2019"
+        },
+        {
+          "key": "ref30",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1016/j.micpro.2017.01.009"
+        },
+        {
+          "key": "ref31",
+          "article-title": "7 series FPGAs configurable logic block UG474 (v1. 8)",
+          "volume-title": "Xilinx Documentation",
+          "year": "2016"
+        },
+        {
+          "key": "ref32",
+          "article-title": "Vivado design suite user guide. partial reconfiguration UG909 (v2019. 2)",
+          "volume-title": "Xilinx Documentation"
+        },
+        {
+          "key": "ref33",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.3850/9783981537079_0486"
+        },
+        {
+          "key": "ref34",
+          "doi-asserted-by": "publisher",
+          "DOI": "10.1145/2451636.2451640"
+        }
+      ],
+      "event": {
+        "name": "2022 IEEE 31st International Symposium on Industrial Electronics (ISIE)",
+        "location": "Anchorage, AK, USA",
+        "start": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              1
+            ]
+          ]
+        },
+        "end": {
+          "date-parts": [
+            [
+              2022,
+              6,
+              3
+            ]
+          ]
+        }
+      },
+      "container-title": [
+        "2022 IEEE 31st International Symposium on Industrial Electronics (ISIE)"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx7/9831187/9831454/09831467.pdf?arnumber=9831467",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2024,
+            2,
+            1
+          ]
+        ],
+        "date-time": "2024-02-01T07:27:49Z",
+        "timestamp": 1706772469000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/9831467/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            1
+          ]
+        ]
+      },
+      "references-count": 34,
+      "URL": "https://doi.org/10.1109/isie51582.2022.9831467",
+      "relation": {},
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2022,
+            6,
+            1
+          ]
+        ]
+      }
+    }
+  },
+  "9": {
+    "original": "**J. Mach, L. Kohútka, and P. Čičák. “In-Pipeline Processor Protection against Soft Errors.” Journal of Low Power Electronics and Applications, 2023, 13(2), 33.** [DOI](https://doi.org/10.3390/jlpea13020033). Phương án bảo vệ khác để so sánh cách phục hồi và overhead.",
+    "doi": "10.3390/jlpea13020033",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            3,
+            28
+          ]
+        ],
+        "date-time": "2026-03-28T17:51:47Z",
+        "timestamp": 1774720307884,
+        "version": "3.50.1"
+      },
+      "reference-count": 37,
+      "publisher": "MDPI AG",
+      "issue": "2",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2023,
+                5,
+                10
+              ]
+            ],
+            "date-time": "2023-05-10T00:00:00Z",
+            "timestamp": 1683676800000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://creativecommons.org/licenses/by/4.0/"
+        }
+      ],
+      "funder": [
+        {
+          "name": "Operational Programme Integrated Infrastructure for the project Advancing University Capacity and Competence in Research, Development and Innovation (ACCORD)",
+          "award": [
+            "313021X329"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "313021X329"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Operational Programme Integrated Infrastructure for the project Advancing University Capacity and Competence in Research, Development and Innovation (ACCORD)",
+          "award": [
+            "KEGA 025STU-4/2022"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "KEGA 025STU-4/2022"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Operational Programme Integrated Infrastructure for the project Advancing University Capacity and Competence in Research, Development and Innovation (ACCORD)",
+          "award": [
+            "APVV-19-0401"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-19-0401"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "Operational Programme Integrated Infrastructure for the project Advancing University Capacity and Competence in Research, Development and Innovation (ACCORD)",
+          "award": [
+            "APVV-20-0346"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-20-0346"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Regional Development Fund (ERDF)",
+          "award": [
+            "313021X329"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "313021X329"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Regional Development Fund (ERDF)",
+          "award": [
+            "KEGA 025STU-4/2022"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "KEGA 025STU-4/2022"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Regional Development Fund (ERDF)",
+          "award": [
+            "APVV-19-0401"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-19-0401"
+              ]
+            }
+          ]
+        },
+        {
+          "name": "European Regional Development Fund (ERDF)",
+          "award": [
+            "APVV-20-0346"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-20-0346"
+              ]
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100005357",
+          "name": "Slovak national project",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "313021X329"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "313021X329"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100005357",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100005357",
+          "name": "Slovak national project",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "KEGA 025STU-4/2022"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "KEGA 025STU-4/2022"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100005357",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100005357",
+          "name": "Slovak national project",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "APVV-19-0401"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-19-0401"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100005357",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        },
+        {
+          "DOI": "10.13039/501100005357",
+          "name": "Slovak national project",
+          "doi-asserted-by": "publisher",
+          "award": [
+            "APVV-20-0346"
+          ],
+          "award-info": [
+            {
+              "award-number": [
+                "APVV-20-0346"
+              ]
+            }
+          ],
+          "id": [
+            {
+              "id": "10.13039/501100005357",
+              "id-type": "DOI",
+              "asserted-by": "publisher"
+            }
+          ]
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "JLPEA"
+      ],
+      "abstract": "<jats:p>The shrinking of technology nodes allows higher performance, but susceptibility to soft errors increases. The protection has been implemented mainly by lockstep or hardened process techniques, which results in a lower frequency, a larger area, and higher power consumption. We propose a protection technique that only slightly affects the maximal frequency. The area and power consumption increase are comparable with dual lockstep architectures. A reaction to faults and the ability to recover from them is similar to triple modular redundancy architectures. The novelty lies in applying redundancy into the processor’s pipeline and its separation into two sections. The protection provides fast detection of faults, simple recovery by a flush of the pipeline, and allows a large prediction unit to be unprotected. A proactive component automatically scrubs a register file to prevent fault accumulation. The whole protection scheme can be fully implemented at the register transfer level. We present the protection scheme implemented inside the RISC-V core with the RV32IMC instruction set. Simulations confirm that the protection can handle the injected faults. Synthesis shows that the protection lowers the maximum frequency by only about 3.9%. The area increased by 108% and power consumption by 119%.</jats:p>",
+      "DOI": "10.3390/jlpea13020033",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2023,
+            5,
+            11
+          ]
+        ],
+        "date-time": "2023-05-11T01:37:24Z",
+        "timestamp": 1683769044000
+      },
+      "page": "33",
+      "update-policy": "https://doi.org/10.3390/mdpi_crossmark_policy",
+      "source": "Crossref",
+      "is-referenced-by-count": 9,
+      "title": [
+        "In-Pipeline Processor Protection against Soft Errors"
+      ],
+      "prefix": "10.3390",
+      "volume": "13",
+      "author": [
+        {
+          "ORCID": "https://orcid.org/0000-0003-4810-1655",
+          "authenticated-orcid": false,
+          "given": "Ján",
+          "family": "Mach",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "Institute of Computer Engineering and Applied Informatics, Slovak University of Technology in Bratislava, 812 43 Bratislava, Slovakia"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-5679-6250",
+          "authenticated-orcid": false,
+          "given": "Lukáš",
+          "family": "Kohútka",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Institute of Informatics, Information Systems and Software Engineering, Slovak University of Technology in Bratislava, 812 43 Bratislava, Slovakia"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        },
+        {
+          "given": "Pavel",
+          "family": "Čičák",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "Institute of Computer Engineering and Applied Informatics, Slovak University of Technology in Bratislava, 812 43 Bratislava, Slovakia"
+            }
+          ],
+          "role": [
+            {
+              "role": "author",
+              "vocabulary": "crossref"
+            }
+          ]
+        }
+      ],
+      "member": "1968",
+      "published-online": {
+        "date-parts": [
+          [
+            2023,
+            5,
+            10
+          ]
+        ]
+      },
+      "reference": [
+        {
+          "key": "ref_1",
+          "unstructured": "Greb, K., and Pradhan, D. (2011). Texas Instruments, Hercules™ Microcontrollers: Real-Time MCUs for Safety-Critical Products, Texas Instruments."
+        },
+        {
+          "key": "ref_2",
+          "doi-asserted-by": "crossref",
+          "first-page": "11",
+          "DOI": "10.1109/TDSC.2004.2",
+          "article-title": "Basic concepts and taxonomy of dependable and secure computing",
+          "volume": "1",
+          "author": "Avizienis",
+          "year": "2004",
+          "journal-title": "IEEE Trans. Dependable Secur. Comput."
+        },
+        {
+          "key": "ref_3",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Battezzati, N., Sterpone, L., and Violante, M. (2011). Reconfigurable Field Programmable Gate Arrays for Mission-Critical Applications, Springer.",
+          "DOI": "10.1007/978-1-4419-7595-9"
+        },
+        {
+          "key": "ref_4",
+          "unstructured": "(2016). Techniques for Radiation Effects Mittigation in ASICs and FRGAs Hadbook (Standard No. ECSS-Q-HB-60-02A). Available online: http://microelectronics.esa.int/asic/ECSS-Q-HB-60-02A1September2016.pdf."
+        },
+        {
+          "key": "ref_5",
+          "unstructured": "Mavis, D.G., and Alexander, D.R. (1997, January 30). Employing radiation hardness by design techniques with commercial integrated circuit processes. Proceedings of the 16th DASC. AIAA/IEEE Digital Avionics Systems Conference, Reflections to the Future, Irvine, CA, USA."
+        },
+        {
+          "key": "ref_6",
+          "doi-asserted-by": "crossref",
+          "first-page": "124",
+          "DOI": "10.1109/TNS.2020.3044659",
+          "article-title": "Scaling Trends of Digital Single-Event Effects: A Survey of SEU and SET Parameters and Comparison with Transistor Performance",
+          "volume": "68",
+          "author": "Kobayashi",
+          "year": "2021",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_7",
+          "unstructured": "Ginosar, R. (2023, April 23). Ramon Chips, Ltd. Survey of Processors for Space, DASIA. Available online: https://docs.wixstatic.com/ugd/418640_087c23c99df24aa8acbf01b96dcd281a.pdf?index=true."
+        },
+        {
+          "key": "ref_8",
+          "doi-asserted-by": "crossref",
+          "first-page": "1992",
+          "DOI": "10.1109/TNS.2009.2013237",
+          "article-title": "New Techniques for Improving the Performance of the Lockstep Architecture for SEEs Mitigation in FPGA Embedded Processors",
+          "volume": "56",
+          "author": "Abate",
+          "year": "2009",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_9",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Marcinek, K., and Pleskacz, W.A. (2023). Variable Delayed Dual-Core Lockstep (VDCLS) Processor for Safety and Security Applications. Electronics, 12.",
+          "DOI": "10.3390/electronics12020464"
+        },
+        {
+          "key": "ref_10",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Ottavi, M., Gizopoulos, D., and Pontarelli, S. (2018). Dependable Multicore Architectures at Nanoscale, Springer.",
+          "DOI": "10.1007/978-3-319-54422-9"
+        },
+        {
+          "key": "ref_11",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Haddad, N.F., Brown, R.D., Ferguson, R., Kelly, A.T., Lawrence, R.K., Pirkl, D.M., and Rodgers, J.C. (2011, January 19–23). Second generation (200MHz) RAD750 microprocessor radiation evaluation. Proceedings of the 2011 12th European Conference on Radiation and Its Effects on Components and Systems, Seville, Spain.",
+          "DOI": "10.1109/RADECS.2011.6131320"
+        },
+        {
+          "key": "ref_12",
+          "unstructured": "Atmel Corporation (2023, April 23). Rad-Hard 32 bit SPARC V8 Processor AT697F, Rev. 7703E–AERO–08/11. Available online: https://ww1.microchip.com/downloads/en/DeviceDoc/doc7703.pdf."
+        },
+        {
+          "key": "ref_13",
+          "unstructured": "Cobham Gaisler, A.B. (2023, April 23). GR740 Radiation Summary, Test Report, Doc. No. GR740-RADS-1-1-3, Issue 1.3. Available online: https://gaisler.com/doc/gr740/GR740-RADS-1-1-3_GR740_Radiation_Summary.pdf."
+        },
+        {
+          "key": "ref_14",
+          "doi-asserted-by": "crossref",
+          "first-page": "7",
+          "DOI": "10.1109/MDAT.2018.2799799",
+          "article-title": "Addressing Functional Safety Challenges in Autonomous Vehicles with the Arm TCL S Architecture",
+          "volume": "35",
+          "author": "Iturbe",
+          "year": "2018",
+          "journal-title": "IEEE Des. Test"
+        },
+        {
+          "key": "ref_15",
+          "doi-asserted-by": "crossref",
+          "first-page": "1",
+          "DOI": "10.1145/3323917",
+          "article-title": "The Arm Triple Core Lock-Step (TCLS) Processor",
+          "volume": "36",
+          "author": "Iturbe",
+          "year": "2019",
+          "journal-title": "ACM Trans. Comput. Syst."
+        },
+        {
+          "key": "ref_16",
+          "unstructured": "Arm Limited (2022). Arm® Cortex®-A76AE Core Technical Reference Manual, Arm Limited. Revision: r1p1, Issue 00."
+        },
+        {
+          "key": "ref_17",
+          "unstructured": "Daněk, M., and daiteq s.r.o. (2023, April 23). Benchmark Specifications and Report, 2021-IETR021ESAIP013-V1.7. Available online: http://microelectronics.esa.int/riscv/Benchmark_specification_v1.7.pdf."
+        },
+        {
+          "key": "ref_18",
+          "unstructured": "CAES (2023, April 23). GR740 Next Generation Microprocessor Flight Models, TEC-ED & TEC-SW Final Presentation Day. June 2021. Available online: http://microelectronics.esa.int/finalreport/GR740-NGMP-FinalPresentation-Public-2021-06-01.pdf."
+        },
+        {
+          "key": "ref_19",
+          "unstructured": "Microchip Technology Inc. (2022). SAMRH71 Rad-Hard 32-Bit Arm® Cortex®-M7 Microcontroller for Aerospace Applications, Complete Data Sheet, DS60001593H, Microchip Technology Inc."
+        },
+        {
+          "key": "ref_20",
+          "unstructured": "CAES (2023, April 23). Gaisler NOEL-V SoC Applications and Ecosystem, RISC-V in Space 2022. Available online: http://microelectronics.esa.int/riscv/rvws2022/presentations/06_ESA_RISC-V_in_Space-NOEL-V.pdf."
+        },
+        {
+          "key": "ref_21",
+          "doi-asserted-by": "crossref",
+          "first-page": "208",
+          "DOI": "10.1109/TDMR.2010.2041234",
+          "article-title": "Robust Register Caching: An Energy-Efficient Circuit-Level Technique to Combat Soft Errors in Embedded Processors",
+          "volume": "10",
+          "author": "Fazeli",
+          "year": "2010",
+          "journal-title": "IEEE Trans. Device Mater. Reliab."
+        },
+        {
+          "key": "ref_22",
+          "doi-asserted-by": "crossref",
+          "first-page": "1783",
+          "DOI": "10.1109/TNS.2018.2852606",
+          "article-title": "Lockstep Dual-Core ARM A9: Implementation and Resilience Analysis Under Heavy Ion-Induced Soft Errors",
+          "volume": "65",
+          "author": "Rodrigues",
+          "year": "2018",
+          "journal-title": "IEEE Trans. Nucl. Sci."
+        },
+        {
+          "key": "ref_23",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Doran, H.D., and Lang, T. (2021, January 7–10). Dynamic Lockstep Processors for Applications with Functional Safety Relevance. Proceedings of the 2021 26th IEEE International Conference on Emerging Technologies and Factory Automation (ETFA), Vasteras, Sweden.",
+          "DOI": "10.1109/ETFA45728.2021.9613543"
+        },
+        {
+          "key": "ref_24",
+          "doi-asserted-by": "crossref",
+          "unstructured": "LaFrieda, C., Ipek, E., Martinez, J.F., and Manohar, R. (2007, January 25–28). Utilizing Dynamically Coupled Cores to Form a Resilient Chip Multiprocessor. Proceedings of the 37th Annual IEEE/IFIP International Conference on Dependable Systems and Networks (DSN’07), Edinburgh, UK.",
+          "DOI": "10.1109/DSN.2007.100"
+        },
+        {
+          "key": "ref_25",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Sim, M.T., and Zhuang, Y. (2020, January 18–21). A Dual Lockstep Processor System-on-a-Chip for Fast Error Recovery in Safety-Critical Applications. Proceedings of the IECON 2020 The 46th Annual Conference of the IEEE Industrial Electronics Society, Singapore.",
+          "DOI": "10.1109/IECON43393.2020.9255188"
+        },
+        {
+          "key": "ref_26",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Barbirotta, M., Cheikh, A., Mastrandrea, A., Menichelli, F., Vigli, F., and Olivieri, M. (2021, January 6–8). A Fault Tolerant soft-core obtained from an Interleaved-Multi-Threading RISC-V microprocessor design. Proceedings of the 2021 IEEE International Symposium on Defect and Fault Tolerance in VLSI and Nanotechnology Systems (DFT), Athens, Greece.",
+          "DOI": "10.1109/DFT52944.2021.9568368"
+        },
+        {
+          "key": "ref_27",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Barbirotta, M., Cheikh, A., Mastrandrea, A., Menichelli, F., Ottavi, M., and Olivieri, M. (2023). Evaluation of Dynamic Triple Modular Redundancy in an Interleaved-Multi-Threading RISC-V Core. J. Low Power Electron. Appl., 13.",
+          "DOI": "10.3390/jlpea13010002"
+        },
+        {
+          "key": "ref_28",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Gupta, S., Gala, N., Madhusudan, G.S., and Kamakoti, V. (2015, January 22–25). SHAKTI-F: A Fault Tolerant Microprocessor Architecture. Proceedings of the 2015 IEEE 24th Asian Test Symposium (ATS), Mumbai, India.",
+          "DOI": "10.1109/ATS.2015.35"
+        },
+        {
+          "key": "ref_29",
+          "unstructured": "Waterman, A., and Asanović, K. (2019). The RISC-V Instruction Set Manual, Volume I: User-Level ISA, EECE Department, University of California. Document Version, 20191213."
+        },
+        {
+          "key": "ref_30",
+          "doi-asserted-by": "crossref",
+          "unstructured": "Santos, D.A., Luza, L.M., Zeferino, C.A., Dilillo, L., and Melo, D.R. (2020, January 1–3). A Low-Cost Fault-Tolerant RISC-V Processor for Space Systems. Proceedings of the 2020 15th Design & Technology of Integrated Systems in Nanoscale Era (DTIS), Marrakech, Morocco.",
+          "DOI": "10.1109/DTIS48698.2020.9081185"
+        },
+        {
+          "key": "ref_31",
+          "unstructured": "ARM Limited (2006). IHI 0033A, AMBA® 3 AHB-Lite Protocol v1.0, Specification, ARM Limited."
+        },
+        {
+          "key": "ref_32",
+          "unstructured": "Riasanovsky, N. (2023, April 23). Understanding RISC-V Calling Convention. Available online: https://inst.eecs.berkeley.edu/~cs61c/resources/RISCV_Calling_Convention.pdf."
+        },
+        {
+          "key": "ref_33",
+          "unstructured": "(2023, April 23). RISCV-DV Random Instruction Generator. Available online: https://github.com/google/riscv-dv."
+        },
+        {
+          "key": "ref_34",
+          "unstructured": "(2023, April 23). Spike RISC-V ISA Simulator. Available online: https://github.com/riscv-software-src/riscv-isa-sim."
+        },
+        {
+          "key": "ref_35",
+          "unstructured": "EEMBC (2023, April 23). CoreMark. Available online: https://www.eembc.org/coremark/."
+        },
+        {
+          "key": "ref_36",
+          "unstructured": "Özer, E., and Bull, D.M. (2013, January 30–31). SEU and SET-tolerant ARM Cortex-R4 CPU for Space and Avionics Applications. Proceedings of the Second Workshop on Manufacturable and Dependable Multicore Architectures at Nanoscale (MEDIAN’13), Avignon, France."
+        },
+        {
+          "key": "ref_37",
+          "unstructured": "Gaisler, J. (2002, January 23–26). European Space Agency, A Portable and Fault-Tolerant Microprocessor Based on the SPARC V8 Architecture. Proceedings of the International Conference on Dependable Systems and Networks (DSN’02), Washington, DC, USA."
+        }
+      ],
+      "container-title": [
+        "Journal of Low Power Electronics and Applications"
+      ],
+      "original-title": [],
+      "language": "en",
+      "link": [
+        {
+          "URL": "https://www.mdpi.com/2079-9268/13/2/33/pdf",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2025,
+            10,
+            10
+          ]
+        ],
+        "date-time": "2025-10-10T19:32:10Z",
+        "timestamp": 1760124730000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://www.mdpi.com/2079-9268/13/2/33"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2023,
+            5,
+            10
+          ]
+        ]
+      },
+      "references-count": 37,
+      "journal-issue": {
+        "issue": "2",
+        "published-online": {
+          "date-parts": [
+            [
+              2023,
+              6
+            ]
+          ]
+        }
+      },
+      "alternative-id": [
+        "jlpea13020033"
+      ],
+      "URL": "https://doi.org/10.3390/jlpea13020033",
+      "relation": {},
+      "ISSN": [
+        "2079-9268"
+      ],
+      "issn-type": [
+        {
+          "value": "2079-9268",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2023,
+            5,
+            10
+          ]
+        ]
+      }
+    }
+  },
+  "11": {
+    "original": "**T. Wang, R. Thunig, and H. Schirmeier. “Towards a Fault-Injection Benchmarking Suite.” arXiv:2403.20319, 2024.** [arXiv](https://arxiv.org/abs/2403.20319). Gợi ý tiêu chí workload để campaign FI có thể so sánh và bao phủ hành vi lỗi đa dạng."
+  },
+  "20": {
+    "original": "**D. Zuccalà, M. R. Heidari Iman, J.-M. Daveau, P. Roche, and K. Morin-Allory. “A Novel Formal Fault Injection Methodology for Control-Flow Dominated Digital Blocks.” IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems, accepted author version, 2026.** [DOI](https://doi.org/10.1109/TCAD.2026.3710633). File lưu: `A_Novel_Formal_Fault_Injection_Methodology_for_Control-Flow_Dominated_Digital_Blocks (1).pdf`. Table II so sánh simulation/formal trên SPI và DMA; phương pháp giới hạn trạng thái/phase và tìm phản ví dụ không phải phép ước lượng xác suất thất bại Monte Carlo. Pilot E203 dùng bounded symbolic injection và RTL replay, chưa triển khai FSM extraction hoặc dichotomy của bài báo.",
+    "doi": "10.1109/TCAD.2026.3710633",
+    "crossref": {
+      "indexed": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            7
+          ]
+        ],
+        "date-time": "2026-07-07T20:17:26Z",
+        "timestamp": 1783455446635,
+        "version": "3.55.0"
+      },
+      "reference-count": 0,
+      "publisher": "Institute of Electrical and Electronics Engineers (IEEE)",
+      "license": [
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                1
+              ]
+            ],
+            "date-time": "2026-01-01T00:00:00Z",
+            "timestamp": 1767225600000
+          },
+          "content-version": "vor",
+          "delay-in-days": 0,
+          "URL": "https://ieeexplore.ieee.org/Xplorehelp/downloads/license-information/IEEE.html"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                1
+              ]
+            ],
+            "date-time": "2026-01-01T00:00:00Z",
+            "timestamp": 1767225600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-029"
+        },
+        {
+          "start": {
+            "date-parts": [
+              [
+                2026,
+                1,
+                1
+              ]
+            ],
+            "date-time": "2026-01-01T00:00:00Z",
+            "timestamp": 1767225600000
+          },
+          "content-version": "stm-asf",
+          "delay-in-days": 0,
+          "URL": "https://doi.org/10.15223/policy-037"
+        }
+      ],
+      "content-domain": {
+        "domain": [],
+        "crossmark-restriction": false
+      },
+      "short-container-title": [
+        "IEEE Trans. Comput.-Aided Des. Integr. Circuits Syst."
+      ],
+      "published-print": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "DOI": "10.1109/tcad.2026.3710633",
+      "type": "journal-article",
+      "created": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            6
+          ]
+        ],
+        "date-time": "2026-07-06T19:46:14Z",
+        "timestamp": 1783367174000
+      },
+      "page": "1-1",
+      "source": "Crossref",
+      "is-referenced-by-count": 0,
+      "title": [
+        "A Novel Formal Fault Injection Methodology for Control-Flow Dominated Digital Blocks"
+      ],
+      "prefix": "10.1109",
+      "author": [
+        {
+          "given": "Damiano",
+          "family": "Zuccalà",
+          "sequence": "first",
+          "affiliation": [
+            {
+              "name": "STMicroelectronics, 850 Rue Jean Monnet, Crolles, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0009-0002-2384-9210",
+          "authenticated-orcid": false,
+          "given": "Mohammad Reza Heidari",
+          "family": "Iman",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "CNRS, Grenoble INP**, TIMA, Univ. Grenoble Alpes, Grenoble, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Jean-Marc",
+          "family": "Daveau",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "STMicroelectronics, 850 Rue Jean Monnet, Crolles, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "given": "Philippe",
+          "family": "Roche",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "STMicroelectronics, 850 Rue Jean Monnet, Crolles, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        },
+        {
+          "ORCID": "https://orcid.org/0000-0002-9574-7750",
+          "authenticated-orcid": false,
+          "given": "Katell",
+          "family": "Morin-Allory",
+          "sequence": "additional",
+          "affiliation": [
+            {
+              "name": "CNRS, Grenoble INP**, TIMA, Univ. Grenoble Alpes, Grenoble, France"
+            }
+          ],
+          "role": [
+            {
+              "vocabulary": "crossref",
+              "role": "author"
+            }
+          ]
+        }
+      ],
+      "member": "263",
+      "container-title": [
+        "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems"
+      ],
+      "original-title": [],
+      "link": [
+        {
+          "URL": "http://xplorestaging.ieee.org/ielx8/43/6917053/11595843.pdf?arnumber=11595843",
+          "content-type": "unspecified",
+          "content-version": "vor",
+          "intended-application": "similarity-checking"
+        }
+      ],
+      "deposited": {
+        "date-parts": [
+          [
+            2026,
+            7,
+            7
+          ]
+        ],
+        "date-time": "2026-07-07T19:44:41Z",
+        "timestamp": 1783453481000
+      },
+      "score": 1,
+      "resource": {
+        "primary": {
+          "URL": "https://ieeexplore.ieee.org/document/11595843/"
+        }
+      },
+      "subtitle": [],
+      "short-title": [],
+      "issued": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      },
+      "references-count": 0,
+      "URL": "https://doi.org/10.1109/tcad.2026.3710633",
+      "relation": {},
+      "ISSN": [
+        "0278-0070",
+        "1937-4151"
+      ],
+      "issn-type": [
+        {
+          "value": "0278-0070",
+          "type": "print"
+        },
+        {
+          "value": "1937-4151",
+          "type": "electronic"
+        }
+      ],
+      "subject": [],
+      "published": {
+        "date-parts": [
+          [
+            2026
+          ]
+        ]
+      }
+    }
+  },
+  "f7_mss_trm": {
+    "manuscript_reference": 26,
+    "title": "PolarFire SoC MSS Technical Reference Manual",
+    "document": "DS60001702S",
+    "year": 2026,
+    "verified_url": "https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/ReferenceManuals/PolarFire_SoC_FPGA_MSS_Technical_Reference_Manual_VC.pdf",
+    "sections": [
+      "3.1.6.3.3",
+      "3.1.13"
+    ],
+    "note": "Primary manufacturer source; OpenAI assistance reference follows as manuscript reference 27."
+  },
+  "25": {
+    "original": "**M. Rogenmoser, Y. Tortorella, D. Rossi, F. Conti, and L. Benini. “Hybrid Modular Redundancy: Exploring Modular Redundancy Approaches in RISC-V Multi-Core Computing Clusters for Reliable Processing in Space.” arXiv:2303.08706v2, 14 November 2023.** [Bản v2](https://arxiv.org/abs/2303.08706v2). File lưu: `2303.08706v2.pdf`. §3.5.1 mô tả mission-critical entry/exit; §3.6.1–3.6.2 mô tả software/hardware resynchronization; §4.5 phân tích tiếp tục TCLS sau lỗi đầu. Trong paper, nguồn này là reference [18]. Không diễn giải wrapper mission-critical thành giới hạn chỉ chạy đúng một task.",
+    "arxiv": {
+      "id": "2303.08706",
+      "version": 2,
+      "revision_date": "2023-11-14",
+      "url": "https://arxiv.org/abs/2303.08706v2"
+    },
+    "verification": "Authors/title/version checked against arXiv v2 and local 2303.08706v2.pdf; cited section headings checked in the local PDF."
+  }
+}

@@ -2,11 +2,14 @@
 +incdir+rtl/perips
 +incdir+rtl/perips/apb_i2c
 +incdir+rtl/redundancy_cell
+rtl/core/tmro_core_pkg.sv
 rtl/redundancy_cell/core_typedef.sv
+rtl/redundancy_cell/tmro_tcm_fi.sv
 rtl/core/e203_biu.v
 rtl/core/e203_clk_ctrl.v
 rtl/core/e203_clkgate.v
 rtl/core/e203_core.v
+rtl/core/tmro_ctrl_core.sv
 rtl/core/e203_cpu.v
 rtl/core/e203_cpu_top.v
 rtl/core/e203_dtcm_ctrl.v
@@ -148,3 +151,8 @@ rtl/subsys/e203_subsys_plic.v
 rtl/subsys/e203_subsys_pll.v
 rtl/subsys/e203_subsys_pllclkdiv.v
 rtl/subsys/e203_subsys_top.v
+rtl/redundancy_cell/safety_supervisor.sv
+
+# HMR/TMR F-5 open SoC DMA integration
+rtl/perips/tmro_icb_dma.sv
+rtl/perips/tmro_soc_bus.sv

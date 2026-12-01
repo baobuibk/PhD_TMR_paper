@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../../img/favicon.ico" />
+    <title>Paper — IEEE Access - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../../css/theme.css" />
+    <link rel="stylesheet" href="../../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Paper \u2014 IEEE Access";
+        var mkdocs_page_input_path = "paper/draft.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href="../.." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Paper — IEEE Access</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#abstract">ABSTRACT</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#i-introduction">I. INTRODUCTION</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ii-fault-model-and-protection-boundary">II. FAULT MODEL AND PROTECTION BOUNDARY</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iii-state-of-the-art-protection">III. STATE-OF-THE-ART PROTECTION</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#a-protection-approaches">A. PROTECTION APPROACHES</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#b-lockstep-recovery-and-the-remaining-gap">B. LOCKSTEP RECOVERY AND THE REMAINING GAP</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#iv-proposed-protection">IV. PROPOSED PROTECTION</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#a-architecture-overview">A. ARCHITECTURE OVERVIEW</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#b-control-core-and-state-boundary">B. CONTROL CORE AND STATE BOUNDARY</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#c-replication-voting-and-memory-protection">C. REPLICATION, VOTING AND MEMORY PROTECTION</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#d-software-configurable-plic-recovery">D. SOFTWARE-CONFIGURABLE PLIC RECOVERY</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#e-drain-freeze-and-restore">E. DRAIN, FREEZE AND RESTORE</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#f-fail-safe-escalation-and-boot-release">F. FAIL-SAFE ESCALATION AND BOOT RELEASE</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#g-system-integration">G. SYSTEM INTEGRATION</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#v-physical-properties">V. PHYSICAL PROPERTIES</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vi-fault-tolerance-assessment">VI. FAULT TOLERANCE ASSESSMENT</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#a-methodology-and-functional-regression">A. METHODOLOGY AND FUNCTIONAL REGRESSION</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#b-critical-service-and-escalation">B. CRITICAL SERVICE AND ESCALATION</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#c-benefit-and-cost-of-deferral">C. BENEFIT AND COST OF DEFERRAL</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#d-monte-carlo-policy-pilot">D. MONTE CARLO POLICY PILOT</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#e-integration-checks">E. INTEGRATION CHECKS</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#f-limitations">F. LIMITATIONS</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#vii-conclusion">VII. CONCLUSION</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#acknowledgment">ACKNOWLEDGMENT</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#references">REFERENCES</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#author-biographies">AUTHOR BIOGRAPHIES</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="../..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href="../.." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Paper — IEEE Access</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="a-heterogeneous-polarfire-soc-with-linux-processing-and-a-plic-coordinated-risc-v-tmr-safety-domain">A Heterogeneous PolarFire SoC With Linux Processing and a PLIC-Coordinated RISC-V TMR Safety Domain<a class="headerlink" href="#a-heterogeneous-polarfire-soc-with-linux-processing-and-a-plic-coordinated-risc-v-tmr-safety-domain" title="Permanent link">&para;</a></h1>
+<p><strong>Author(s):</strong> [Author names to be supplied]</p>
+<p><strong>Affiliation(s):</strong> [Institution, city, country to be supplied]</p>
+<p><strong>Corresponding author:</strong> [Name and email to be supplied]</p>
+<h2 id="abstract">ABSTRACT<a class="headerlink" href="#abstract" title="Permanent link">&para;</a></h2>
+<p>This article presents a heterogeneous RISC-V system-on-chip (SoC) on a PolarFire SoC field-programmable gate array (FPGA) that combines a Linux-capable hard-processor domain with a fabric-resident triple modular redundancy (TMR) safety domain. The TMR domain executes bare-metal critical control on three lockstep replicas with protected shadow storage and triplicated tightly coupled memories. Recovery drains in-flight instructions, resets the pipelines and restores the program counter, register file and 16 control and status registers from the shadow state; pipeline state itself is neither saved nor repaired. Recovery is a platform-level interrupt controller (PLIC) source, so firmware chooses at run time, per interrupt source, which tasks are critical and may precede restoration, with watchdog fallback and obsolete-request cleanup. Because the PLIC arbitrates recovery, it is also triplicated, and its stored state is rewritten from the majority on every clock. A paired experiment with one stored register upset quantifies this trade-off: deferral removes the 42-cycle restoration stall from a 1,885-cycle critical job and from the actuator-command spacing, but lengthens the reduced-redundancy window from 45–93 to 722–1,922 cycles. A retained supervisor overrides deferral when the trusted replica pair loses agreement, isolates outputs and holds them safe through reset and qualified boot. Verification includes 127 single-core and 236 integrated TMR cases, 32 matched workload runs and a 96-trial Monte Carlo pilot. After place-and-route, the standalone TMR SoC with the triplicated PLIC uses 53,161 4-input lookup tables and meets timing at 12.5 MHz. Full-platform timing closure, Linux boot, application deadlines and radiation qualification remain unverified.</p>
+<p><strong>INDEX TERMS—</strong> Critical control, fail-safe systems, fault injection, field-programmable gate arrays, heterogeneous systems, interrupt controllers, Linux, PolarFire SoC, recovery, RISC-V, system-on-chip, triple modular redundancy.</p>
+<h2 id="i-introduction">I. INTRODUCTION<a class="headerlink" href="#i-introduction" title="Permanent link">&para;</a></h2>
+<p>Small satellites, including CubeSats in low Earth orbit (LEO), often use commercial off-the-shelf (COTS) processors, memories and programmable logic to meet constraints on cost, development time and onboard capability [1]. Radiation can produce single-event effects (SEEs), total ionizing dose and displacement damage [2]; single-event upsets (SEUs) may corrupt processor state, memory contents or FPGA configuration. For low-volume missions whose requirements and payload interfaces are still changing, a field-programmable gate array (FPGA) offers a shorter architecture-to-hardware loop than a custom radiation-hardened ASIC [3, 4]. A COTS FPGA is not radiation-hardened by default, and FPGA results do not establish the area, timing or reliability of an ASIC implementation.</p>
+<p>We target a flash-based PolarFire SoC, whose nonvolatile configuration cells are specified by the manufacturer as SEU immune [5, 6], on the Discovery Kit device MPFS095T-1FCSG325E [7]. This addresses a configuration fault source that can otherwise alter several replicas on an SRAM-configured FPGA. User state, user memories and shared logic remain susceptible and need architectural protection.</p>
+<p>Triple modular redundancy (TMR) masks a fault confined to one replica, as in the ARM Triple Core Lock-Step (TCLS) design [8], at a substantial cost in logic, memory and frequency [9, 10]. Masking does not repair the replica: until it is resynchronized, a second fault can defeat the vote. Immediate repair, however, suspends control service at an arbitrary instant. This work separates what is protected from when a detected fault is repaired. The control processor stays in full TMR, and recovery is a platform-level interrupt controller (PLIC) source, so firmware selects, per application interrupt source and at run time, which services precede restoration. If the two remaining replicas stop agreeing, containment and reset override that selection.</p>
+<p>The target is a heterogeneous system-on-chip (SoC). The hard RISC-V processor subsystem runs a Linux-capable platform for payload data handling and system management, while a fabric RV32IMC microcontroller (MCU) in persistent TMR serves critical control, monitoring and actuators. The contributions are:</p>
+<ol>
+<li>A TMR control architecture with explicit state-observation and restoration channels, protected shadow storage and triplicated tightly coupled memories (TCMs).</li>
+<li>A coordinated recovery and safety organization: priority/claim arbitration in a triplicated PLIC, state capture through pipeline drain, watchdog fallback and request cleanup govern correctable recovery, while a retained supervisor isolates outputs and resets the control domain when the trusted replica pair loses agreement. A paired experiment measures what deferral buys and costs.</li>
+<li>An RTL/firmware integration of this safety domain with the Linux-capable hard-processor domain, open peripherals, program loading and bounded application messaging.</li>
+</ol>
+<p>Section II states the fault model. Section III reviews existing protection. Section IV describes the proposed protection, Section V its physical properties and Section VI the fault tolerance assessment. Section VII concludes.</p>
+<h2 id="ii-fault-model-and-protection-boundary">II. FAULT MODEL AND PROTECTION BOUNDARY<a class="headerlink" href="#ii-fault-model-and-protection-boundary" title="Permanent link">&para;</a></h2>
+<p>The design assumption is a single transient upset affecting one protected replica at a time. Single-core and integrated TMR configurations are exercised by register-transfer-level (RTL) fault injection (FI) in stored state and qualified output nets. A retained-suspect mechanism adds containment for tested subsequent observable disagreement. The design cannot guarantee correct majority data under arbitrary two-replica faults, and it does not detect corruption in state that is never used or compared.</p>
+<p>The replicated sphere contains the three CPU replicas, shadow state, the TCM paths and the PLIC. The interconnect, peripherals, voters (including those of the PLIC), clock and reset, interrupt request inputs and the hard processor subsystem are single-copy. Shared-control faults, common-mode faults and permanent faults require separate protection and validation. PolarFire configuration immunity is a device property taken from manufacturer data [6], not a result of this study; user SRAM, fabric registers and logic transients remain in the fault model. The Discovery Kit is not a radiation-qualified implementation, and no radiation or device characterization was performed.</p>
+<h2 id="iii-state-of-the-art-protection">III. STATE-OF-THE-ART PROTECTION<a class="headerlink" href="#iii-state-of-the-art-protection" title="Permanent link">&para;</a></h2>
+<h3 id="a-protection-approaches">A. PROTECTION APPROACHES<a class="headerlink" href="#a-protection-approaches" title="Permanent link">&para;</a></h3>
+<p>Wilson et al. [9, 10] evaluated TMR RISC-V soft processors with fault injection and neutron irradiation and showed that reliability improvement must be reported with resource and frequency costs and with failures from unprotected components. Selective hardening and partial TMR reduce that cost [11, 12], but what stays outside the replication boundary remains exposed, and shared components remain sources of failure [13, 14]. This motivates declaring the protected boundary explicitly.</p>
+<p>Other techniques protect a single core inside its pipeline [15]. Temporal Lockstep [16] executes each instruction of an Ibex core twice, with selective TMR for control logic and architectural storage. That work targets ASIC implementation: a 65-nm CMOS prototype reports a 1.86× core area and recovery within three cycles for faults during single-cycle instructions, at 1.9× CoreMark execution time. Its protection is built into the processor hardware, and software appears only as an optional periodic register scrubbing routine. The present work instead targets an FPGA for design flexibility, since the replication boundary, memory organization and recovery logic can be revised, reimplemented and re-evaluated on the same device, and it treats recovery as a hardware-software function. Program memory is a further difference. Temporal Lockstep fetches each instruction once and supplies the same word to both executions, so an error already present in that word is repeated identically and the temporal comparison cannot detect it; the publication describes no separate protection of program memory [16]. Here, three instruction TCM copies are majority-voted on each fetch.</p>
+<p>Mach and Kohútka [17] extend [15] with a duplicated front pipeline for detection and a triplicated back pipeline for tolerance, adding duplicated ECC-protected register files with scrubbing, TMR control and status registers (CSRs) with configurable refresh and protection of the bus and memory interface. Execution faults restart the instruction without software. Synthesis in 28 nm reports 8.3% more area and 11% more power than a dual-core lockstep, which provides detection only. The approach modifies the core microarchitecture, and the publication does not address how recovery is ordered against application interrupts.</p>
+<p>Memory content scrubbing and FPGA configuration scrubbing address different fault sources [18]. Formal analysis with control-state restrictions can show whether a fault can violate a property [19], which differs from an empirical failure probability. Fault-injection benchmark research cautions that general-purpose workloads alone may not exercise orthogonal fault behaviors [20]; targeted tests are therefore used together with workloads.</p>
+<h3 id="b-lockstep-recovery-and-the-remaining-gap">B. LOCKSTEP RECOVERY AND THE REMAINING GAP<a class="headerlink" href="#b-lockstep-recovery-and-the-remaining-gap" title="Permanent link">&para;</a></h3>
+<p>Hybrid Modular Redundancy (HMR) [21] is the closest RISC-V reference. It groups the cores of a computing cluster into dual-core or triple-core lockstep on demand, offers software resynchronization and a hardware rapid-recovery extension with continuous backup of program counter (PC), register file (RF) and CSR state, and reports 363 cycles for software recovery in triple mode and 24 cycles for rapid recovery. It assumes that memories outside the cores are protected by dedicated techniques. HMR offers more flexibility than the present design, and no recovery-speed advantage is claimed here. At the scheduling level, software repair can be made preemptable by real-time tasks [22], and re-execution demand can be managed by mixed-criticality scheduling [23].</p>
+<p>For recovery arbitration, TCLS [8, 24], Yaman [25] and HMR [21] all consider deferring resynchronization, at different levels of detail. TCLS gives the most complete description: software selects immediate or on-demand recovery through control registers, starts a deferred resynchronization, and the design escalates to a fail-safe state on uncorrectable errors [8, 24]. Yaman proposes, as a concept, software that waits for critical tasks before resetting the cores [25]. HMR states that delayed resynchronization can be enabled and that a second mismatch ends the delay, without detailing how the option is configured or when the delay otherwise ends [21]. These descriptions leave the recovery instant to software or to a mode setting. They do not specify or evaluate an arbitration that orders the recovery request against individual application interrupt sources under run-time priorities, with a hardware bound on the waiting time.</p>
+<p>A recent design makes redundancy selectable by custom instructions: a three-core RISC-V cluster switches among six modes, from independent execution to triple-core lockstep, within 3–10 cycles and recovers by software rollback from checkpoints held in private memory [26]. Synthesis in 28 nm reports 3.18× the area and 2.64× the power of one core. This offers more flexibility than a fixed TMR processor, but its recovery has three limitations for a control application. First, rollback re-executes code after the checkpoint while stores issued before detection remain in effect; the authors identify possible memory corruption and duplicate actuator triggering and leave their avoidance to a programming contract. Second, detection does not ensure recovery: for single-bit faults in triple-core mode with one benchmark, the reported rollback success is 88.23–97.10%, depending on checkpoint density. Third, a detected mismatch raises an interrupt that starts rollback, and the publication describes no option to order recovery after pending critical services; its recovery bound of 115 cycles also excludes detection latency, reported up to 13,317 cycles in a loosely coupled mode [26]. These observations motivate two properties pursued here. Restoration returns the replicas to the voted state at the point where execution is paused, so that completed stores and actuator commands are not re-executed, except that a forced drain timeout can cut an unfinished transaction. The start of restoration is ordered by interrupt priority, so that firmware decides which services precede it.</p>
+<p>Deferred recovery, shadow-state backup and fail-safe operation therefore each have precedents. The claim of this work is their implemented coordination for an interrupt-driven RISC-V control MCU: configurable service ordering, restoration that preserves work completed while recovery waits, and peripheral-safe escalation that software cannot postpone.</p>
+<h2 id="iv-proposed-protection">IV. PROPOSED PROTECTION<a class="headerlink" href="#iv-proposed-protection" title="Permanent link">&para;</a></h2>
+<h3 id="a-architecture-overview">A. ARCHITECTURE OVERVIEW<a class="headerlink" href="#a-architecture-overview" title="Permanent link">&para;</a></h3>
+<p>The proposed architecture is a heterogeneous RISC-V SoC on one flash-based FPGA that serves two kinds of workload. Payload data processing and system management need an operating system, memory capacity and network access, whereas critical control needs bare-metal timing and fault tolerance. The motivation is to give each its own processor and memory, to apply TMR only where control depends on it, and to connect the two through a narrow, explicit interface. As shown in Fig. 1, the architecture consists of (a) a high-performance domain, (b) a TMR safety domain and (c) a fabric bridge between them.</p>
+<p><img alt="Block diagram of the heterogeneous SoC with both domains and a legend" src="../../img/paper-access/heterogeneous-soc.svg" /></p>
+<p><em>FIGURE 1. Overview of the proposed heterogeneous PolarFire SoC: (a) high-performance domain in the hard microprocessor subsystem, (b) TMR safety domain in the FPGA fabric and (c) bridge between them, which exists only in the MSS-integrated build. Colors give the redundancy of each block. Interrupt request wiring is omitted, and off-chip application I/O requires board-specific mapping.</em></p>
+<p>The high-performance domain (Fig. 1(a)) is the hard microprocessor subsystem (MSS) of the device, with its U54 application cores, E51 monitor core, cache hierarchy, DDR controller and peripherals. It runs Linux with the vendor DDR, storage and network integration, and hosts the application, collector and mailbox client software. It is outside the TMR boundary and is assumed trusted.</p>
+<p>The TMR safety domain (Fig. 1(b)) executes bare-metal RV32IMC code on three lockstep replicas of one logical hart, each with its own instruction and data tightly coupled memory. Voters compare their bus, commit, CSR and memory outputs. Voted updates maintain a triplicated shadow state, from which a recovery controller restores the replicas when the triplicated PLIC grants the request. A retained safety supervisor can override this order, stop new bus commands and force the outputs to safe values. The system bus, DMA, timers and peripherals receive voted values and are single-copy.</p>
+<p>The bridge (Fig. 1(c)) connects the fabric interface controller of the MSS to the safety domain through a clock-domain-crossing router. It provides a bounded application mailbox, and a laboratory block that loads programs, injects faults and records events. Recovery and fail-safe decisions are made inside the safety domain and do not depend on Linux scheduling, and an operational reset of that domain leaves the MSS and the laboratory record intact.</p>
+<p>The following subsections describe the control core and its state boundary (IV-B), replication and memory protection (IV-C), PLIC-coordinated recovery (IV-D), the restore sequence (IV-E), fail-safe escalation (IV-F) and system integration (IV-G).</p>
+<h3 id="b-control-core-and-state-boundary">B. CONTROL CORE AND STATE BOUNDARY<a class="headerlink" href="#b-control-core-and-state-boundary" title="Permanent link">&para;</a></h3>
+<p>The execution datapath is derived from Hummingbird E203 [27], whose attribution is retained: an RV32IMC machine-mode core with Zicsr/Zifencei, 32 registers, an instruction fetch unit followed by a combined decode/execute/write-back stage, an iterative multiply/divide unit, a two-entry outstanding-instruction tracking FIFO (OITF) and 64 KiB each of instruction TCM (ITCM) and data TCM (DTCM) per replica. Floating-point, atomic, cache and memory-management units are absent.</p>
+<p>The core exposes three typed ports for recovery commands, voted CSR data and observation of register write-backs, CSR updates, implicit trap/return effects and quiet/resume information. A 16-address CSR inventory defines what is restored; constant identification CSRs need no restore writes. The 32-slot RF restoration runs in parallel with CSR restoration.</p>
+<h3 id="c-replication-voting-and-memory-protection">C. REPLICATION, VOTING AND MEMORY PROTECTION<a class="headerlink" href="#c-replication-voting-and-memory-protection" title="Permanent link">&para;</a></h3>
+<p>Three CPU instances execute one logical hart with common clock, reset and interrupt inputs and voted responses (Fig. 2). Qualified comparison prevents inactive data fields from creating spurious mismatches. Voted architectural updates maintain triplicated shadow banks [28]. ITCM and DTCM controllers and RAMs are triplicated, and memory voting masks one divergent response and records the disagreement. A background ITCM scrubber detects copy disagreement, with firmware-assisted rewriting or trusted-image reload. DTCM carries error-correcting code (ECC) and reports errors on access; it has no background scrubber. Neither mechanism repairs FPGA configuration memory [18, 28].</p>
+<p><img alt="Implemented TMR-oriented CPU TMR system" src="../../img/paper-access/cpu-tmr.svg" /></p>
+<p><em>FIGURE 2. Three control-core replicas with state/recovery channels, shadow storage, TCM protection, recovery through the triplicated PLIC and retained fail-safe supervision. Shared blocks remain outside the replicated execution boundary.</em></p>
+<h3 id="d-software-configurable-plic-recovery">D. SOFTWARE-CONFIGURABLE PLIC RECOVERY<a class="headerlink" href="#d-software-configurable-plic-recovery" title="Permanent link">&para;</a></h3>
+<p>Core recovery is PLIC source 15 and TCM error reporting is source 14. In deferred mode, a mismatch raises the recovery request while the healthy majority continues to execute. Sources with a priority above recovery are claimed first; claiming source 15 starts restoration in hardware, and the request is deasserted when the claim is observed. A critical handler with interrupts disabled completes before the claim. A watchdog bounds the waiting time, and obsolete requests are retracted so that one fault does not cause a second recovery. Immediate mode starts recovery without waiting. Firmware can change priorities, enables, thresholds and mode per operating mode without changing the RTL. The selection is per interrupt source and does not guarantee that every critical job finishes before restoration, because interrupt masking, arrival times, watchdog expiry and fatal escalation still apply. The PLIC does not schedule software tasks.</p>
+<p>Because this arbitration decides when recovery starts, an upset in a pending, enable or priority bit could delay, drop or duplicate a recovery. The PLIC is therefore triplicated. The three copies receive identical bus and interrupt inputs. Every persistent bit (gateway in-flight flags, pending bits, priorities, enables and threshold) is read from the bitwise majority of the copies and rewritten on every clock, so a flipped bit is repaired at the next edge, including configuration bits that software rarely rewrites. Bus handshakes, read data, the external interrupt and the claim pulses are majority-voted. The register map and fault-free cycle behavior are unchanged, and a disagreement is masked without being reported. The voters, bus, request inputs and their synchronizers remain single.</p>
+<h3 id="e-drain-freeze-and-restore">E. DRAIN, FREEZE AND RESTORE<a class="headerlink" href="#e-drain-freeze-and-restore" title="Permanent link">&para;</a></h3>
+<p>Fig. 3 shows the recovery sequence. Detection does not freeze the saved state: while recovery waits and during pipeline drain, voted RF, CSR and trap updates continue to reach the shadow banks. Otherwise, a critical handler that had computed a value, stored it or written an actuator command would be rolled back, losing the result or repeating an accepted command. When recovery starts, the core is asked to quiesce. Once the fetch unit is quiet, the OITF is empty and no exception sequence is active, the sequencer records the voted resume PC, freezes the shadows, resets the three pipelines, writes the saved state into all replicas and resumes.</p>
+<p><img alt="Recovery controller and shadow sequencer" src="../../img/paper-access/recovery-flow.svg" /></p>
+<p><em>FIGURE 3. Recovery controller. PLIC claim or watchdog expiry starts drain, freeze, pipeline reset, RF/CSR restoration and PC resume.</em></p>
+<p>The recovery boundary is architectural state. Fetch, branch-prediction, OITF, multiply/divide and load/store control state are emptied by the drain and cleared by reset, not repaired. A fault confined to such state that never reaches a voted output or commit update is neither detected nor cleaned. Memory and peripheral writes already accepted are not rolled back. A drain timeout of 255 can force the freeze and records a flag; in that case an incomplete instruction or bus transaction is cut by the reset, a path not covered by a dedicated test. The GPIO peripheral is not reset during core-only restoration, so it holds the last voted actuator command; whether the 40–45-cycle interval, plus any deferral, is acceptable to an actuator requires application analysis.</p>
+<h3 id="f-fail-safe-escalation-and-boot-release">F. FAIL-SAFE ESCALATION AND BOOT RELEASE<a class="headerlink" href="#f-fail-safe-escalation-and-boot-release" title="Permanent link">&para;</a></h3>
+<p>A retained supervisor records the first suspect replica and then monitors the other two directly. Loss of their agreement, even toward a common wrong value, or disagreement of all pairs, bypasses PLIC arbitration (Fig. 4). GPIO values and output enables are forced to configured safe settings and new CPU commands are blocked; after two isolation cycles, the operational domain is reset for 16 cycles. Memories and the supervisor are retained. GPIO stays safe until firmware acknowledges a healthy boot; a 65,536-cycle boot timeout or renewed disagreement locks the domain in reset. The interrupted job is abandoned and a fresh job starts from boot, so firmware must initialize the state it depends on. Previously accepted transactions cannot be undone. Supervisor storage is triplicated with majority feedback; its next-state logic, voters, clock and reset are not.</p>
+<p><img alt="Fail-safe state machine integrated with TMR-oriented CPU" src="../../img/paper-access/safety-flow.svg" /></p>
+<p><em>FIGURE 4. Retained supervisor. ISOLATE clamps outputs before operational reset; BOOT keeps GPIO safe until a qualified acknowledgment.</em></p>
+<h3 id="g-system-integration">G. SYSTEM INTEGRATION<a class="headerlink" href="#g-system-integration" title="Permanent link">&para;</a></h3>
+<p>The control SoC integrates three UARTs, SPI and QSPI boot, two I2C controllers, four timers with 16 PWM channels, two GPIO banks and a DMA controller; serial, timer, GPIO and bus IP are reused from E203 [27] under their licenses. These shared peripherals are driven after voting and are not triplicated.</p>
+<p>Through the MSS fabric interface [29], Linux loads and verifies programs, controls stored-state fault injection and collects an event trace in logic that survives operational reset. A separate mailbox carries bounded request/reply messages while the MCU runs: two four-slot queues exchange frames with epoch, sequence, up to 16 payload bytes and CRC-32. Core-only restoration retains the queues; operational reset flushes them and increments the epoch, so both sides resynchronize and the client does not replay a command automatically. The MSS is assumed trusted. Board use still requires a matching boot and Linux image, timing constraints and electrical I/O validation.</p>
+<h2 id="v-physical-properties">V. PHYSICAL PROPERTIES<a class="headerlink" href="#v-physical-properties" title="Permanent link">&para;</a></h2>
+<p>The design is implemented with Libero SoC 2026.1 and Synplify for MPFS095T-1FCSG325E. Table I reports synthesis results at two boundaries, including the current block RTL with the triplicated PLIC. The rows come from different source snapshots and boundaries, so their differences do not measure the cost of Linux integration or instrumentation. Netlist audits confirm three core instances, three memory groups, six TCM controllers and three 138-bit supervisor banks, and in the current row three PLIC copies of 170 flip-flops each. In the last two rows each memory group occupies 84 LSRAMs, 20 of them for DTCM ECC.</p>
+<p><strong>TABLE I. SYNTHESIS RESULTS BEFORE PLACE-AND-ROUTE.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Build</th>
+<th>Scope</th>
+<th style="text-align: right;">LUT</th>
+<th style="text-align: right;">SLE</th>
+<th style="text-align: right;">RAM1K20</th>
+<th style="text-align: right;">RAM64x12</th>
+<th>Tool result</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-6</td>
+<td>MSS reference platform + TMR SoC + lab</td>
+<td style="text-align: right;">69,293</td>
+<td style="text-align: right;">26,668</td>
+<td style="text-align: right;">215</td>
+<td style="text-align: right;">153</td>
+<td>Synthesis PASS</td>
+</tr>
+<tr>
+<td>F-7</td>
+<td>TMR SoC + extended FI lab block</td>
+<td style="text-align: right;">62,668</td>
+<td style="text-align: right;">20,099</td>
+<td style="text-align: right;">192</td>
+<td style="text-align: right;">100</td>
+<td>Synthesis PASS</td>
+</tr>
+<tr>
+<td>F-7 + ECC</td>
+<td>F-7 boundary with DTCM ECC, single PLIC</td>
+<td style="text-align: right;">65,737</td>
+<td style="text-align: right;">22,981</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">106</td>
+<td>Synthesis PASS</td>
+</tr>
+<tr>
+<td>Current</td>
+<td>Same boundary, triplicated PLIC</td>
+<td style="text-align: right;">66,707</td>
+<td style="text-align: right;">23,308</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">106</td>
+<td>Synthesis PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Table II compares single-core and TMR builds of the standalone bring-up SoC after place-and-route, with the same RTL, constraints, tools and firmware; the single-core build has one CPU, one TCM set and no recovery controller. This matched pair and its power estimate were obtained with a single-copy PLIC. The last column reports the TMR build repeated with the triplicated PLIC, for which only the three PLIC source files changed. Neither includes the MSS or FI laboratory. Both meet multi-corner setup and hold timing at 12.5 MHz. Power is a Libero SmartPower estimate (typical, 25 °C) from the activity of a zero-delay post-layout simulation running the same control loop for 400 µs.</p>
+<p><strong>TABLE II. SINGLE-CORE AND TMR BUILDS: POST-LAYOUT RESOURCES AND ESTIMATED POWER.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Metric</th>
+<th style="text-align: right;">Single core</th>
+<th style="text-align: right;">TMR</th>
+<th style="text-align: right;">TMR / single</th>
+<th style="text-align: right;">TMR, triplicated PLIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4LUT</td>
+<td style="text-align: right;">21,736</td>
+<td style="text-align: right;">52,097</td>
+<td style="text-align: right;">2.40</td>
+<td style="text-align: right;">53,161</td>
+</tr>
+<tr>
+<td>DFF</td>
+<td style="text-align: right;">12,231</td>
+<td style="text-align: right;">26,656</td>
+<td style="text-align: right;">2.18</td>
+<td style="text-align: right;">26,996</td>
+</tr>
+<tr>
+<td>uSRAM</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1.00</td>
+<td style="text-align: right;">12</td>
+</tr>
+<tr>
+<td>LSRAM</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">252</td>
+</tr>
+<tr>
+<td>Total power, estimated (mW)</td>
+<td style="text-align: right;">98.51</td>
+<td style="text-align: right;">130.31</td>
+<td style="text-align: right;">1.32</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+<tr>
+<td>Static power, estimated (mW)</td>
+<td style="text-align: right;">83.18</td>
+<td style="text-align: right;">84.97</td>
+<td style="text-align: right;">1.02</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+<tr>
+<td>Dynamic power, estimated (mW)</td>
+<td style="text-align: right;">15.33</td>
+<td style="text-align: right;">45.34</td>
+<td style="text-align: right;">2.96</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+<tr>
+<td>Memory power, estimated (mW)</td>
+<td style="text-align: right;">13.15</td>
+<td style="text-align: right;">39.45</td>
+<td style="text-align: right;">3.00</td>
+<td style="text-align: right;">not measured</td>
+</tr>
+</tbody>
+</table>
+<p>Triplicating the PLIC adds 1,064 4LUTs (2.0%) and 340 flip-flops (1.3%) to the TMR build. That build still meets multi-corner timing at 12.5 MHz, with a worst core-clock slack of 17.545 ns for setup and 0.072 ns for hold, against 17.208 ns and 0.053 ns before the change <a href="../../data/plic-tmr/validation.json">record</a>.</p>
+<p>In the matched pair, TMR adds an estimated 31.80 mW. Memory accounts for 26.30 mW of the 30.01-mW dynamic increase, and static power dominates the total at this clock rate. These <a href="../../data/power/smartpower.json">power data</a> cover one workload and operating point, exclude delay-induced glitches, fault activity and board components, and are not measurements (<a href="../../power-estimation/">procedure</a>). The vendor RAM model emitted address warnings, confirmed to precede the workload only in the single-core run.</p>
+<p>Six fixed-input kernels and their recovery cases were run in single and TMR modes in RTL simulation, 32 matched runs in total over two internal profiles, using a timer independent of restored counters. Table III shows that TMR does not change fault-free cycle counts. The 20 TMR runs of the two profiles were repeated with the triplicated PLIC and gave identical counts. A second internal profile with atomic instructions and 21 CSR slots gives identical counts <a href="../../data/rtl-k31/summary-validation.json">data</a>.</p>
+<p><strong>TABLE III. MEASURED WORKLOAD CYCLES.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Workload / policy</th>
+<th style="text-align: right;">Single core</th>
+<th style="text-align: right;">TMR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC, fault-free</td>
+<td style="text-align: right;">36,932</td>
+<td style="text-align: right;">36,932</td>
+</tr>
+<tr>
+<td>FIR, fault-free</td>
+<td style="text-align: right;">12,626</td>
+<td style="text-align: right;">12,626</td>
+</tr>
+<tr>
+<td>Matrix, fault-free</td>
+<td style="text-align: right;">13,206</td>
+<td style="text-align: right;">13,206</td>
+</tr>
+<tr>
+<td>Sort, fault-free</td>
+<td style="text-align: right;">10,576</td>
+<td style="text-align: right;">10,576</td>
+</tr>
+<tr>
+<td>Copy, fault-free</td>
+<td style="text-align: right;">6,333</td>
+<td style="text-align: right;">6,333</td>
+</tr>
+<tr>
+<td>Periodic, five frames, fault-free</td>
+<td style="text-align: right;">48,274</td>
+<td style="text-align: right;">48,274</td>
+</tr>
+<tr>
+<td>CRC, immediate or watchdog recovery</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">36,984</td>
+</tr>
+<tr>
+<td>CRC, claim-triggered recovery</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">37,038</td>
+</tr>
+<tr>
+<td>Periodic, claim-triggered recovery</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">48,284</td>
+</tr>
+</tbody>
+</table>
+<p>Restoration takes 40 cycles for immediate and watchdog recovery and 45 for claim-triggered recovery. In the periodic fault case, one frame of five misses its synthetic deadline (8,364 against 8,350 cycles) although its output is correct. No operating-frequency, board-timing or board-power measurement was made, and complete-system place-and-route remains unverified.</p>
+<h2 id="vi-fault-tolerance-assessment">VI. FAULT TOLERANCE ASSESSMENT<a class="headerlink" href="#vi-fault-tolerance-assessment" title="Permanent link">&para;</a></h2>
+<h3 id="a-methodology-and-functional-regression">A. METHODOLOGY AND FUNCTIONAL REGRESSION<a class="headerlink" href="#a-methodology-and-functional-regression" title="Permanent link">&para;</a></h3>
+<p>RTL simulation covers a single-core baseline and the complete TMR SoC top with three cores, triplicated TCM, PLIC, recovery, supervisor, bus and pads. A case passes only on a host signature comparison. Table IV summarizes the regression on the current RTL. Seven architectural tests exceed the memory capacity and one has an assembler incompatibility; this is not a compliance certification. An independent monitor confirms 16 CSR restore strobes at each core in all 63 completed restoration sequences.</p>
+<p><strong>TABLE IV. REGRESSION RESULTS.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Group</th>
+<th style="text-align: right;">Single core</th>
+<th style="text-align: right;">TMR</th>
+<th>Checked behavior</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Base ISA</td>
+<td style="text-align: right;">39 PASS</td>
+<td style="text-align: right;">39 PASS</td>
+<td>Instruction execution</td>
+</tr>
+<tr>
+<td>Directed CPU</td>
+<td style="text-align: right;">20 PASS</td>
+<td style="text-align: right;">20 PASS</td>
+<td>M/C, CSR/trap, counters, dependencies</td>
+</tr>
+<tr>
+<td>Architectural signatures</td>
+<td style="text-align: right;">68 PASS</td>
+<td style="text-align: right;">68 PASS</td>
+<td>Comparison with pinned references</td>
+</tr>
+<tr>
+<td>Fault-injection compatibility</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">70 PASS</td>
+<td>Masking, priority, watchdog, TCM</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">6 PASS</td>
+<td>Boot and image reload</td>
+</tr>
+<tr>
+<td>Safety</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">13 PASS</td>
+<td>Isolation, reset, acknowledgment, lockout</td>
+</tr>
+<tr>
+<td>Stored-state/control follow-up</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">20 PASS</td>
+<td>Control oracle, phase faults, supervisor upsets, reboot</td>
+</tr>
+<tr>
+<td>Total</td>
+<td style="text-align: right;">127/127</td>
+<td style="text-align: right;">236/236</td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>The first rerun passed only 214 of 236 TMR cases. The 22 failures came from the test infrastructure: an inherited stimulus pulse drove an interrupt line that is now shared, and interrupt firmware saved registers it had never written, propagating unknown values through DTCM ECC. Removing the pulse and initializing registers at start-up resolved all of them without an RTL change <a href="../../data/rtl-k31/summary-validation.json">record</a>. Register initialization is therefore a firmware requirement.</p>
+<p>The triplicated PLIC was also tested on its own. Over 100,000 random bus and interrupt cycles its outputs match those of a single-copy PLIC. One bit was then flipped in one copy per trial, 378 trials covering 126 flip-flop bits in each of three copies. No flip reached a voted output; stored bits agreed again after one clock, and four upsets in pipeline flops needed two. The same 126 flips applied to a single-copy PLIC changed an output in 94 cases. The flip-flops of the bus response stage were not injected, and the PLIC was not injected inside the complete SoC <a href="../../data/plic-tmr/validation.json">record</a>.</p>
+<h3 id="b-critical-service-and-escalation">B. CRITICAL SERVICE AND ESCALATION<a class="headerlink" href="#b-critical-service-and-escalation" title="Permanent link">&para;</a></h3>
+<p>A proportional-integral (PI) control workload computes 32 actuator commands from synthetic temperature samples; an independent model checks commands, outputs and three memory signatures. Table V groups outcomes after confirmed one-bit mutations of stored state. Response is measured in clock edges against a synthetic 2,400-edge deadline.</p>
+<p><strong>TABLE V. STORED-STATE AND CONTROL OUTCOMES.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Scenario</th>
+<th>Observed behavior</th>
+<th style="text-align: right;">Reset</th>
+<th style="text-align: right;">Response (edges)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Clean run</td>
+<td>Correct commands and signature</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">1,885</td>
+</tr>
+<tr>
+<td>Single RF or CSR upset</td>
+<td>Critical service completes, then one recovery</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">1,885</td>
+</tr>
+<tr>
+<td>Selected two-replica upsets</td>
+<td>Safe escalation; fresh post-boot job correct</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">1,884</td>
+</tr>
+<tr>
+<td>Upsets during recovery phases</td>
+<td>Masked by restoration or a further recovery</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">1,885</td>
+</tr>
+<tr>
+<td>Two unused CSR corruptions</td>
+<td>Corruption stays latent; outputs correct</td>
+<td style="text-align: right;">No</td>
+<td style="text-align: right;">1,885</td>
+</tr>
+<tr>
+<td>Supervisor state or timer upset</td>
+<td>Safe hold and reset; fresh job correct</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">1,884</td>
+</tr>
+<tr>
+<td>Cleared ITCM, flash reload</td>
+<td>Program reloaded; control correct</td>
+<td style="text-align: right;">Yes</td>
+<td style="text-align: right;">1,884</td>
+</tr>
+<tr>
+<td>Corrupted flash payload</td>
+<td>Locked; no job completes</td>
+<td style="text-align: right;">Locked</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Fig. 5 shows a deferred recovery in which the critical service completes before restoration. In the two-replica case, the interrupted job is aborted and safe GPIO precedes the reset pulse. Some second upsets are overwritten or handled by another ordinary recovery, so the containment claim is limited to the tested observable conditions <a href="../../data/tmro-v1/results.json">records</a>.</p>
+<p><img alt="Critical service and deferred restoration on TMR-oriented CPU" src="../../img/paper-access/f2-control-rf-single.svg" /></p>
+<p><em>FIGURE 5. Measured single-upset sequence in RTL simulation: critical service completes before claim-triggered restoration.</em></p>
+<h3 id="c-benefit-and-cost-of-deferral">C. BENEFIT AND COST OF DEFERRAL<a class="headerlink" href="#c-benefit-and-cost-of-deferral" title="Permanent link">&para;</a></h3>
+<p>The control firmware was built with deferred and immediate policies, and one bit of the persistent setpoint register in core 0 was flipped at four offsets. All ten runs, including two fault-free controls, produce correct signatures without reset. Table VI reports response, maximum spacing between actuator commands, and exposure from upset to recovery completion.</p>
+<p><strong>TABLE VI. DEFERRED VERSUS IMMEDIATE RECOVERY FOR ONE STORED UPSET.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th style="text-align: right;">Upset offset (edges)</th>
+<th style="text-align: right;">Response (edges)</th>
+<th style="text-align: right;">Max command spacing (edges)</th>
+<th style="text-align: right;">Exposure (edges)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fault-free</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">1,885</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">—</td>
+</tr>
+<tr>
+<td>Deferred (claim)</td>
+<td style="text-align: right;">0 / 300 / 600 / 1,200</td>
+<td style="text-align: right;">1,885</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">1,922 / 1,622 / 1,322 / 722</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,927</td>
+<td style="text-align: right;">58</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>Immediate</td>
+<td style="text-align: right;">300 / 600 / 1,200</td>
+<td style="text-align: right;">1,927</td>
+<td style="text-align: right;">100</td>
+<td style="text-align: right;">93 / 83 / 63</td>
+</tr>
+</tbody>
+</table>
+<p>Deferral removes a 42-edge stall from the critical job and keeps command spacing unchanged, but lengthens operation with reduced redundancy by one to two orders of magnitude. It is preferable only when the deadline or spacing limit falls inside the narrow interval that the stall would violate and the application accepts the longer exposure; a risk estimate would require a measured upset rate. Claim-triggered recovery is not free when nothing competes with it. In three periodic-workload trials with an 82-edge slack, the first controller added 151 edges, including a redundant second handler invocation. Deasserting the request at claim reduced this to 97 edges, and a four-register handler to 73 edges, which meets the deadline by 9–10 edges; immediate recovery adds 42. Handler length must therefore be part of the timing budget <a href="../../data/defer-latency/claim-fix.csv">measurements</a>.</p>
+<h3 id="d-monte-carlo-policy-pilot">D. MONTE CARLO POLICY PILOT<a class="headerlink" href="#d-monte-carlo-policy-pilot" title="Permanent link">&para;</a></h3>
+<p>A paired, stratified Monte Carlo pilot compares immediate, claim-triggered and 10,000-cycle watchdog recovery, adapting the multiobjective view of [30] and stratified FI methodology [31]. CRC and periodic workloads each contribute an RF stratum (x10, x14, x15) and a CSR stratum (mscratch, mtvec) with weight 0.25. Eight faults per stratum are drawn with replacement (seed 20261122) and each is replayed under the three policies. With stratum weights w and adverse counts k out of n draws, the estimate for policy m is</p>
+<div class="math">
+\[
+\widehat p_{\mathrm{adv}}(m)=\sum_{h=1}^{S} w_h\,k_h(m)/n_h.
+\]
+</div>
+
+<p>Adverse outcomes include latent register corruption despite a correct signature. Intervals combine per-stratum Clopper–Pearson bounds [32] into a conservative 95% interval per endpoint and policy. Target disagreement counts cycles, within a 12,000-cycle horizon, in which the three copies of the injected target differ. A policy is nondominated if no other is at least as good in all four objectives of Table VII and better in one. The <a href="../../monte-carlo-pareto-testing/">protocol</a> records eligibility and reproduction.</p>
+<!-- MC_PAPER_RESULTS_START -->
+<p>All 96 policy trials have confirmed mutations, and all satisfy the functional oracle, yet 48 are classified as latent-state errors: correct output does not establish repaired state. There are 32 sampled faults per policy, not 96 independent faults.</p>
+<p><strong>TABLE VII. PAIRED MONTE CARLO RECOVERY-POLICY PILOT.</strong></p>
+<table>
+<thead>
+<tr>
+<th>Policy</th>
+<th>Adverse [95% CI]</th>
+<th>Periodic miss [95% CI]</th>
+<th>Completion/golden</th>
+<th>Target disagreement (cycles)</th>
+<th>Sample Pareto</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>immediate</td>
+<td>50.00% [26.51, 73.49]</td>
+<td>0.00% [0.00, 42.18]</td>
+<td>1.000253</td>
+<td>8433.19</td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>claim</td>
+<td>50.00% [26.51, 73.49]</td>
+<td>18.75% [3.30, 60.66]</td>
+<td>1.000573</td>
+<td>8443.25</td>
+<td>No</td>
+</tr>
+<tr>
+<td>watchdog</td>
+<td>50.00% [26.51, 73.49]</td>
+<td>0.00% [0.00, 42.18]</td>
+<td>1.000253</td>
+<td>10132.44</td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Each policy yields 16 latent-state, 10 detected-and-recovered and 6 masked-or-overwritten trials; claim-triggered recovery has three periodic deadline misses and the others none (Fig. 6). Immediate recovery is the only nondominated policy in this mixture. This does not show that immediate recovery suits every application, because these kernels have no competing critical interrupt; Section VI-C measures that case. The sample is small, and zero observed misses does not establish a zero probability.</p>
+<!-- MC_PAPER_RESULTS_END -->
+
+<p><img alt="Monte Carlo policy outcomes and Pareto projection" src="../../img/monte-carlo-pareto.svg" /></p>
+<p><em>FIGURE 6. Paired RTL Monte Carlo comparison with conservative 95% intervals. The right panel projects two of the four objectives; filled circles denote sample nondominance.</em></p>
+<h3 id="e-integration-checks">E. INTEGRATION CHECKS<a class="headerlink" href="#e-integration-checks" title="Permanent link">&para;</a></h3>
+<!-- IPC_PAPER_RESULTS_START -->
+<p>The mailbox passes 6 RTL runs, with 63 module checks and 362 integration checks including 23 replies verified from firmware running on all three cores. A stored RF mutation is recovered without an epoch change, and an operational reset invalidates an unconsumed reply. Seven software unit tests pass. The standalone mailbox block synthesizes to 2,684 LUTs and 2,881 SLEs. Physical Linux execution on the MSS is unverified <a href="../../data/linux-tmr-ipc/validation.json">data</a>.</p>
+<!-- IPC_PAPER_RESULTS_END -->
+
+<p>The Linux-controlled injection platform passes 11 selected RTL cases and 13 software checks for RF faults <a href="../../data/mss-lab/linux-campaign-validation.json">data</a>, and 12 laboratory cases and 21 software checks after extension to CSR and quiesced TCM injection <a href="../../data/extended-fi/validation.json">data</a>. Selected Questa checks pass 55 CPU/SoC/benchmark trials and two supervisor testbenches; the full regression has not been rerun on Questa. Fault injection into the hard processor is supported only by host tools tested against mock endpoints.</p>
+<h3 id="f-limitations">F. LIMITATIONS<a class="headerlink" href="#f-limitations" title="Permanent link">&para;</a></h3>
+<p>The unused-CSR case and the 48 latent-state trials show that output agreement does not imply state integrity. Retained-suspect supervision requires correct initial attribution. Shared next-state logic, voters (including those of the PLIC), clock, reset, bus, interrupt inputs and pad control are single points of vulnerability and were not covered by the Monte Carlo campaign. The campaigns of Tables V–VII and the integration checks of Section VI-E were run before the PLIC was triplicated and have not been repeated; the change leaves fault-free PLIC behavior identical. The workloads are synthetic, without a physical plant, flight requirements or worst-case execution-time analysis. The evidence is neither a formal proof, an exhaustive sweep nor radiation qualification, and the demonstrated priority orders do not establish schedulability of an arbitrary task set.</p>
+<h2 id="vii-conclusion">VII. CONCLUSION<a class="headerlink" href="#vii-conclusion" title="Permanent link">&para;</a></h2>
+<p>We presented a heterogeneous PolarFire SoC with a Linux-capable hard-processor domain and a fabric TMR safety domain. Its recovery organization combines protected shadow and triplicated memory state, restoration coordinated by a triplicated PLIC that preserves work completed while recovery waits, and retained peripheral-safe supervision that overrides software priority. Firmware selects which interrupt-driven services precede restoration, and a paired experiment shows both the benefit, a 42-edge stall removed from a critical job, and the cost, a much longer reduced-redundancy window.</p>
+<p>The design passes 127 single-core and 236 TMR regression cases. TMR leaves fault-free cycle counts unchanged and costs 2.40× 4LUTs, 3.00× LSRAMs and an estimated 130.31 mW against 98.51 mW in a matched standalone pair with a single-copy PLIC. Triplicating the PLIC adds a further 2.0% of 4LUTs to the TMR build, which still meets timing at 12.5 MHz. Latent state, shared logic, board timing closure, Linux boot, application schedulability and radiation validation remain open before deployment.</p>
+<h2 id="acknowledgment">ACKNOWLEDGMENT<a class="headerlink" href="#acknowledgment" title="Permanent link">&para;</a></h2>
+<p>OpenAI Codex [33] assisted with manuscript drafting and restructuring, preparation of diagram and analysis scripts, and RTL/testbench coding during development. Anthropic Claude was used to condense and restructure the manuscript text and to write and test the PLIC triplication RTL, its testbench and build checks. The reported experiments are tied to the source, image, log and implementation-report provenance supplied with this work.</p>
+<h2 id="references">REFERENCES<a class="headerlink" href="#references" title="Permanent link">&para;</a></h2>
+<p>[1] NASA, “Small spacecraft technology state of the art: Avionics,” 2024. [Online]. Available: <a href="https://www.nasa.gov/wp-content/uploads/2025/02/8-soa-small-spacecraft-avionics-2024.pdf">NASA report chapter</a>.</p>
+<p>[2] NASA Engineering and Safety Center, “Mitigating risks of single-event effects in space applications,” Tech. Bull. 19-01-1. [Online]. Available: <a href="https://ntrs.nasa.gov/citations/20210024100">NASA NTRS 20210024100</a>.</p>
+<p>[3] Microchip Technology, “Why use an FPGA?” <em>FPGA Developer Help</em>. [Online]. Available: <a href="https://developerhelp.microchip.com/xwiki/bin/view/products/fpga/hello-fpga/why-use/">Microchip technical overview</a>.</p>
+<p>[4] B. J. LaMeres, G. A. Crum, and A. Martinez, “Radiation tolerant, FPGA-based SmallSat computer system,” NASA, 2015. [Online]. Available: <a href="https://ntrs.nasa.gov/citations/20150021840">NASA NTRS 20150021840</a>.</p>
+<p>[5] Microchip Technology, “PolarFire SoC Product Overview,” DS60001656K, 2025. [Online]. Available: <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/ProductBrief/PolarFire-SoC-Product-Overview-60001656.pdf">Microchip product overview</a>.</p>
+<p>[6] Microchip Technology, “Single event effects immunity of FPGA configuration cell,” <em>AN5549</em>, sec. 1.2. [Online]. Available: <a href="https://onlinedocs.microchip.com/oxy/GUID-A4316BA3-FB6F-4E56-BB63-1CF8AC7EA371-en-US-1/GUID-C34B2DD5-6AB6-49B4-9202-C2DD3219CBDC.html">Microchip configuration-cell reliability</a>.</p>
+<p>[7] Microchip Technology, “Discovery kit contents,” <em>PolarFire SoC FPGA Discovery Kit User Guide</em>, sec. 1. [Online]. Available: <a href="https://onlinedocs.microchip.com/oxy/GUID-DED68D42-4F99-40F3-A46A-FD5607E13490-en-US-9/GUID-D82019D8-3DC9-4CCC-86E7-9A0DB59B9649.html">Microchip Discovery Kit device</a>.</p>
+<p>[8] X. Iturbe, B. Venu, E. Ozer, J. L. Poupat, G. Gimenez, and H. U. Zurek, “The Arm Triple Core Lock-Step (TCLS) Processor,” <em>ACM Transactions on Computer Systems</em>, vol. 36, no. 3, Art. no. 7, pp. 1–30, 2019, doi: <a href="https://doi.org/10.1145/3323917">10.1145/3323917</a>.</p>
+<p>[9] A. E. Wilson, and M. Wirthlin, “Neutron Radiation Testing of Fault Tolerant RISC-V Soft Processor on Xilinx SRAM-based FPGAs,” in <em>Proc. IEEE Space Comput. Conf. (SCC)</em>, 2019, pp. 25–32, doi: <a href="https://doi.org/10.1109/SpaceComp.2019.00008">10.1109/SpaceComp.2019.00008</a>.</p>
+<p>[10] A. E. Wilson, S. Larsen, C. Wilson, C. Thurlow, and M. Wirthlin, “Neutron Radiation Testing of a TMR VexRiscv Soft Processor on SRAM-Based FPGAs,” <em>IEEE Transactions on Nuclear Science</em>, vol. 68, no. 5, pp. 1054–1060, 2021, doi: <a href="https://doi.org/10.1109/TNS.2021.3068835">10.1109/TNS.2021.3068835</a>.</p>
+<p>[11] G. Cora, C. De Sio, S. Azimi, and L. Sterpone, “Selective hardening of RISCV soft-processors for space applications,” <em>Microelectronics Reliability</em>, vol. 167, Art. no. 115667, 2025, doi: <a href="https://doi.org/10.1016/j.microrel.2025.115667">10.1016/j.microrel.2025.115667</a>.</p>
+<p>[12] E. Marañon <em>et al.</em>, “Impact of Partial TMR on RISC-V Processor Reliability,” <em>IEEE Design &amp; Test</em>, vol. 43, no. 2, pp. 36–45, 2026, doi: <a href="https://doi.org/10.1109/MDAT.2025.3608640">10.1109/MDAT.2025.3608640</a>.</p>
+<p>[13] D. A. Santos, L. M. Luza, L. Dilillo, C. A. Zeferino, and D. R. Melo, “Reliability analysis of a fault-tolerant RISC-V system-on-chip,” <em>Microelectronics Reliability</em>, vol. 125, Art. no. 114346, 2021, doi: <a href="https://doi.org/10.1016/j.microrel.2021.114346">10.1016/j.microrel.2021.114346</a>.</p>
+<p>[14] D. A. Santos, A. M. P. Mattos, D. R. Melo, and L. Dilillo, “Enhancing Fault Awareness and Reliability of a Fault-Tolerant RISC-V System-on-Chip,” <em>Electronics</em>, vol. 12, no. 12, Art. no. 2557, 2023, doi: <a href="https://doi.org/10.3390/electronics12122557">10.3390/electronics12122557</a>.</p>
+<p>[15] J. Mach, L. Kohútka, and P. Čičák, “In-Pipeline Processor Protection against Soft Errors,” <em>Journal of Low Power Electronics and Applications</em>, vol. 13, no. 2, Art. no. 33, 2023, doi: <a href="https://doi.org/10.3390/jlpea13020033">10.3390/jlpea13020033</a>.</p>
+<p>[16] R. Tedeschi, A. Nadalini, Y. Tortorella, F. Grillotti, F. De Ambroggi, E. Guidetti, L. Benini, and D. Rossi, “Temporal Lockstep: Low-Cost Resilient Design for Microcontroller-Class RISC-V Processors,” <em>IEEE Access</em>, vol. 14, pp. 44575–44590, 2026, doi: <a href="https://doi.org/10.1109/ACCESS.2026.3676682">10.1109/ACCESS.2026.3676682</a>.</p>
+<p>[17] J. Mach and L. Kohútka, “Lockstep Replacement: Fault-Tolerant Design,” <em>IEEE Access</em>, vol. 13, pp. 94302–94318, 2025, doi: <a href="https://doi.org/10.1109/ACCESS.2025.3573684">10.1109/ACCESS.2025.3573684</a>.</p>
+<p>[18] J. Gomez-Cornejo, I. Villalta, I. Aranzabal, I. Lopez, and A. Zuloaga, “Data content scrubbing approach for SRAM based FPGA designs,” in <em>Proc. IEEE Int. Symp. Ind. Electron. (ISIE)</em>, 2022, pp. 649–654, doi: <a href="https://doi.org/10.1109/ISIE51582.2022.9831467">10.1109/ISIE51582.2022.9831467</a>.</p>
+<p>[19] D. Zuccalà, M. R. H. Iman, J. M. Daveau, P. Roche, and K. Morin-Allory, “A Novel Formal Fault Injection Methodology for Control-Flow Dominated Digital Blocks,” <em>IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems</em>, early access, 2026, doi: <a href="https://doi.org/10.1109/TCAD.2026.3710633">10.1109/TCAD.2026.3710633</a>.</p>
+<p>[20] T. Wang, R. Thunig, and H. Schirmeier, “Towards a fault-injection benchmarking suite,” <em>arXiv:2403.20319</em>, 2024. [Online]. Available: <a href="https://arxiv.org/abs/2403.20319">arXiv</a>.</p>
+<p>[21] M. Rogenmoser, Y. Tortorella, D. Rossi, F. Conti, and L. Benini, “Hybrid Modular Redundancy: Exploring Modular Redundancy Approaches in RISC-V Multi-Core Computing Clusters for Reliable Processing in Space,” <em>arXiv:2303.08706v2</em>, Nov. 2023. [Online]. Available: <a href="https://arxiv.org/abs/2303.08706v2">arXiv version 2</a>.</p>
+<p>[22] P. Munk, “A software fault-tolerance mechanism for mixed-critical real-time applications on consumer-grade many-core processors,” Ph.D. dissertation, Fac. Elect. Eng. Comput. Sci., Technische Univ. Berlin, Berlin, Germany, 2016.</p>
+<p>[23] F. Ratti, “HeterogeneousRTOS: A CPU-FPGA fault-tolerant real-time operating system,” M.S. thesis, Politecnico di Milano, Milan, Italy, academic year 2021–2022.</p>
+<p>[24] X. Iturbe, B. Venu, E. Ozer, and S. Das, “A Triple Core Lock-Step (TCLS) ARM Cortex-R5 Processor for Safety-Critical and Ultra-Reliable Applications,” in <em>Proc. IEEE/IFIP Int. Conf. Dependable Syst. Netw. Workshops (DSN-W)</em>, 2016, pp. 246–249, doi: <a href="https://doi.org/10.1109/DSN-W.2016.57">10.1109/DSN-W.2016.57</a>.</p>
+<p>[25] E. C. Yaman, “RISC-V based triple modular redundant CPU design for space applications,” M.S. thesis, Graduate School Eng. Natural Sci., Sabancı Univ., Istanbul, Türkiye, Dec. 2022.</p>
+<p>[26] H. Zhang, Y. Cui, Q. Yang, J. Wang, and X. Zhang, “Instruction-Driven Dynamically Reconfigurable Lockstep Architecture for Runtime Reliability,” <em>IEEE Transactions on Very Large Scale Integration (VLSI) Systems</em>, vol. 34, no. 11, pp. 3540–3553, 2026, doi: <a href="https://doi.org/10.1109/TVLSI.2026.3718950">10.1109/TVLSI.2026.3718950</a>.</p>
+<p>[27] Nuclei System Technology, “Hummingbirdv2 E203 core documentation.” [Online]. Available: <a href="https://github.com/riscv-mcu/e203_hbirdv2/blob/master/doc/source/core/core.rst">E203 core documentation</a>.</p>
+<p>[28] TMR-oriented CPU project, “E203 TMR design specification,” unpublished project documentation, Nov. 2026. Supplementary material: <code>doc/e203_tmr_spec.md</code>.</p>
+<p>[29] Microchip Technology, “PolarFire SoC MSS Technical Reference Manual,” DS60001702S, 2026, secs. 3.1.6.3.3, 3.1.13, and 3.3. [Online]. Available: <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/ReferenceManuals/PolarFire_SoC_FPGA_MSS_Technical_Reference_Manual_VC.pdf">Microchip MSS TRM</a>.</p>
+<p>[30] B. S. Prabakaran, M. Dave, F. Kriebel, S. Rehman, and M. Shafique, “Architectural-Space Exploration of Heterogeneous Reliability and Checkpointing Modes for Out-of-Order Superscalar Processors,” <em>IEEE Access</em>, vol. 7, pp. 145324–145339, 2019, doi: <a href="https://doi.org/10.1109/ACCESS.2019.2945622">10.1109/ACCESS.2019.2945622</a>.</p>
+<p>[31] M. Cukier, D. Powell, and J. Arlat, “Coverage Estimation Methods for Stratified Fault Injection,” <em>IEEE Transactions on Computers</em>, vol. 48, no. 7, pp. 707–723, Jul. 1999. [Online]. Available: <a href="https://terpconnect.umd.edu/~mcukier/pubs0416.html">Author publication record</a>.</p>
+<p>[32] C. J. Clopper and E. S. Pearson, “The Use of Confidence or Fiducial Limits Illustrated in the Case of the Binomial,” <em>Biometrika</em>, vol. 26, no. 4, pp. 404–413, 1934, doi: <a href="https://doi.org/10.1093/biomet/26.4.404">10.1093/biomet/26.4.404</a>.</p>
+<p>[33] OpenAI, “Codex,” software assistant used during manuscript and implementation development, 2026. [Online]. Available: <a href="https://openai.com/codex/">OpenAI Codex</a>.</p>
+<h2 id="author-biographies">AUTHOR BIOGRAPHIES<a class="headerlink" href="#author-biographies" title="Permanent link">&para;</a></h2>
+<p>[Author names and short biographies to be supplied by the authors.]</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../../literature-review/" class="btn btn-neutral float-left" title="Tổng quan tài liệu và hướng phát triển"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../ieee-access/" class="btn btn-neutral float-right" title="IEEE Access — PDF và LaTeX">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../../literature-review/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../ieee-access/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "../..";</script>
+    <script src="../../js/theme_extra.js"></script>
+    <script src="../../js/theme.js"></script>
+      <script src="../../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

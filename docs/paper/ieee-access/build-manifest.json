@@ -1,0 +1,55 @@
+{
+  "manuscript_title": "A Heterogeneous PolarFire SoC With Linux Processing and a PLIC-Coordinated RISC-V TMR Safety Domain",
+  "contribution_focus": "TMR safety-domain architecture and application-ready PolarFire SoC integration",
+  "fpga_platform": "PolarFire SoC MPFS095T-1FCSG325E",
+  "fpga_evidence_scope": "Libero/Synplify synthesis and structural audits; post-layout resources, timing and estimated power only for the standalone single-core/TMR pair; complete-system place-and-route/timing unverified",
+  "application_readiness_scope": "Reusable RTL/firmware interfaces and reference applications; board deployment remains unverified",
+  "markdown_sha256": "ba441458bd9b12fbf3da479df8a39a39664088e44263ad15c391d498e65bb080",
+  "tex_sha256": "c55cc5b46a84b5e99cf9b62205f64688900c1c72a8b369c594ba86186158cf38",
+  "pdf_sha256": "3ab9de1c4cf96397b613370f2ffd0d9575780815731e74b136b897136fd4c66e",
+  "official_template": "ACCESS_latex_template_20260513-1-1.zip",
+  "cairosvg": "2.9.1",
+  "figures": {
+    "figures/heterogeneous-soc.pdf": {
+      "source": "docs/img/paper-access/heterogeneous-soc.svg",
+      "source_sha256": "a608e4b6249c2d29b38f19af46fe321f20ac4b57097c3d4d09fc41398af99705"
+    },
+    "figures/cpu-tmr.pdf": {
+      "source": "docs/img/paper-access/cpu-tmr.svg",
+      "source_sha256": "30f9b579e9bf0071302323b29fed47b9e2bb17346cff2a2f1386f27a51dc1e5a"
+    },
+    "figures/recovery-flow.pdf": {
+      "source": "docs/img/paper-access/recovery-flow.svg",
+      "source_sha256": "6dfb518365e5bed7c090b7d4140557911d0f338bee77c466d3dd739c3ac2f3ff"
+    },
+    "figures/safety-flow.pdf": {
+      "source": "docs/img/paper-access/safety-flow.svg",
+      "source_sha256": "d30698be599e753efcfc2a7926013f5eaf373c9fded511cf636596142af5a789"
+    },
+    "figures/f2-control-rf-single.pdf": {
+      "source": "docs/img/paper-access/f2-control-rf-single.svg",
+      "source_sha256": "e46779b666fe5bd5f42c5dbb6f8406f20d195e3af495b99cda33dd8b0be2658a"
+    },
+    "figures/monte-carlo-pareto.pdf": {
+      "source": "docs/img/monte-carlo-pareto.svg",
+      "source_sha256": "a5a9bb8127b3c1eabb3483babd5f2373b670596244ce86233aa0ed93a25e67ac"
+    }
+  },
+  "tables": 7,
+  "figure_groups": 6,
+  "references": 33,
+  "abstract_words": 247,
+  "author_metadata": "explicit placeholders; see author-info.tex",
+  "numerical_results": "Frozen architectural snapshots preserved; separate paired Monte Carlo and F-8 IPC checks; PolarFire F-6/F-7 synthesis plus standalone F-8 IPC block; SmartPower estimate of the standalone pair",
+  "supplemental_evidence_sha256": {
+    "docs/data/mss-lab/linux-campaign-validation.json": "3ae35f37ef13777077f2ae601cac212a7ac346e361cfbb5d43c64abd1d1f7892",
+    "docs/data/mss-lab/linux-mss-system-synthesis.json": "cea402ffc8dd038ba4327d00a57a3343506e641a615ace3fec701ad9797ca4a6",
+    "docs/data/extended-fi/validation.json": "483569fd5a8681889a41a3c055a3378193d53d3e991d299c037c78554f836231",
+    "docs/data/monte-carlo-pareto/validation.json": "9e80c65dca0d7417393c0184dbf2ab4b243c1bf6535bc7afd5a100fc524c4415",
+    "docs/data/monte-carlo-pareto/results.json": "c47ed645d1de0f8f01714fa7aa0a010700a7124aaa82e2cb50e6777b025921ff",
+    "docs/data/linux-tmr-ipc/validation.json": "235710ac15c3aa79d04b42994f7d14b258c1969592b816ba2a4bfe83ab868ef3",
+    "docs/data/power/smartpower.json": "3f5876958e9004877b66f8e49ee42754d524d576e5df58e0c387350a90d654be"
+  },
+  "source_archive_sha256": "fe3a9b3efd10ff6f51fc45193f876a84d41c656507058a8c3f08bc6f171c6406",
+  "source_archive_bytes": 1254504
+}

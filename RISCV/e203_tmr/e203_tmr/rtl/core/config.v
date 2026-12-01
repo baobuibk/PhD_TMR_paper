@@ -57,5 +57,13 @@
 `define E203_CFG_HAS_ECC
 
 `define E203_CFG_SUPPORT_SHARE_MULDIV
-`define E203_CFG_SUPPORT_AMO
+// TMR-oriented V1 is the default; legacy profile remains for controlled
+// comparison/reproduction. The three lockstep replicas are one logical hart.
+`ifdef TMRO_LEGACY_E203
+  `undef TMRO_V1
+  `define E203_CFG_SUPPORT_AMO
+`else
+  `define TMRO_V1
+  `undef E203_CFG_SUPPORT_AMO
+`endif
 `define E203_CFG_DTCM_ADDR_WIDTH 16

@@ -1,3 +1,11 @@
 rtl/core/config.v
 rtl/core/e203_defines.v
 rtl/perips/apb_i2c/i2c_master_defines.v
+rtl/core/e203_core_body.vh
+rtl/core/tmro_fi_core_ports.vh
+rtl/core/tmro_fi_bus_ports.vh
+rtl/core/tmro_fi_observe_ports.vh
+rtl/core/tmro_fi_connect.vh
+rtl/core/tmro_fi_observe_connect.vh
+rtl/core/tmro_fi_bus_connect.vh
+rtl/core/tmro_fi_csr_masks.vh

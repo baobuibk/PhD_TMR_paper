@@ -1,0 +1,59 @@
+{
+  "date": "2026-11-25",
+  "origin": "QuestaSim RTL simulation; not a board or post-layout result",
+  "component_mode": {
+    "clocks": "50 MHz reference and 50 MHz FIC3 with 3 ns phase offset; DUT /4 and LF /1526 from tmro_mss_lab_component",
+    "checked": "every DUT period 80 ns and every LF period 30520 ns",
+    "cases": {
+      "csr-double": true,
+      "csr-single": true,
+      "ipc-soc": true,
+      "pi-baseline": true,
+      "pi-double": true,
+      "pi-reload": true,
+      "pi-single": true,
+      "soc": true,
+      "tcm-ecc": true,
+      "tcm": true
+    },
+    "initial_quiet_ms": 8.12,
+    "testbench_change": "poll bounds x100 in this mode; the first run with unscaled bounds failed 7 of 10 cases waiting for QUIET"
+  },
+  "other_modes": {
+    "default": {
+      "csr-double": true,
+      "csr-single": true,
+      "csr": true,
+      "ipc-soc": true,
+      "ipc": true,
+      "lab": true,
+      "pi-baseline": true,
+      "pi-double": true,
+      "pi-reload": true,
+      "pi-single": true,
+      "rf": true,
+      "router": true,
+      "soc": true,
+      "tcm-ecc": true,
+      "tcm": true
+    },
+    "board_ratio": {
+      "csr-double": true,
+      "csr-single": true,
+      "csr": true,
+      "ipc-soc": true,
+      "ipc": true,
+      "lab": true,
+      "pi-baseline": true,
+      "pi-double": true,
+      "pi-reload": true,
+      "pi-single": true,
+      "rf": true,
+      "router": true,
+      "soc": true,
+      "tcm-ecc": true,
+      "tcm": true
+    }
+  },
+  "build_b_sources": "platform (8 files) and RTL (163 files) hashes equal to build/b-mss-12m5/provenance.json"
+}

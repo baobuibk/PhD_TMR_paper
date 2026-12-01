@@ -1,0 +1,154 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 750" role="img">
+<title>Second replica disagreement during critical service: isolate and reset</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="25" y="30" font-size="21" font-weight="bold">Second replica disagreement during critical service: isolate and reset</text>
+<text x="25" y="55">Full e203_soc_top RTL; sampled internal hfclk edges. Clock switching during reset is retained in the CSV.</text>
+<path d="M180.00 80 V710" stroke="#d9e2ec"/>
+<text x="180.00" y="78" text-anchor="middle">16306</text>
+<path d="M306.06 80 V710" stroke="#d9e2ec"/>
+<text x="306.06" y="78" text-anchor="middle">16314</text>
+<path d="M432.12 80 V710" stroke="#d9e2ec"/>
+<text x="432.12" y="78" text-anchor="middle">16322</text>
+<path d="M573.94 80 V710" stroke="#d9e2ec"/>
+<text x="573.94" y="78" text-anchor="middle">16331</text>
+<path d="M700.00 80 V710" stroke="#d9e2ec"/>
+<text x="700.00" y="78" text-anchor="middle">16339</text>
+<path d="M826.06 80 V710" stroke="#d9e2ec"/>
+<text x="826.06" y="78" text-anchor="middle">16347</text>
+<path d="M967.88 80 V710" stroke="#d9e2ec"/>
+<text x="967.88" y="78" text-anchor="middle">16356</text>
+<path d="M1093.94 80 V710" stroke="#d9e2ec"/>
+<text x="1093.94" y="78" text-anchor="middle">16364</text>
+<path d="M1220.00 80 V710" stroke="#d9e2ec"/>
+<text x="1220.00" y="78" text-anchor="middle">16372</text>
+<text x="15" y="117">fi0</text>
+<rect x="180" y="97" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 123 H384.85" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 104 H589.70" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 104 V123" stroke="#226748" stroke-width="2"/>
+<path d="M589.70 123 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M589.70 104 V123" stroke="#226748" stroke-width="2"/>
+<text x="15" y="152">fi1</text>
+<path d="M180.00 158 H526.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 139 H589.70" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 139 V158" stroke="#226748" stroke-width="2"/>
+<path d="M589.70 158 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M589.70 139 V158" stroke="#226748" stroke-width="2"/>
+<text x="15" y="187">fi2</text>
+<rect x="180" y="167" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 193 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="222">pair</text>
+<rect x="180.00" y="207" width="220.61" height="22" fill="none" stroke="#365c9b"/>
+<text x="290.30" y="223" text-anchor="middle">000</text>
+<rect x="400.61" y="207" width="141.82" height="22" fill="none" stroke="#365c9b"/>
+<text x="471.52" y="223" text-anchor="middle">011</text>
+<rect x="542.42" y="207" width="63.03" height="22" fill="none" stroke="#365c9b"/>
+<text x="573.94" y="223" text-anchor="middle">111</text>
+<rect x="605.45" y="207" width="614.55" height="22" fill="none" stroke="#365c9b"/>
+<text x="912.73" y="223" text-anchor="middle">000</text>
+<text x="15" y="257">suspect</text>
+<rect x="180" y="237" width="1040" height="32" fill="#f5f8fc"/>
+<rect x="180.00" y="242" width="220.61" height="22" fill="none" stroke="#365c9b"/>
+<text x="290.30" y="258" text-anchor="middle">000</text>
+<rect x="400.61" y="242" width="425.45" height="22" fill="none" stroke="#365c9b"/>
+<text x="613.33" y="258" text-anchor="middle">001</text>
+<rect x="826.06" y="242" width="393.94" height="22" fill="none" stroke="#365c9b"/>
+<text x="1023.03" y="258" text-anchor="middle">000</text>
+<text x="15" y="292">critical</text>
+<path d="M180.00 298 H384.85" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 279 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 279 V298" stroke="#226748" stroke-width="2"/>
+<text x="15" y="327">irq</text>
+<rect x="180" y="307" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 333 H400.61" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M400.61 314 H573.94" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M400.61 314 V333" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 333 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 314 V333" stroke="#226748" stroke-width="2"/>
+<text x="15" y="362">claim</text>
+<path d="M180.00 368 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="397">recover</text>
+<rect x="180" y="377" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 403 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="432">safe</text>
+<path d="M180.00 438 H542.42" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 419 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 419 V438" stroke="#226748" stroke-width="2"/>
+<text x="15" y="467">isolate</text>
+<rect x="180" y="447" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 473 H542.42" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 454 H826.06" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 454 V473" stroke="#226748" stroke-width="2"/>
+<path d="M826.06 473 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M826.06 454 V473" stroke="#226748" stroke-width="2"/>
+<text x="15" y="502">reset</text>
+<path d="M180.00 508 H573.94" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 489 H826.06" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 489 V508" stroke="#226748" stroke-width="2"/>
+<path d="M826.06 508 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M826.06 489 V508" stroke="#226748" stroke-width="2"/>
+<text x="15" y="537">domain_reset_n</text>
+<rect x="180" y="517" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 524 H573.94" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 543 H1141.21" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M573.94 524 V543" stroke="#226748" stroke-width="2"/>
+<path d="M1141.21 524 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1141.21 524 V543" stroke="#226748" stroke-width="2"/>
+<text x="15" y="572">gpio</text>
+<path d="M180.00 559 H542.42" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 578 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M542.42 559 V578" stroke="#226748" stroke-width="2"/>
+<text x="15" y="607">cmd</text>
+<rect x="180" y="587" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 594 H180.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M180.00 613 H195.76" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M180.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M195.76 594 H211.52" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M195.76 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M211.52 613 H227.27" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M211.52 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M227.27 594 H243.03" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M227.27 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M243.03 613 H258.79" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M243.03 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M258.79 594 H274.55" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M258.79 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M274.55 613 H306.06" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M274.55 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M306.06 594 H321.82" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M306.06 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M321.82 613 H369.09" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M321.82 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M369.09 594 H384.85" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M369.09 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 613 H416.36" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M384.85 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M416.36 594 H432.12" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M416.36 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M432.12 613 H463.64" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M432.12 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M463.64 594 H479.39" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M463.64 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M479.39 613 H510.91" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M479.39 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M510.91 594 H526.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M510.91 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 613 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1220.00 594 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1220.00 594 V613" stroke="#226748" stroke-width="2"/>
+<text x="15" y="642">ack</text>
+<path d="M180.00 648 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="677">state</text>
+<rect x="180" y="657" width="1040" height="32" fill="#f5f8fc"/>
+<rect x="180.00" y="662" width="362.42" height="22" fill="none" stroke="#365c9b"/>
+<text x="361.21" y="678" text-anchor="middle">0</text>
+<rect x="542.42" y="662" width="31.52" height="22" fill="none" stroke="#365c9b"/>
+<text x="558.18" y="678" text-anchor="middle">1</text>
+<rect x="573.94" y="662" width="252.12" height="22" fill="none" stroke="#365c9b"/>
+<text x="700.00" y="678" text-anchor="middle">2</text>
+<rect x="826.06" y="662" width="393.94" height="22" fill="none" stroke="#365c9b"/>
+<text x="1023.03" y="678" text-anchor="middle">3</text>
+<text x="180" y="740">Simulation cycle; state: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED</text>
+</g></svg>

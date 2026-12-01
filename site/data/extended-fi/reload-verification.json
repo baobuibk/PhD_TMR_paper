@@ -1,0 +1,28 @@
+{
+  "acquisition_valid": true,
+  "errors": [],
+  "events": 36,
+  "confirmed_operations": 0,
+  "confirmed_mutations": 0,
+  "expected_scenario": "baseline",
+  "dut_functional_pass": true,
+  "sampled_safe_output_pass": true,
+  "fail_safe_observed": false,
+  "reset_observed": false,
+  "injection_ack_ticks": [],
+  "observed_ack_separation_cycles": null,
+  "second_ack_to_safe_cycles": null,
+  "second_ack_to_reset_request_cycles": null,
+  "first_ack_to_recovery_done_cycles": null,
+  "recovery_done_ticks": [],
+  "critical_high_intervals": [
+    {
+      "start": 61430,
+      "end": 63298,
+      "ended_by": "marker fell; completion versus reset requires application evidence"
+    }
+  ],
+  "pi_majority_signature_pass": true,
+  "claim": "Sampled hardware observations; no radiation cross-section or unsampled-pad guarantee",
+  "origin": "Questa RTL records and actual majority-read DTCM, not Linux/board acquisition"
+}

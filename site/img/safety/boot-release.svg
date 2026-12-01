@@ -1,0 +1,186 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1250 750" role="img">
+<title>Operational reboot: GPIO held safe until firmware ACK</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="25" y="30" font-size="21" font-weight="bold">Operational reboot: GPIO held safe until firmware ACK</text>
+<text x="25" y="55">Full e203_soc_top RTL; sampled internal hfclk edges. Clock switching during reset is retained in the CSV.</text>
+<path d="M180.00 80 V710" stroke="#d9e2ec"/>
+<text x="180.00" y="78" text-anchor="middle">32587</text>
+<path d="M301.33 80 V710" stroke="#d9e2ec"/>
+<text x="301.33" y="78" text-anchor="middle">32594</text>
+<path d="M440.00 80 V710" stroke="#d9e2ec"/>
+<text x="440.00" y="78" text-anchor="middle">32602</text>
+<path d="M578.67 80 V710" stroke="#d9e2ec"/>
+<text x="578.67" y="78" text-anchor="middle">32610</text>
+<path d="M700.00 80 V710" stroke="#d9e2ec"/>
+<text x="700.00" y="78" text-anchor="middle">32617</text>
+<path d="M821.33 80 V710" stroke="#d9e2ec"/>
+<text x="821.33" y="78" text-anchor="middle">32624</text>
+<path d="M960.00 80 V710" stroke="#d9e2ec"/>
+<text x="960.00" y="78" text-anchor="middle">32632</text>
+<path d="M1098.67 80 V710" stroke="#d9e2ec"/>
+<text x="1098.67" y="78" text-anchor="middle">32640</text>
+<path d="M1220.00 80 V710" stroke="#d9e2ec"/>
+<text x="1220.00" y="78" text-anchor="middle">32647</text>
+<text x="15" y="117">fi0</text>
+<rect x="180" y="97" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 123 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="152">fi1</text>
+<path d="M180.00 158 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="187">fi2</text>
+<rect x="180" y="167" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 193 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="222">pair</text>
+<rect x="180.00" y="207" width="1040.00" height="22" fill="none" stroke="#365c9b"/>
+<text x="700.00" y="223" text-anchor="middle">000</text>
+<text x="15" y="257">suspect</text>
+<rect x="180" y="237" width="1040" height="32" fill="#f5f8fc"/>
+<rect x="180.00" y="242" width="1040.00" height="22" fill="none" stroke="#365c9b"/>
+<text x="700.00" y="258" text-anchor="middle">000</text>
+<text x="15" y="292">critical</text>
+<path d="M180.00 298 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="327">irq</text>
+<rect x="180" y="307" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 333 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="362">claim</text>
+<path d="M180.00 368 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="397">recover</text>
+<rect x="180" y="377" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 403 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="432">safe</text>
+<path d="M180.00 419 H960.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 438 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 419 V438" stroke="#226748" stroke-width="2"/>
+<text x="15" y="467">isolate</text>
+<rect x="180" y="447" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 473 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="502">reset</text>
+<path d="M180.00 508 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="537">domain_reset_n</text>
+<rect x="180" y="517" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 524 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<text x="15" y="572">gpio</text>
+<path d="M180.00 578 H960.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 559 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 559 V578" stroke="#226748" stroke-width="2"/>
+<text x="15" y="607">cmd</text>
+<rect x="180" y="587" width="1040" height="32" fill="#f5f8fc"/>
+<path d="M180.00 613 H180.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M180.00 594 H197.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M180.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M197.33 613 H214.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M197.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M214.67 594 H232.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M214.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M232.00 613 H249.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M232.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M249.33 594 H266.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M249.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M266.67 613 H284.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M266.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M284.00 594 H301.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M284.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M301.33 613 H318.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M301.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M318.67 594 H336.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M318.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M336.00 613 H353.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M336.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M353.33 594 H370.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M353.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M370.67 613 H388.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M370.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M388.00 594 H405.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M388.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M405.33 613 H422.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M405.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M422.67 594 H440.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M422.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M440.00 613 H457.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M440.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M457.33 594 H474.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M457.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M474.67 613 H492.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M474.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M492.00 594 H509.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M492.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M509.33 613 H526.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M509.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 594 H544.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M526.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M544.00 613 H561.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M544.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M561.33 594 H578.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M561.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M578.67 613 H596.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M578.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M596.00 594 H613.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M596.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M613.33 613 H630.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M613.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M630.67 594 H648.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M630.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M648.00 613 H665.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M648.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M665.33 594 H682.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M665.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M682.67 613 H700.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M682.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M700.00 594 H717.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M700.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M717.33 613 H734.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M717.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M734.67 594 H752.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M734.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M752.00 613 H769.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M752.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M769.33 594 H786.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M769.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M786.67 613 H804.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M786.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M804.00 594 H838.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M804.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M838.67 613 H856.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M838.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M856.00 594 H873.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M856.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M873.33 613 H925.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M873.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M925.33 594 H960.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M925.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 613 H1064.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1064.00 594 H1081.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1064.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1081.33 613 H1098.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1081.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1098.67 594 H1116.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1098.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1116.00 613 H1133.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1116.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1133.33 594 H1150.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1133.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1150.67 613 H1168.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1150.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1168.00 594 H1185.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1168.00 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1185.33 613 H1202.67" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1185.33 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1202.67 594 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1202.67 594 V613" stroke="#226748" stroke-width="2"/>
+<path d="M1220.00 613 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M1220.00 594 V613" stroke="#226748" stroke-width="2"/>
+<text x="15" y="642">ack</text>
+<path d="M180.00 648 H960.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 629 H977.33" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M960.00 629 V648" stroke="#226748" stroke-width="2"/>
+<path d="M977.33 648 H1220.00" fill="none" stroke="#226748" stroke-width="2"/>
+<path d="M977.33 629 V648" stroke="#226748" stroke-width="2"/>
+<text x="15" y="677">state</text>
+<rect x="180" y="657" width="1040" height="32" fill="#f5f8fc"/>
+<rect x="180.00" y="662" width="780.00" height="22" fill="none" stroke="#365c9b"/>
+<text x="570.00" y="678" text-anchor="middle">3</text>
+<rect x="960.00" y="662" width="260.00" height="22" fill="none" stroke="#365c9b"/>
+<text x="1090.00" y="678" text-anchor="middle">0</text>
+<text x="180" y="740">Simulation cycle; state: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED</text>
+</g></svg>

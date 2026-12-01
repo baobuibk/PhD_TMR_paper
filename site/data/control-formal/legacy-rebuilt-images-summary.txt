@@ -1,0 +1,7 @@
+# run_sim 20261105  seed 1  dump none
+# images: /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/cpu-fix-fi-images-v2
+group tag                              image              result   detail | log
+fi   rf-c1                            fi-p-sum           PASS     - | build/formal/compatibility-rebuilt/logs/rf-c1_1_20261105.log
+fi   nofi                             rv32ui-p-add       PASS     - | build/formal/compatibility-rebuilt/logs/nofi_1_20261105.log
+spi  spi-add                          rv32ui-p-add       PASS     - | build/formal/compatibility-rebuilt/logs/spi-add_1_20261105.log
+# total: 3 PASS, 0 FAIL

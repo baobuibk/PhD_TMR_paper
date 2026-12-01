@@ -1,0 +1,157 @@
+{
+  "passed": true,
+  "scope": "soc",
+  "netlist": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/soc-synth-03/project/synthesis/polarfire_tmr_top.vm",
+  "netlist_sha256": "e782683e22bb6d068ed52347a41d55b9f8ea9ba790eca1eb7f8202db183ea271",
+  "cores": {
+    "1": {
+      "module": "tmro_ctrl_core",
+      "resources": {
+        "CFG2": 597,
+        "CFG4": 3363,
+        "CFG3": 1299,
+        "GND": 152,
+        "VCC": 152,
+        "ARI1": 1526,
+        "SLE": 1764,
+        "CFG1": 7
+      }
+    },
+    "0": {
+      "module": "tmro_ctrl_core_0",
+      "resources": {
+        "CFG2": 600,
+        "CFG4": 3374,
+        "CFG3": 1305,
+        "GND": 152,
+        "VCC": 152,
+        "ARI1": 1526,
+        "SLE": 1764,
+        "CFG1": 7
+      }
+    },
+    "2": {
+      "module": "tmro_ctrl_core_1",
+      "resources": {
+        "CFG2": 623,
+        "CFG4": 3373,
+        "CFG3": 1312,
+        "GND": 152,
+        "VCC": 152,
+        "ARI1": 1526,
+        "SLE": 1764,
+        "CFG1": 7
+      }
+    }
+  },
+  "memory_replicas": {
+    "1": {
+      "SLE": 27,
+      "RAM1K20": 64,
+      "CFG4": 14,
+      "CFG3": 29,
+      "GND": 7,
+      "VCC": 7
+    },
+    "2": {
+      "SLE": 27,
+      "RAM1K20": 64,
+      "CFG4": 13,
+      "CFG3": 30,
+      "GND": 7,
+      "VCC": 7
+    },
+    "0": {
+      "SLE": 27,
+      "RAM1K20": 64,
+      "CFG4": 15,
+      "CFG3": 29,
+      "GND": 7,
+      "VCC": 7
+    }
+  },
+  "tcm_controllers": {
+    "0-itcm": {
+      "CFG3": 165,
+      "CFG2": 11,
+      "CFG4": 112,
+      "SLE": 98,
+      "GND": 24,
+      "VCC": 24,
+      "CFG1": 1,
+      "CLKINT": 1
+    },
+    "2-itcm": {
+      "CFG4": 165,
+      "CFG2": 8,
+      "CFG3": 92,
+      "SLE": 98,
+      "GND": 24,
+      "VCC": 24,
+      "CFG1": 1,
+      "CLKINT": 1
+    },
+    "1-itcm": {
+      "CFG2": 10,
+      "CFG4": 99,
+      "CFG3": 156,
+      "SLE": 98,
+      "GND": 24,
+      "VCC": 24,
+      "CFG1": 1,
+      "CLKINT": 1
+    },
+    "0-dtcm": {
+      "CFG4": 53,
+      "CFG3": 5,
+      "SLE": 55,
+      "GND": 13,
+      "VCC": 13,
+      "CFG1": 1,
+      "CFG2": 2,
+      "CLKINT": 1
+    },
+    "1-dtcm": {
+      "CFG4": 57,
+      "CFG2": 3,
+      "CFG3": 5,
+      "SLE": 55,
+      "GND": 13,
+      "VCC": 13,
+      "CFG1": 1,
+      "CLKINT": 1
+    },
+    "2-dtcm": {
+      "CFG3": 6,
+      "CFG2": 3,
+      "CFG4": 52,
+      "SLE": 55,
+      "GND": 13,
+      "VCC": 13,
+      "CFG1": 1,
+      "CLKINT": 1
+    }
+  },
+  "supervisor_stored_bits": {
+    "1": 138,
+    "0": 138,
+    "2": 138
+  },
+  "resources": {
+    "CFG1": 90,
+    "INBUF": 7,
+    "BIBUF": 20,
+    "OUTBUF": 6,
+    "CLKINT": 24,
+    "CFG2": 5179,
+    "CFG4": 20385,
+    "CFG3": 7945,
+    "SLE": 16969,
+    "ARI1": 8916,
+    "GND": 2828,
+    "VCC": 2828,
+    "RAM64x12": 11,
+    "RAM1K20": 192
+  },
+  "errors": []
+}

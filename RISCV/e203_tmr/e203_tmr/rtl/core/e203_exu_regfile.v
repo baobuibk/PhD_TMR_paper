@@ -17,6 +17,7 @@
 `include "e203_defines.v"
 
 module e203_exu_regfile(
+`include "tmro_fi_core_ports.vh"
   input  [`E203_RFIDX_WIDTH-1:0] read_src1_idx,
   input  [`E203_RFIDX_WIDTH-1:0] read_src2_idx,
   output [`E203_XLEN-1:0] read_src1_dat,
@@ -68,7 +69,16 @@ module e203_exu_regfile(
 
             sirv_gnrl_ltch #(`E203_XLEN) rf_ltch (clk_rf_ltch[i], wbck_dest_dat_r, rf_r[i]);
           `else
+            // HMR/TMR FI: mutate the normal next value, including a held register.
+            // Restoration/normal write is selected before the SEU XOR.
+`ifdef TMRO_BOARD_FI
+            wire mutate = lab_fire && lab_domain==0 && rst_n && lab_reg==i;
+            wire [31:0] normal_next = rf_wen[i] ? wbck_dest_dat : rf_r[i];
+            wire [31:0] stored_next = normal_next ^ (mutate ? lab_mask : 32'b0);
+            sirv_gnrl_dffl #(`E203_XLEN) rf_dffl (rf_wen[i]|mutate, stored_next, rf_r[i], clk);
+`else
             sirv_gnrl_dffl #(`E203_XLEN) rf_dffl (rf_wen[i], wbck_dest_dat, rf_r[i], clk);
+`endif
           `endif
         end
 
@@ -80,4 +90,26 @@ module e203_exu_regfile(
 
   assign x1_r = rf_r[1];
 
+`ifdef TMRO_BOARD_FI
+reg ack_q;
+reg [4:0] index_q;
+reg [31:0] pre_q;
+always @(posedge clk or negedge rst_n) begin
+  if(!rst_n) begin ack_q<=0;index_q<=0;pre_q<=0;end
+  else begin
+    ack_q<=lab_fire && lab_domain==0 && lab_reg!=0;
+    if(lab_fire && lab_domain==0 && lab_reg!=0) begin
+      index_q<=lab_reg;
+      pre_q<=(wbck_dest_wen && wbck_dest_idx==lab_reg) ? wbck_dest_dat : rf_r[lab_reg];
+    end
+  end
+end
+assign lab_ack=ack_q;
+assign lab_error=1'b0;
+assign lab_pre=pre_q;
+assign lab_post=rf_r[index_q];
+assign lab_critical=(rf_r[26]==32'd1);
+assign lab_boot=rf_r[24];
+assign lab_ready=rf_r[25];
+`endif
 endmodule
