@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="920" viewBox="0 0 1160 920" role="img" aria-labelledby="title desc">
+<title id="title">E203 TMR testbench architecture</title><desc id="desc">Host build and simulation flow, memory loader, SoC with three cores and RAM copies, result monitors, fault injection, SPI model and output artifacts.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8 Z" fill="#42627d"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d} .title{font-size:20px;font-weight:bold}.label{font-size:16px}.small{font-size:14px}.arrow{fill:none;stroke:#42627d;stroke-width:2;marker-end:url(#arrow)}</style>
+<rect width="1160" height="920" fill="#fff"/>
+
+<rect x="20" y="15" width="1120" height="290" rx="8" fill="#f5f8fb" stroke="#7a9ab5"/>
+<text x="40" y="44" class="title">HOST: source build and simulation orchestration</text>
+<rect x="45" y="65" width="315" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="90" class="label">ISA .S + E203 environment</text>
+<rect x="45" y="150" width="315" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="175" class="label">GCC / linker / objcopy / nm</text>
+<rect x="45" y="235" width="315" height="50" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="260" class="label">Byte image + write_tohost PC</text>
+<rect x="420" y="65" width="290" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="434" y="90" class="label">sim/cases.txt + options</text>
+<rect x="420" y="150" width="290" height="95" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="434" y="175" class="label">run_sim.tcl</text>
+<text x="434" y="197" class="label">TESTCASE, TOHOST_PC, SEED</text>
+<text x="434" y="219" class="label">FI_* (when enabled)</text>
+<rect x="770" y="65" width="340" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="784" y="90" class="label">RTL / TB files from filelist/</text>
+<rect x="770" y="150" width="340" height="95" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="784" y="175" class="label">xvlog → xelab → xsim</text>
+<text x="784" y="197" class="label">Snapshot: tb_top_sim</text>
+<text x="784" y="219" class="label">One simulation per test case</text>
+<path d="M200 120 V150" class="arrow"/>
+<path d="M200 205 V235" class="arrow"/>
+<path d="M565 120 V150" class="arrow"/>
+<path d="M710 190 H770" class="arrow"/>
+<path d="M940 120 V150" class="arrow"/>
+<rect x="20" y="330" width="1120" height="485" rx="8" fill="#f5f8fb" stroke="#7a9ab5"/>
+<text x="40" y="360" class="title">tb_top: RTL simulation testbench</text>
+<rect x="45" y="385" width="315" height="90" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="410" class="label">ITCM image loader</text>
+<text x="59" y="432" class="label">$readmemh → byte packing</text>
+<text x="59" y="454" class="label">Direct writes to 3 RAM copies</text>
+<rect x="770" y="385" width="340" height="90" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="784" y="410" class="label">Clock / reset / boot pins</text>
+<text x="784" y="432" class="label">clk, lfextclk, rst_n</text>
+<text x="784" y="454" class="label">GPIOA interrupt stimulus</text>
+<rect x="400" y="385" width="330" height="320" rx="8" fill="#eef7ef" stroke="#7a9ab5"/>
+<text x="416" y="411" class="title">DUT: e203_soc_top</text>
+<text x="416" y="436" class="label">… → e203_cpu_top</text>
+<rect x="418" y="450" width="294" height="145" rx="8" fill="#dceedd" stroke="#7a9ab5"/>
+<text x="432" y="475" class="label">e203_cpu_triple</text>
+<text x="432" y="497" class="label">core0 | core1 | core2</text>
+<text x="432" y="519" class="label">Voters + HMR + shadow state</text>
+<text x="432" y="541" class="label">TCM controllers + scrubber</text>
+<rect x="418" y="615" width="294" height="70" rx="8" fill="#dceedd" stroke="#7a9ab5"/>
+<text x="432" y="640" class="label">gen_srams[0..2]</text>
+<text x="432" y="662" class="label">ITCM ×3, DTCM ×3</text>
+<rect x="45" y="520" width="315" height="100" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="545" class="label">Completion monitor</text>
+<text x="59" y="567" class="label">Core 0 PC / pc_vld / x3</text>
+<text x="59" y="589" class="label">fi_ok &amp;&amp; spi_ok &amp;&amp; (x3 == 1)</text>
+<rect x="770" y="520" width="340" height="100" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="784" y="545" class="label">tb_fault_inject.svh</text>
+<text x="784" y="567" class="label">Injection / recovery monitoring</text>
+<text x="784" y="589" class="label">End-state checks + pw_* probes</text>
+<rect x="770" y="670" width="340" height="70" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="784" y="695" class="label">tb_spi_flash.svh</text>
+<text x="784" y="717" class="label">Flash model with SPI_LOAD</text>
+<rect x="45" y="670" width="315" height="70" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="695" class="label">TEST_PASS / TEST_FAIL</text>
+<text x="59" y="717" class="label">[FI-RESULT] diagnostics</text>
+<path d="M45 260 H10 V430 H45" class="arrow"/>
+<path d="M940 245 V310 H1130 V490 H1110" class="arrow"/>
+<text x="780" y="320" class="small">XSim executes tb_top</text>
+<path d="M360 430 H380 V650 H418" class="arrow"/>
+<path d="M770 430 H730" class="arrow"/>
+<path d="M400 565 H360" class="arrow"/>
+<path d="M770 565 H730" class="arrow"/>
+<path d="M770 705 H750 V675 H730" class="arrow"/>
+<path d="M200 620 V670" class="arrow"/>
+<text x="400" y="758" class="small">DUT executes self-checking firmware</text>
+<text x="400" y="782" class="small">No external ISS / UVM scoreboard</text>
+<rect x="45" y="845" width="510" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="59" y="870" class="label">Logs + summary: test outcome and image directory</text>
+<rect x="605" y="845" width="505" height="55" rx="8" fill="#eaf3fb" stroke="#7a9ab5"/>
+<text x="619" y="870" class="label">WDB: saved signal history → Vivado waveform viewer</text>
+<path d="M200 740 V845" class="arrow"/>
+<path d="M940 815 V845" class="arrow"/>
+<path d="M565 595 V615" class="arrow"/>
+</svg>

@@ -1,0 +1,45 @@
+`timescale 1ns/1ps
+module replay_tb;
+reg clk=0,fi_fire=0;reg[7:0] fi_index=0,env=0;wire[7:0] bad;reg[31:0] pre;
+formal_top top(.clk(clk),.fi_fire(fi_fire),.fi_index(fi_index),.env(env),.bad(bad));
+initial begin $dumpfile("/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/scrubber/scrubber-m0-address/replay.vcd");$dumpvars(0,replay_tb);
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 0: bad=%h expected=00",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 1: bad=%h expected=00",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 2: bad=%h expected=00",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 3: bad=%h expected=00",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b1; fi_index=8'd13; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 4: bad=%h expected=00",bad);
+clk=1; #1;
+pre=top.dut.word_q; if (^pre === 1'bx) $fatal(1,"unknown target"); $deposit(top.dut.word_q, pre ^ (32'h1 << 13)); #0.1; if (top.dut.word_q !== (pre ^ (32'h1 << 13))) $fatal(1,"injection readback failed"); $display("REPLAY_INJECT step=4 target=word_q bit=13 pre=%h post=%h",pre,top.dut.word_q);
+#5; clk=0;
+env=8'd10; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd0) $fatal(1,"replay mismatch at step 5: bad=%h expected=00",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd12; fi_fire=1'b0; fi_index=8'd3; #4;
+if (bad !== 8'd16) $fatal(1,"replay mismatch at step 6: bad=%h expected=10",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd16) $fatal(1,"replay mismatch at step 7: bad=%h expected=10",bad);
+clk=1; #1;
+#5; clk=0;
+env=8'd8; fi_fire=1'b0; fi_index=8'd0; #4;
+if (bad !== 8'd16) $fatal(1,"replay mismatch at step 8: bad=%h expected=10",bad);
+clk=1; #1;
+#5; clk=0;
+$display("REPLAY_PASS counterexample reproduced on original RTL"); $finish;
+end
+endmodule

@@ -14,7 +14,24 @@
  limitations under the License.
  */
 
-module e203_soc_top(
+// HMR/TMR portability: keep conditional TCM ports consistent across compilers.
+`include "e203_defines.v"
+
+// HMR/TMR F-2: board-specific actuator-safe pad configuration.
+module e203_soc_top #(
+  parameter [31:0] SAFE_GPIOA_VALUE = 0,
+  parameter [31:0] SAFE_GPIOB_VALUE = 0,
+  parameter [31:0] SAFE_GPIOA_OE = 32'hffffffff,
+  parameter [31:0] SAFE_GPIOB_OE = 32'hffffffff
+) (
+`include "tmro_fi_bus_ports.vh"
+`include "tmro_fi_observe_ports.vh"
+`ifdef TMRO_BOARD_FI
+ input wire lab_mem_valid,lab_mem_read,lab_mem_rsp_ready,
+ input wire [16:0] lab_mem_addr,input wire [31:0] lab_mem_wdata,
+ output wire lab_mem_ready,lab_mem_rsp_valid,lab_mem_error,
+ output wire [31:0] lab_mem_rdata,
+`endif
 
   input  hfextclk,
   output hfxoscen,
@@ -80,6 +97,14 @@ module e203_soc_top(
   output io_pads_aon_pmu_vddpaden_o_oval
 );
 
+`ifdef TMRO_BOARD_FI
+wire lab_it_ready,lab_it_valid,lab_it_error,lab_dt_ready,lab_dt_valid,lab_dt_error;
+wire [31:0] lab_it_data,lab_dt_data;
+assign lab_mem_ready=lab_mem_addr[16]?lab_dt_ready:lab_it_ready;
+assign lab_mem_rsp_valid=lab_mem_addr[16]?lab_dt_valid:lab_it_valid;
+assign lab_mem_error=lab_mem_addr[16]?lab_dt_error:lab_it_error;
+assign lab_mem_rdata=lab_mem_addr[16]?lab_dt_data:lab_it_data;
+`endif
  wire sysper_icb_cmd_valid;
  wire sysper_icb_cmd_ready;
 
@@ -89,10 +114,23 @@ module e203_soc_top(
  wire sysmem_icb_cmd_valid;
  wire sysmem_icb_cmd_ready;
 
- e203_subsys_top u_e203_subsys_top(
+ e203_subsys_top #(
+    .SAFE_GPIOA_VALUE(SAFE_GPIOA_VALUE), .SAFE_GPIOB_VALUE(SAFE_GPIOB_VALUE),
+    .SAFE_GPIOA_OE(SAFE_GPIOA_OE), .SAFE_GPIOB_OE(SAFE_GPIOB_OE)
+  ) u_e203_subsys_top(
+`include "tmro_fi_bus_connect.vh"
+`include "tmro_fi_observe_connect.vh"
+
     .core_mhartid      (1'b0),
 
   `ifdef E203_HAS_ITCM_EXTITF
+`ifdef TMRO_BOARD_FI
+    .ext2itcm_icb_cmd_valid(lab_mem_valid && !lab_mem_addr[16]),.ext2itcm_icb_cmd_ready(lab_it_ready),
+    .ext2itcm_icb_cmd_addr(lab_mem_addr[15:0]),.ext2itcm_icb_cmd_read(lab_mem_read),
+    .ext2itcm_icb_cmd_wdata(lab_mem_wdata),.ext2itcm_icb_cmd_wmask(4'hf),
+    .ext2itcm_icb_rsp_valid(lab_it_valid),.ext2itcm_icb_rsp_ready(lab_mem_rsp_ready && !lab_mem_addr[16]),
+    .ext2itcm_icb_rsp_err(lab_it_error),.ext2itcm_icb_rsp_rdata(lab_it_data),
+`else
     .ext2itcm_icb_cmd_valid  (1'b0),
     .ext2itcm_icb_cmd_ready  (),
     .ext2itcm_icb_cmd_addr   (`E203_ITCM_ADDR_WIDTH'b0 ),
@@ -104,9 +142,17 @@ module e203_soc_top(
     .ext2itcm_icb_rsp_ready  (1'b0),
     .ext2itcm_icb_rsp_err    (),
     .ext2itcm_icb_rsp_rdata  (),
+`endif
   `endif
 
   `ifdef E203_HAS_DTCM_EXTITF
+`ifdef TMRO_BOARD_FI
+    .ext2dtcm_icb_cmd_valid(lab_mem_valid && lab_mem_addr[16]),.ext2dtcm_icb_cmd_ready(lab_dt_ready),
+    .ext2dtcm_icb_cmd_addr(lab_mem_addr[15:0]),.ext2dtcm_icb_cmd_read(lab_mem_read),
+    .ext2dtcm_icb_cmd_wdata(lab_mem_wdata),.ext2dtcm_icb_cmd_wmask(4'hf),
+    .ext2dtcm_icb_rsp_valid(lab_dt_valid),.ext2dtcm_icb_rsp_ready(lab_mem_rsp_ready && lab_mem_addr[16]),
+    .ext2dtcm_icb_rsp_err(lab_dt_error),.ext2dtcm_icb_rsp_rdata(lab_dt_data),
+`else
     .ext2dtcm_icb_cmd_valid  (1'b0),
     .ext2dtcm_icb_cmd_ready  (),
     .ext2dtcm_icb_cmd_addr   (`E203_DTCM_ADDR_WIDTH'b0 ),
@@ -118,6 +164,7 @@ module e203_soc_top(
     .ext2dtcm_icb_rsp_ready  (1'b0),
     .ext2dtcm_icb_rsp_err    (),
     .ext2dtcm_icb_rsp_rdata  (),
+`endif
   `endif
 
   .sysper_icb_cmd_valid (sysper_icb_cmd_valid),

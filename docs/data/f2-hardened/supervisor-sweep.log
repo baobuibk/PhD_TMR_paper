@@ -1,0 +1,3 @@
+[SUPERVISOR-ACK-GUARDS] checks=2 failures=0
+[SUPERVISOR-SWEEP] trials=453 failures=0 repair_edges=1
+TEST_PASS [SWEEP]

@@ -8,6 +8,9 @@ module tcm_voter #(
   parameter int DAW = 16,
   parameter bit ITCM_RESYNC_EN = 1'b1
 )(
+  // HMR/TMR: report corrected DTCM reads even when voting sees equal data.
+  input  wire logic [2:0]         dtcm_ecc_single,
+  input  wire logic [2:0]         dtcm_ecc_double,
   input  wire logic               clk,
   input  wire logic               rst_n,
 
@@ -212,12 +215,14 @@ module tcm_voter #(
   logic [DAW-1:0] dtcm_addr_d;
 
   assign itcm_err_d  = ifu_dat_err | lsu_i_dat_err | ext_i_dat_err | itcm_ctl_err;
-  assign dtcm_err_d  = lsu_d_dat_err | ext_d_dat_err | dtcm_ctl_err;
+  assign dtcm_err_d  = lsu_d_dat_err | ext_d_dat_err | dtcm_ctl_err
+                     | ((dtcm_ecc_single | dtcm_ecc_double) & {3{lsu_d_chk | ext_d_chk}});
   assign ctrl_err_d  = (|itcm_ctl_err) | (|dtcm_ctl_err);
   assign scrub_hit_d = (|ext_i_dat_err) & scrub_rsp;
   assign itcm_addr_d = (|ifu_dat_err)   ? ifu_addr_q   :
                        (|lsu_i_dat_err) ? lsu_i_addr_q : ext_i_addr_q;
-  assign dtcm_addr_d = (|lsu_d_dat_err) ? lsu_d_addr_q : ext_d_addr_q;
+  assign dtcm_addr_d = ((|lsu_d_dat_err) | (lsu_d_chk & (|(dtcm_ecc_single | dtcm_ecc_double))))
+                     ? lsu_d_addr_q : ext_d_addr_q;
 
   always_ff @(posedge clk or negedge rst_n) begin
     if (!rst_n) begin

@@ -1,0 +1,9 @@
+{
+  "target": "state_q",
+  "width": 2,
+  "ff_cells": {
+    "0": "$procdff$388",
+    "1": "$procdff$388"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

@@ -1,0 +1,13 @@
+{
+  "scope": "Standalone supervisor out-of-context synthesis, not routed full-SoC overhead",
+  "tool": "Vivado 2026.1",
+  "part": "xc7k325tffg900-2",
+  "registers": 414,
+  "luts": 398,
+  "preserved_banks": 3,
+  "bits_per_bank": 138,
+  "work": "build/f2-supervisor-synthesis",
+  "source_sha256": "f69597d21cae2a482d749bf7a28ef36ce43998cfb3058d9d1e805b85aa326739",
+  "script_sha256": "4fa0a93c8657d6088324e51de7eef556278dee051cfc347dd69bb2ae56486d2a",
+  "report_sha256": "7e44cf4909243afc28ca4dddea8788509f72cabf8608db49fca90822233f9196"
+}

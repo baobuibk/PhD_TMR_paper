@@ -1,0 +1,304 @@
+$date
+	Thu Nov  5 11:29:39 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module replay_tb $end
+$var wire 8 ! bad [7:0] $end
+$var reg 1 " clk $end
+$var reg 8 # env [7:0] $end
+$var reg 1 $ fi_fire $end
+$var reg 8 % fi_index [7:0] $end
+$var reg 32 & pre [31:0] $end
+$scope module top $end
+$var wire 8 ' bad [7:0] $end
+$var wire 1 " clk $end
+$var wire 8 ( env [7:0] $end
+$var wire 1 $ fi_fire $end
+$var wire 8 ) fi_index [7:0] $end
+$var wire 1 * mon_outs $end
+$var wire 2 + mon_state [1:0] $end
+$var wire 1 , mrv $end
+$var wire 1 - xv $end
+$var wire 1 . xrv $end
+$var wire 1 / xrr $end
+$var wire 1 0 xready $end
+$var wire 1 1 scrub_rsp $end
+$var wire 1 2 reset_n $end
+$var wire 1 3 mv $end
+$var wire 1 4 mrr $end
+$var wire 1 5 mready $end
+$var wire 1 6 mr $end
+$var wire 16 7 ma [15:0] $end
+$var wire 1 8 fi_mask $end
+$var reg 4 9 age [3:0] $end
+$var reg 1 : completed $end
+$var reg 8 ; cycle [7:0] $end
+$var reg 8 < errors [7:0] $end
+$var reg 16 = expected_scrub_addr [15:0] $end
+$var reg 1 > injected $end
+$var reg 1 ? offered $end
+$var reg 1 @ owner $end
+$var reg 1 A pending $end
+$var reg 1 B xwaiting $end
+$scope module dut $end
+$var wire 1 " clk $end
+$var wire 16 C interval [15:0] $end
+$var wire 1 D m_cmd_hsk $end
+$var wire 1 5 m_cmd_ready $end
+$var wire 1 3 m_cmd_valid $end
+$var wire 1 E m_rsp_err $end
+$var wire 1 F m_rsp_hsk $end
+$var wire 32 G m_rsp_rdata [31:0] $end
+$var wire 1 4 m_rsp_ready $end
+$var wire 1 , m_rsp_valid $end
+$var wire 1 2 rst_n $end
+$var wire 1 H scrub_en $end
+$var wire 1 I scrub_pass_ev $end
+$var wire 1 J start $end
+$var wire 16 K x_cmd_addr [15:0] $end
+$var wire 1 L x_cmd_hsk $end
+$var wire 1 M x_cmd_read $end
+$var wire 1 0 x_cmd_ready $end
+$var wire 1 - x_cmd_valid $end
+$var wire 32 N x_cmd_wdata [31:0] $end
+$var wire 4 O x_cmd_wmask [3:0] $end
+$var wire 1 P x_rsp_err $end
+$var wire 1 Q x_rsp_hsk $end
+$var wire 32 R x_rsp_rdata [31:0] $end
+$var wire 1 / x_rsp_ready $end
+$var wire 1 . x_rsp_valid $end
+$var wire 1 S scrubbing $end
+$var wire 1 1 scrub_rsp $end
+$var wire 4 T m_cmd_wmask [3:0] $end
+$var wire 32 U m_cmd_wdata [31:0] $end
+$var wire 1 6 m_cmd_read $end
+$var wire 16 V m_cmd_addr [15:0] $end
+$var reg 16 W gap_q [15:0] $end
+$var reg 2 X state_q [1:0] $end
+$var reg 14 Y word_q [13:0] $end
+$var reg 1 Z x_outs_q $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+xZ
+bx Y
+bx X
+bx W
+bx00 V
+b0 U
+b0 T
+xS
+b0 R
+0Q
+0P
+b0 O
+b0 N
+1M
+0L
+b1000000 K
+xJ
+0I
+1H
+b0 G
+0F
+0E
+0D
+b10 C
+0B
+0A
+0@
+0?
+0>
+b0 =
+b0 <
+b0 ;
+0:
+b0 9
+08
+bx00 7
+16
+05
+x4
+x3
+02
+x1
+00
+1/
+0.
+0-
+0,
+bx +
+x*
+b0 )
+b1000 (
+b0 '
+bx &
+b0 %
+0$
+b1000 #
+0"
+b0 !
+$end
+#4000
+14
+0J
+b1000000 7
+b1000000 V
+03
+0*
+0Z
+b0 Y
+b0 W
+0S
+01
+b0 +
+b0 X
+b1 ;
+1"
+#10000
+0"
+#14000
+12
+b10 ;
+1"
+#20000
+1D
+13
+1L
+1-
+10
+15
+b1011 #
+b1011 (
+0"
+#24000
+0D
+03
+0L
+0-
+b1 W
+1*
+1Z
+b11 ;
+1@
+1A
+1B
+1"
+#30000
+00
+05
+b1000 #
+b1000 (
+0"
+#34000
+b10 W
+b1 9
+b100 ;
+1"
+#40000
+18
+1$
+0"
+#44000
+b11 W
+b101 ;
+1>
+b10 9
+1"
+#45000
+1J
+0*
+0Z
+b1 &
+#50100
+08
+b10000000 %
+b10000000 )
+0$
+0"
+#54100
+0J
+04
+0F
+1,
+b0 7
+b0 V
+13
+1S
+b1 +
+b1 X
+b100 W
+b11 9
+b110 ;
+1"
+#60100
+b0 %
+b0 )
+0"
+#64100
+b111 ;
+b100 9
+1"
+#70100
+b10000 %
+b10000 )
+0"
+#74100
+b101 9
+b1000 ;
+1"
+#80100
+b1000000 %
+b1000000 )
+0"
+#84100
+b1001 ;
+b110 9
+1"
+#90100
+b0 %
+b0 )
+b1100 #
+b1100 (
+0"
+#94100
+b100000 !
+b100000 '
+b100000 <
+b111 9
+b1010 ;
+1"
+#100100
+b10000000 %
+b10000000 )
+b1000 #
+b1000 (
+0"
+#104100
+b1011 ;
+b1000 9
+1"
+#110100
+b0 %
+b0 )
+0"
+#114100
+b1001 9
+b1100 ;
+1"
+#120100
+0"
+#124100
+b1101 ;
+b1010 9
+1"
+#130100
+0"

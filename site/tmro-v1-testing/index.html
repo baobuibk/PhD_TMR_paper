@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>V1 — Hiện thực và kiểm chứng - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "V1 \u2014 Hi\u1ec7n th\u1ef1c v\u00e0 ki\u1ec3m ch\u1ee9ng";
+        var mkdocs_page_input_path = "tmro-v1-testing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">V1 — Hiện thực và kiểm chứng</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#thay-oi-thuc-te">Thay đổi thực tế</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#phuong-phap-kiem-thu">Phương pháp kiểm thử</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-regression-v1">Kết quả regression V1</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#critical-task-va-loi-thu-hai-tren-v1">Critical task và lỗi thứ hai trên V1</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#benchmark-cung-binary">Benchmark cùng binary</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-implementation-cpu-ooc">Kết quả implementation CPU OOC</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tai-tao">Tái tạo</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#pham-vi-fpga">Phạm vi FPGA</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">V1 — Hiện thực và kiểm chứng</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tmr-oriented-cpu-v1-hien-thuc-va-kiem-chung">TMR-oriented CPU V1: hiện thực và kiểm chứng<a class="headerlink" href="#tmr-oriented-cpu-v1-hien-thuc-va-kiem-chung" title="Permanent link">&para;</a></h1>
+<p>V1 là lõi điều khiển dẫn xuất từ E203, dùng cho điều khiển/giám sát và phối hợp recovery, trong khi các tác vụ tính toán lớn có thể chạy trên bộ xử lý payload riêng. <a href="../control-core-architecture/">Kiến trúc chi tiết</a> phân biệt baseline một core và ba replica TMR. Bản này giữ pipeline IFU/EXU, 32 GPR, M, C, OITF hai entry và TCM 64 KiB; loại A và chuẩn hóa biên trạng thái/phục hồi.</p>
+<h2 id="thay-oi-thuc-te">Thay đổi thực tế<a class="headerlink" href="#thay-oi-thuc-te" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>V1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core top</td>
+<td><code>rtl/core/tmro_ctrl_core.sv</code>; dùng execution body kế thừa <code>e203_core_body.vh</code></td>
+</tr>
+<tr>
+<td>Contract</td>
+<td><code>tmro_core_pkg.sv</code>: recovery command, voted CSR và observation; strobe là enable, không phải ACK ready/valid</td>
+</tr>
+<tr>
+<td>ISA</td>
+<td>RV32IMC_Zicsr_Zifencei, ABI ilp32; <code>misa=0x40001104</code></td>
+</tr>
+<tr>
+<td>CSR restore</td>
+<td>16 địa chỉ thay 21; bỏ ghi các hằng nhận dạng/profile</td>
+</tr>
+<tr>
+<td>TMR</td>
+<td>Ba core độc lập, qualified voting, shadow và TCM triplicated; giữ PLIC recovery và F-2H supervisor</td>
+</tr>
+<tr>
+<td>Đối chứng</td>
+<td><code>TMRO_LEGACY_E203</code> / simulator <code>-profile e203</code>: A bật và 21 CSR restore slot</td>
+</tr>
+</tbody>
+</table>
+<p>Không bỏ divider, debug, predictor hay chuyển LSU sang blocking trong V1. NICE vốn đã tắt. Giảm slot CSR không chứng minh giảm latency tổng thể vì RF 32 slot vẫn chạy song song. Không coi pipeline variable-latency là một cơ chế chịu lỗi riêng.</p>
+<h2 id="phuong-phap-kiem-thu">Phương pháp kiểm thử<a class="headerlink" href="#phuong-phap-kiem-thu" title="Permanent link">&para;</a></h2>
+<p>Các run mới nằm ở <code>build/tmro-v1/</code>, tách khỏi toàn bộ kết quả F-2/F-2H trước đó. Regression một core và TMR dùng firmware build lại với IMC; ký hiệu PASS architectural yêu cầu host so sánh signature độc lập. Mười test A dương tính được chạy trên profile đối chứng. Một chương trình V1 kiểm tra 44 raw encoding LR/SC/AMO, yêu cầu trap illegal instruction, EPC đúng và không đổi register đích/bộ nhớ.</p>
+<p>Monitor restore dùng tập địa chỉ độc lập với bảng trong RTL, phát hiện địa chỉ trùng/sai/thiếu và kiểm tra 16 strobe tại cả ba core khi hoàn tất. Follow-up dùng cùng oracle PI số nguyên độc lập: 32 command trên GPIO pad, kết quả ba bản memory, checksum và deadline tổng hợp. Một observation về CSR latent vẫn được phân loại riêng; PASS của case đó không có nghĩa phát hiện/repair được CSR latent.</p>
+<p>Benchmark so sánh cùng binary IMC giữa hai profile: sáu kernel trên single/TMR và bốn tình huống recovery trên mỗi profile TMR. Functional PASS và deadline miss là hai kết quả riêng. Không công bố CoreMark score từ các kernel này.</p>
+<h2 id="ket-qua-regression-v1">Kết quả regression V1<a class="headerlink" href="#ket-qua-regression-v1" title="Permanent link">&para;</a></h2>
+<p><a href="../data/tmro-v1/validation.json">Manifest kiểm chứng chức năng</a> giữ hash log/image và hai lần sửa kỳ vọng test.</p>
+<table>
+<thead>
+<tr>
+<th>Campaign mới</th>
+<th style="text-align: right;">Kết quả sau sửa oracle</th>
+<th>Phạm vi</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>V1 single core</td>
+<td style="text-align: right;">127/127</td>
+<td>39 ISA, 20 CPU, 68 architectural signature</td>
+</tr>
+<tr>
+<td>V1 TMR tích hợp</td>
+<td style="text-align: right;">232/232</td>
+<td>127 trường hợp trên + 66 FI + 6 SPI + 13 safety + 20 follow-up</td>
+</tr>
+<tr>
+<td>Đối chứng E203</td>
+<td style="text-align: right;">12/12</td>
+<td>10 A dương tính + 2 bài PI cùng binary</td>
+</tr>
+</tbody>
+</table>
+<p>Lượt đầu có hai FAIL ở <code>cpu-csr-id</code> (single/TMR) vì test còn yêu cầu <code>misa=0x40001105</code> của IMAC. V1 trả đúng <code>0x40001104</code>. Test được sửa theo <code>__riscv_atomic</code>, build lại và chạy lại cả hai; log FAIL ban đầu được giữ, không gán thành PASS. RTL/TB/filelist không thay đổi giữa campaign và rerun.</p>
+<p>Monitor xác nhận <strong>63 chuỗi CSR restore hoàn tất</strong>, mỗi chuỗi đủ 16 địa chỉ và 16 strobe tại từng core. Trong 20 follow-up, <strong>19 case có đủ oracle PI/GPIO/memory</strong>, response 1.884–1.885 edge ≤ deadline 2.400; case flash image lỗi còn lại kiểm tra LOCKED. Một case trong 19 là <strong>latent CSR observation</strong>, không phải bằng chứng phát hiện hay repair lỗi đó. Hai case supervisor state/timer từng lỗi trước F-2H đều PASS khi tích hợp V1. Không chạy lại hay cộng 453 trial unit F-2H lịch sử vào các mẫu số này.</p>
+<h2 id="critical-task-va-loi-thu-hai-tren-v1">Critical task và lỗi thứ hai trên V1<a class="headerlink" href="#critical-task-va-loi-thu-hai-tren-v1" title="Permanent link">&para;</a></h2>
+<p><img alt="32 command PI so với oracle độc lập" src="../img/tmro-v1/pi-outputs.svg" /></p>
+<p><img alt="Stored RF SEU và phục hồi sau critical task" src="../img/tmro-v1/f2-control-rf-single.svg" /></p>
+<p>Case stored RF SEU hoàn thành đủ 32 command đúng tại GPIO pad và ba bản memory, checksum 91.088; response 1.885 hfclk edge ≤ deadline tổng hợp 2.400 edge. Firmware giữ critical handler trước khi claim HMR; restore vẫn hoàn tất theo policy.</p>
+<p><img alt="Hai stored RF SEU: safe escalation và reset" src="../img/tmro-v1/f2-rf-double-gap8.svg" /></p>
+<p><img alt="Phóng to: ISOLATE trước RESET" src="../img/tmro-v1/f2-rf-double-gap8-zoom.svg" /></p>
+<p><code>critical</code> là marker phần mềm trong RF, có thể còn bằng 1 khi CPU đang reset; dùng <code>state</code>/<code>reset</code> để đọc trạng thái thực thi.</p>
+<p>Trong case gap8, mutation thứ hai ở edge 186, fatal quan sát được ở edge 236. Supervisor đưa đầu ra về safe và reset; job đang chạy bị hủy, job mới sau boot hoàn thành đúng trong 1.884 edge. Khoảng cách này cho thấy lỗi vật lý thứ hai không nhất thiết được phát hiện ngay khi bit bị lật. Waveform là mẫu RTL thực đo, không phải sơ đồ thời gian minh họa.</p>
+<h2 id="benchmark-cung-binary">Benchmark cùng binary<a class="headerlink" href="#benchmark-cung-binary" title="Permanent link">&para;</a></h2>
+<p><a href="../data/tmro-v1/benchmarks.json">Manifest benchmark và hash từng log/image</a>.</p>
+<p><strong>32/32 lượt PASS về chức năng</strong>: 24 lượt không lỗi (sáu kernel × hai profile × single/TMR) và tám lượt recovery (bốn tình huống × hai profile). Các giá trị chu kỳ dưới đây giống nhau ở cả bốn cấu hình không lỗi:</p>
+<table>
+<thead>
+<tr>
+<th>Kernel</th>
+<th style="text-align: right;">Chu kỳ vùng đo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC</td>
+<td style="text-align: right;">36.932</td>
+</tr>
+<tr>
+<td>FIR</td>
+<td style="text-align: right;">12.626</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td style="text-align: right;">13.206</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td style="text-align: right;">10.576</td>
+</tr>
+<tr>
+<td>Copy</td>
+<td style="text-align: right;">6.333</td>
+</tr>
+<tr>
+<td>Periodic, năm frame</td>
+<td style="text-align: right;">48.274</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tình huống TMR</th>
+<th style="text-align: right;">Chu kỳ E203 = V1</th>
+<th style="text-align: right;">Restore E203 = V1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC immediate</td>
+<td style="text-align: right;">36.984</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>CRC claim IRQ</td>
+<td style="text-align: right;">37.092</td>
+<td style="text-align: right;">45</td>
+</tr>
+<tr>
+<td>CRC watchdog</td>
+<td style="text-align: right;">36.984</td>
+<td style="text-align: right;">40</td>
+</tr>
+<tr>
+<td>Periodic claim IRQ</td>
+<td style="text-align: right;">48.286</td>
+<td style="text-align: right;">45</td>
+</tr>
+</tbody>
+</table>
+<p>Case periodic có lỗi trả kết quả đúng nhưng frame đầu có response <strong>8.418 &gt; deadline 8.350 chu kỳ</strong> ở cả hai profile; bốn frame sau không miss. Đây là một deadline miss trên năm frame của từng lượt, không phải tất cả tác vụ đã đáp ứng thời gian thực. Benchmark dùng clock mô phỏng 4 ns để đo chu kỳ; không coi đó là Fmax FPGA. Việc rút năm slot CSR chưa giảm latency toàn recovery trong các trường hợp đối chứng này.</p>
+<h2 id="ket-qua-implementation-cpu-ooc">Kết quả implementation CPU OOC<a class="headerlink" href="#ket-qua-implementation-cpu-ooc" title="Permanent link">&para;</a></h2>
+<p><a href="../data/tmro-v1/results.json">Manifest tổng hợp, source hash và báo cáo Vivado</a>. Vivado 2026.1, Kintex-7 <code>xc7k325tffg900-2</code>, cùng top <code>e203_cpu_top</code>, clock 20 ns và directives; cả bốn cấu hình route đầy đủ, không có routing error.</p>
+<table>
+<thead>
+<tr>
+<th>Profile</th>
+<th>Cấu hình</th>
+<th style="text-align: right;">LUT synth</th>
+<th style="text-align: right;">LUT route</th>
+<th style="text-align: right;">FF route</th>
+<th style="text-align: right;">BRAM36</th>
+<th style="text-align: right;">DSP</th>
+<th style="text-align: right;">WNS ns</th>
+<th style="text-align: right;">WHS ns</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>e203</td>
+<td>single</td>
+<td style="text-align: right;">4,066</td>
+<td style="text-align: right;">4,172</td>
+<td style="text-align: right;">1,967</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1.162</td>
+<td style="text-align: right;">+0.149</td>
+</tr>
+<tr>
+<td>e203</td>
+<td>tmr</td>
+<td style="text-align: right;">19,533</td>
+<td style="text-align: right;">19,974</td>
+<td style="text-align: right;">10,881</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+0.426</td>
+<td style="text-align: right;">+0.071</td>
+</tr>
+<tr>
+<td>tmro</td>
+<td>single</td>
+<td style="text-align: right;">3,791</td>
+<td style="text-align: right;">3,808</td>
+<td style="text-align: right;">1,928</td>
+<td style="text-align: right;">32</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+1.084</td>
+<td style="text-align: right;">+0.111</td>
+</tr>
+<tr>
+<td>tmro</td>
+<td>tmr</td>
+<td style="text-align: right;">18,692</td>
+<td style="text-align: right;">19,108</td>
+<td style="text-align: right;">10,758</td>
+<td style="text-align: right;">96</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">+0.316</td>
+<td style="text-align: right;">+0.083</td>
+</tr>
+</tbody>
+</table>
+<p>V1 giảm <strong>8,72% LUT / 1,98% FF</strong> ở baseline single, và <strong>4,34% LUT / 1,13% FF</strong> ở TMR so với đối chứng. BRAM/DSP không đổi. Cả bốn đạt ràng buộc setup/hold OOC 50 MHz (TNS = 0); setup margin V1 thấp hơn nhẹ. Không coi đây là tăng Fmax. Synthesis xác nhận ba core TMR riêng: E203 1.812 FF/core, V1 1.771 FF/core; điều này không chứng minh physical separation chống MBU.</p>
+<p>Đối chứng là profile A/21-slot trên cùng source revision, gồm các refactor dùng chung; không phải netlist stock E203 upstream. Đây là một implementation cho mỗi cấu hình, không phải thống kê nhiều seed hoặc ablation để tách riêng lợi ích bỏ A, CSR schedule và contract. Giao diện typed chủ yếu cải thiện ranh giới thiết kế; phần trăm tài nguyên là kết quả của toàn bộ thay đổi V1. Top OOC không gồm PLIC/supervisor/ngoại vi SoC; không suy ra cải thiện power hoặc radiation cross-section.</p>
+<p>Rebuild từ source cuối cùng cho 160 byte image V1: chỉ <code>cpu-csr-id</code> thay đổi do sửa oracle; 159 image còn lại, SPI loader và 10 image A đối chứng giống bản đã chạy. Hai smoke case trên mỗi single/TMR xác minh default profile và lọc A sau thay đổi tooling. <a href="../data/tmro-v1/rebuild-equivalence.json">Đối chiếu rebuild</a> và <a href="../data/tmro-v1/tooling-results.json">kết quả smoke</a> được giữ riêng với mẫu số regression chính.</p>
+<h2 id="tai-tao">Tái tạo<a class="headerlink" href="#tai-tao" title="Permanent link">&para;</a></h2>
+<p>Chạy từ <code>RISCV/e203_tmr/e203_tmr/</code>; cài Vivado, đặt <code>XILINX_VIVADO</code> và prefix GCC RISC-V trước. Script build không ghi đè fixture cũ:</p>
+<pre><code class="language-bash">python scripts/sim/build_tmro_v1.py --work build/tmro-rebuild --prefix riscv64-unknown-elf-
+</code></pre>
+<p>Dùng runner theo profile cho các nhóm ISA/CPU/arch; runner loại test A dương tính khi chọn V1:</p>
+<pre><code class="language-bash">python scripts/sim/run_cpu_arch.py --groups isa cpu arch --profile tmro --core single --images build/tmro-rebuild/images --work build/tmro-single --jobs 3
+python scripts/sim/run_cpu_arch.py --groups isa cpu arch fi spi safety --profile tmro --core tmr --images build/tmro-rebuild/images --work build/tmro-tmr --jobs 3
+</code></pre>
+<p>Chạy thêm toàn bộ follow-up/flash/fail-safe và đối chứng A trên các image vừa build:</p>
+<pre><code class="language-bash">python scripts/sim/run_tmro_validation.py --work build/tmro-recheck --images build/tmro-rebuild/images --legacy-images build/tmro-rebuild/legacy-atomic/images --jobs 3
+</code></pre>
+<p>Campaign tích hợp đầy đủ dùng <code>run_tmro_validation.py</code> và manifest <code>sim/cases.txt</code>, bao gồm cả <code>followup</code>/<code>followup_spi</code>. Báo cáo giữ nguyên snapshot nguồn, hash image/log và đối chứng; không dùng số PASS của campaign trước làm kết quả V1.</p>
+<h2 id="pham-vi-fpga">Phạm vi FPGA<a class="headerlink" href="#pham-vi-fpga" title="Permanent link">&para;</a></h2>
+<p><code>measure_tmro_v1.tcl</code> so sánh bốn cấu hình (<code>e203|tmro</code> × <code>single|tmr</code>) tại top <code>e203_cpu_top</code>, cùng part <code>xc7k325tffg900-2</code>, clock 20 ns và implementation directives. Top OOC gồm CPU/TCM/TMR, <strong>không gồm PLIC, safety supervisor và ngoại vi toàn SoC</strong>. Báo cáo kiểm tra ba bank FF core được giữ độc lập. Timing OOC không thay thế signoff board/full-SoC; chưa đo power, chiếu xạ hoặc reliability theo bitstream.</p>
+<pre><code class="language-bash">vivado -mode batch -nojournal -nolog -source scripts/vivado/measure_tmro_v1.tcl -tclargs tmro tmr build/tmro-route route
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../control-core-architecture/" class="btn btn-neutral float-left" title="TMR-oriented CPU — Baseline và TMR"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../dtcm-ecc/" class="btn btn-neutral float-right" title="DTCM — ECC SECDED">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../control-core-architecture/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../dtcm-ecc/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

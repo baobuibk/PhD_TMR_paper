@@ -1,0 +1,93 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 1110" role="img" aria-label="PolarFire SoC: Linux processing + TMR real-time control">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d} .heading{font-weight:700;font-size:25px} .label{font-size:18px} .small{font-size:16px}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="39" class="heading">PolarFire SoC: Linux processing + TMR real-time control</text>
+<rect x="320" y="75" width="1150" height="985" rx="12" fill="#f8fafc" stroke="#456783" stroke-width="1.6"/>
+<text x="345" y="109" class="heading">MPFS095T / MPFS-DISCO-KIT</text>
+<rect x="345" y="130" width="325" height="490" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="365" y="162" class="label">Hard MSS / Linux domain</text>
+<rect x="365" y="185" width="285" height="125" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="507.5" y="227.5" text-anchor="middle" font-size="18">U54 application processors</text>
+<text x="507.5" y="253.5" text-anchor="middle" font-size="18">Linux + collector / UIO</text>
+<text x="507.5" y="279.5" text-anchor="middle" font-size="18">Payload and data processing</text>
+<rect x="365" y="340" width="285" height="105" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="507.5" y="372.5" text-anchor="middle" font-size="18">DDR / SD filesystem</text>
+<text x="507.5" y="398.5" text-anchor="middle" font-size="18">MSS Ethernet / UART</text>
+<text x="507.5" y="424.5" text-anchor="middle" font-size="18">Vendor reference platform</text>
+<rect x="365" y="480" width="285" height="95" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="507.5" y="507.5" text-anchor="middle" font-size="18">FIC3 APB initiator</text>
+<text x="507.5" y="533.5" text-anchor="middle" font-size="18">Lab: 0x40010000</text>
+<text x="507.5" y="559.5" text-anchor="middle" font-size="18">IPC: 0x40011000</text>
+<path d="M507 310L507 340" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M507 445L507 480" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="700" y="130" width="745" height="900" rx="12" fill="#f0f8f4" stroke="#456783" stroke-width="1.6"/>
+<text x="725" y="162" class="label">FPGA fabric / shared clock-reset infrastructure</text>
+<rect x="725" y="185" width="695" height="225" rx="12" fill="#e5f2ff" stroke="#456783" stroke-width="1.6"/>
+<text x="745" y="217" class="label">Lab domain: retained across operational DUT reset</text>
+<rect x="745" y="240" width="285" height="135" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="887.5" y="287.5" text-anchor="middle" font-size="18">APB router + toggle CDC</text>
+<text x="887.5" y="313.5" text-anchor="middle" font-size="18">TCM loader + IPC mailbox</text>
+<text x="887.5" y="339.5" text-anchor="middle" font-size="18">Hardware FI scheduler</text>
+<rect x="1060" y="240" width="340" height="135" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="1230.0" y="287.5" text-anchor="middle" font-size="18">64-bit DUT timestamp</text>
+<text x="1230.0" y="313.5" text-anchor="middle" font-size="18">256 x 32-byte event FIFO</text>
+<text x="1230.0" y="339.5" text-anchor="middle" font-size="18">Polling; lab IRQ not wired to MSS</text>
+<path d="M1030 307L1060 307" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<path d="M650 525L687 525" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M687 525L687 307" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M687 307L725 307" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="725" y="465" width="695" height="340" rx="12" fill="#fff" stroke="#456783" stroke-width="1.6"/>
+<text x="745" y="498" class="label">Operational DUT: one RV32IMC logical hart</text>
+<rect x="745" y="525" width="205" height="115" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="847.5" y="562.5" text-anchor="middle" font-size="16">Replica 0: CPU + CSR</text>
+<text x="847.5" y="588.5" text-anchor="middle" font-size="16">Local ITCM 64 KiB</text>
+<text x="847.5" y="614.5" text-anchor="middle" font-size="16">DTCM 64 KiB + ECC</text>
+<rect x="970" y="525" width="205" height="115" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="1072.5" y="562.5" text-anchor="middle" font-size="16">Replica 1: CPU + CSR</text>
+<text x="1072.5" y="588.5" text-anchor="middle" font-size="16">Local ITCM 64 KiB</text>
+<text x="1072.5" y="614.5" text-anchor="middle" font-size="16">DTCM 64 KiB + ECC</text>
+<rect x="1195" y="525" width="205" height="115" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="1297.5" y="562.5" text-anchor="middle" font-size="16">Replica 2: CPU + CSR</text>
+<text x="1297.5" y="588.5" text-anchor="middle" font-size="16">Local ITCM 64 KiB</text>
+<text x="1297.5" y="614.5" text-anchor="middle" font-size="16">DTCM 64 KiB + ECC</text>
+<rect x="745" y="665" width="655" height="100" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="1072.5" y="708.0" text-anchor="middle" font-size="18">Voting + protected shadow / restore + PLIC arbitration</text>
+<text x="1072.5" y="734.0" text-anchor="middle" font-size="18">Shared ICB/APB peripherals + DMA (single copies)</text>
+<path d="M847 640L847 665" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1072 640L1072 665" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1297 640L1297 665" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M880 410L880 465" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<text x="895" y="443" class="small">Load / hold / inject / observe</text>
+<rect x="725" y="820" width="695" height="40" rx="12" fill="#fff4d9" stroke="#456783" stroke-width="1.6"/>
+<text x="1072.5" y="846.0" text-anchor="middle" font-size="16">Current lab: GPIO sampled internally; external pad mapping pending</text>
+<rect x="725" y="885" width="695" height="95" rx="12" fill="#ffe8e8" stroke="#456783" stroke-width="1.6"/>
+<text x="1072.5" y="925.5" text-anchor="middle" font-size="17">Retained safety supervisor + protected safe latch</text>
+<text x="1072.5" y="951.5" text-anchor="middle" font-size="17">Override peripheral outputs; reset operational DUT; qualify boot release</text>
+<path d="M1420 932H1433V785H1420" fill="none" stroke="#ba3f42" stroke-width="2.2" marker-end="url(#a)"/>
+<text x="745" y="1010" class="small">Main reset preserves supervisor, lab capture and MSS/Linux.</text>
+<rect x="30" y="160" width="250" height="240" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="155.0" y="234.0" text-anchor="middle" font-size="18">Host PC</text>
+<text x="155.0" y="260.0" text-anchor="middle" font-size="18">Analysis / verification</text>
+<text x="155.0" y="286.0" text-anchor="middle" font-size="18">SSH / SCP over Ethernet</text>
+<text x="155.0" y="312.0" text-anchor="middle" font-size="18">USB-Ethernet adapter</text>
+<text x="155.0" y="338.0" text-anchor="middle" font-size="18">may be used on PC side</text>
+<path d="M280 275L345 275" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)" marker-start="url(#a)"/>
+<rect x="30" y="485" width="250" height="190" rx="12" fill="#f4effb" stroke="#456783" stroke-width="1.6"/>
+<text x="155.0" y="534.0" text-anchor="middle" font-size="16">Build server</text>
+<text x="155.0" y="560.0" text-anchor="middle" font-size="16">Libero / Synplify / Questa</text>
+<text x="155.0" y="586.0" text-anchor="middle" font-size="16">RV32 bare-metal tools</text>
+<text x="155.0" y="612.0" text-anchor="middle" font-size="16">RV64 Linux collector</text>
+<text x="155.0" y="638.0" text-anchor="middle" font-size="16">Artifacts; no auto programming</text>
+<rect x="345" y="680" width="325" height="185" rx="12" fill="#fff4d9" stroke="#456783" stroke-width="1.6"/>
+<text x="507.5" y="726.5" text-anchor="middle" font-size="17">Application partition</text>
+<text x="507.5" y="752.5" text-anchor="middle" font-size="17">Linux: processing + storage</text>
+<text x="507.5" y="778.5" text-anchor="middle" font-size="17">TMR: bare-metal control</text>
+<text x="507.5" y="804.5" text-anchor="middle" font-size="17">Bounded queues + CRC / epoch</text>
+<text x="507.5" y="830.5" text-anchor="middle" font-size="17">No shared DDR ring / RPMsg</text>
+<rect x="345" y="895" width="325" height="105" rx="12" fill="#fff4d9" stroke="#456783" stroke-width="1.6"/>
+<text x="507.5" y="927.5" text-anchor="middle" font-size="17">Hard MSS is outside TMR</text>
+<text x="507.5" y="953.5" text-anchor="middle" font-size="17">Board boot, I/O and timing</text>
+<text x="507.5" y="979.5" text-anchor="middle" font-size="17">require separate validation</text>
+<text x="30" y="1090" class="small">Functional boundaries shown; the drawing does not establish physical or temporal fault isolation.</text>
+</svg>

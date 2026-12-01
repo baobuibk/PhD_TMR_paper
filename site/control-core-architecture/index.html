@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>TMR-oriented CPU — Baseline và TMR - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "TMR-oriented CPU \u2014 Baseline v\u00e0 TMR";
+        var mkdocs_page_input_path = "control-core-architecture.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">TMR-oriented CPU — Baseline và TMR</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pham-vi-baseline-va-cac-phien-ban">1. Phạm vi baseline và các phiên bản</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-e203-tham-chieu-cau-truc-cpu-mot-ban">2. E203 tham chiếu: cấu trúc CPU một bản</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-v1-baseline-loi-ieu-khien-dan-xuat-tu-e203">3. V1 baseline: lõi điều khiển dẫn xuất từ E203</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#31-profile-a-hien-thuc">3.1. Profile đã hiện thực</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#32-toi-uu-csr-va-restore-schedule">3.2. Tối ưu CSR và restore schedule</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#33-giao-dien-trang-thai-va-recovery">3.3. Giao diện trạng thái và recovery</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-v1-tmr-ba-replica-va-he-thong-recoveryfail-safe">4. V1 TMR: ba replica và hệ thống recovery/fail-safe</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#41-thuc-thi-va-ranh-gioi-vote">4.1. Thực thi và ranh giới vote</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#42-plic-coordinated-recovery">4.2. PLIC-coordinated recovery</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#43-fail-safe-va-reset-domains">4.3. Fail-safe và reset domains</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-cac-thi-nghiem-v2-chua-chot">5. Các thí nghiệm V2 chưa chốt</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-nguon-rtl-va-nghiem-thu">6. Nguồn RTL và nghiệm thu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-tai-tao-hinh-va-build-docs">7. Tái tạo hình và build docs</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">TMR-oriented CPU — Baseline và TMR</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="tmr-oriented-cpu-v1-baseline-va-kien-truc-tmr">TMR-oriented CPU V1: baseline và kiến trúc TMR<a class="headerlink" href="#tmr-oriented-cpu-v1-baseline-va-kien-truc-tmr" title="Permanent link">&para;</a></h1>
+<p><strong>Trạng thái: đã hiện thực RTL V1; kết quả kiểm thử và implementation được ghi riêng trong <a href="../tmro-v1-testing/">báo cáo V1</a>.</strong> Module <code>tmro_ctrl_core</code> là lõi điều khiển dẫn xuất từ E203. V1 có profile RV32IMC, giao diện trạng thái/phục hồi đóng gói bằng SystemVerilog và lịch restore CSR rút gọn. Datapath và pipeline kế thừa E203; V2 bên dưới vẫn là đề xuất.</p>
+<p>Mục tiêu là giảm logic và trạng thái không cần cho điều khiển, đồng thời làm rõ capture/quiesce/restore để giữ critical service, PLIC recovery và fail-safe. Phần pipeline và ISA kế thừa từ E203 phải được ghi rõ trong paper; đổi tên module hoặc tắt tính năng không tự tạo một kiến trúc độc lập.</p>
+<p>Đọc cùng <a href="../block-diagram/">kiến trúc RTL hiện tại</a>, <a href="../supervisor-hardening/">supervisor F-2H đã kiểm chứng</a> và <a href="../paper/draft/">paper</a>. Các kết quả PASS trên E203/F-2H chỉ là baseline tham chiếu, không tự động trở thành kết quả V1.</p>
+<h2 id="1-pham-vi-baseline-va-cac-phien-ban">1. Phạm vi baseline và các phiên bản<a class="headerlink" href="#1-pham-vi-baseline-va-cac-phien-ban" title="Permanent link">&para;</a></h2>
+<p>Trong trang này, <strong>baseline</strong> là cấu hình một core, dùng để đo ISA, hiệu năng và chi phí trước khi nhân ba. Ba replica trong TMR thực hiện một logical hart; đây không phải ba hart SMP chạy ba chương trình độc lập.</p>
+<table>
+<thead>
+<tr>
+<th>Phiên bản</th>
+<th>Nội dung</th>
+<th>Trạng thái</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>E203 tham chiếu</td>
+<td>Cấu hình RV32IMAC của repository, các hook HMR đã sửa và hệ thống F-2H hiện tại</td>
+<td>Đã có RTL; xem kết quả ở các trang kiểm thử</td>
+</tr>
+<tr>
+<td>V1 baseline</td>
+<td>Một <code>tmro_ctrl_core</code>: giữ pipeline nông, 32 GPR, C, M và OITF hai entry; loại A; chuẩn hóa CSR và recovery interface</td>
+<td>Đã có RTL và regression riêng</td>
+</tr>
+<tr>
+<td>V1 TMR</td>
+<td>Ba bản V1 + qualified voting + shadow triplicated + PLIC recovery + retained F-2H supervisor</td>
+<td>Đã tích hợp; kế thừa các cơ chế đã có</td>
+</tr>
+<tr>
+<td>V2 experiments</td>
+<td>OITF một entry hoặc blocking execution; Zmmul-only; các biến thể predictor/CSR/memory</td>
+<td>Các thí nghiệm sau V1; không mặc định đã được chọn</td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi thay đổi phải được đo riêng. Bỏ một khối khỏi source list không bảo đảm giảm diện tích nếu khối đó vốn không được instantiate hoặc đã được synthesis loại bỏ.</p>
+<h2 id="2-e203-tham-chieu-cau-truc-cpu-mot-ban">2. E203 tham chiếu: cấu trúc CPU một bản<a class="headerlink" href="#2-e203-tham-chieu-cau-truc-cpu-mot-ban" title="Permanent link">&para;</a></h2>
+<p><img alt="E203 tham chiếu: IFU, EXU, LSU, BIU và bộ nhớ" src="../img/control-core/e203-reference.svg" /></p>
+<p><a href="../img/control-core/e203-reference.svg">Mở SVG đầy đủ</a>. Đây là sơ đồ chức năng dựa trên cấu hình và RTL đang có; các hook HMR thuộc bản E203 đã sửa trong repository. Vị trí dọc của các khối không biểu thị các tầng pipeline bổ sung.</p>
+<table>
+<thead>
+<tr>
+<th>Khối</th>
+<th>Chức năng và ràng buộc cần giữ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>IFU / PC redirect</td>
+<td>Reset vector, fetch, alignment lệnh C, branch/trap/mret và resume PC sau recovery</td>
+</tr>
+<tr>
+<td>Lite BPU</td>
+<td>Dự đoán tĩnh và xử lý JAL/JALR; không phải bảng BHT/BTB lớn</td>
+</tr>
+<tr>
+<td>Decode / dispatch</td>
+<td>Giải mã, chọn execution unit và kiểm tra dependency</td>
+</tr>
+<tr>
+<td>RF</td>
+<td>32 GPR 32 bit; x0 cố định bằng 0</td>
+</tr>
+<tr>
+<td>ALU / AGU / branch</td>
+<td>Số học, logic, dịch bit, so sánh, tính địa chỉ và kết quả nhánh</td>
+</tr>
+<tr>
+<td>Shared MULDIV</td>
+<td>Nhân/chia nhiều chu kỳ, dùng tài nguyên adder chung với ALU</td>
+</tr>
+<tr>
+<td>OITF</td>
+<td>Theo dõi đích ghi/PC của lệnh dài; hỗ trợ kiểm tra RAW/WAW; cấu hình hiện tại sâu hai entry</td>
+</tr>
+<tr>
+<td>Write-back / commit / trap</td>
+<td>Trọng tài kết quả ngắn/dài và tác động kiến trúc; không suy ra mọi kết quả đều ghi theo thứ tự lệnh</td>
+</tr>
+<tr>
+<td>Machine CSR</td>
+<td>Interrupt enable, trap state, scratch, counters và CSR đặc thù E203</td>
+</tr>
+<tr>
+<td>LSU / BIU</td>
+<td>Một outstanding LSU access, routing địa chỉ, handshake và lỗi bus</td>
+</tr>
+<tr>
+<td>ITCM / DTCM</td>
+<td>Cấu hình tham chiếu 64 KiB mỗi vùng; ITCM phục vụ cả fetch và các truy cập data/loader cần thiết</td>
+</tr>
+</tbody>
+</table>
+<p>NICE đã tắt. FPU/cache/MMU không có trong cấu hình được rà. Macro ECC gốc <code>E203_CFG_HAS_ECC</code> vẫn không bật đường ECC stock E203. DTCM hiện có <a href="../dtcm-ecc/">SECDED theo từng byte</a>, hiện thực riêng trong RAM và kết hợp với triplication/voting; ITCM giữ cơ chế triplication/voting và quét nền.</p>
+<h2 id="3-v1-baseline-loi-ieu-khien-dan-xuat-tu-e203">3. V1 baseline: lõi điều khiển dẫn xuất từ E203<a class="headerlink" href="#3-v1-baseline-loi-ieu-khien-dan-xuat-tu-e203" title="Permanent link">&para;</a></h2>
+<p><img alt="Baseline V1 một core với recovery interface V1" src="../img/control-core/baseline-v1.svg" /></p>
+<p><a href="../img/control-core/baseline-v1.svg">Mở SVG đầy đủ</a>. Khối màu tím là giao diện <code>recovery_i</code>, <code>voted_csr_i</code>, <code>observation_o</code> đã hiện thực. Baseline một core không có đảm bảo TMR; khi chạy bình thường, các đầu vào restore không được kích hoạt. Test controller có thể dùng giao diện này để kiểm tra chức năng capture/restore.</p>
+<h3 id="31-profile-a-hien-thuc">3.1. Profile đã hiện thực<a class="headerlink" href="#31-profile-a-hien-thuc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Hạng mục</th>
+<th>Quyết định V1</th>
+<th>Điều kiện / tác động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISA</td>
+<td><code>RV32IMC_Zicsr_Zifencei</code></td>
+<td>A bị loại; firmware được build lại không có A, test kiểm tra illegal instruction; chưa audit RTOS bất kỳ</td>
+</tr>
+<tr>
+<td>Privilege / RF</td>
+<td>Machine mode, 32 GPR</td>
+<td>Giữ ABI <code>ilp32</code>, không chuyển sang RV32E trong V1</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>Hai tầng chính IFU và EXU</td>
+<td>Giữ sự tương thích ban đầu; không cam kết CPI hoặc WCET mới</td>
+</tr>
+<tr>
+<td>MULDIV</td>
+<td>Giữ M</td>
+<td>Firmware PI hiện có dùng <code>mul</code>; divider chỉ được cắt sau profiling và đo thư viện software division</td>
+</tr>
+<tr>
+<td>C-extension</td>
+<td>Giữ</td>
+<td>So sánh tổng chi phí decoder và ITCM triplicated trước khi cân nhắc bỏ C</td>
+</tr>
+<tr>
+<td>OITF / LSU</td>
+<td>Giữ hai entry / một outstanding access</td>
+<td>Giảm rủi ro sửa dispatch, write-back và exception đồng thời</td>
+</tr>
+<tr>
+<td>CSR</td>
+<td>Giữ trap/interrupt/scratch và counters đang dùng</td>
+<td>Đồng bộ core, shadow và firmware khi thay CSR</td>
+</tr>
+<tr>
+<td>Debug</td>
+<td>Profile development có debug; deployment có thể bỏ</td>
+<td>Không chỉ tắt JTAG macro: cần xử lý DM, debug CSR, halt/step và ROM/RAM tương ứng</td>
+</tr>
+<tr>
+<td>ICB / address map</td>
+<td>Giữ các route boot, ITCM/DTCM, PLIC, CLINT và MMIO cần thiết</td>
+<td>FIO hoặc route bỏ đi phải trả lỗi xác định; không làm request treo</td>
+</tr>
+<tr>
+<td>Memory size</td>
+<td>Đo theo image, stack, dữ liệu và dự phòng nhiệm vụ</td>
+<td>Chưa chọn kích thước nhỏ hơn 64 KiB; không cắt theo một chương trình demo duy nhất</td>
+</tr>
+</tbody>
+</table>
+<p>Cấu hình compiler mục tiêu là <code>-march=rv32imc_zicsr_zifencei -mabi=ilp32</code>. Firmware V1 được build riêng với cấu hình này; không dùng lại kết quả ISA A của baseline. Các macro, decoder và <code>misa</code>/shadow phải cùng mô tả đúng profile; không được tắt khối mà vẫn báo hỗ trợ instruction tương ứng.</p>
+<p>Các thành phần PLIC, CLINT, QSPI và ngoại vi nằm ngoài core. Việc chọn ngoại vi cho board là một quyết định SoC riêng. Đặc biệt, không bỏ đường QSPI boot hoặc TCM loader khi firmware và các test reboot vẫn phụ thuộc vào chúng.</p>
+<h3 id="32-toi-uu-csr-va-restore-schedule">3.2. Tối ưu CSR và restore schedule<a class="headerlink" href="#32-toi-uu-csr-va-restore-schedule" title="Permanent link">&para;</a></h3>
+<p>Tách ba nhóm: trạng thái kiến trúc có thể thay đổi; hằng nhận dạng/profile; và các bit phản ánh nguồn interrupt bên ngoài. Chỉ checkpoint/restore những bit có ngữ nghĩa yêu cầu lưu trạng thái. Các hằng như <code>misa</code>, <code>mvendorid</code>, <code>marchid</code>, <code>mimpid</code>, <code>mhartid</code> có thể được sinh lại theo cấu hình, không cần chiếm các lượt ghi restore không có tác dụng.</p>
+<p>Giữ định nghĩa chính xác cho <code>mstatus</code>, <code>mie</code>, <code>mtvec</code>, <code>mscratch</code>, <code>mepc</code>, <code>mcause</code>, địa chỉ lỗi và phần software-writable của các CSR khác. Giá trị pending từ nguồn ngoài không được ghi đè bằng một snapshot cũ một cách máy móc. Các CSR <code>0xbfe</code>/<code>0xbff</code> hiện được startup/counter tests sử dụng nên chưa thể xóa độc lập khỏi firmware.</p>
+<p><code>tmro_core_pkg::restore_address()</code> là inventory địa chỉ dùng chung cho sequencer: <strong>16 slot thay cho 21</strong>, bỏ lượt ghi vào <code>misa</code> và bốn CSR nhận dạng. Ba bank shadow chọn dữ liệu theo địa chỉ, thay vì nhân bản thứ tự slot. Decoder CSR và writable mask vẫn kế thừa E203; chưa có bộ sinh CSR tự động toàn diện.</p>
+<p>RF vẫn restore 32 slot song song với CSR. Vì vậy giảm năm lượt ghi CSR <strong>không đồng nghĩa giảm năm chu kỳ phục hồi toàn hệ thống</strong>. Monitor độc lập kiểm tra 16 địa chỉ không trùng và đúng 16 strobe tại từng core khi CSR restore hoàn tất. Không suy ra giảm năm thanh ghi CSR: các giá trị nhận dạng trước đó vốn là hằng.</p>
+<h3 id="33-giao-dien-trang-thai-va-recovery">3.3. Giao diện trạng thái và recovery<a class="headerlink" href="#33-giao-dien-trang-thai-va-recovery" title="Permanent link">&para;</a></h3>
+<p>Các hook RF/CSR, quiet/resume và restore được đóng gói trong <code>tmro_core_pkg.sv</code>. Ba port typed thay thế nhóm port HMR phẳng ở biên core; bus/debug/platform vẫn giữ hợp đồng cũ.</p>
+<table>
+<thead>
+<tr>
+<th>Port / type thực tế</th>
+<th>Hướng</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>recovery_i: recovery_cmd_t</code></td>
+<td>Controller → core</td>
+<td>Quiesce, select restore, RF write/address/data, CSR channel, resume và resume PC</td>
+</tr>
+<tr>
+<td><code>voted_csr_i: csr_channel_t</code></td>
+<td>Voter → core</td>
+<td>CSR enable/read/write/address/data đã vote</td>
+</tr>
+<tr>
+<td><code>observation_o: observation_t</code></td>
+<td>Core → controller</td>
+<td>RF write-back, CSR update/read data; trap EPC/cause/address/status, instret và mret; quiet và resume PC</td>
+</tr>
+<tr>
+<td>Strobe trong <code>observation_o</code></td>
+<td>Core → monitor</td>
+<td><code>restore_rf_strobe</code>, <code>restore_csr_strobe</code>, <code>resume_strobe</code>; tín hiệu enable được lấy mẫu tại clock tương ứng</td>
+</tr>
+<tr>
+<td>Command/response ICB</td>
+<td>Hai chiều</td>
+<td>Ready/valid/error và qualification bus giữ nguyên</td>
+</tr>
+</tbody>
+</table>
+<p>Các strobe <strong>không phải ACK theo protocol ready/valid mới</strong>. Controller hiện hữu vẫn quản lý cửa sổ restore, clock và completion. Trap là bundle cập nhật ngầm riêng, không bị thu gọn thành lệnh CSRRW. Testbench vẫn có đường hierarchy để chèn SEU vào storage thật; monitor contract quan sát giao diện mới.
+V1 giữ các đường kết quả ngắn/dài của E203. Giao diện trên là các <strong>kênh cập nhật trạng thái kiến trúc</strong>, chưa phải tuyên bố có một retirement stream duy nhất theo thứ tự. Cần giữ đúng thứ tự cập nhật và bundle đồng thời, nhất là trap, load lỗi và CSR. Các hiệu ứng MMIO đã được ngoại vi chấp nhận không thể được undo bằng restore RF/CSR.</p>
+<h2 id="4-v1-tmr-ba-replica-va-he-thong-recoveryfail-safe">4. V1 TMR: ba replica và hệ thống recovery/fail-safe<a class="headerlink" href="#4-v1-tmr-ba-replica-va-he-thong-recoveryfail-safe" title="Permanent link">&para;</a></h2>
+<p><img alt="Kiến trúc V1 TMR chi tiết: voting, shadow, PLIC, bộ nhớ và fail-safe" src="../img/control-core/tmr-v1.svg" /></p>
+<p><a href="../img/control-core/tmr-v1.svg">Mở SVG đầy đủ</a>. Đây là sơ đồ chức năng của V1 đã tích hợp; không phải ảnh placement FPGA. Các đường response/IRQ quay về khối common inputs để phát đồng bộ đến ba replica; restore data được broadcast nhưng handshake/quiet được quan sát theo từng replica và qualification của hệ thống.</p>
+<p>Màu xanh lá biểu thị thực thi/trạng thái được nhân ba; tím biểu thị hợp đồng recovery; cam biểu thị đường safety. Màu không có nghĩa toàn bộ logic điều khiển đã được harden hoặc mọi khối đều là RTL mới.</p>
+<h3 id="41-thuc-thi-va-ranh-gioi-vote">4.1. Thực thi và ranh giới vote<a class="headerlink" href="#41-thuc-thi-va-ranh-gioi-vote" title="Permanent link">&para;</a></h3>
+<p>Ba core chạy cùng chương trình với cùng logical hart ID. Mỗi core giữ ALU, RF, CSR, IFU và trạng thái LSU riêng; không chia sẻ một ALU hoặc MULDIV không được bảo vệ chỉ để tiết kiệm diện tích. IRQ, ready/response và reset phải đến các replica theo quy tắc đồng bộ đã xác minh để tránh tạo divergence giả.</p>
+<p>Command được so sánh với valid/enable phù hợp và vote trước khi đi đến bộ nhớ hoặc MMIO. Sơ đồ gộp isolation vào đường command vote để thể hiện rằng mọi đường CPU còn hoạt động đều phải được kiểm soát; không chỉ nhánh APB. RTL thực tế có thể phân bố các gate ở các module khác nhau. So sánh address/data/control không hợp lệ trong chu kỳ idle có thể tạo lỗi giả và phải được tránh.</p>
+<p>RF/CSR/trap updates được vote để cập nhật shadow triplicated. Giữ các đường ITCM/DTCM controller/RAM nhân ba và vote/resync response theo thiết kế hiện tại. Loader và scrubber phải qua arbitration đã định, không bypass cơ chế bảo vệ. ITCM content scrubbing và DTCM error observation trên truy cập có phạm vi khác nhau; không suy ra có background DTCM scrubber mới.</p>
+<h3 id="42-plic-coordinated-recovery">4.2. PLIC-coordinated recovery<a class="headerlink" href="#42-plic-coordinated-recovery" title="Permanent link">&para;</a></h3>
+<p>Lỗi có thể phục hồi tạo HMR interrupt ID 15. Firmware cấu hình priority của nó so với critical interrupt, ví dụ GPIO ID 16. Khi policy và trạng thái interrupt cho phép, critical service được phục vụ trước trong khi majority vẫn cung cấp kết quả đúng. Claim ID 15 khởi động shadow restoration; watchdog là đường fallback nếu claim không đến. Retract/cleanup xóa yêu cầu recovery cũ sau các trường hợp hoàn tất hoặc hủy tương ứng.</p>
+<p>Priority PLIC điều khiển arbitration, không tự tạo nested interrupt nếu MIE đang tắt. Các test phải tách thứ tự claim khi nhiều nguồn pending, lỗi khi handler đang chạy, watchdog và thay đổi policy giữa các chế độ hoạt động. Chưa coi mọi thay đổi priority giữa một handler là đã được xác minh.</p>
+<p>Trình tự recovery hiện tại là drain → quiet/freeze → reset pipeline → restore RF/CSR → resume PC → đồng bộ trở lại. <code>quiescent</code> không chỉ là <code>OITF empty</code>; còn phải xét fetch, write-back, phép toán dài, giao dịch bộ nhớ và hiệu ứng đã được bus chấp nhận. Controller kế thừa có forced freeze tại ngưỡng drain timeout 255 và ghi <code>DRAIN_TMO</code>; điều này không tự chứng minh mọi giao dịch bus đều đã hoàn tất. Các ca in-flight được kiểm tra riêng, không suy rộng sang ngoại vi bất kỳ không trả lời.</p>
+<h3 id="43-fail-safe-va-reset-domains">4.3. Fail-safe và reset domains<a class="headerlink" href="#43-fail-safe-va-reset-domains" title="Permanent link">&para;</a></h3>
+<p>Kế thừa F-2H: giữ suspect đầu tiên theo giả thiết lỗi đầu chỉ ảnh hưởng một replica, rồi giám sát cặp còn lại. Khi cặp đó mất đồng thuận ở các tín hiệu được quan sát, supervisor ưu tiên cao hơn policy recovery và đi vào fail-safe. Không đồng nhất mọi sự kiện lỗi vật lý thứ hai với một fatal có thể quan sát ngay; lỗi latent/common-mode có thể không hiện ra.</p>
+<table>
+<thead>
+<tr>
+<th>Miền / đối tượng</th>
+<th>Khi operational reset</th>
+<th>Khi boot lại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core, bus, PLIC, ngoại vi và debug nếu có</td>
+<td>Được reset theo tích hợp F-2 hiện tại</td>
+<td>Thực thi boot và khởi tạo lại</td>
+</tr>
+<tr>
+<td>Supervisor F-2H</td>
+<td>Được giữ; state lưu có TMR và safe latch</td>
+<td>Giữ GPIO safe tới qualified ACK</td>
+</tr>
+<tr>
+<td>AON chức năng</td>
+<td>Được giữ theo thiết kế hiện tại</td>
+<td>CDC/queue bus được flush và release có đồng bộ</td>
+</tr>
+<tr>
+<td>ITCM/DTCM RAM</td>
+<td>Reset không tự xóa nội dung</td>
+<td>Dùng chính sách retained boot hoặc reload đã chọn</td>
+</tr>
+<tr>
+<td>GPIO/pad override</td>
+<td>Ép safe value và OE theo board</td>
+<td>Vẫn safe trong BOOT; release sau ACK đúng khóa và đủ điều kiện healthy</td>
+</tr>
+<tr>
+<td>QSPI</td>
+<td>Inactive trong isolation/reset/lockout</td>
+<td>Cho phép boot traffic trong BOOT</td>
+</tr>
+</tbody>
+</table>
+<p>Nếu mất đồng thuận: ISOLATE → RESET → BOOT. Firmware chỉ được release đầu ra qua ACK hợp lệ sau các kiểm tra boot và mẫu healthy cần thiết; boot timeout hoặc disagreement dẫn đến LOCKED. Task bị reset được coi là hủy/gián đoạn; task mới chạy đúng không chứng minh job trước reset đạt deadline.</p>
+<p>Supervisor F-2H bảo vệ trạng thái lưu, nhưng majority gates, logic bước kế tiếp, clock/reset, PLIC, bus và pad mux vẫn có phần dùng chung. Thiết kế này không được gắn nhãn full TMR cho toàn SoC. Reset CPU/SoC hoặc reload ITCM cũng không sửa bit cấu hình LUT/routing FPGA; configuration scrubbing/reconfiguration là một lớp khác.</p>
+<h2 id="5-cac-thi-nghiem-v2-chua-chot">5. Các thí nghiệm V2 chưa chốt<a class="headerlink" href="#5-cac-thi-nghiem-v2-chua-chot" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Biến thể</th>
+<th>Lợi ích cần đo</th>
+<th>Rủi ro / điều kiện</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OITF hai → một entry</td>
+<td>Ít state/tag/CAM hơn</td>
+<td>Throughput, arbitration và thời gian quiet</td>
+</tr>
+<tr>
+<td>Blocking execution thay long-result overlap</td>
+<td>Đơn giản dependency/commit</td>
+<td>Độ trễ IRQ khi load/store hoặc phép toán dài; cần thay dispatch/WB/exception đầy đủ</td>
+</tr>
+<tr>
+<td>M → Zmmul</td>
+<td>Giảm logic divider nếu có lợi trên FPGA</td>
+<td>WCET/code size/năng lượng software division; đổi ISA và build firmware</td>
+</tr>
+<tr>
+<td>Bỏ lite predictor</td>
+<td>Ít đường điều khiển</td>
+<td>Branch penalty; predictor hiện nhỏ nên lợi ích có thể thấp</td>
+</tr>
+<tr>
+<td>RV32E</td>
+<td>Ít RF và shadow bits</td>
+<td>ABI, x16–x31, spill và interrupt context; không phải V1</td>
+</tr>
+<tr>
+<td>Bỏ C</td>
+<td>Giảm fetch/alignment/decode</td>
+<td>Code lớn hơn trong ba ITCM; phải sửa fetch và misa nhất quán</td>
+</tr>
+<tr>
+<td>Giảm TCM</td>
+<td>Giảm BRAM nếu qua được ngưỡng mapping</td>
+<td>Stack, boot image, workload lớn nhất và dung lượng dự phòng</td>
+</tr>
+</tbody>
+</table>
+<p>V2 không mặc nhiên tốt hơn V1. Không công bố phần trăm giảm diện tích hay năng lượng khi chưa có implementation trên cùng FPGA, clock và workload.</p>
+<h2 id="6-nguon-rtl-va-nghiem-thu">6. Nguồn RTL và nghiệm thu<a class="headerlink" href="#6-nguon-rtl-va-nghiem-thu" title="Permanent link">&para;</a></h2>
+<p>Các đường dẫn sau tính từ <code>RISCV/e203_tmr/e203_tmr/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Nội dung tham chiếu</th>
+<th>Source</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Core V1 / contract / shared datapath</td>
+<td><code>rtl/core/tmro_ctrl_core.sv</code>, <code>tmro_core_pkg.sv</code>, <code>e203_core_body.vh</code></td>
+</tr>
+<tr>
+<td>Profile và tham số</td>
+<td><code>rtl/core/config.v</code>, <code>rtl/core/e203_defines.v</code></td>
+</tr>
+<tr>
+<td>IFU / prediction</td>
+<td><code>rtl/core/e203_ifu*.v</code></td>
+</tr>
+<tr>
+<td>Decode / ALU / MULDIV / OITF / commit</td>
+<td><code>rtl/core/e203_exu*.v</code></td>
+</tr>
+<tr>
+<td>LSU / BIU</td>
+<td><code>rtl/core/e203_lsu*.v</code>, <code>rtl/core/e203_biu.v</code></td>
+</tr>
+<tr>
+<td>Core TMR wrapper / vote</td>
+<td><code>rtl/redundancy_cell/e203_cpu_triple.sv</code>, <code>voter_logic.sv</code></td>
+</tr>
+<tr>
+<td>Shadow và restore</td>
+<td><code>rtl/redundancy_cell/shadow_reg.sv</code>, <code>e023_rf_shadow.sv</code>, <code>e203_csr_shadow.sv</code></td>
+</tr>
+<tr>
+<td>TCM</td>
+<td><code>rtl/redundancy_cell/tcm_voter.sv</code>, <code>tcm_scrubber.sv</code>, controller/RAM trong <code>rtl/core/</code></td>
+</tr>
+<tr>
+<td>PLIC / HMR / safety integration</td>
+<td><code>rtl/perips/sirv_plic_man.v</code>, <code>rtl/redundancy_cell/csr_triple_controller.sv</code>, <code>safety_supervisor.sv</code>, <code>rtl/subsys/e203_subsys_main.v</code></td>
+</tr>
+</tbody>
+</table>
+<p>Default build chọn V1. <code>-profile e203</code> trong simulator thêm <code>TMRO_LEGACY_E203</code>, bật A và lịch CSR 21 slot để làm đối chứng. Hai top core dùng chung <code>e203_core_body.vh</code>, tránh hai bản execution logic bị lệch khi bảo trì; attribution E203 được giữ nguyên.</p>
+<p><a href="../tmro-v1-testing/">Nghiệm thu V1</a> tách regression một core, TMR, đối chứng A, benchmark cùng binary và implementation cùng FPGA/clock. Các kết quả F-2H trước đó vẫn giữ snapshot và mẫu số riêng. Bản V1 chưa được đo power, chạy board hoặc chiếu xạ; không coi việc giảm feature là bằng chứng tiết kiệm năng lượng đã đo.</p>
+<h2 id="7-tai-tao-hinh-va-build-docs">7. Tái tạo hình và build docs<a class="headerlink" href="#7-tai-tao-hinh-va-build-docs" title="Permanent link">&para;</a></h2>
+<p>Từ thư mục hardware project:</p>
+<pre><code class="language-bash">python scripts/sim/draw_control_core_architecture.py
+</code></pre>
+<p>Script tạo ba SVG dạng vector, có thể chỉnh sửa và phóng to, tại <code>docs/img/control-core/</code> của archive. Đây là công cụ vẽ tài liệu, không elaborate hoặc sửa RTL.</p>
+<p>Từ thư mục archive có <code>mkdocs.yml</code>:</p>
+<pre><code class="language-bash">venv/bin/python -m mkdocs build --strict
+</code></pre>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../block-diagram/" class="btn btn-neutral float-left" title="Sơ đồ khối thiết kế"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../tmro-v1-testing/" class="btn btn-neutral float-right" title="V1 — Hiện thực và kiểm chứng">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../block-diagram/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../tmro-v1-testing/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

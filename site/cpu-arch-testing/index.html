@@ -1,0 +1,558 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Kiểm tra CPU mở rộng và riscv-arch-test - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Ki\u1ec3m tra CPU m\u1edf r\u1ed9ng v\u00e0 riscv-arch-test";
+        var mkdocs_page_input_path = "cpu-arch-testing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pham-vi-va-nguon-chuong-trinh">1. Phạm vi và nguồn chương trình</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-chuan-bi-va-bien-dich">2. Chuẩn bị và biên dịch</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-chay-mot-case-va-toan-bo-regression">3. Chạy một case và toàn bộ regression</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-kiem-tra-signature-va-xac-inh-loi">4. Kiểm tra signature và xác định lỗi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-xem-waveform">5. Xem waveform</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-sua-rtl-va-chay-lai">6. Sửa RTL và chạy lại</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ket-qua-sau-sua">Kết quả sau sửa</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chay-lai-fispi-voi-firmware-moi">Chạy lại FI/SPI với firmware mới</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-ket-qua-truoc-khi-sua-rtl-luu-oi-chieu">7. Kết quả trước khi sửa RTL (lưu đối chiếu)</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#sai-khac-a-xac-inh-o-ban-rtl-truoc-sua">Sai khác đã xác định ở bản RTL trước sửa</a>
+    </li>
+        </ul>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Kiểm tra CPU mở rộng và riscv-arch-test</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="kiem-thu-cpu-va-riscv-arch-test">Kiểm thử CPU và riscv-arch-test<a class="headerlink" href="#kiem-thu-cpu-va-riscv-arch-test" title="Permanent link">&para;</a></h1>
+<blockquote>
+<p><strong>V1 (9-11-2026):</strong> Các số liệu dưới đây thuộc profile E203/RV32IMAC lịch sử. Build/simulator hiện mặc định RV32IMC của <a href="../tmro-v1-testing/">TMR-oriented CPU V1</a>. Khi tái tạo profile cũ, build với <code>--march rv32imac_zicsr_zifencei</code> và chạy với <code>--profile e203</code> (Tcl: <code>-profile e203</code>), dùng image đúng profile.</p>
+</blockquote>
+<p>Thực hiện các lệnh dưới đây từ <code>RISCV/e203_tmr/e203_tmr/</code>. Flow chạy chương trình trên toàn SoC E203 TMR bằng XSim, có kiểm tra kết quả và lưu waveform. Xem thêm <a href="../isa-testing/">flow ISA</a> và <a href="../testbench-architecture/">kiến trúc testbench</a>.</p>
+<h2 id="1-pham-vi-va-nguon-chuong-trinh">1. Phạm vi và nguồn chương trình<a class="headerlink" href="#1-pham-vi-va-nguon-chuong-trinh" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">Số case</th>
+<th>Nội dung</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>isa</code></td>
+<td style="text-align: right;">39</td>
+<td>RV32UI baseline từ riscv-tests</td>
+</tr>
+<tr>
+<td><code>cpu</code></td>
+<td style="text-align: right;">29</td>
+<td>8 RV32M, 10 RV32A, 1 RV32C từ riscv-tests; 10 test CPU cục bộ</td>
+</tr>
+<tr>
+<td><code>arch</code></td>
+<td style="text-align: right;">68</td>
+<td>30 I, 8 M, 27 C, 1 Zifencei, 2 exception machine mode</td>
+</tr>
+</tbody>
+</table>
+<p>Source <code>riscv-tests</code> nằm ở <code>sw/riscv-tests/isa/</code>, pin commit <code>3df703cd52d5f0d8224e3c50bf03c6cb70efff98</code>. Test cục bộ nằm ở <code>sw/cpu_tests/</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Tag</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cpu-csr-rw</code></td>
+<td>CSRRW/CSRRS/CSRRC và dạng immediate</td>
+</tr>
+<tr>
+<td><code>cpu-csr-id</code></td>
+<td>Các CSR định danh và misa của cấu hình E203 này</td>
+</tr>
+<tr>
+<td><code>cpu-csr-readonly</code></td>
+<td>Ghi CSR chỉ đọc phải gây illegal instruction</td>
+</tr>
+<tr>
+<td><code>cpu-csr-unimplemented</code></td>
+<td>Đọc CSR chưa triển khai phải gây illegal instruction</td>
+</tr>
+<tr>
+<td><code>cpu-traps</code></td>
+<td>Illegal instruction, ECALL, EBREAK, mcause/mepc, MIE và MRET</td>
+</tr>
+<tr>
+<td><code>cpu-misaligned</code></td>
+<td>Load/store lệch hàng, exception và mtval</td>
+</tr>
+<tr>
+<td><code>cpu-counters</code></td>
+<td>Đọc/ghi, tiến triển, tràn counter; CSR counterstop riêng của E203</td>
+</tr>
+<tr>
+<td><code>cpu-csr-access</code></td>
+<td>Mask đọc bằng zero, write intent với dữ liệu zero, CSR không tồn tại/debug ngoài debug mode</td>
+</tr>
+<tr>
+<td><code>cpu-compressed-hints</code></td>
+<td>HINT đích x0, C.JR/C.JALR/C.EBREAK và các encoding reserved lân cận</td>
+</tr>
+<tr>
+<td><code>cpu-pipeline</code></td>
+<td>Phụ thuộc dữ liệu, store/load DTCM, byte và halfword</td>
+</tr>
+</tbody>
+</table>
+<p>Architectural tests lấy nguyên bản từ <a href="https://github.com/riscv/riscv-arch-test/tree/ff9358edda915263426801f485b5be24f788862c">riscv-arch-test tag 2.0</a>, commit <code>ff9358edda915263426801f485b5be24f788862c</code>. Source và reference nằm tại <code>sw/riscv-arch-test/riscv-test-suite/rv32i_m/</code>; <code>source-manifest.json</code> ghi hash, ánh xạ và lý do loại trừ. License được giữ kèm source.</p>
+<p>Đây là tích hợp bộ signature legacy có reference upstream cố định, <strong>không phải chứng nhận ACT4 hoặc chứng minh tuân thủ toàn bộ RISC-V</strong>. Đã nhập 76 test, bật 68: sáu test branch I và <code>jal-01</code> vượt giới hạn ITCM 64 KiB của adapter; <code>jalr-01</code> dùng <code>la x0,5b</code> bị assembler GCC 13 từ chối. Tám case này được giữ source và comment trong <code>sim/cases.txt</code>, không tính PASS. Nhóm ISA baseline vẫn kiểm tra branch/jump. Chưa bổ sung random/ISS, interrupt campaign hoặc architectural A suite.</p>
+<h2 id="2-chuan-bi-va-bien-dich">2. Chuẩn bị và biên dịch<a class="headerlink" href="#2-chuan-bi-va-bien-dich" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">cd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr
+source /home/buildmachine/AMD/2026.1/Vivado/settings64.sh
+export LIBRARY_PATH=&quot;/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}&quot;
+export RISCV_PREFIX=/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+export E203_PYTHON=&quot;$(command -v python3)&quot;
+python3 sw/isa_tests/build_isa_tests.py --group all
+</code></pre>
+<p>Đổi đường dẫn Vivado/toolchain theo máy. <code>LIBRARY_PATH</code> giúp xelab tìm <code>crti.o</code> trên máy hiện tại. <code>E203_PYTHON</code> chọn Python cho checker; không dùng biến <code>PYTHON</code> vì Vivado đặt biến đó thành thư mục riêng.</p>
+<p>Builder <code>--group all</code> chỉ build <code>isa</code>, <code>cpu</code>, <code>arch</code>, không build FI/SPI. Dùng <code>--group cpu</code>, <code>--group arch</code> hoặc <code>--only 'arch-c-*'</code> để thu hẹp. <code>--keep-going</code> tiếp tục sau lỗi build nhưng vẫn trả mã lỗi khi có case không build được.</p>
+<p>Builder kiểm tra hash source/reference, entry <code>_start=0x80000000</code>, giới hạn ITCM và kích thước signature. Test kiến trúc C dùng RV32IMAC; các họ còn lại không tự nén lệnh, để giữ đúng độ dài lệnh trong trap handler và test tự sửa mã. ELF giữ địa chỉ CPU, image Verilog được rebase về offset 0.</p>
+<p>Kết quả trong <code>build/isa/</code>: ELF, build log, manifest chứa command/hash; <code>build/isa/images/</code> chứa <code>.riscv.verilog</code>, <code>.dump</code>, <code>.tohost</code>. Nhóm arch có thêm <code>.signature</code> (địa chỉ đầu/cuối) và <code>.reference</code> (word mong đợi). Image cũ trong <code>sw/images/</code> không bị ghi đè.</p>
+<h2 id="3-chay-mot-case-va-toan-bo-regression">3. Chạy một case và toàn bộ regression<a class="headerlink" href="#3-chay-mot-case-va-toan-bo-regression" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">vivado -mode batch -nojournal -nolog \
+  -source scripts/sim/run_sim.tcl \
+  -tclargs -group arch -only arch-i-add-01 \
+  -images build/isa/images -work build/arch-add -dump all
+status=$?
+printf 'Runner exit status: %s\n' &quot;$status&quot;
+</code></pre>
+<p>Runner build RTL/testbench từ filelist, nạp image vào ba ITCM, chạy CPU rồi kiểm tra kết quả. <code>-dump all</code> lưu toàn hierarchy để debug; <code>-dump probes</code> chỉ lưu <code>pw_*</code>, nhẹ hơn; <code>-dump none</code> tắt waveform. Mã thoát khác 0 là lỗi, cần đọc log kể cả khi log có <code>TEST_PASS</code>.</p>
+<pre><code class="language-bash">python3 scripts/sim/run_cpu_arch.py --groups isa cpu arch --jobs 6 --dump probes
+status=$?
+printf 'Regression exit status: %s\n' &quot;$status&quot;
+</code></pre>
+<p>Lệnh chạy 136 case, chia thành sáu tiến trình có snapshot/workdir riêng. Giảm <code>--jobs 1</code> nếu thiếu RAM hoặc license. Mỗi lần chạy tạo thư mục timestamp dưới <code>build/cpu-arch-regression/</code>, có <code>validation.json</code>, <code>validation-summary.txt</code>, và từng <code>shard-N/{logs,waves,signatures}</code>. Các case không thực thi được được ghi <code>NOT_RUN</code>; FAIL không bị loại khỏi tổng kết. Không dùng <code>run_sim -group all -images build/isa/images</code> trực tiếp vì lựa chọn đó còn lấy FI/SPI, vốn dùng image khác.</p>
+<h2 id="4-kiem-tra-signature-va-xac-inh-loi">4. Kiểm tra signature và xác định lỗi<a class="headerlink" href="#4-kiem-tra-signature-va-xac-inh-loi" title="Permanent link">&para;</a></h2>
+<p>Adapter ở <code>sw/arch_tests/</code> cung cấp boot, linker và completion. Chương trình ghi kết quả vào <code>begin_signature..end_signature</code>, rồi so sánh với reference upstream được nhúng vào ELF. Chỉ khi mọi word khớp mới đặt <code>gp=1</code> và đến <code>write_tohost</code>.</p>
+<p><code>tb/tb_signature.svh</code> xuất từng word của <strong>cả ba bản ITCM</strong> thành <code>.sig</code>: <code>address copy0 copy1 copy2</code>. Sau XSim, runner gọi <code>scripts/sim/check_signature.py</code>, so sánh độc lập với <code>.reference</code>: sai bất kỳ bản nào, X/Z, thiếu file, sai địa chỉ hoặc thiếu word đều FAIL. Reference không được tạo từ DUT hoặc chỉnh cho khớp DUT.</p>
+<p>Kiểm tra lại một dump đã có:</p>
+<pre><code class="language-bash">sig=$(find build/arch-add/signatures -name 'arch-i-add-01_*.sig' -print -quit)
+python3 scripts/sim/check_signature.py &quot;$sig&quot; \
+  build/isa/images/arch-i-add-01.reference \
+  build/isa/images/arch-i-add-01.signature
+python3 scripts/sim/test_signature_checker.py
+</code></pre>
+<p>Log thành công phải có <code>TEST_PASS</code>, <code>[SIGNATURE] PASS</code>, và không có <code>TEST_FAIL</code>. <code>[ARCH-STATE]</code> ghi <code>s0..s3</code>: khi mismatch là index/actual/expected/word count; khi unexpected trap (<code>gp=0x7fffffff</code>), <code>s0/s1/s2</code> là mcause/mepc/mtval. Dùng <code>.dump</code> để tra lệnh tại mepc. Chế độ GUI chưa tự chạy Python checker sau khi đóng XSim; kết luận regression dùng batch hoặc gọi checker thủ công.</p>
+<h2 id="5-xem-waveform">5. Xem waveform<a class="headerlink" href="#5-xem-waveform" title="Permanent link">&para;</a></h2>
+<pre><code class="language-bash">wdb=$(find build/arch-add/waves -type f -name '*.wdb' -print -quit)
+vivado -mode gui -source scripts/vivado/open_isa_wave.tcl -tclargs &quot;$wdb&quot;
+</code></pre>
+<p>Lệnh mở WDB đã lưu, không biên dịch hoặc mô phỏng lại. Xem PC/commit của ba core, trap và <code>gp/x3</code>; với <code>-dump all</code>, mở register file để xem x8/x9/x18/x19 (s0..s3). Với regression nhiều shard, chọn WDB đúng tag trong <code>shard-N/waves/</code>. Tín hiệu không được ghi bởi <code>-dump probes</code> cần chạy lại case với <code>-dump all</code>.</p>
+<h2 id="6-sua-rtl-va-chay-lai">6. Sửa RTL và chạy lại<a class="headerlink" href="#6-sua-rtl-va-chay-lai" title="Permanent link">&para;</a></h2>
+<p>Bản sửa ngày 2026-11-04 thay <code>csr_access_ilgl=0</code> bằng kiểm tra địa chỉ được triển khai, quyền ghi CSR chỉ đọc và quyền truy cập debug. Các CSR riêng E203 vẫn được giữ trong danh sách hợp lệ. Decoder chấp nhận C.LI/C.MV/C.ADD đích x0 như HINT, nhưng giữ phân biệt C.JR/C.JALR/C.EBREAK và encoding reserved.</p>
+<p>Startup cũ ghi CSR ECC <code>0xbfc</code> vốn <strong>không tồn tại trong RTL này</strong>. Khi bật kiểm tra CSR, lệnh đó gây trap trước thân test. Đã bỏ thao tác này trong <code>sw/riscv-tests/env/p/riscv_test.h</code>; bắt buộc build lại firmware. Không dùng image cũ trong <code>sw/images/</code> để kết luận bản RTL mới FAIL.</p>
+<p>Hai case mới <code>cpu-csr-access</code> và <code>cpu-compressed-hints</code> nâng tổng nhóm CPU lên 29, tổng ISA/CPU/arch lên 136. Chúng kiểm tra cả hành vi hợp lệ và illegal để tránh sửa quá rộng. Năm case từng FAIL và hai case biên mới đã PASS trong lượt smoke sau sửa.</p>
+<h3 id="ket-qua-sau-sua">Kết quả sau sửa<a class="headerlink" href="#ket-qua-sau-sua" title="Permanent link">&para;</a></h3>
+<p>Đã kiểm chứng bằng Vivado 2026.1 / GCC 13.4.0 ngày 2026-11-04:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">PASS</th>
+<th style="text-align: right;">FAIL</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISA baseline</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>CPU, gồm hai case biên mới</td>
+<td style="text-align: right;">29</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Architectural</td>
+<td style="text-align: right;">68</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>Fault injection</td>
+<td style="text-align: right;">66</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td>SPI boot/recovery</td>
+<td style="text-align: right;">6</td>
+<td style="text-align: right;">0</td>
+</tr>
+<tr>
+<td><strong>Tổng case duy nhất</strong></td>
+<td style="text-align: right;"><strong>208</strong></td>
+<td style="text-align: right;"><strong>0</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Báo cáo tổng hợp: <code>build/cpu-fix-verification.json</code>, có hash RTL/source/image, kết quả, log và waveform cho từng case. Các báo cáo thành phần:</p>
+<ul>
+<li><code>build/cpu-fix-regression/20261104_181335_473499/validation.json</code>: 136/136 ISA/CPU/arch PASS.</li>
+<li><code>build/cpu-fix-fi-spi/20261104_181325_077189/validation.json</code>: lượt FI/SPI đầu với firmware build lại, 71/72 PASS; case C timeout được giải thích bên dưới.</li>
+<li><code>build/cpu-fix-fi-c-regression/20261104_182640_837572/validation.json</code>: chạy lại <strong>toàn bộ 10 case FI C</strong>, 10/10 PASS sau sửa firmware.</li>
+</ul>
+<p>Tổng hợp dùng kết quả mới cho cả 10 case C. Đã kiểm tra byte image của các case FI/SPI không viết bằng C không đổi giữa hai bản build, nên giữ kết quả hợp lệ của chúng. Không xóa hoặc đổi FAIL trong báo cáo lần chạy trước. Bộ image FI/SPI cuối trên máy ở <code>build/cpu-fix-fi-images-v2/</code>; build manifest kèm hash nằm trong thư mục đó.</p>
+<p>Case <code>irqc-tmo-rf-c1</code> sau sửa: phát hiện lỗi sau <strong>1 chu kỳ</strong>, recovery bắt đầu ở chu kỳ 27045, hoàn tất ở 27086, đúng một lần recovery; firmware và monitor đều PASS. Các giá trị này là bằng chứng của case cụ thể, không phải giới hạn latency cho mọi trường hợp.</p>
+<h3 id="chay-lai-fispi-voi-firmware-moi">Chạy lại FI/SPI với firmware mới<a class="headerlink" href="#chay-lai-fispi-voi-firmware-moi" title="Permanent link">&para;</a></h3>
+<p>Sau khi build <code>--group all</code> ở mục 2, dùng cùng <code>RISCV_PREFIX</code>:</p>
+<pre><code class="language-bash">export FI_IMAGE_DIR=&quot;$PWD/build/cpu-fix-fi-images&quot;
+bash sw/fi_tests/build_fi_tests.sh
+bash sw/spi_loader/build_spi_loader.sh
+cp build/isa/images/rv32ui-p-add.riscv.verilog &quot;$FI_IMAGE_DIR/&quot;
+cp build/isa/images/rv32ui-p-add.tohost &quot;$FI_IMAGE_DIR/&quot;
+cp build/isa/images/rv32ui-p-add.dump &quot;$FI_IMAGE_DIR/&quot;
+python3 scripts/sim/run_cpu_arch.py --groups fi spi \
+  --images &quot;$FI_IMAGE_DIR&quot; --work build/cpu-fix-fi-spi --jobs 3 --dump probes
+</code></pre>
+<p>Firmware <code>fi_irq_c.c</code> dùng inline assembly cho phép cộng tích lũy trên <code>s0</code>: GCC 13 trước đó có thể tính qua thanh ghi tạm rồi ghi đè <code>s0</code>, làm upset ở đích <code>FI_REG=8</code> biến mất trước khi được sử dụng. Bản sửa giữ phép cập nhật tại đúng thanh ghi đích; oracle về kết quả tính toán, detection và recovery vẫn giữ nguyên.</p>
+<p>Đây là 66 case FI và 6 SPI; runner dùng thư mục image riêng vì builder ISA không build các firmware này. <code>FI_IMAGE_DIR</code> giúp giữ nguyên image cũ. Script FI đã cập nhật ISA flags cho GCC 13, tắt build-id và rebase image bằng objcopy.</p>
+<h2 id="7-ket-qua-truoc-khi-sua-rtl-luu-oi-chieu">7. Kết quả trước khi sửa RTL (lưu đối chiếu)<a class="headerlink" href="#7-ket-qua-truoc-khi-sua-rtl-luu-oi-chieu" title="Permanent link">&para;</a></h2>
+<p>Đã chạy ngày <strong>2026-11-04</strong>, Vivado 2026.1, RISC-V GCC 13.4.0, <code>--jobs 6 --dump probes</code>:</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">PASS</th>
+<th style="text-align: right;">FAIL</th>
+<th style="text-align: right;">Tổng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISA baseline</td>
+<td style="text-align: right;">39</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">39</td>
+</tr>
+<tr>
+<td>CPU mở rộng</td>
+<td style="text-align: right;">25</td>
+<td style="text-align: right;">2</td>
+<td style="text-align: right;">27</td>
+</tr>
+<tr>
+<td>Architectural</td>
+<td style="text-align: right;">65</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">68</td>
+</tr>
+<tr>
+<td><strong>Tổng</strong></td>
+<td style="text-align: right;"><strong>129</strong></td>
+<td style="text-align: right;"><strong>5</strong></td>
+<td style="text-align: right;"><strong>134</strong></td>
+</tr>
+</tbody>
+</table>
+<p>Không có case NOT_RUN trong 134 case đã chọn. Đã tạo <strong>134 WDB</strong> và <strong>68 signature dump</strong>. Regression trả mã <strong>1</strong> do năm FAIL còn mở; đó không phải kết quả toàn bộ PASS.</p>
+<p>Artifact trên máy, tính từ thư mục dự án:</p>
+<ul>
+<li>Manifest build hiện tại ở <code>build/isa/build-manifest-all.json</code> đã được cập nhật cho lần build mới; kết quả lịch sử 134 case nằm trong validation JSON bên dưới.</li>
+<li><code>build/cpu-arch-regression/20261104_173723_955089/validation.json</code>: kết quả từng case và đường dẫn log.</li>
+<li>Cùng thư mục: <code>validation-summary.txt</code>, <code>shard-N/logs/</code>, <code>shard-N/waves/</code>, <code>shard-N/signatures/</code>.</li>
+<li><code>build/signature-negative/run/logs/</code>: thử nghiệm cố ý đổi một word trong <strong>bản sao</strong> reference; firmware PASS nhưng host phát hiện mismatch và runner trả 1. Reference gốc được giữ nguyên.</li>
+</ul>
+<p>Tám unit test của checker PASS, gồm sai một bản ITCM, cả ba bản cùng sai, X/Z, thiếu word, sai địa chỉ, thiếu file và thiếu bản sao. MkDocs build strict thành công.</p>
+<p>Các test phát hiện khác biệt kiến trúc vẫn được giữ trong regression và trả FAIL; không chuyển thành expected-pass hoặc sửa reference để che lỗi.</p>
+<h3 id="sai-khac-a-xac-inh-o-ban-rtl-truoc-sua">Sai khác đã xác định ở bản RTL trước sửa<a class="headerlink" href="#sai-khac-a-xac-inh-o-ban-rtl-truoc-sua" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Quan sát trên RTL hiện tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>cpu-csr-readonly</code></td>
+<td>Không gây illegal instruction khi ghi mvendorid</td>
+</tr>
+<tr>
+<td><code>cpu-csr-unimplemented</code></td>
+<td>Không gây illegal instruction khi đọc CSR 0x7ff</td>
+</tr>
+<tr>
+<td><code>arch-c-cadd-01</code></td>
+<td>mcause=2 tại <code>0x800001ea</code>: <code>c.add x0,t5</code> (0x907a)</td>
+</tr>
+<tr>
+<td><code>arch-c-cli-01</code></td>
+<td>mcause=2 tại <code>0x80000178</code>: <code>c.li x0,0</code> (0x4001)</td>
+</tr>
+<tr>
+<td><code>arch-c-cmv-01</code></td>
+<td>mcause=2 tại <code>0x80000224</code>: <code>c.mv x0,t1</code> (0x801a)</td>
+</tr>
+</tbody>
+</table>
+<p>Trước sửa, <code>rtl/core/e203_exu_csr.v</code> buộc <code>csr_access_ilgl=0</code>. Decoder trước sửa cũng từ chối ba encoding compressed đích x0 nêu trên, trong khi bộ reference này yêu cầu đi tiếp và ghi zero vào signature. Bản sửa ở mục 6 thay đổi RTL theo hành vi của bộ reference này. PC trong bảng ứng với image/build đã ghi nhận, có thể đổi khi toolchain hoặc adapter thay đổi.</p>
+<p>Chạy lại một case từng lỗi với đầy đủ waveform:</p>
+<pre><code class="language-bash">vivado -mode batch -nojournal -nolog \
+  -source scripts/sim/run_sim.tcl \
+  -tclargs -group arch -only arch-c-cli-01 \
+  -images build/isa/images -work build/debug-cli -dump all
+</code></pre>
+<p>Trong quá trình tích hợp, <code>ebreak</code> và <code>fence.i</code> từng FAIL do assembler tự nén lệnh của bộ non-C. Cấu hình build cuối đã tắt nén cho các họ này; cả hai đã PASS với reference nguyên bản. Đây là lỗi tích hợp đã xử lý, không nằm trong danh sách sai khác RTL còn mở.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../isa-testing/" class="btn btn-neutral float-left" title="Chạy kiểm thử ISA trên terminal"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../testbench-architecture/" class="btn btn-neutral float-right" title="Mô hình kiểm thử và kiến trúc testbench">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../isa-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../testbench-architecture/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

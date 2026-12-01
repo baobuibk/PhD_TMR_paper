@@ -1,0 +1,21 @@
+{
+  "target": "word_q",
+  "width": 14,
+  "ff_cells": {
+    "0": "$procdff$75",
+    "1": "$procdff$75",
+    "2": "$procdff$75",
+    "3": "$procdff$75",
+    "4": "$procdff$75",
+    "5": "$procdff$75",
+    "6": "$procdff$75",
+    "7": "$procdff$75",
+    "8": "$procdff$75",
+    "9": "$procdff$75",
+    "10": "$procdff$75",
+    "11": "$procdff$75",
+    "12": "$procdff$75",
+    "13": "$procdff$75"
+  },
+  "model": "XOR on FF D after hold mux; one active clock edge"
+}

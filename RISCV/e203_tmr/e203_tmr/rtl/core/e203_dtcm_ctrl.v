@@ -60,6 +60,7 @@ module e203_dtcm_ctrl(
   output [`E203_DTCM_RAM_MW-1:0] dtcm_ram_wem,
   output [`E203_DTCM_RAM_DW-1:0] dtcm_ram_din,
   input  [`E203_DTCM_RAM_DW-1:0] dtcm_ram_dout,
+  input                          dtcm_ecc_double,
   output                         clk_dtcm_ram,
 
   input  test_mode,
@@ -284,7 +285,8 @@ module e203_dtcm_ctrl(
      .rst_n(rst_n)
     );
 
-  assign sram_icb_rsp_err = 1'b0;
+  // HMR/TMR: qualify ECC status with the held read-response transaction.
+  assign sram_icb_rsp_err = sram_icb_rsp_valid & sram_icb_rsp_read & dtcm_ecc_double;
   `endif
 
   assign sram_icb_rsp_ready = arbt_icb_rsp_ready;

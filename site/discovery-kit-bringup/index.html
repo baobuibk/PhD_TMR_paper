@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Discovery Kit — Chạy thử UART và LED - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Discovery Kit \u2014 Ch\u1ea1y th\u1eed UART v\u00e0 LED";
+        var mkdocs_page_input_path = "discovery-kit-bringup.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Discovery Kit — Chạy thử UART và LED</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#chuan-bi-va-chay-flow">Chuẩn bị và chạy flow</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#quan-sat-tren-kit">Quan sát trên kit</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#cpu-nao-chay-linux-trong-he-thong-thu-nghiem">CPU nào chạy Linux trong hệ thống thử nghiệm?</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Discovery Kit — Chạy thử UART và LED</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="discovery-kit-ban-chay-thu-uartled">Discovery Kit: bản chạy thử UART/LED<a class="headerlink" href="#discovery-kit-ban-chay-thu-uartled" title="Permanent link">&para;</a></h1>
+<p>Kit trong <a href="https://www.digikey.vn/en/products/detail/microchip-technology/MPFS-DISCO-KIT/22194301">liên kết DigiKey đã cung cấp</a>
+là <strong>MPFS-DISCO-KIT</strong>, dùng MPFS095T-1FCSG325E, đúng part đang xây dựng. Liên kết
+bán hàng không xác nhận revision PCB của một kit cụ thể. Profile này dựa trên
+<a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/BoardDesignFiles/PolarFire_SoC_Discovery_Kit_Schematics.zip">schematic Rev2 do Microchip công bố</a>
+và <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/UserGuides/PolarFire_SoC_FPGA_Discovery_Kit_User_Guide.pdf">User Guide DS50003630E</a>.</p>
+<p>Đây là bản bring-up độc lập cho CPU TMR và SoC F-5: chạy firmware từ ROM logic,
+kiểm tra CSR/RAM/DMA/PLIC rồi báo kết quả qua UART USB và LED. Không cần MSS,
+Linux, DDR, external QSPI hoặc loader nạp ITCM để bắt đầu chạy. Nó không thay
+thế bản MSS Linux dùng cho campaign tiêm lỗi và thu thập dữ liệu.</p>
+<pre><code class="language-mermaid">flowchart LR
+  OSC[Clock kit 50 MHz, R18] --&gt; DIV[Chia clock trong board wrapper]
+  DIV --&gt;|12,5 MHz| SOC[CPU TMR / DTCM / DMA / PLIC]
+  DIV --&gt;|50 MHz chia 1526| AON[AON / PMU / RTC]
+  ROM[ROM firmware tại 0x1000] --&gt; SOC
+  INIT[INIT monitor và đồng bộ reset] --&gt; SOC
+  SW[SW2] --&gt; INIT
+  SOC --&gt;|UART0| USB[FTDI channel D / USB-C]
+  SOC --&gt; LED[LED1–LED7]
+</code></pre>
+<p>Profile chỉ dùng <strong>Bank 0, 1,8 V</strong>, không phụ thuộc lựa chọn điện áp Bank 1/J45.
+Mã nguồn tại <code>RISCV/polarfire_tmr/rtl/discovery_tmr_top.sv</code>; bản đồ chân,
+constraints và hash schematic tại <code>boards/discovery/</code>. Chỉ bản ROM trong
+thư mục staging bị thay bằng firmware đã compile; RTL canonical và các kết quả
+F-5 trước đó không bị sửa.</p>
+<table>
+<thead>
+<tr>
+<th>Chức năng</th>
+<th>Chân FPGA</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference 50 MHz</td>
+<td>R18</td>
+</tr>
+<tr>
+<td>SW2 reset active-low</td>
+<td>U18</td>
+</tr>
+<tr>
+<td>RX của FPGA, nhận TXD của FTDI</td>
+<td>W21</td>
+</tr>
+<tr>
+<td>TX của FPGA, gửi RXD của FTDI</td>
+<td>Y21</td>
+</tr>
+<tr>
+<td>LED1–LED7</td>
+<td>T18, V17, U20, U21, AA18, V16, U15</td>
+</tr>
+</tbody>
+</table>
+<p>LED8 nằm ở MSS Bank 2 nên không dùng trong profile này. Các ngoại vi SPI/I2C/PWM
+và UART còn lại vẫn có trong SoC RTL nhưng không được đưa ra connector ở bản
+chạy thử đầu tiên. Xem <a href="../tmr-open-soc/">SoC mã nguồn mở</a> cho toàn bộ ABI.</p>
+<h2 id="chuan-bi-va-chay-flow">Chuẩn bị và chạy flow<a class="headerlink" href="#chuan-bi-va-chay-flow" title="Permanent link">&para;</a></h2>
+<p>Chạy từ <code>RISCV/polarfire_tmr/</code> với thư mục mới:</p>
+<pre><code class="language-bash">python3 scripts/build_discovery.py --work build/discovery-new \
+  --prefix /home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+python3 scripts/build_discovery.py --work build/discovery-new --stage simulate
+python3 scripts/build_discovery.py --work build/discovery-new --stage implement
+</code></pre>
+<p>Stage prepare tạo ROM từ <code>sw/discovery/boot.S</code>, linker bắt buộc firmware nằm
+trong 4 KiB bắt đầu ở <code>0x1000</code>. Stage simulate chạy đúng firmware và clock
+chậm thực tế, dùng model INIT của Libero; testbench giải mã chân TX UART và
+kiểm tra LED sau power-up lẫn sau nút reset. Không preload RAM hoặc force bus
+CPU. Heartbeat dài 0,5 giây không được chờ đủ trong test mô phỏng này.</p>
+<p><code>board.sdc</code> dùng chân clock ở biên RTL cho synthesis; <code>board_impl.sdc</code> dùng Q của divider đã map cho physical/timing. Cả hai giữ cùng waveform.</p>
+<p>Stage implement yêu cầu mô phỏng PASS và source hash còn nguyên, rồi chạy
+synthesis, place-and-route và timing. Script chỉ gọi helper export <code>.job</code> khi
+tool báo timing đạt; không gọi PROGRAMDEVICE. Cần xem cả pin report, clock
+report và timing coverage để xác nhận đầy đủ implementation. LF clock khoảng
+32.765,4 Hz là clock chia dùng cho bring-up, không phải nguồn RTC chính xác.</p>
+<p><strong>Build ngày 25-11-2026</strong> (<code>build/discovery-k31-02/</code>, RTL hiện tại): mô phỏng boot PASS, timing multi-corner đạt, độ phủ constraint 100%; <code>.job</code> nằm ở <code>export2/programming/</code> (<a href="../data/rtl-k31/kit-builds.json">hash</a>), chưa nạp lên kit. Để đạt timing:</p>
+<ul>
+<li><code>soc_reset_n</code> được chốt qua một flip-flop trong wrapper board.</li>
+<li><code>board_impl.sdc</code> thêm hai false path: reset ngoài này tới chân clear bất đồng bộ của các synchronizer reset trong SoC, và chân D tầng đầu của synchronizer lấy mẫu LF clock trong timer PWM.</li>
+<li>Libero 2026.1 trả trạng thái <code>Tool successfully run</code> khi timing đạt; script giờ kiểm tra thêm file đánh dấu multi-corner (<code>met</code>) và độ phủ 100%.</li>
+<li>Trình sinh bitstream 32-bit cần <code>--legacy-runtime</code> (runtime i386) khi export trên server Debian này.</li>
+</ul>
+<h2 id="quan-sat-tren-kit">Quan sát trên kit<a class="headerlink" href="#quan-sat-tren-kit" title="Permanent link">&para;</a></h2>
+<p>Sau khi có file <code>.job</code> được xuất thành công, chuyển file sang PC nối kit,
+dùng FlashPro Express với onboard FlashPro5 qua USB-C J4 theo Appendix A của
+User Guide. Kiểm tra pinout/profile phù hợp trước khi thực hiện PROGRAM.</p>
+<p>Mở UART <strong>channel D</strong>, cấu hình <strong>115200, 8N1, không flow control</strong>; không mặc
+định một số COM hoặc <code>/dev/ttyUSB</code> cố định. Nếu mở terminal sau khi boot, nhấn
+SW2 để in lại banner. Baud thực từ divider là khoảng 114.679, sai lệch −0,45%.</p>
+<p>Firmware mong đợi:</p>
+<ul>
+<li><code>TMR-DISCO PASS</code> rồi CR/LF khi CSR/RAM, 16 word DMA và PLIC16 đúng.</li>
+<li>LED1/LED2 sáng; LED3 đổi trạng thái theo heartbeat khoảng 0,5 giây.</li>
+<li>Lỗi self-test: <code>TMR-DISCO FAIL</code> và LED7 sáng nếu UART còn hoạt động.</li>
+<li>Fail-safe của supervisor là đường khác: giữ LED ở mức an toàn và TX idle.</li>
+</ul>
+<p>Server hiện không thấy kit/FlashPro qua USB. Mô phỏng hoặc xuất được programming
+job không phải bằng chứng đã nạp/chạy trên board. Số đo UART/LED, điện áp, công
+suất và thử nghiệm lỗi vật lý cần ghi lại sau khi chạy trên kit thật.</p>
+<h2 id="cpu-nao-chay-linux-trong-he-thong-thu-nghiem">CPU nào chạy Linux trong hệ thống thử nghiệm?<a class="headerlink" href="#cpu-nao-chay-linux-trong-he-thong-thu-nghiem" title="Permanent link">&para;</a></h2>
+<p>Ba core TMR trong fabric thực thi cùng một chương trình bare-metal RV32IMC,
+tạo thành một logical hart cho tác vụ điều khiển. Linux của platform thí nghiệm
+chạy trên U54 hard IP thuộc MSS, dùng DDR và các ngoại vi của reference Linux.
+U54 điều khiển lab qua FIC3/APB, đọc log và lưu filesystem để PC lấy qua SCP;
+DUT vẫn chạy firmware điều khiển. Linux không được cài vào ba core TMR.</p>
+<p>File bring-up UART/LED ở trang này là bước kiểm tra độc lập, không có platform
+MSS Linux. Để thử toàn bộ campaign Linux + fault injection cần build và
+implementation riêng của <a href="../mss-fault-injection/">bản tích hợp MSS</a>, với đúng
+HSS/BSP/DTB cho cấu hình đó. Không dùng kết quả boot ROM/UART này để kết luận
+Linux/MSS hoặc campaign trên board đã PASS.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tmr-open-soc/" class="btn btn-neutral float-left" title="SoC TMR — Ngoại vi mã nguồn mở"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../mss-fault-injection/" class="btn btn-neutral float-right" title="MSS Linux — Điều khiển và thu thập FI">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tmr-open-soc/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../mss-fault-injection/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

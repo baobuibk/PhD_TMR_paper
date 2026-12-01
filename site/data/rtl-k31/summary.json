@@ -1,0 +1,1413 @@
+{
+  "cases": 194,
+  "passed": 194,
+  "clock_period_ns": [
+    4.0
+  ],
+  "clean": [
+    {
+      "workload": "crc",
+      "config": "single",
+      "cycles": 36932,
+      "elapsed_ns": 147728.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "crc",
+      "config": "tmr",
+      "cycles": 36932,
+      "elapsed_ns": 147728.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "crc",
+      "config": "scrub",
+      "cycles": 37491,
+      "elapsed_ns": 149964.0,
+      "vs_single_pct": 1.5135925484674573,
+      "vs_tmr_pct": 1.5135925484674573
+    },
+    {
+      "workload": "crc",
+      "config": "irq-clean",
+      "cycles": 36932,
+      "elapsed_ns": 147728.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "crc",
+      "config": "watchdog-clean",
+      "cycles": 36932,
+      "elapsed_ns": 147728.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "fir",
+      "config": "single",
+      "cycles": 12626,
+      "elapsed_ns": 50504.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "fir",
+      "config": "tmr",
+      "cycles": 12626,
+      "elapsed_ns": 50504.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "fir",
+      "config": "scrub",
+      "cycles": 12678,
+      "elapsed_ns": 50712.0,
+      "vs_single_pct": 0.4118485664501792,
+      "vs_tmr_pct": 0.4118485664501792
+    },
+    {
+      "workload": "fir",
+      "config": "irq-clean",
+      "cycles": 12626,
+      "elapsed_ns": 50504.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "fir",
+      "config": "watchdog-clean",
+      "cycles": 12626,
+      "elapsed_ns": 50504.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "matrix",
+      "config": "single",
+      "cycles": 13206,
+      "elapsed_ns": 52824.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "matrix",
+      "config": "tmr",
+      "cycles": 13206,
+      "elapsed_ns": 52824.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "matrix",
+      "config": "scrub",
+      "cycles": 13265,
+      "elapsed_ns": 53060.0,
+      "vs_single_pct": 0.4467666212327748,
+      "vs_tmr_pct": 0.4467666212327748
+    },
+    {
+      "workload": "matrix",
+      "config": "irq-clean",
+      "cycles": 13206,
+      "elapsed_ns": 52824.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "matrix",
+      "config": "watchdog-clean",
+      "cycles": 13206,
+      "elapsed_ns": 52824.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "sort",
+      "config": "single",
+      "cycles": 10576,
+      "elapsed_ns": 42304.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "sort",
+      "config": "tmr",
+      "cycles": 10576,
+      "elapsed_ns": 42304.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "sort",
+      "config": "scrub",
+      "cycles": 10684,
+      "elapsed_ns": 42736.0,
+      "vs_single_pct": 1.021180030257196,
+      "vs_tmr_pct": 1.021180030257196
+    },
+    {
+      "workload": "sort",
+      "config": "irq-clean",
+      "cycles": 10576,
+      "elapsed_ns": 42304.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "sort",
+      "config": "watchdog-clean",
+      "cycles": 10576,
+      "elapsed_ns": 42304.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "copy",
+      "config": "single",
+      "cycles": 6333,
+      "elapsed_ns": 25332.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "copy",
+      "config": "tmr",
+      "cycles": 6333,
+      "elapsed_ns": 25332.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "copy",
+      "config": "scrub",
+      "cycles": 6408,
+      "elapsed_ns": 25632.0,
+      "vs_single_pct": 1.1842728564661398,
+      "vs_tmr_pct": 1.1842728564661398
+    },
+    {
+      "workload": "copy",
+      "config": "irq-clean",
+      "cycles": 6333,
+      "elapsed_ns": 25332.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "copy",
+      "config": "watchdog-clean",
+      "cycles": 6333,
+      "elapsed_ns": 25332.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "periodic",
+      "config": "single",
+      "cycles": 48274,
+      "elapsed_ns": 193096.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "periodic",
+      "config": "tmr",
+      "cycles": 48274,
+      "elapsed_ns": 193096.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "periodic",
+      "config": "scrub",
+      "cycles": 48427,
+      "elapsed_ns": 193708.0,
+      "vs_single_pct": 0.31694079628785676,
+      "vs_tmr_pct": 0.31694079628785676
+    },
+    {
+      "workload": "periodic",
+      "config": "irq-clean",
+      "cycles": 48274,
+      "elapsed_ns": 193096.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "periodic",
+      "config": "watchdog-clean",
+      "cycles": 48274,
+      "elapsed_ns": 193096.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "coremark",
+      "config": "single",
+      "cycles": 556298,
+      "elapsed_ns": 2225192.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    },
+    {
+      "workload": "coremark",
+      "config": "tmr",
+      "cycles": 556298,
+      "elapsed_ns": 2225192.0,
+      "vs_single_pct": 0.0,
+      "vs_tmr_pct": 0.0
+    }
+  ],
+  "recovery": [
+    {
+      "workload": "crc",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.14079930683417174,
+        "median": 0.14079930683417174,
+        "max": 0.14079930683417174
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 40
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 42,
+        "max": 42
+      }
+    },
+    {
+      "workload": "crc",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 106,
+        "median": 106,
+        "max": 106
+      },
+      "overhead_pct": {
+        "min": 0.2870139716235176,
+        "median": 0.2870139716235176,
+        "max": 0.2870139716235176
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 34
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      }
+    },
+    {
+      "workload": "crc",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.14079930683417174,
+        "median": 0.14079930683417174,
+        "max": 0.14079930683417174
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 40
+      },
+      "unrepaired_cycles": {
+        "min": 10042,
+        "median": 10042,
+        "max": 10042
+      }
+    },
+    {
+      "workload": "fir",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.4118485664501792,
+        "median": 0.4118485664501792,
+        "max": 0.4118485664501792
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 53
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 42,
+        "max": 55
+      }
+    },
+    {
+      "workload": "fir",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 109,
+        "median": 109,
+        "max": 114
+      },
+      "overhead_pct": {
+        "min": 0.8632979565974974,
+        "median": 0.8632979565974974,
+        "max": 0.9028987802946364
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 34
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      }
+    },
+    {
+      "workload": "fir",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.4118485664501792,
+        "median": 0.4118485664501792,
+        "max": 0.4118485664501792
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 41,
+        "median": 41,
+        "max": 54
+      },
+      "unrepaired_cycles": {
+        "min": 10043,
+        "median": 10043,
+        "max": 10056
+      }
+    },
+    {
+      "workload": "matrix",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.3937604119339744,
+        "median": 0.3937604119339744,
+        "max": 0.3937604119339744
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 46,
+        "max": 51
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 48,
+        "max": 53
+      }
+    },
+    {
+      "workload": "matrix",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 106,
+        "median": 116,
+        "max": 121
+      },
+      "overhead_pct": {
+        "min": 0.8026654550961743,
+        "median": 0.878388611237324,
+        "max": 0.9162501893078989
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 34
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      }
+    },
+    {
+      "workload": "matrix",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.3937604119339744,
+        "median": 0.3937604119339744,
+        "max": 0.3937604119339744
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 41,
+        "median": 43,
+        "max": 46
+      },
+      "unrepaired_cycles": {
+        "min": 10043,
+        "median": 10045,
+        "max": 10048
+      }
+    },
+    {
+      "workload": "sort",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.49167927382753884,
+        "median": 0.49167927382753884,
+        "max": 0.49167927382753884
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 41
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 42,
+        "max": 43
+      }
+    },
+    {
+      "workload": "sort",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 106,
+        "median": 106,
+        "max": 107
+      },
+      "overhead_pct": {
+        "min": 1.0022692889561258,
+        "median": 1.0022692889561258,
+        "max": 1.011724659606661
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 35
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 81
+      }
+    },
+    {
+      "workload": "sort",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 52
+      },
+      "overhead_pct": {
+        "min": 0.49167927382753884,
+        "median": 0.49167927382753884,
+        "max": 0.49167927382753884
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 41
+      },
+      "unrepaired_cycles": {
+        "min": 10042,
+        "median": 10042,
+        "max": 10043
+      }
+    },
+    {
+      "workload": "copy",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 52,
+        "median": 52,
+        "max": 53
+      },
+      "overhead_pct": {
+        "min": 0.8210958471498442,
+        "median": 0.8210958471498442,
+        "max": 0.8368861519027382
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 41,
+        "max": 41
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 43,
+        "max": 43
+      }
+    },
+    {
+      "workload": "copy",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 106,
+        "median": 106,
+        "max": 106
+      },
+      "overhead_pct": {
+        "min": 1.6737723038054542,
+        "median": 1.6737723038054542,
+        "max": 1.6737723038054542
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 34
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      }
+    },
+    {
+      "workload": "copy",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 3788,
+        "median": 3852,
+        "max": 3980
+      },
+      "overhead_pct": {
+        "min": 59.813674403916,
+        "median": 60.824253908100424,
+        "max": 62.84541291646928
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 40
+      },
+      "unrepaired_cycles": {
+        "min": 10042,
+        "median": 10042,
+        "max": 10042
+      }
+    },
+    {
+      "workload": "periodic",
+      "mode": "immediate",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 12,
+        "median": 12,
+        "max": 12
+      },
+      "overhead_pct": {
+        "min": 0.024858101669633648,
+        "median": 0.024858101669633648,
+        "max": 0.024858101669633648
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 41
+      },
+      "unrepaired_cycles": {
+        "min": 42,
+        "median": 42,
+        "max": 43
+      }
+    },
+    {
+      "workload": "periodic",
+      "mode": "irq",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 10,
+        "median": 10,
+        "max": 11
+      },
+      "overhead_pct": {
+        "min": 0.020715084724698407,
+        "median": 0.020715084724698407,
+        "max": 0.022786593197166027
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 34,
+        "median": 34,
+        "max": 34
+      },
+      "recovery_cycles": {
+        "min": 45,
+        "median": 45,
+        "max": 45
+      },
+      "unrepaired_cycles": {
+        "min": 80,
+        "median": 80,
+        "max": 80
+      }
+    },
+    {
+      "workload": "periodic",
+      "mode": "watchdog",
+      "trials": 9,
+      "delta_cycles": {
+        "min": 12,
+        "median": 12,
+        "max": 12
+      },
+      "overhead_pct": {
+        "min": 0.024858101669633648,
+        "median": 0.024858101669633648,
+        "max": 0.024858101669633648
+      },
+      "detection_cycles": {
+        "min": 1,
+        "median": 1,
+        "max": 1
+      },
+      "wait_cycles": {
+        "min": 10001,
+        "median": 10001,
+        "max": 10001
+      },
+      "recovery_cycles": {
+        "min": 40,
+        "median": 40,
+        "max": 40
+      },
+      "unrepaired_cycles": {
+        "min": 10042,
+        "median": 10042,
+        "max": 10042
+      }
+    }
+  ],
+  "periodic": [
+    {
+      "config": "single",
+      "jobs": 5,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8247
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8268
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "tmr",
+      "jobs": 5,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8247
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8268
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "scrub",
+      "jobs": 5,
+      "misses": 5,
+      "cycles": {
+        "min": 8398,
+        "median": 8401,
+        "max": 8404
+      },
+      "response": {
+        "min": 8408,
+        "median": 8409,
+        "max": 8424
+      },
+      "jitter": {
+        "min": 8,
+        "median": 10,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "irq-clean",
+      "jobs": 5,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8247
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8268
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "watchdog-clean",
+      "jobs": 5,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8247
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8268
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "immediate",
+      "jobs": 45,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8289
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8310
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "irq",
+      "jobs": 45,
+      "misses": 9,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8344
+      },
+      "response": {
+        "min": 8255,
+        "median": 8257,
+        "max": 8365
+      },
+      "jitter": {
+        "min": 8,
+        "median": 10,
+        "max": 21
+      },
+      "deadline": 8350
+    },
+    {
+      "config": "watchdog",
+      "jobs": 45,
+      "misses": 0,
+      "cycles": {
+        "min": 8247,
+        "median": 8247,
+        "max": 8289
+      },
+      "response": {
+        "min": 8256,
+        "median": 8258,
+        "max": 8300
+      },
+      "jitter": {
+        "min": 9,
+        "median": 11,
+        "max": 21
+      },
+      "deadline": 8350
+    }
+  ],
+  "source_report": "build/g5/runs/20261124_173847/results.json",
+  "build": {
+    "gcc": "riscv32-xilinx-elf-gcc.real (GCC) 13.4.0",
+    "tests": [
+      {
+        "name": "crc",
+        "image": "bench-crc",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=0",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/crc.elf"
+        ],
+        "image_sha256": "5c907de6bf1c14a47b3b005b32f4a4af645533de0918d7a3d40159ec3e49da36"
+      },
+      {
+        "name": "fir",
+        "image": "bench-fir",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=1",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/fir.elf"
+        ],
+        "image_sha256": "03d1923173eaedc0227993938df66bf65c8f828719724e660434cdb2f45aa92b"
+      },
+      {
+        "name": "matrix",
+        "image": "bench-matrix",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=2",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/matrix.elf"
+        ],
+        "image_sha256": "401f95abac5eb43b0d9c58a73872df38774c8be589f7c8ad9695d372463af01c"
+      },
+      {
+        "name": "sort",
+        "image": "bench-sort",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=3",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/sort.elf"
+        ],
+        "image_sha256": "d123b2e655ce69b7a76ee568706f3406eb74469329ebe074cbdefbb92bdefa4d"
+      },
+      {
+        "name": "copy",
+        "image": "bench-copy",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=4",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/copy.elf"
+        ],
+        "image_sha256": "356f3eba3d556c4cb41319a3516be8438fd583a5c8cb2fa597dc6949d2c98ca1"
+      },
+      {
+        "name": "periodic",
+        "image": "bench-periodic",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "config": 2147540992,
+          "end_signature": 2147545600,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "main": 2147483888,
+          "output": 2147545088,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DKIND=5",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/kernels.c",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/periodic.elf"
+        ],
+        "image_sha256": "0c399fa728a95c9969133a423634cf8e18bacd65ec0055c1ef743e3cf8699bd4"
+      },
+      {
+        "name": "coremark",
+        "image": "bench-coremark",
+        "symbols": {
+          "_stack_top": 2415984624,
+          "_start": 2147483648,
+          "bad_trap": 2147483868,
+          "begin_signature": 2147545088,
+          "bench_begin": 2147483872,
+          "bench_end": 2147483876,
+          "calc_func": 2147486156,
+          "check_data_types": 2147490358,
+          "cmp_complex": 2147486384,
+          "cmp_idx": 2147486086,
+          "config": 2147540992,
+          "core_bench_list": 2147486642,
+          "core_bench_matrix": 2147488782,
+          "core_bench_state": 2147489602,
+          "core_init_matrix": 2147487472,
+          "core_init_state": 2147488824,
+          "core_list_init": 2147487150,
+          "core_list_mergesort": 2147486436,
+          "core_state_transition": 2147489086,
+          "crc16": 2147490260,
+          "crcu16": 2147489986,
+          "crcu32": 2147490076,
+          "default_num_contexts": 2147491728,
+          "ee_printf": 2147484002,
+          "end_signature": 2147545104,
+          "errpat": 2147491640,
+          "first": 2147491744,
+          "floatpat": 2147491672,
+          "frame_begin": 2147483880,
+          "frame_end": 2147483884,
+          "get_seed_32": 2147489910,
+          "get_time": 2147483938,
+          "intpat": 2147491688,
+          "iterate": 2147484326,
+          "last": 2147491740,
+          "list_known_crc": 2147491628,
+          "main": 2147484438,
+          "matrix_known_crc": 2147491616,
+          "matrix_mul_matrix": 2147487758,
+          "matrix_mul_matrix_bitextract": 2147487866,
+          "matrix_mul_vect": 2147487696,
+          "matrix_test": 2147487990,
+          "output": 2147545088,
+          "portable_fini": 2147483996,
+          "portable_init": 2147483972,
+          "scipat": 2147491656,
+          "seed1_volatile": 2147491756,
+          "seed2_volatile": 2147491752,
+          "seed3_volatile": 2147491736,
+          "seed4_volatile": 2147491732,
+          "seed5_volatile": 2147491748,
+          "start_time": 2147483888,
+          "state_known_crc": 2147491604,
+          "static_memblk": 2147491760,
+          "stop_time": 2147483918,
+          "time_in_secs": 2147483958,
+          "trap_entry": 2147483768,
+          "write_tohost": 2147483766
+        },
+        "command": [
+          "/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-gcc",
+          "-march=rv32imac_zicsr_zifencei",
+          "-mabi=ilp32",
+          "-O2",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-msmall-data-limit=0",
+          "-nostdlib",
+          "-nostartfiles",
+          "-mno-relax",
+          "-Wl,--build-id=none",
+          "-T/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/link.ld",
+          "-DITERATIONS=1",
+          "-DTOTAL_DATA_SIZE=2000",
+          "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/coremark_port",
+          "-I/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/start.S",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/benchmarks/coremark_port/core_portme.c",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark/core_main.c",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark/core_list_join.c",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark/core_matrix.c",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark/core_state.c",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/sw/coremark/core_util.c",
+          "-lgcc",
+          "-o",
+          "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/g5/coremark.elf"
+        ],
+        "image_sha256": "262232c00fb369616dc2be3b81b20b218365e671483eb03982b71aec344a5817"
+      }
+    ],
+    "source_sha256": {
+      "link.ld": "39a2c51318aa1b67ace7d3eb4c7fd20f97417cf2940833ac713ae39ec50af277",
+      "requirements-plots.txt": "8be425bda43e02a42885b61c6f4acd03fea278bffc9428ddd982930d9a58855b",
+      "kernels.c": "0be9e2c4ecc7b3b819ecd96c1c53f1dc6d39817cc895fc027578644b12b4221a",
+      "start.S": "d8fef94636e4afcae448fafddc14a950ba76336aa9928b1402210b2af31fafa0",
+      "build_benchmarks.py": "286e021bb21760c96bd3e8f5173c6785037d169d26f76151153103fd6d4b5518"
+    }
+  }
+}

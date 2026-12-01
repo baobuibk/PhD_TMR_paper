@@ -1,0 +1,125 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 495" role="img">
+<title>PolarFire port / Questa: second RF fault, safe reset and boot release</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="20" y="30" font-size="21" font-weight="bold">PolarFire port / Questa: second RF fault, safe reset and boot release</text>
+<text x="20" y="55">Measured RTL samples / mutation snapshots; time in ns. State: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED.</text>
+<path d="M170.00 85 V480" stroke="#d9e2ec"/>
+<text x="170.00" y="80" text-anchor="middle">18052.1</text>
+<path d="M303.75 85 V480" stroke="#d9e2ec"/>
+<text x="303.75" y="80" text-anchor="middle">18183.3</text>
+<path d="M437.50 85 V480" stroke="#d9e2ec"/>
+<text x="437.50" y="80" text-anchor="middle">18314.6</text>
+<path d="M571.25 85 V480" stroke="#d9e2ec"/>
+<text x="571.25" y="80" text-anchor="middle">18445.8</text>
+<path d="M705.00 85 V480" stroke="#d9e2ec"/>
+<text x="705.00" y="80" text-anchor="middle">18577.1</text>
+<path d="M838.75 85 V480" stroke="#d9e2ec"/>
+<text x="838.75" y="80" text-anchor="middle">18708.3</text>
+<path d="M972.50 85 V480" stroke="#d9e2ec"/>
+<text x="972.50" y="80" text-anchor="middle">18839.6</text>
+<path d="M1106.25 85 V480" stroke="#d9e2ec"/>
+<text x="1106.25" y="80" text-anchor="middle">18970.8</text>
+<path d="M1240.00 85 V480" stroke="#d9e2ec"/>
+<text x="1240.00" y="80" text-anchor="middle">19102.1</text>
+<text x="15" y="118">injections</text>
+<rect x="170" y="100" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="119" font-size="12">2</text>
+<rect x="170.00" y="102" width="50.95" height="24" fill="none" stroke="#365c9b"/>
+<text x="195.48" y="119" text-anchor="middle">0</text>
+<rect x="220.95" y="102" width="52.99" height="24" fill="none" stroke="#365c9b"/>
+<text x="247.45" y="119" text-anchor="middle">1</text>
+<rect x="273.94" y="102" width="966.06" height="24" fill="none" stroke="#365c9b"/>
+<text x="756.97" y="119" text-anchor="middle">2</text>
+<text x="15" y="156">critical</text>
+<text x="1248" y="157" font-size="12">1</text>
+<path d="M170.00 163 H216.88" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M216.88 142 H799.77" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M216.88 142 V163" stroke="#226748" stroke-width="2"/>
+<path d="M799.77 163 H1203.31" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M799.77 142 V163" stroke="#226748" stroke-width="2"/>
+<path d="M1203.31 142 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M1203.31 142 V163" stroke="#226748" stroke-width="2"/>
+<text x="15" y="194">pair</text>
+<rect x="170" y="176" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="195" font-size="12">0</text>
+<rect x="170.00" y="178" width="67.26" height="24" fill="none" stroke="#365c9b"/>
+<text x="203.63" y="195" text-anchor="middle">000</text>
+<rect x="237.26" y="178" width="8.15" height="24" fill="none" stroke="#365c9b"/>
+<rect x="245.41" y="178" width="24.46" height="24" fill="none" stroke="#365c9b"/>
+<text x="257.64" y="195" text-anchor="middle">000</text>
+<rect x="269.87" y="178" width="12.23" height="24" fill="none" stroke="#365c9b"/>
+<rect x="282.10" y="178" width="28.53" height="24" fill="none" stroke="#365c9b"/>
+<text x="296.36" y="195" text-anchor="middle">000</text>
+<rect x="310.63" y="178" width="4.08" height="24" fill="none" stroke="#365c9b"/>
+<rect x="314.70" y="178" width="20.38" height="24" fill="none" stroke="#365c9b"/>
+<text x="324.90" y="195" text-anchor="middle">000</text>
+<rect x="335.09" y="178" width="4.08" height="24" fill="none" stroke="#365c9b"/>
+<rect x="339.16" y="178" width="93.75" height="24" fill="none" stroke="#365c9b"/>
+<text x="386.04" y="195" text-anchor="middle">000</text>
+<rect x="432.91" y="178" width="8.15" height="24" fill="none" stroke="#365c9b"/>
+<rect x="441.07" y="178" width="32.61" height="24" fill="none" stroke="#365c9b"/>
+<text x="457.37" y="195" text-anchor="middle">000</text>
+<rect x="473.68" y="178" width="4.08" height="24" fill="none" stroke="#365c9b"/>
+<rect x="477.75" y="178" width="4.08" height="24" fill="none" stroke="#365c9b"/>
+<rect x="481.83" y="178" width="758.17" height="24" fill="none" stroke="#365c9b"/>
+<text x="860.91" y="195" text-anchor="middle">000</text>
+<text x="15" y="232">suspect</text>
+<text x="1248" y="233" font-size="12">0</text>
+<rect x="170.00" y="216" width="67.26" height="24" fill="none" stroke="#365c9b"/>
+<text x="203.63" y="233" text-anchor="middle">000</text>
+<rect x="237.26" y="216" width="309.79" height="24" fill="none" stroke="#365c9b"/>
+<text x="392.15" y="233" text-anchor="middle">001</text>
+<rect x="547.05" y="216" width="692.95" height="24" fill="none" stroke="#365c9b"/>
+<text x="893.52" y="233" text-anchor="middle">000</text>
+<text x="15" y="270">recover</text>
+<rect x="170" y="252" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="271" font-size="12">0</text>
+<path d="M170.00 277 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="308">safe</text>
+<text x="1248" y="309" font-size="12">0</text>
+<path d="M170.00 315 H473.68" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M473.68 294 H1138.10" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M473.68 294 V315" stroke="#226748" stroke-width="2"/>
+<path d="M1138.10 315 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M1138.10 294 V315" stroke="#226748" stroke-width="2"/>
+<text x="15" y="346">reset</text>
+<rect x="170" y="328" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="347" font-size="12">0</text>
+<path d="M170.00 353 H481.83" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M481.83 332 H547.05" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M481.83 332 V353" stroke="#226748" stroke-width="2"/>
+<path d="M547.05 353 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M547.05 332 V353" stroke="#226748" stroke-width="2"/>
+<text x="15" y="384">state</text>
+<text x="1248" y="385" font-size="12">0</text>
+<rect x="170.00" y="368" width="303.68" height="24" fill="none" stroke="#365c9b"/>
+<text x="321.84" y="385" text-anchor="middle">0</text>
+<rect x="473.68" y="368" width="8.15" height="24" fill="none" stroke="#365c9b"/>
+<rect x="481.83" y="368" width="65.22" height="24" fill="none" stroke="#365c9b"/>
+<text x="514.44" y="385" text-anchor="middle">2</text>
+<rect x="547.05" y="368" width="591.05" height="24" fill="none" stroke="#365c9b"/>
+<text x="842.57" y="385" text-anchor="middle">3</text>
+<rect x="1138.10" y="368" width="101.90" height="24" fill="none" stroke="#365c9b"/>
+<text x="1189.05" y="385" text-anchor="middle">0</text>
+<text x="15" y="422">boot</text>
+<rect x="170" y="404" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="423" font-size="12">2</text>
+<rect x="170.00" y="406" width="621.62" height="24" fill="none" stroke="#365c9b"/>
+<text x="480.81" y="423" text-anchor="middle">1</text>
+<rect x="791.62" y="406" width="52.99" height="24" fill="none" stroke="#365c9b"/>
+<text x="818.11" y="423" text-anchor="middle">0</text>
+<rect x="844.61" y="406" width="4.08" height="24" fill="none" stroke="#365c9b"/>
+<rect x="848.69" y="406" width="391.31" height="24" fill="none" stroke="#365c9b"/>
+<text x="1044.34" y="423" text-anchor="middle">2</text>
+<text x="15" y="460">gpio</text>
+<text x="1248" y="461" font-size="12">1</text>
+<rect x="170.00" y="444" width="148.78" height="24" fill="none" stroke="#365c9b"/>
+<text x="244.39" y="461" text-anchor="middle">1</text>
+<rect x="318.78" y="444" width="154.90" height="24" fill="none" stroke="#365c9b"/>
+<text x="396.23" y="461" text-anchor="middle">160</text>
+<rect x="473.68" y="444" width="664.42" height="24" fill="none" stroke="#365c9b"/>
+<text x="805.89" y="461" text-anchor="middle">0</text>
+<rect x="1138.10" y="444" width="101.90" height="24" fill="none" stroke="#365c9b"/>
+<text x="1189.05" y="461" text-anchor="middle">1</text>
+</g></svg>

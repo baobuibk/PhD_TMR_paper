@@ -1,0 +1,4 @@
+core=0 flip_flops=1771
+core=1 flip_flops=1771
+core=2 flip_flops=1771
+profile=tmro mode=tmr definitions=FPGA_SOURCE

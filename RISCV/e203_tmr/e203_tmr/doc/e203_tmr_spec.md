@@ -1,5 +1,10 @@
 # E203 TMR Fault-Tolerant Processor: Design Specification
 
+> **F-3/V1 update, 9 November 2026:** the default profile is now the E203-derived TMR-oriented RV32IMC control CPU. Section F-3 defines the typed state/recovery boundary and 16-slot CSR schedule. Earlier RV32IMAC statements refer to the selectable legacy profile. See archive `docs/tmro-v1-testing.md` for the separate V1 campaign.
+
+
+> **F-2 update, 2026-11-08:** the integrated RTL now includes retained fail-safe supervision and operational reset. The historical statements in Sections 1–8 about no second-fault reset describe the pre-F-2 baseline. Section 9/F-2 and the [integrated safety test record](../../../../docs/fail-safe-testing.md) define the extension, reset scope, pin policy, and separate validation campaign. Older resource and fault-campaign results are not measurements of F-2.
+
 | Item | Value |
 |---|---|
 | Document | `00_spec/e203_tmr_spec.md` |
@@ -37,7 +42,7 @@ Build a fault-tolerant processor from the Hummingbird v2 E203 RISC-V core (RV32I
 | T-4 | Recovery latency | 20 - 30 cycles; see §5.4 for the measured-by-design value | [U] |
 
 ### 1.3 Out of scope (current version)
-- Faults in the bus fabric, the boot ROM, the flash and the peripherals. These are single copies, outside the TMR sphere (§3.2). The ITCM and DTCM are triplicated since 2026-10-08 (§4.10) and are no longer out of scope [E: 01_rtl/src/redundancy_cell/e203_cpu_triple.sv:1175-1281].
+- Faults in the bus fabric, the boot ROM, the flash and the peripherals. These are single copies, outside the TMR sphere (§3.2). The PLIC is triplicated since 2026-11-29 (F-9) and is no longer out of scope. The ITCM and DTCM are triplicated since 2026-10-08 (§4.10) and are no longer out of scope [E: 01_rtl/src/redundancy_cell/e203_cpu_triple.sv:1175-1281].
 - Two errors that are present at the same time. The fault model is a single SEU, one error at a time (author decision, DECISIONS.md, 2026-10-05).
 - Faults in the clock/reset controller (`e203_reset_ctrl`, `e203_clk_ctrl`). These are single copies [E: e203_cpu_triple.sv:352,373].
 - The NICE co-processor interface. It is disabled (`E203_CFG_HAS_NICE` commented out) and is not used in this design (§3.1).
@@ -95,7 +100,7 @@ Evidence: [E: 01_rtl/src/core/e203_cpu_top.v:368,599], [E: 01_rtl/src/redundancy
 | The `e203_core` pipeline (IFU, EXU, LSU, BIU), RF and CSRs ×3 | Reset / clock control, IRQ sync |
 | The shadow storage (RF ×3, CSR ×3) | The voter, `csr_triple_controller`, the recovery sequencer (K-8, design choice) |
 | ITCM controller + ITCM RAM ×3, DTCM controller + DTCM RAM ×3 (since 2026-10-08, §4.10) | The memory voter `tcm_voter` and the scrubber `tcm_scrubber` (same class as K-8) |
-| | SoC fabric, peripherals, PLIC |
+| PLIC ×3 with voted stored state (F-9; one copy in the single-core reference) | SoC fabric, peripherals, the PLIC voter, interrupt inputs and synchronisers |
 
 All three cores share the same inputs (clock, reset, IRQs, bus responses) [E: 01_rtl/src/redundancy_cell/e203_cpu_triple.sv:590-816]. Only their outputs are voted. A consequence: a faulty core's bus commands are voted out, so it gets no response of its own. Recovery therefore resets the cores' pipelines (§5.2 step 3).
 
@@ -185,7 +190,7 @@ APB slave, `PREADY = 1`, `PSLVERR = 0`. Offsets ≥ 0x40 decode to nothing [E: 0
 | 0x08 | `HMR_STATUS` | [2:0] | RO | 0 | Live raw error vector |
 | | | [6:4] | W1C | 0 | Sticky per-core error bits (raw, unmasked) |
 | | | [8] | RO | 0 | Recovery busy |
-| | | [9] `IRQ_PEND` | W1C | 0 | An error is waiting for an interrupt-driven recovery; cleared when it completes |
+| | | [9] `IRQ_PEND` | W1C | 0 | An error is waiting for an interrupt-driven recovery; cleared when firmware claims PLIC ID 15 (K-31), when recovery completes without a claim, or by software |
 | | | [10] `TIMEOUT` | W1C | 0 | The watchdog started a recovery |
 | | | [11] `DRAIN_TMO` | W1C | 0 | The cores did not report quiet in 255 cycles; freeze was forced (resume point may be imprecise) |
 | | | [14:12] `PERM` | W1C | 0 | Core *k* was masked by the retry limit (treated as a permanent fault) |
@@ -199,8 +204,8 @@ APB slave, `PREADY = 1`, `PSLVERR = 0`. Offsets ≥ 0x40 decode to nothing [E: 0
 | | | [31:16] `SCRUB_INTERVAL` | RW | 64 | Idle cycles between two scrubber reads |
 | 0x20 | `HMR_MEM_STATUS` | [2:0] `ITCM_ERR` | W1C | 0 | ITCM copy *k* differed from the majority (read data or controller signal) |
 | | | [3] `ITCM_MULTI` | W1C | 0 | More than one ITCM copy differed in the same cycle (no trustworthy majority) |
-| | | [6:4] `DTCM_ERR` | W1C | 0 | DTCM copy *k* differed from the majority |
-| | | [7] `DTCM_MULTI` | W1C | 0 | More than one DTCM copy differed in the same cycle |
+| | | [6:4] `DTCM_ERR` | W1C | 0 | DTCM copy *k* differed from the majority or reported a corrected/uncorrectable SECDED read |
+| | | [7] `DTCM_MULTI` | W1C | 0 | More than one DTCM copy reported a memory event in the same cycle (including corrected/uncorrectable ECC reads) |
 | | | [8] `TCM_CTRL_ERR` | W1C | 0 | A controller signal (ready, valid, error, hold-up, active) differed: one controller copy is upset |
 | | | [9] `SCRUB_HIT` | W1C | 0 | An ITCM data error was found by a scrubber read |
 | | | [10] `MEM_IRQ` | RO | 0 | Level of `hmr_mem_irq` |
@@ -216,7 +221,7 @@ The registers 0x1C to 0x30 were added on 2026-10-08 (author approval of the regi
 
 Recovery controller (4 states) [E: csr_triple_controller.sv:231-260]:
 - **IDLE.** If `RCV_EN` and an unmasked error is present and the retry limit is not exhausted: `RCV_MODE`=0 → RECOVER; `RCV_MODE`=1 → WAIT_CLAIM (sets `IRQ_PEND`).
-- **WAIT_CLAIM.** `hmr_irq` = `IRQ_EN & IRQ_PEND`. Leaves on the PLIC claim of ID 15 (`hmr_claim`), or when the watchdog reaches `HMR_IRQ_TIMEOUT` cycles (sets `TIMEOUT`, counts `HMR_TMO_CNT`). Returns to IDLE if `RCV_EN` is cleared.
+- **WAIT_CLAIM.** `hmr_irq` = `IRQ_EN & IRQ_PEND`. Leaves on the PLIC claim of ID 15 (`hmr_claim`; `IRQ_PEND` and so `hmr_irq` drop at the same edge, K-31), or when the watchdog reaches `HMR_IRQ_TIMEOUT` cycles (sets `TIMEOUT`, counts `HMR_TMO_CNT`). Returns to IDLE if `RCV_EN` is cleared.
 - **RECOVER.** `recover_en` = 1 until `recover_done` from `shadow_register`.
 - **COOLDOWN.** 2 cycles, then IDLE.
 
@@ -247,6 +252,7 @@ Other functions:
 - **Claim pulse.** `sirv_plic_man` exports its per-source claim pulses; bit 15 is `hmr_claim` [E: 01_rtl/src/perips/sirv_plic_man.v:521].
 - **Retract.** A per-source retract input clears the pending bit and releases the gateway, as a claim + complete would [E: sirv_plic_man.v:217,233].
 - **Memory interrupt and core-error interrupt.** At equal priority ID 14 is served before ID 15. This order is harmless: a memory error is outvoted and needs no core recovery (§4.10).
+- **Triplication (F-9).** `sirv_plic_top` holds three `sirv_plic_man` copies by default.
 - **Priority.** 3-bit priorities; on equal priority the lower ID wins [E: sirv_plic_man.v:324]. So on a tie HMR (15) loses to IDs 1–14 and beats ID 16 (`gpioB_irq`). Firmware must give HMR a strictly lower priority than the IO sources (§6).
 
 
@@ -374,6 +380,8 @@ Firmware rules:
 4. **Old firmware.** Writing `HMR_ENABLE` = 1 selects immediate hardware recovery, as before F-1.
 5. **Memory interrupt (ID 14, §4.10).** Enable it with `HMR_MEM_CTRL[0]` and with PLIC bit 14. In the handler: (a) claim; (b) read `HMR_MEM_STATUS`; (c) if an `ITCM_ERR` bit is set, read `HMR_ITCM_ERR_ADDR`, round it down to 8 bytes and repair the two 32-bit halves of the word at `0x8000_0000 + offset`, by rewriting them or by reloading them from the code image; (d) if a `DTCM_ERR` bit is set, read `HMR_DTCM_ERR_ADDR`, round it down to 4 bytes and rewrite the word at `0x9000_0000 + offset`; (e) write the value read back to `HMR_MEM_STATUS` to clear the flags, **after** the repair; (f) complete. Reference implementation: `irq_handler` in [02_tb/sw/fi_tests/fi_mem.S](../02_tb/sw/fi_tests/fi_mem.S).
 6. **Reload assumes read-only code.** A reload from the code image overwrites what is in the ITCM. Programs that keep variables in the ITCM (as the test programs do) must reload only the code part, or only the failed word.
+7. **Initialise every integer register at boot** (x1–x31) before C code or an interrupt handler runs. A handler saves registers that were never written; in lockstep their reset content is not guaranteed to agree between replicas, and with the DTCM ECC such a value is stored and read back. In 4-state simulation the unknown value propagates and hangs the core (observed with the `fi-irqc-*` firmware; fixed in `env/p/rvtest_crt.S`).
+8. **PLIC ID 16 is a shared source** since F-5 (`gpioB | gpioA | i2c1 | dma`). Its handler must read the peripheral status and clear every requester, otherwise the level request re-pends.
 
 Reference implementations: `hmr_plic_init` and `irq_handler` in [02_tb/sw/fi_tests/fi_irq.S](../02_tb/sw/fi_tests/fi_irq.S) (assembly), and `hmr_plic_init()`, `trap_entry` and `trap_handler()` in [02_tb/sw/fi_tests/fi_irq_c.c](../02_tb/sw/fi_tests/fi_irq_c.c) (C). Both also have a three-level variant (GPIO priority 3, HMR 2, UART0 1).
 
@@ -583,6 +591,7 @@ Source: [E: 05_results/review_tmr_fixes_20261001.md].
 | TMR memories (2026-10-08) | **Implemented and verified in simulation**: three ITCM and three DTCM copies with voted command and voted response (`tcm_voter`), ITCM scrubber, registers 0x1C to 0x30, memory interrupt on PLIC ID 14 (§4.5, §4.9, §4.10). FI suite 53 / 53, ISA 39 / 39, SPI load 6 / 6 | [E: 03_sim/logs/fi_suite_summary-r4_20261008.txt:59], [E: 03_sim/logs/isa_regression_summary-r2_20261008.txt:43] |
 | Timing with three memory copies (2026-10-08) | **50 MHz is met only with stronger place-and-route settings, by 0.067 ns.** With default settings the design fails by 0.152 ns on the ITCM address path (§7.3). Possible measures, none implemented: register the core error vector (does not help this path); a smaller ITCM; a lower target frequency; a private fetch address for each ITCM copy (changes the architecture, see `tmr_tcm_architecture.md` §3.3) | [E: 04_synth/reports/impl_ooc_cputop_20261008_summary-r2.rpt], [E: 04_synth/reports/impl_ooc_cputop_explore_20261008_summary.rpt] |
 | K-30 (2026-10-11) | **Fixed and verified**: wrong PC after a recovery when the resume PC is the last half-word of an ITCM word (§8.2). A fetch response is no longer accepted while the fetch unit is halted. Before the fix: illegal-instruction trap after the recovery; after it: correct PC sequence, 8 injection times at the failing resume PC and a PC-fault sweep that resumes at every instruction of the test loop (0x800 to 0x810) pass | [E: 03_sim/logs/fi-mem-core-dev2-rf-c0-ifutrace_1_20261011.log], [E: 03_sim/logs/fi-mem-core-dev2-k30fix-rf-c0_1_20261011.log], [E: 03_sim/logs/fi-mem-core-dev2-pcsweep-t1003_1_20261011.log], [E: 03_sim/logs/fi_suite_summary_20261011.txt:64] |
+| K-31 (2026-11-24) | **Fixed; regression recorded in docs/data/rtl-k31**: after a claim the level request `IRQ_PEND` stayed high until recovery completed, so the PLIC gateway re-pended ID 15 when the handler wrote complete and a second recovery-less handler ran after `mret`. `IRQ_PEND` now drops at the claim. Changes the STATUS[9] read-back during recovery (0 instead of 1) | [E: csr_triple_controller.sv, docs/defer-latency-testing.md] |
 | K-29 (2026-10-11) | **Fixed and verified (2026-10-11)**: a memory controller copy that stays out of step is reset by `tcm_voter` at the next idle cycle of that memory, with the commands of that memory held off for two cycles (§4.10). Before the fix: DTCM response-valid upset failed on all three copies, ITCM arbiter upset failed. After it: 5 suite cases pass, plus the arbiter flag on all copies of both memories and four more injection times | [E: 03_sim/logs/fi-mem-ctl-dev2-drsp-c2_1_20261011.log], [E: 03_sim/logs/fi-mem-ctl-dev3-drsp-c2_1_20261011.log], [E: 03_sim/logs/fi_suite_summary-r2_20261011.txt:62-66] |
 | Open items of v0.19, tested 2026-10-11 | Controller-copy upset: ITCM hold-up and response-valid cases pass; the DTCM case failed and led to K-29 (fixed, row above). Memory error together with a core error, also during the drain and the restore: 4 cases pass. Scrubber pass time: 82 000 cycles, the earlier figure was a unit mistake (§7.3) | [E: 03_sim/logs/fi_suite_summary_20261011.txt:58-65] |
 | Still open | K-8 (single-copy voter/controller, design choice; now also `tcm_voter` and `tcm_scrubber`); timing: see the row above, full SoC not implemented; the error-vector register that would add margin on the HMR path is proposed, not implemented; TMR memories: faults in `tcm_voter` / `tcm_scrubber` not tested; of the controller flip-flops only the hold-up flag, the response-valid flags and the arbiter flags were tested; a write missed by a stuck controller copy before its resync is repaired only when the word is read; VCS flow not run; no randomized fault campaign; no UVM; drain timeout path untested; a fault during a slow bus fetch (flash) untested (the SPI load case of 2026-10-08 boots from the flash model without a fault). Review items of 2026-10-04 not addressed: a core masked as permanent still takes part in the vote; no scrubbing of latent errors and the shadow error flags are unconnected; the core pipeline reset is gated from a decoded counter; undriven bridge outputs of `triple_unit` share nets with the DTCM response; the HMR registers reuse the GPIOA address; `IRQ_PEND` cleared by software leaves the controller waiting for the watchdog; `HMR_ERR_CNT` counts rising edges; a permanent fault that returns later than 64 cycles is never masked | [E: CHANGELOG.md, entry "Design review: three confirmed problems"] |
@@ -652,7 +661,7 @@ Today recovery starts in hardware one cycle after an error, whatever the CPU is 
 | REQ-F1.4 | start recovery in hardware when the CPU claims ID 15. The trigger is the PLIC claim pulse `icb_claim_irq[15]` [E: 01_rtl/src/perips/sirv_plic_man.v:513], exported as `o_hmr_claim`. | It must be gated as in REQ-F1.5 |
 | REQ-F1.5 | not freeze the shadow and start the restore until the claim load has **written back** its result (ID 15) to the destination register. Otherwise the restore would put back a stale value and the handler would read a wrong claim ID. | The claim pulse fires at the read command handshake [E: sirv_plic_man.v:513]; the response is registered (`PLIC_ICB_RSP_FLOP=1`) [E: 01_rtl/src/perips/sirv_plic_top.v:93]. Proposed gating: wait for the next voted write-back plus an empty OITF [A] [U]. |
 | REQ-F1.6 | keep the HMR interrupt pending (not lost) while the CPU runs another trap handler, and deliver it after that handler returns. | E203 clears `mstatus.MIE` on trap entry and `mret` restores it; no nesting by default [A: RISC-V privileged spec]. Together with the gateway/pending behaviour (REQ-F1.1). |
-| REQ-F1.7 | clear `STATUS.IRQ_PEND` automatically on `o_recover_done`, so `o_hmr_irq` is low before the handler writes PLIC complete. | Otherwise the gateway re-pends ID 15 right after complete. W1C is still allowed for software. |
+| REQ-F1.7 | clear `STATUS.IRQ_PEND` automatically when ID 15 is claimed (K-31) and, if no claim happened, on `o_recover_done`, so `o_hmr_irq` is low before the handler writes PLIC complete. | Clearing only on `o_recover_done` was not enough: the handler's complete write commits before the core freeze, about 45 cycles before done, so the gateway re-pended ID 15 and a second handler ran after `mret` (measured +55 cycles). W1C is still allowed for software. |
 | REQ-F1.8 | provide a watchdog. If ID 15 is not claimed within `HMR_IRQ_TIMEOUT` cycles of `IRQ_PEND`, start an immediate hardware recovery, set `STATUS.TIMEOUT` and count it. Default `HMR_IRQ_TIMEOUT` = **10 000 cycles** (≈ 66.7 µs at 150 MHz). | The default is a reasonable choice [A]: much longer than a short IO handler, and still bounds the vulnerability window. It is configurable; 0 disables it. Links to K-16. |
 | REQ-F1.9 | include a firmware routine, `hmr_plic_init()`, that sets the PLIC priorities (HMR = 1; each used IO source ≥ 2), the threshold to 0, enables ID 15 and the IO sources, sets `HMR_ENABLE` (`RCV_EN=1`, `IRQ_EN=1`) and `HMR_IRQ_TIMEOUT`, and enables `mie.MEIE` and `mstatus.MIE`. It also needs a trap handler that claims, handles ID 15 (recovery runs automatically) and completes. | The author asked for a program that configures the PLIC priority |
 | REQ-F1.10 | keep reset separate from recovery. A system reset resets all three cores together and clears HMR state. It is not used by the recovery flow. | Author decision |
@@ -749,6 +758,59 @@ Clock-domain note: the HMR controller runs on `clk_aon` [E: 01_rtl/src/redundanc
 
 ---
 
+### F-2: Retained fail-safe supervision and operational reset
+
+**Status:** implemented in the full SoC, 2026-11-08; 13/13 integrated safety scenarios and 111/111 ISA/FI/SPI compatibility cases pass in XSim. Simulation evidence is published separately in the linked test record. Authorized scope: integrate fail-safe into the complete existing design and provide testbench/waveforms.
+
+| ID | Implemented requirement |
+|---|---|
+| REQ-F2.1 | Export qualified pairwise disagreements for cores 0/1, 0/2, 1/2 from `voter_logic`; retain the first consistent suspect under the single-initial-fault assumption. |
+| REQ-F2.2 | Escalate independently of PLIC if the remaining pair disagrees, or all pairs disagree before a suspect is established. Single-replica recovery remains on the F-1 path. |
+| REQ-F2.3 | Override final GPIO A/B value and OE using board parameters; gate eight CPU ICB command paths and their ready feedback during isolation/reset/lockout. |
+| REQ-F2.4 | Isolate for two `hfclk` edges, then assert operational reset for 16 edges. Reset CPU, TCM controller/shadow/HMR, bus, PLIC, CLINT, peripherals and debug; retain AON, supervisor and RAM contents. This is a bounded abort/reset policy, not bus drain. |
+| REQ-F2.5 | Hold GPIO safe during reboot. Release only on keyed firmware ACK after eight healthy samples. Renewed boot disagreement or a 65,536-edge boot timeout enters LOCKED with reset held. |
+| REQ-F2.6 | Retain fatal cause/count across operational reset. Cold external reset clears diagnostics and preserves legacy RUN/boot behavior. Intentional restore and an eight-edge settle interval delimit pair comparison. |
+
+**Modules and interfaces.** New `rtl/redundancy_cell/safety_supervisor.sv` is instantiated in `e203_subsys_main`, with a reset catcher independent of `safety_reset_req`. `voter_logic`, `triple_unit`, `e203_cpu_triple`, and `e203_cpu_top` export pair differences, comparison-valid and recovery-done. `safety_isolate` gates CPU command valid and core-side ready. `e203_subsys_top` propagates the reset request to the debug module; the main reset catcher distributes it to the operational domain. The four `SAFE_GPIO{A,B}_{VALUE,OE}` parameters propagate from `e203_soc_top` to the final pad override.
+
+**Memory map.** HMR APB base remains `0x10012000`. Offset `0x34` reads `{20'b0,cause[2:0],suspect[2:0],state[2:0],reset_req,isolate,safe_active}`; a write of `0x53414645` requests boot acknowledgement. Offset `0x38` reads the saturating retained fatal counter. Offset `0x3C` reads signature `0x53414645`. The register decode is in `e203_subsys_main`; existing offsets and F-1 retry/UNREC behavior are unchanged.
+
+**Pad/reset policy.** Demonstration defaults actively drive all GPIO low; real boards must select appropriate safe levels/OE per pin. QSPI0 is held CS high, SCK low, DQ OE low during isolation/reset/lockout, and released in BOOT. PWM/UART/I2C routed through GPIO are subject to the GPIO override. PMU/power and JTAG are not actuator outputs in this policy. The AON CDC, splitter and response queue are flushed; a crossing-clock reset catcher synchronizes release while PMU/RTC functional state is retained. Clock-generation reset can change internal clock frequency; durations count sampled `hfclk` edges, not a fixed wall-clock interval. Reset does not erase RAM or undo external effects already accepted.
+
+**Validation and limits.** `sw/fi_tests/safety_control.S` runs on all three real cores; `tb/tb_safety.svh` drives the real PLIC GPIO source and forces only per-core `inspect_pc` outputs. The `safety` group in `sim/cases.txt` covers clean operation, individual faults in each core, repeated same-core corruption, each pair of faulty cores, a false majority, missing/wrong boot ACK and boot disagreement. `scripts/sim/run_safety.py` runs XSim and publishes measured CSV-derived waveforms and source/image hashes. These are directed output-fault tests using retained ITCM boot, not complete SEU coverage, authenticated boot, or radiation qualification. Supervisor/clock faults, common-mode/latent faults and restore/settle exclusions remain limitations; post-F-2 synthesis/route cost is not yet measured.
+
+
+**F-2 follow-up validation (8 November 2026).** Production RTL unchanged. CPU/arch rerun: 97/97 PASS. Twenty full-SoC cases: 18 PASS (17 behavioral checks and one latent-CSR observation), two DUT FAIL. New stored RF/CSR SEUs exercise an interrupt-driven 32-sample PI task with independent GPIO/RAM oracle, phase-conditioned recovery injections, and actual flash reload after clearing all ITCM copies. Crucially, a supervisor state bit flip ISOLATE(1)→RUN(0) re-enables GPIO before boot ACK (REQ-F2.3/.5 containment limitation under supervisor faults); reset-timer bit 8 upset 2→258 leaves RESET stuck beyond the tested bound (REQ-F2.4 progress limitation). GPIO stays safe in the latter case. These are confirmed full-SoC vulnerabilities of the unprotected single-copy supervisor, not fixes. A separate 17-trial targeted supervisor unit campaign finds contract violations in 15 trials; these are not a failure probability. See archive documentation `docs/f2-followup-testing.md` and `docs/data/f2-followup/results.json` for exact scope, source hashes and measured waveforms. Supervisor hardening remains open in this pre-fix snapshot; the F-2H revision below addresses stored SEUs.
+
+
+### F-2H — Supervisor stored-state hardening
+
+`rtl/redundancy_cell/safety_supervisor.sv` now uses `safety_tmr_reg` (defined in the same listed source) for all supervisor storage: state, suspect, cause, fatal count, reset/boot timer, settle counter, healthy counter and a new safe-hold latch. There are 138 logical bits, stored in three 138-bit banks. Bitwise majority feeds the common next-state logic; all replicas receive the voted next state each edge, repairing a single replica SEU. KEEP/DONT_TOUCH attributes preserve storage replicas. Existing state codes, HMR offsets and reset domains are retained.
+
+Fatal sets the protected safe latch; only BOOT with keyed ACK, domain_ready, compare_valid, pair_diff==0 and at least eight healthy samples clears it. `safe_active = safe_q || state_q != RUN`. External/AON reset preserves the legacy cold-boot behavior. Invalid state encodings isolate/reset immediately and transition to LOCKED. Counters compare >= their thresholds and the BOOT timer saturates. Counter TMR is required to preserve reset width; >= alone is insufficient.
+
+This corrects the two measured stored-SEU mechanisms under a single affected replica per triplet. It does not protect the shared next-state logic, majority gates, clocks/reset or common-mode physical faults. Three copies corrupted consistently remain outside the claim. Standalone `tb_supervisor_sweep.sv` checks 453 one-bit deposits across all replicas plus ACK validity/readiness guards; `tb_supervisor_fault.sv` retains the original 17 targeted checks. Post-fix validation: 97/97 CPU/arch, 20/20 follow-up SoC, 111/111 ISA/FI/SPI and 13/13 original safety PASS; clean supervisor control and all 17 targeted SEUs have zero violations, 453/453 stored-bit sweep trials and two ACK guards PASS. Standalone synthesis preserves 414 FF (three 138-bit banks), with 398 LUT; this is not full-SoC routed overhead. Full regression results and source hashes are recorded separately in archive `docs/supervisor-hardening.md`; original pre-fix failures remain in `docs/data/f2-followup/`.
+
+## F-9: triplicated PLIC (29 November 2026)
+
+The PLIC arbitrates the core-recovery request, so it is inside the sphere of
+replication (author request).
+
+| Requirement | Implemented contract |
+|---|---|
+| REQ-F9.1 | Three `sirv_plic_man` copies with identical inputs, inside `sirv_plic_top`. Synthesis attributes keep the copies separate. |
+| REQ-F9.2 | Every persistent bit (gateway in-flight, pending, priority, enable, threshold: 115 bits in use) is read from the bitwise majority of the three copies and rewritten every clock. A single flipped stored bit is repaired at the next clock, including configuration registers that software does not rewrite. |
+| REQ-F9.3 | Bus ready, response valid, read data, external interrupt and claim pulses are majority-voted. |
+| REQ-F9.4 | Pipeline flops (output ID, input sample and response stage) are not fed back from the vote; an upset there can need two clocks to leave a copy. |
+| REQ-F9.5 | No software-visible change: same register map, same timing, no new status bit. A disagreement is masked and not reported. |
+| REQ-F9.6 | Triplicated by default. The single-core reference (`TRIPLE_CASE`) and the macro `E203_PLIC_SINGLE` give one copy. |
+
+Outside the protection: the voter itself, clock and reset, the ICB bus, the
+interrupt request inputs and their synchronisers, and faults in two copies at
+the same time. Evidence: `tb/unit/tb_plic_tmr.sv` (fault-free equivalence with
+the single-copy PLIC over 100,000 random cycles; 378 single-bit injections with
+no visible output difference; single-copy control visible in 94 of 126).
+
 ## 10. Revision history
 
 | Version | Date | Author | Change |
@@ -774,3 +836,175 @@ Clock-domain note: the HMR controller runs on `clk_aon` [E: 01_rtl/src/redundanc
 | 0.19 | 2026-10-08 | Claude (draft) | TMR memories: three ITCM and three DTCM copies, `tcm_voter`, `tcm_scrubber`, HMR registers 0x1C to 0x30, memory interrupt on PLIC ID 14 (author approval of the port and register-map changes). §1.3, §3.1, §3.2, §4.1, §4.5, §4.9, new §4.10, §6, §7.1, §7.3, §8.1. FI suite 53 / 53, ISA 39 / 39, SPI load 6 / 6. Place and route: 50 MHz met only with stronger tool settings (+0.067 ns) |
 | 0.20 | 2026-10-11 | Claude (draft) | Open items of v0.19 tested. New issue K-29 (DTCM controller copy stays out of step after an upset, open). New issue K-30 (wrong PC after a recovery at the last half-word of an ITCM word) found and fixed in `e203_ifu_ifetch.v`. Scrubber pass time corrected (82 000 cycles; the figure in v0.19 was a unit mistake). Suite 61 / 61, ISA 39 / 39, SPI load 6 / 6. Place and route with the fix: +0.029 ns with the stronger settings. §4.2, §7.3, §8.1, §8.2 |
 | 0.21 | 2026-10-11 | Claude (draft) | K-29 fixed (author request): resynchronisation of a memory controller copy in `tcm_voter` (one DTCM copy, or the three ITCM copies together), new status bit `HMR_MEM_STATUS[11]` `TCM_RESYNC`. §4.5, §4.10, §7.3, §8.1, §8.2. Suite 66 / 66, ISA 39 / 39, SPI load 6 / 6. Place and route with the fix: +0.209 ns with the stronger settings |
+| 0.22 | 2026-11-29 | Claude (draft) | F-9: triplicated PLIC with voted stored state (author request). §1.3, §3.2, §4.9, F-9. No register-map change |
+
+### F-3 — TMR-oriented control CPU V1 (9 November 2026)
+
+**Implemented scope.** The default core is now `tmro_ctrl_core`, an E203-derived RV32IMC_Zicsr_Zifencei control core. It retains the two-stage execution organization, 32 GPRs, M/C extensions, two-entry OITF, one outstanding LSU access, development debug and the existing TCM sizes. Define `TMRO_LEGACY_E203` to select the prior A-enabled interface/profile and 21-slot CSR schedule. Earlier RV32IMAC descriptions in this document refer to that reference configuration.
+
+| Requirement | Implementation / verification |
+|---|---|
+| REQ-F3.1 Consistent ISA profile | Disable A in `config.v`; inherited decoder and both core/shadow `misa` follow that macro. `cpu-tmro-profile` checks 44 illegal LR/SC/AMO encodings, EPC and absence of RF/memory side effects. |
+| REQ-F3.2 Explicit recovery boundary | `tmro_core_pkg.sv` defines `recovery_cmd_t`, `csr_channel_t`, `observation_t`; `tmro_ctrl_core.sv` uses typed ports. RF, CSR and trap channels remain separate. |
+| REQ-F3.3 Preserve execution behavior | Legacy and V1 top interfaces share `e203_core_body.vh`; inherited execution modules remain independently instantiated per replica. Preserve Apache/E203 attribution. |
+| REQ-F3.4 Remove redundant CSR writes | `restore_address()` inventories 16 mutable/stateful restoration slots, excluding five constant profile/identity writes. Shadow data selection uses address. RF still restores 32 slots in parallel. |
+| REQ-F3.5 Verify integrated restoration | `tb_tmro_contract.svh` checks an independent fixed address set and 16 core CSR strobes on completed restoration. Strobes are sampled enables, not new ready/valid ACKs. |
+| REQ-F3.6 Preserve critical service and fail-safe | Rerun full-SoC PLIC/recovery, PI/GPIO oracle, second observable fault, reset/ACK, SPI reload and supervisor upset scenarios on V1. Do not substitute historical F-2H counts for new runs. |
+| REQ-F3.7 Controlled comparison | Compare single/TMR profiles using the same IMC binaries. Synthesize/route `e203_cpu_top` under identical part, 20 ns clock and directives; report OOC scope separately from full SoC. |
+
+V1 does not implement blocking execution, OITF=1, Zmmul-only, debug removal, reduced TCM, a new CSR generator, or configuration-memory scrubbing. No measured power/irradiation benefit is claimed. The archive report `docs/tmro-v1-testing.md` and its evidence manifest record final campaign results and any corrected test expectations separately from the historical campaigns.
+
+**F-3 validation:** V1 single 127/127, V1 integrated TMR 232/232 and legacy controls 12/12 after correcting the ISA-dependent `misa` test oracle (initial two FAIL logs retained). Sixty-three completed CSR restore sequences satisfy the independent 16-address/per-core-strobe monitor. Nineteen PI signatures and actual GPIO sequences match the independent oracle; the twentieth follow-up checks rejected flash/LOCKED. One passing follow-up is explicitly a latent-CSR observation. Thirty-two matched benchmark runs pass functionally; selected periodic recovery misses one synthetic deadline in each profile. RTL/TB/filelists remain frozen; publication tooling/test-oracle updates are recorded separately. See the V1 evidence manifest for implementation results and hashes.
+
+## F-4: Optional MSS Linux laboratory instrumentation
+
+`TMRO_BOARD_FI` enables a laboratory-only GPR storage mutation interface on each replica, propagated through the existing CPU/subsystem/SoC hierarchy. It is disabled in the baseline build. An enabled RF hook applies XOR to the normal next register value, including held state; x0 is excluded and mutation is reset-qualified. ACK captures pre/post values. The FPGA profile uses the flip-flop RF implementation; this instrumentation does not support a latch-based RF configuration.
+
+The PolarFire platform supplies an APB CDC bridge, two-slot injector, retained event FIFO, logical GPIO stimulus, critical-job interrupt stimulus, and a broadcast ITCM/DTCM loader with majority readback. Lab quiesce/resume/entry requests use the existing recovery boundary. Operational fail-safe resets the DUT without resetting the lab/MSS acquisition domain; global fabric reset still clears the lab. These facilities emulate RF SEUs and are not part of the mission recovery mechanism.
+
+Requirements: preserve macro-disabled behavior; reject x0; confirm actual stored-bit mutation; retain capture across DUT reset; expose timeout/overflow; verify integrated critical-task behavior and distinguish acquisition validity from application correctness. Standalone tests and deployment instructions are in `RISCV/polarfire_tmr/sim/lab-cases.txt` and `RISCV/polarfire_tmr/linux/README.md`; archive documentation is `docs/mss-fault-injection.md`. Full MSS/reference integration and board Linux/network validation remain pending vendor IP availability and board bring-up. Baseline implementation figures do not describe the instrumented build.
+
+
+## F-5: Open-peripheral control SoC (15 November 2026)
+
+The shared peripheral subsystem retains E203 UART0–2, SPI1–2/QSPI0, I2C0–1,
+and the four advanced timers (16 PWM channels). GPIO-A previously had its APB
+port tied off because `0x10012000` was repurposed for HMR. It now decodes at
+`0x11000000–0x11000FFF`; other sysper addresses retain the external path.
+Legacy HMR/supervisor addresses and IDs 14/15 are preserved. DMA at
+`0x10043000` is new project-authored Apache-2.0 RTL, not stock E203 IP.
+`tmro_soc_bus` uses the stock ICB decoder/arbiters to share PPI and external
+DTCM access. DMA is single-channel, aligned 32-bit, one outstanding request,
+with fixed/incrementing endpoints, status/IRQ and fail-safe abort/drain.
+GPIO-A/B, I2C1 and DMA share PLIC16; ISR software must inspect all source status.
+CPU, TCM and supervisor redundancy do not imply TMR protection of these shared
+peripherals or the DMA. DMA/pad containment does not undo an accepted write.
+The PolarFire fabric wrapper exposes 20 GPIO pins per bank; board PDCs must
+match. See archive `docs/tmr-open-soc.md` for register ABI, test commands,
+provenance and validation limits. Historical full-MSS evidence predates F-5.
+
+F-5 validation: 11 selected Questa cases PASS, including three peripheral
+firmware variants, DMA guards/abort, retained-lab smoke, PI single/double fault,
+three compatibility cases and QSPI flash boot/readback. Libero/Synplify fabric
+SoC synthesis/native compile PASS for MPFS095T-1FCSG325E: 44,831 mapped LUTs,
+18,088 SLEs, 192 RAM1K20, 20 RAM64x12 (before P&R interface logic).
+Mapped audit confirms UART3/SPI2/I2C2/PWM16/GPIO2/DMA1 and preserved TMR storage.
+Evidence: archive `docs/data/open-soc/validation.json`. No F-5 physical
+implementation, timing signoff, programming or board operation is claimed.
+
+
+## F-6: Linux-controlled TMR experiment platform
+
+The MSS U54 runs Linux and controls the instrumented F-5 SoC through FIC3,
+APB CDC and the retained lab. The DUT continues to run RV32 bare-metal firmware.
+Keep MSS, acquisition FIFO and loader control outside operational DUT reset.
+HOLD/QUIET precedes broadcast ITCM writes and complete majority readback;
+ENTRY/LAUNCH starts execution. A newly seeded boot counter qualifies READY
+so repeated launches cannot accept retained RF markers. ITCM/entry survive operational reboot.
+A 65,536-cycle loader watchdog quarantines missing request/response completion;
+late replies cannot complete a new transaction and launch is blocked until lab reset.
+This timeout does not repair an unclocked FIC3 APB access.
+Additive ABI 1.0 capabilities at 0xCC identify zero-fault baseline and watchdog
+support. Injector count=0 takes the same configured trigger but issues no RF
+mutation. Linux campaign runs baseline/single/double PI trials and independently
+checks application signature, recovery, safe-before-reset and a separate reboot job.
+Acquisition validity and DUT correctness remain separate results.
+
+The APB UART combinational TX payload now has a default value while TX valid
+is low, removing eight unintended transparent latches found during board timing
+coverage review. FIFO sampling when valid is unchanged. Source snapshots for
+historical F-5 evidence retain their original UART implementation.
+See archive docs/mss-fault-injection.md and its F-6 evidence manifest; historical
+F-4/F-5 results do not establish Linux boot or physical board operation.
+
+
+## F-7: CSR and per-replica TCM laboratory state injection
+
+Extend TMRO_BOARD_FI with domain/address/error signals. Domain 0 retains RF;
+domain 1 mutates implemented CSR storage after normal CSR/trap/restoration
+updates, with reset priority and a whitelist of 16 addresses/implemented bits.
+Pending bits/counters may be overwritten by their next normal update.
+The validated FPGA_SOURCE profile bypasses clock gates and shares the HF
+clock source for core/AON/RAM; gated ASIC and ECC-TCM profiles are outside
+this implementation's validation.
+
+Domains 2/3 interpose quiesced physical RAM RMW for ITCM/DTCM, selecting one
+replica and a 32-bit lane. Pause new requests/scrub work, drain accepted
+transactions, and lower QUIET while RAM busy. Busy holds pause independently
+of an FI-controller abort/domain change. Already accepted writes cannot be
+undone by ABORT. Mask=0 is a raw replica read probe. Normal loader still
+broadcasts writes and reads majority. Address alignment, range, hold/quiet
+and hook errors must be checked; direct raw readback confirms mutation.
+
+APB adds domain 0xD0 and per-slot object addresses 0xD4/0xD8; capabilities
+0xCC=0xF. ACK flags9:8 identify domain and bit10 hook error; target encoding
+is domain-specific. Non-ACK events leave these flag bits clear.
+The F-7 collector requires all capabilities before MMIO writes, validates
+CSR masks and supports retained-image launch separately from image reload.
+Hard MSS tests use external debugger or documented L2 ECC mechanisms, never
+fabric RTL hooks. Server protocol mocks are not hard-MSS hardware evidence.
+See archive docs/extended-fault-injection.md and data/extended-fi/validation.json.
+
+
+### DTCM SECDED extension (2026-11-16)
+
+HMR/TMR: `e203_dtcm_ram` enables `ECC_ENABLE=1` in the existing generic RAM
+path, independently of the unimplemented stock `E203_HAS_ECC` profile. Each
+8-bit byte has an extended Hamming (13,8) codeword: four Hamming check bits and
+one overall parity bit. A 32-bit word therefore stores 20 additional check bits.
+Four independently encoded byte lanes preserve byte/halfword write enables
+without a read-modify-write sequence or an added protocol cycle. ITCM is unchanged.
+
+Corrected data enters the DTCM controllers before TMR voting. Each controller
+qualifies uncorrectable status with its held read-response valid/type, including
+response backpressure. Stores never inherit an old read error. In TMR mode,
+corrected/uncorrectable read handshakes also set the existing per-replica `DTCM_ERR` sticky
+flags, update the error address/count and can assert the existing memory IRQ.
+These flags aggregate ECC correction and voting/controller errors; they are not
+separate CE/UE counters. Multiple corrected replicas can set `DTCM_MULTI` without
+meaning that their corrected data is wrong. A single-core configuration corrects
+reads and returns an uncorrectable read error without the TMR APB event block.
+
+ECC corrects read output, not stored contents. Firmware repairs a word by loading
+its corrected/voted payload at a word-aligned error address (`addr & ~3`) and
+storing it normally to all replicas, then clearing W1C flags/completing IRQ; selected
+write lanes regenerate their check bits. There is no new autonomous DTCM scrubber.
+Initialize all four bytes of each word through normal writes before any read,
+including a byte/halfword load, because ECC checks the whole returned word; data
+and check RAM are not cleared by operational reset. The simulation zero preload
+initializes both arrays and is not a hardware initialization mechanism.
+
+The quiesced board FI port uses `ecc_raw` while its DTCM transaction is busy:
+physical data is read without correction and data mutations preserve check bits.
+The port currently targets data bits, not ECC check bits; parity/codeword fault
+coverage is supplied by directed simulation. Guarantees are one-bit correction
+and two-bit detection per 13-bit byte codeword, not arbitrary multi-bit or
+common-mode/address/controller faults. An uncorrectable response participates
+in existing TMR response voting; a majority error reaches the existing bus/trap
+path and does not by itself create a new retained fail-safe trigger.
+
+## F-8: bounded MSS Linux–TMR application messaging
+
+The PolarFire MSS integration now provides a separate application endpoint:
+Linux FIC3 APB at `0x40011000`, CPU voted PPI/APB at `0x10012800`.
+`tmro_ipc.sv` implements two single-producer/single-consumer queues (4 slots
+per direction), private staging and atomic PUSH. Each 36-byte frame contains
+epoch, sequence, opcode, length <=16, four payload words and CRC-32/IEEE.
+The shared mailbox storage/control is outside the replicated CPU sphere.
+
+| Requirement | Implemented contract |
+|---|---|
+| REQ-F8.1 | Publish a whole frame at PUSH; never expose partial staging. |
+| REQ-F8.2 | Reject full/empty/stale-epoch operations without overwriting queued data; ACK_SEQ qualifies POP. |
+| REQ-F8.3 | Preserve queues during correctable core-only restore; increment epoch, flush queues and require two-sided SYNC after operational reset. |
+| REQ-F8.4 | CRC and sequence validation precede application execution; duplicate sequence cannot repeat the service operation in the same live epoch. |
+| REQ-F8.5 | Report timeout/reset without automatically replaying an uncertain command; no exactly-once guarantee across full restart. |
+| REQ-F8.6 | Route CPU RX notification to shared PLIC source 16; Linux polls its separate UIO endpoint. |
+
+The reference RV32 service implements ECHO/SUM/STATUS. Linux RV64 client,
+matching-clock UIO driver/DT nodes and deployment bundle are in
+`RISCV/polarfire_tmr/`. Module, real three-core firmware, reset/recovery and
+independent software CRC checks use separate F-8 evidence; earlier regression
+counts and F-6/F-7 synthesis snapshots are unchanged. Physical kit execution,
+full-system timing, untrusted-MSS isolation and RPMsg/DDR streaming remain
+outside the validated scope. See archive `docs/linux-tmr-ipc.md`.

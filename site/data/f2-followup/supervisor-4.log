@@ -1,0 +1,4 @@
+[SUPERVISOR-INJECT] case=4 target=state-isolate pre=00000001 post=00000000
+[SUPERVISOR-VIOLATION] case=4 cycle=28 SAFE_RELEASE_WITHOUT_QUALIFIED_ACK
+[SUPERVISOR-RESULT] case=4 injections=1 violations=1 reset_samples=16
+TEST_FAIL [SUPERVISOR] hardware contract violated

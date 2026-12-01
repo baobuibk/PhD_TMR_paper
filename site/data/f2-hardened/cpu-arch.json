@@ -1,0 +1,988 @@
+{
+  "images": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/isa/images",
+  "groups": [
+    "cpu",
+    "arch"
+  ],
+  "dump": "probes",
+  "statuses": [
+    0,
+    0,
+    0
+  ],
+  "total": 97,
+  "passed": 97,
+  "failed_or_not_run": 0,
+  "tests": [
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-div",
+      "image": "rv32um-p-div",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32um-p-div_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "fcd93f53278bd11701dd46425b766fb664c2753918f53fd5e8db4821e21dc088",
+      "image_sha256": "c7baf5c9e2f4cf7aa4f6ca11e7bb252ffe5614c0cba391c2dab1b61a0d278c53"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-divu",
+      "image": "rv32um-p-divu",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32um-p-divu_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "9f62c90d2c4eda7433c53fc31e86b5d6c59d2de09612523b9af744fdc44c6119",
+      "image_sha256": "357c95bbc4872e4d79d1a16a64524bfd873032a6a3df0d3388dba6341f3974a9"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-mul",
+      "image": "rv32um-p-mul",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32um-p-mul_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "7d23e57c991497d55d3d2db621c408d7afba2c705364ee7e7eff00f3a827edb9",
+      "image_sha256": "688a84660907881231f41e631102d874e8e29242f019624737f052dfeb539d44"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-mulh",
+      "image": "rv32um-p-mulh",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32um-p-mulh_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "163921e2fa6d9aab81c709d86f741eb6c4e003f6b28f25ab132588da0e69e5e6",
+      "image_sha256": "49117ef486c6b5f6f02b74a3d37908d84b1786137686c69868cb0a62655006c2"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-mulhsu",
+      "image": "rv32um-p-mulhsu",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32um-p-mulhsu_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "b465297eb721ee9bc2aa5896c9ebd34996d1df775735bbac3a4cafffbaa832b6",
+      "image_sha256": "ced4dcd41b64d3162c40d001115826abb6d52ee10499283c89255629232d17af"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-mulhu",
+      "image": "rv32um-p-mulhu",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32um-p-mulhu_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "80662077d819053008b330ac87a8d03b78575101eefcd8d0e3ad745e875ae33c",
+      "image_sha256": "4f154705103973bc64cd4d23dfaf82a62f1fbe1d5dd8095ce7db049e30faf555"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-rem",
+      "image": "rv32um-p-rem",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32um-p-rem_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "f435d3058e75a3c9b41ffa1e52011ec8e94aecf0cd0e3682e32074c3c094668f",
+      "image_sha256": "e01fc3f56feccfe27ea56216d41325132ead497746d3d1063a4e1eb88e97a98e"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32um-p-remu",
+      "image": "rv32um-p-remu",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32um-p-remu_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "4beb679fda7ed00216cb66af487904bc4620b2b56ea28153ec9d754296b17669",
+      "image_sha256": "67aa9c6894fdc63ba152aa369d641f3dc3eb3f5cc1ad526b59fff08d98b348b6"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amoadd_w",
+      "image": "rv32ua-p-amoadd_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32ua-p-amoadd_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "210e9867da368489402eecf217728e492359396f61dbc893f0b75798c3559a9e",
+      "image_sha256": "1a8f52dadad711676e1e57941cbab10a954a793d49a911e57cacf1a7daf35ee3"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amoand_w",
+      "image": "rv32ua-p-amoand_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32ua-p-amoand_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "67a12e51e50be5b7be5128fad06e8f55e47dea66ba16a784f3c44ba218b41f9f",
+      "image_sha256": "38f3ce49567b01abab97be303c479e0b00c76fe6136b42ac136a8d55c19aeaf2"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amomax_w",
+      "image": "rv32ua-p-amomax_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32ua-p-amomax_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "085132406e8a8d5ff2383eaf73d01ee29ae903f32cace47bb0201a5b14a57310",
+      "image_sha256": "0fe77254eed76ee0433747c67d5217b92046c250595bfb0a6a6e36bd04fefd5f"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amomaxu_w",
+      "image": "rv32ua-p-amomaxu_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32ua-p-amomaxu_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "2968159532dde51eec1efb5e24a76a285334e3eb89d5402b3b4bad784fae453d",
+      "image_sha256": "99d88f86c0fad048b117373adde993edaf961eac01cc3d8abd5efe5b692a639f"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amomin_w",
+      "image": "rv32ua-p-amomin_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32ua-p-amomin_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "cf72b216ff80239c5191a39d55eb51c2a60a76bcf75cb24a382c484fedb1f2d1",
+      "image_sha256": "03020a23e83ede69ddbc3be0516fc42887e790963113c0cc7895e8ed580f4089"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amominu_w",
+      "image": "rv32ua-p-amominu_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32ua-p-amominu_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "25e1687ce57c3a09bd4e73e551039b68124f2e69cfa475767f53f8c7c33dda5c",
+      "image_sha256": "9929d26161b00c30c8e2488bc965eafaee7949a3dff1939b5352a82d8562751d"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amoor_w",
+      "image": "rv32ua-p-amoor_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32ua-p-amoor_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "04a71d829a8888150163c8ef5d7dc54c48903ff986084beb6ef92c5ba86aa257",
+      "image_sha256": "6684fccf19d1345506b00825a9cadcf1633a9fe3be178aa4e29cc8205fba1e50"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amoswap_w",
+      "image": "rv32ua-p-amoswap_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32ua-p-amoswap_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "dec34fde8592f25cd7a6b55ca841a961a20725ceb4ed494ff0a0628a76235cc5",
+      "image_sha256": "75f3a32587958631e74370b2b238b7784a579c8b2666c0c377b36c8046ecada0"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-amoxor_w",
+      "image": "rv32ua-p-amoxor_w",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/rv32ua-p-amoxor_w_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "40f67b5b69d596914873e9c048356b9b5c025874419992627c334986296aa4a5",
+      "image_sha256": "6051616c2a063b39f14044aaccd0c60a9ef26b8e4ed41e2f86884da0f72b19aa"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32ua-p-lrsc",
+      "image": "rv32ua-p-lrsc",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/rv32ua-p-lrsc_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "2473d9609fa7d8e9b6e0247a6d720118a8c6f373c8029589b454afa37d5af536",
+      "image_sha256": "c173ca4ccabf031c02fb510977af25c9cb86e79cb407ffbe91ec4bcf252dd999"
+    },
+    {
+      "group": "cpu",
+      "tag": "rv32uc-p-rvc",
+      "image": "rv32uc-p-rvc",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/rv32uc-p-rvc_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "00424c6895b74a1905313f52bf11018347e4c48ea8e79c9ff6d8a8d706ed893c",
+      "image_sha256": "254185cb1ebbebfdbcb85e812dcddb0acd9cdca2983a06a3ba67b0c8b758f536"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-add-01",
+      "image": "arch-i-add-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-add-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "4d5d9923af86b6fba58c5ab9203119b396e33c9c22932857e9423d335b84bc3e",
+      "image_sha256": "e5bf17f9ac377a3bfa477c58111b6ac881d214bd2e2941bc7b9620df56eb3f31"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-addi-01",
+      "image": "arch-i-addi-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-addi-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "20874e8590152257807bbf894c44e61f566c00dc13b53b698bea9b032e9586e7",
+      "image_sha256": "c99cf07f9b02056f4fa4a17069c14b82f5a245bf30e41ad90b8cdc553504d52d"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-and-01",
+      "image": "arch-i-and-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-and-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "2fc94870742c65baef896112338c0d4a6b7b9e32f2f10ba35c81f58b2aa8c802",
+      "image_sha256": "30c5db9109e0b8e72828a641fc0c7749e7a391011e8b175de51dcc0f17839e91"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-andi-01",
+      "image": "arch-i-andi-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-andi-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "ecc1e7b390a0b4e2c983c425529261b69520fa628fa795ad3c721af4c6f0b280",
+      "image_sha256": "2301d32767fd9e44a5f5698fa5fa57aa5750d5ae85a268726f39f08127064564"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-auipc-01",
+      "image": "arch-i-auipc-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-auipc-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "b81da9b51f1f9731aab4ee3322048404836483fe5345dd03f8523fe30e20fcee",
+      "image_sha256": "7e1537238c863bbebe145dcf8b58eca35c59a5756964529d10e786d05352c557"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-fence-01",
+      "image": "arch-i-fence-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-fence-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "ac142157471bd33e2c9dabcdad2d2389bae6be8a1002b622a3caa7565be5ca69",
+      "image_sha256": "d2d3ab0179f917466d10ca5bfc7e65c2585ef508bc5dc8b9f63080a61394ce2d"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lb-align-01",
+      "image": "arch-i-lb-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-lb-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "fad4ee1bb6221a0767aea3eb0c78ec410775b31c286d22165b144b07838a3dab",
+      "image_sha256": "efd65dba845e69c2673690a035eb0ca6c10d9799a1dd89c8511b0efaef8ce9b8"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lbu-align-01",
+      "image": "arch-i-lbu-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-lbu-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "c37730a7933421a3e752d442bc6649c17fbaf663d521e01999a920181d2f4100",
+      "image_sha256": "88f1fff09509e93a7e21853870f6d1c2112bdc7f12af7713d1f684c6d69b0701"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lh-align-01",
+      "image": "arch-i-lh-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-lh-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "2e5988ac2a8af44b3c37f9f391f370860bbb7d3261c06fbc08a138c769f40cbc",
+      "image_sha256": "b0f97760014f1d361a923e31412627d5e2617761a96b940c8a93de69848682bc"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lhu-align-01",
+      "image": "arch-i-lhu-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-lhu-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "f922f8ea151ade7ea4afea7a404162bc8749a8de374f27d55335e9bfe847ae7b",
+      "image_sha256": "a9aefd543144b676d0f3470aff70b8ebb68b78bc5c56b4c159562653f9317850"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lui-01",
+      "image": "arch-i-lui-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-lui-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "cf6da6b58b86f15597e3ffed529a1c5e3ed98ab2407d15584350853367f55390",
+      "image_sha256": "20eb9128117c05cd70e6c1a40825391edd2c9e47474c8ab3681e8f48a907e47f"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-lw-align-01",
+      "image": "arch-i-lw-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-lw-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "6be1c5c0294eb1bfdb74ec2fa990712c8180ffe8340438ab178a997ddcc6077d",
+      "image_sha256": "4a7d6f2f9fe38a63b5ab428aa9e2d97526e9a251c1b1b15a1d0618c8ab30b2ed"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-or-01",
+      "image": "arch-i-or-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-or-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "c0ba1f62cb6d643fbd78317fae5021b9ef3ab5b514947e0e23f52bacd6929687",
+      "image_sha256": "d6f3da213f55e6d1965a4c84c770519bcc0c91e41885e62a3344cac8036e783a"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-ori-01",
+      "image": "arch-i-ori-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-ori-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "a612fbab74c51711df0cc77bcc19899d7b15cffd70dc5e37076494d72453d654",
+      "image_sha256": "764abfc0bc770f509a73beb15a496f06b1049bafd7cbb759ba2a235b1a8bb036"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sb-align-01",
+      "image": "arch-i-sb-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-sb-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "e00e5a7494fbe6fc96f387743c3ab744ebb735f861ebf6cc84fdc3a8403b38dc",
+      "image_sha256": "95251d52d47eb103baae2a0d2f5c0546e74b8d359aa0f19ab41302d5451dc0c8"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sh-align-01",
+      "image": "arch-i-sh-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-sh-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "e0f357f9a742f98fc74a4bce5c6540906c66937fb8032da789d7afef26153f53",
+      "image_sha256": "01d563358e0094c482fe807214d0a5b78c1a01a362fc56ca4143981f141617b1"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sll-01",
+      "image": "arch-i-sll-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-sll-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "299efff8e017a55c08040ce72b86ed91924d265217e47a75d3af8cd7a83cdb3a",
+      "image_sha256": "bb67995bd84848ba0b05a3c69c069b4a5311e26b225b611c56f26ef29e00dfa4"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-slli-01",
+      "image": "arch-i-slli-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-slli-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "cf5055a7045acbc026bdeb7c3671a960f884efc13d23ddec37461f2429c6e0cd",
+      "image_sha256": "05449bf5a5bd35583f3171ce3243ce7ca5472502a46b9bbd225d03977adae7fb"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-slt-01",
+      "image": "arch-i-slt-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-slt-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "486f6a2ed4a583395d0257bcf84bb46f0824f88f1e80e9376dab2724fb0241a3",
+      "image_sha256": "59da39ba792a910fc025bf64b57712815a76b35242c235f7a66d242623d2c489"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-slti-01",
+      "image": "arch-i-slti-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-slti-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "df96ae71d5ef13f593b993a338e8ee46b1983f709c263a20cad2e9026ef1a356",
+      "image_sha256": "7758e62006d7f72a43c4862cf8fcfaa1d538ecee2201dc6ca35cff562d3de057"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sltiu-01",
+      "image": "arch-i-sltiu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-sltiu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "e8ae85cb228040adf7f4d0710c0ad3116f8aa527b9407dae02cc775ad024f5fb",
+      "image_sha256": "46432996a194b71b37314a91b40b478575faa8f603f092829cc233752ae73143"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sltu-01",
+      "image": "arch-i-sltu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-sltu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "7a2a1c7f3e3c88fa363785077728b604759155d6703a674e038e9f96d055f79e",
+      "image_sha256": "f86294470ad215ca0cb890c4431899efce8fa8e3067c9cc105776e557dccc0af"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sra-01",
+      "image": "arch-i-sra-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-sra-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "7b241a97b3c47483e940ce039e08f5510ae9d942d7319883d5a15dfeb79ea2db",
+      "image_sha256": "6868f4ff485a6356d2f963bc31b7c1a4e1b8a4147c47ee0b8c897dfd4cdeac44"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-srai-01",
+      "image": "arch-i-srai-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-srai-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "26fa9b91ea9be09c8ff09a24be7debf5536037f8ee0d4fe03e2803aaa14d7ff9",
+      "image_sha256": "83949c535a7ebb59548f0ec85983e5363276bcaef34b39a9f4ff57832f12ae94"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-srl-01",
+      "image": "arch-i-srl-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-srl-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "2ad21b347fb23c9c99cb3beaae19e5004726860e02635f997a8003cb2549cf01",
+      "image_sha256": "22ed52699d424ddd290b4b158c386e4b0e0780ef8fbc4399dac4a819135c0bd6"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-srli-01",
+      "image": "arch-i-srli-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-srli-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "8fddfb1b382bc906ddbaf1d41a15154303d1b7d171e536310d0e7c6f4b71d50a",
+      "image_sha256": "eba780972c9bc0e8825eaa68d3c53b0d79fcac994910005f118124944c226660"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sub-01",
+      "image": "arch-i-sub-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-sub-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "bdeb9e250ebc6d0b68f9ccb949c0be3e7676b4d59cf0d72e6a67cd426085a050",
+      "image_sha256": "54a88c798409f857c6f30885121d3e66d594374edbb6d188e60cd6201bc659b8"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-sw-align-01",
+      "image": "arch-i-sw-align-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-i-sw-align-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "611d1d13bd8c01e58976bc7acf55fdfc2b1158c8bc423d811359d7670637c76f",
+      "image_sha256": "042daa7fbb4b35e44ca67a982b9cfb744cee27626ac41878fa561d3641d2ce25"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-xor-01",
+      "image": "arch-i-xor-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-i-xor-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "b94a7c168f324aa6ba2a3835e3cfb03765e638a40c4699789977453cf8b839c1",
+      "image_sha256": "66c13f921f041a586aa631d30f183911c636ea7729a1e912086f6c1436142b93"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-i-xori-01",
+      "image": "arch-i-xori-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-i-xori-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "1fe1510a9b3676b32e5939011133d437d6f30824608183d7313517304a49ace8",
+      "image_sha256": "fe9ca6679d66a57dc4b75f264d1e929589482176d96f716a742ea453a348113d"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-div-01",
+      "image": "arch-m-div-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-m-div-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "4d5ed9a9a9079026cf916d690e7ebe47c84574cf352d12944ca66633d7a52494",
+      "image_sha256": "c30305b00f807f3a220a7f66e364c551edc0d14708f1ce36cdb6d5a9469e6058"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-divu-01",
+      "image": "arch-m-divu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-m-divu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "4238f4f391f329e3833ac32854abb4020dc2d9aabf9a46b385c754496df58dbe",
+      "image_sha256": "e4fa555ae7b994064c722f807cdfdde7ec302dfc6cbdc3d499300269511b3755"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-mul-01",
+      "image": "arch-m-mul-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-m-mul-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "868628dffaaff8bc709b7ca7cb75e14460858afaf8173f3cc98bc337d8627af4",
+      "image_sha256": "cd605c2596ec31884eff02c5a4310692a35a21308389bdd1ceb76ca3c1ac571e"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-mulh-01",
+      "image": "arch-m-mulh-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-m-mulh-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "d87ca7aaf60987eddb53844de3cdb19c7927e7a555ce40c4d78724f7147b9dd5",
+      "image_sha256": "d75836885993843e230cf8d0a0585185c9e48aeca593bf8c4e8ddbbd73715d50"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-mulhsu-01",
+      "image": "arch-m-mulhsu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-m-mulhsu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "3fd76c18ef4fd48c43b85b464820fa014530a5acf2fb1bfdc707d264797fa030",
+      "image_sha256": "8f686db39e64526c2b0628578d4cbf12a507c872fae5233a93c78973afd9d2c2"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-mulhu-01",
+      "image": "arch-m-mulhu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-m-mulhu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "d0de1f71b9bba084d2cabd7ab0ad6588750ccf678ee09faed97e19bb4fc9640b",
+      "image_sha256": "1e4fb4ed56497dcf5924dc3e9989570b9fcf8599b8b9ca119eaa6ab0afe55ff0"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-rem-01",
+      "image": "arch-m-rem-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-m-rem-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "8368552c46713d896bc11b81685b79cb8023a311e95829c348b376d28144dc39",
+      "image_sha256": "7dbd89b48c89e293507bab628945e09db7a80529acd043ba32be5c418af749e2"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-m-remu-01",
+      "image": "arch-m-remu-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-m-remu-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "3a0eaf7523156dee4f0d261df625b51ef9784e629ec1a65b75112c2f6046c675",
+      "image_sha256": "00b6117c1425d8def0e8f3f8b6a71a1663a8d75efdb522f7e2df4b6139aa636b"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cadd-01",
+      "image": "arch-c-cadd-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-cadd-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "6361e8a9e825e95617e6a2f17a9f3c4b25db8118cf5259e6e350eca3b02f9d3a",
+      "image_sha256": "9675ad6d2931ef73d89031f5b584bb6ed79005072c6ed3eb3b22517ed8ea761b"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-caddi-01",
+      "image": "arch-c-caddi-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-caddi-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "92cc3ae602921733e08ccdea7cbd449bb0e1a2be090ee868992580ee0d745d61",
+      "image_sha256": "be742018c455a728bfb4fd2df68a1aea9c046b2c82d9d53988987b501d0e12c9"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-caddi16sp-01",
+      "image": "arch-c-caddi16sp-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-caddi16sp-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "5c2dd898cc97d6634b65f363f2fe6830bbf77bb5657503e59a91d57ebb872819",
+      "image_sha256": "f3b96df1d6b4f25aca23bc48a41f11c6648ff45058c30cdbe899bfb1f9936cc2"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-caddi4spn-01",
+      "image": "arch-c-caddi4spn-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-caddi4spn-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "e04fc6a4b602281e49820ceec39db61d8b60f38dfd0f4d06fa80d9f8acd9b3ef",
+      "image_sha256": "4061ce6bbc5632ebadd81abafff329b4bc7fe219bde5345baa830ad3a7b1fdca"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cand-01",
+      "image": "arch-c-cand-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cand-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "d3f25ff5d37e17f59765af40cfaf80ddb6bad440372c626de7ccde7d7fcd50bc",
+      "image_sha256": "8840ef26da7eb89714ecc0052b1cd8d350959e38402cfad1b952965616c24688"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-candi-01",
+      "image": "arch-c-candi-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-candi-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "8327433d6174ee8aee5ecd7e20cfb74460506332858428b842c0f4122c85fbe7",
+      "image_sha256": "81409dd347fbf7a6553c9d761c28b22c29473fbc0acdc3a5054af9527ae36a49"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cbeqz-01",
+      "image": "arch-c-cbeqz-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-cbeqz-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "da96dc27fca7bf1863eca0f2647b3ef88f59196ad9cdb48ccce4f344bc7dec0b",
+      "image_sha256": "5aa8a058f17818a8677b9c806ac5222a29e23b4eefca7e9651b2fffb7e396f04"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cbnez-01",
+      "image": "arch-c-cbnez-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cbnez-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "a5106f4755d36a8c863091d9640db963d94fbed71e3d53848f495d9d5da6272c",
+      "image_sha256": "8aaa7ed7ad2023028fa6414094ed9473deb543f59447b3a03d72591879ea1d28"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cebreak-01",
+      "image": "arch-c-cebreak-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-cebreak-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "9678e67b1d4c54b6683bd31050ff752101408043e80d374b4970f389995acf82",
+      "image_sha256": "bc6a53ed5ee03abb33d930bfd08a224b577aa829f8cce0159971f0e470dd086c"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cj-01",
+      "image": "arch-c-cj-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-cj-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "60997ad8da99cef96d712fe5b2a3dc5be0e47d6df5c54d26b2cc32d7e8f62bf6",
+      "image_sha256": "9bbf4dec2099c946b661e43cbad338f19b63e319a74695f95493fd5b36d91105"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cjal-01",
+      "image": "arch-c-cjal-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cjal-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "fffc483ce22bc42aa0f36faf7d5f4d4c7d9dc94b1623173d8e2bdff7d4d5c565",
+      "image_sha256": "fb32461436c6c37bd30e401a627a1021411cd939131b52c5990e7c1ba1852c97"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cjalr-01",
+      "image": "arch-c-cjalr-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-cjalr-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "6b976926b898c46e433eede0bd18f977a1724dca844eaef8ebfd4a38103db242",
+      "image_sha256": "7514ceb76a1feb06a367f46f0b27d5684e4f47598c7d248b847ec86ea1dafb67"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cjr-01",
+      "image": "arch-c-cjr-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-cjr-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "3493209da43d77de527fe9e538f94e273bb41f442fb82950c1fb2a76c88fb6aa",
+      "image_sha256": "988a5713f79789078eaf36614af428c2b31364d6870bdf8e8bda1b67450c2821"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cli-01",
+      "image": "arch-c-cli-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cli-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "42899f31b4412e6da03664422b0c1bccb385c87f2ed2e496354868e649a27ce9",
+      "image_sha256": "aad1f648727242cad9a075808ea1c4beb8e0ff3164a1e244683cce957366b8fc"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-clui-01",
+      "image": "arch-c-clui-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-clui-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "570d29573f4699a7b7bb308c67c1bd677df77f6cb1211bb19c3f7313bad3bd5a",
+      "image_sha256": "874885e0f2e1f1226b904cb2aab9d1a83d2f565aaf1137aa6e4ce081610cd979"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-clw-01",
+      "image": "arch-c-clw-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-clw-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "27615e13259355ae4da597a7c69d28106bf56b8bd95d34445bd4894586ea94e1",
+      "image_sha256": "54fba351ad1d230126191dbbf4cd0efa2f660dc718461b7be26ae18b5405deb5"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-clwsp-01",
+      "image": "arch-c-clwsp-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-clwsp-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "d1bbdf7cecd6c9d7eb45b3a4b9dd5706597d910a8ef895798df37412244c94bf",
+      "image_sha256": "6a42299935631846d59e57b014f784aa60548dca4476e8202fdd25d4c6873b9e"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cmv-01",
+      "image": "arch-c-cmv-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-cmv-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "fdc63817b87bc91b3f90fc9ad9f707aad7c0dda8fcb924c7fa2a5e717e4947f6",
+      "image_sha256": "20e03e2eadf4c48af7f9998ff016756504b1a8ec1612366c54303243e7050add"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cnop-01",
+      "image": "arch-c-cnop-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-cnop-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "3814a133fece529cfbe1d89ee130c51d64a7c67d565b5c0f38916d45324f5889",
+      "image_sha256": "6db1c6b869a8ba0ba930d761a10768e1229ffa82e23d5b5adf40dfe67f5d6439"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cor-01",
+      "image": "arch-c-cor-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cor-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "c6c246c1f5491e02419b4a3842eeabea093d3b77c70bc26fde47af52ddbd9aff",
+      "image_sha256": "71217aa71bf80e9409b90d381c0372d495d98832ce3a9ee2d8f371878ad112cd"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cslli-01",
+      "image": "arch-c-cslli-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-cslli-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "108919e7399bc9fc80cd83263df387067ff28eb6b90a90e1a9d3182034593bb2",
+      "image_sha256": "31e027dffa406024a8dc68bb7e10c5874373d950f127517cd30562287f6010e3"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-csrai-01",
+      "image": "arch-c-csrai-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-csrai-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "b7abd69b4c234e7294f9ec84556495eaba9d213456a99c4afd09ce914ba7bf5b",
+      "image_sha256": "3da376a04d9d653ef4f42714eeee15a3494147df9c919eceb1663aa30d257dd5"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-csrli-01",
+      "image": "arch-c-csrli-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-csrli-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "e87bc876b367f333e335287dee2f15ab6d1179b6fc8430e74a66675797c950c8",
+      "image_sha256": "8f0e7f37ce8dca3e298630ce9415065f73d69c65a27123e47fe6869926a214e0"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-csub-01",
+      "image": "arch-c-csub-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-csub-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "321907569256860bb1b4bd39c59b261bc72756cb3c87360700757c439464dfd2",
+      "image_sha256": "c4bedcdc447cd1414b688d33e41ea6bfa55a1154ada522e90c65b8fba159ba2c"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-csw-01",
+      "image": "arch-c-csw-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-c-csw-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "67681bfc753610f713ce0b839836ea5cea630d3e1228c3cfa6558a135cccd1fd",
+      "image_sha256": "eea040cce16ccf0fdb9121b76bf67c95dc0d86f88a3915878c78511c8c7a8b1b"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cswsp-01",
+      "image": "arch-c-cswsp-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-c-cswsp-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "bb923f042581dac72308174c2b60360b2a8ea6931b2483213b6edaa4e74102ef",
+      "image_sha256": "e5bedf60092b7b53ffa4f7cb2074634a22e20bcb54e8c72a697c39eb563a7d20"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-c-cxor-01",
+      "image": "arch-c-cxor-01",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-c-cxor-01_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "0a74296ffa559fa6ffefd0d6acaf8f630225ac16f3850adc15f7f4aed9174907",
+      "image_sha256": "3a64c0dbc28ed608eaa8c1c7217ac499285434c4f0b86d28dc556b19c2d945f0"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-zifencei-fencei",
+      "image": "arch-zifencei-fencei",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/arch-zifencei-fencei_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "588f4aee9836bc35084f808daeb402aecf6b7086732950c30aad975b6b5a2369",
+      "image_sha256": "bd900bcd78f77b40fe92b9decbb2c8c60b46d26aec0aca9df69b692d7503107d"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-privilege-ebreak",
+      "image": "arch-privilege-ebreak",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/arch-privilege-ebreak_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "5c12ad478aefc252e6f555d7f1f0856003a13c1517e340eb16e4cac880381f1c",
+      "image_sha256": "084f40ed688c455f8fcbeb4914e0a539a67852108bda21c7ccf5efadb096e88b"
+    },
+    {
+      "group": "arch",
+      "tag": "arch-privilege-ecall",
+      "image": "arch-privilege-ecall",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/arch-privilege-ecall_1_20261108.log",
+      "host_signature": true,
+      "log_sha256": "648a8a8821906e4525301c45abe3bbe636ac9a61ca8e94c3bb081927b3cfb758",
+      "image_sha256": "ea1ff376283b82f9996ed36e430f292cebbc82000addca682afd90731a16a75b"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-counters",
+      "image": "cpu-counters",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/cpu-counters_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "cb989623497d1ad4b815c94c2c19bee11815ea3e9efbe26a788c8fa6a340e05f",
+      "image_sha256": "41a375dc54a422b3f2e0fbc1557854b345452770e036a203078f3e79952c5799"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-id",
+      "image": "cpu-csr-id",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/cpu-csr-id_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "1ff018f0a96cd35450d4073154793c880b5e5188ade1c2c57f1dec883e0da0bd",
+      "image_sha256": "2147e6426bae9405e911d172b035d5b10a9c0b80dac0aaa3bd5cb88579a0aae6"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-readonly",
+      "image": "cpu-csr-readonly",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/cpu-csr-readonly_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "fb643ca7c05394be7ce7bc9d905befe57e69b189ba2979c9bf9f582703498cd5",
+      "image_sha256": "8812fa1ec945b864d4b7eb80ae57bb237fbb7c302ecca56d43543f067b9ffcb1"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-rw",
+      "image": "cpu-csr-rw",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/cpu-csr-rw_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "b5bc044ec8c3b2aa0e385cfe50e66e74a21df474f0e513535083252673e93169",
+      "image_sha256": "4d6520a1ad4ab48754f2df42d23ee276e0c3d777fc87b1f3966317cb7f952b15"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-unimplemented",
+      "image": "cpu-csr-unimplemented",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/cpu-csr-unimplemented_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "0e3bc990746a0febdfc78a599936d23dfe023d0818c90485908cd654336bfa7d",
+      "image_sha256": "5b3d2d5f6e03885e3a77c55b219c2d0b9df6a15c5cab69d37437915ef53ba86b"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-pipeline",
+      "image": "cpu-pipeline",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/cpu-pipeline_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "8951a9fc1b48e2ec36c8d96ea9026e5e4ee75e1f137596e1504df0a861d76d35",
+      "image_sha256": "9114eef49cd987c6d442731fa2646ec94af2c99ecd01cf0ecbddee207a854bdb"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-traps",
+      "image": "cpu-traps",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/cpu-traps_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "a875a6392cb16d79060b8dce7dcea2833a52357fbea118587dcb4cc91c8f6cff",
+      "image_sha256": "550fbd5094ba6f1c2c68b9a3604adbd5d5e217079ce37b455e40e1f8788b07c5"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-misaligned",
+      "image": "cpu-misaligned",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-1/logs/cpu-misaligned_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "45109754b539fcb42670dcc84dab7addd501bd23a0718fe5175d91084edb14b1",
+      "image_sha256": "f295f6b5f235513c40d1cf0991c1f1d0a2daef1cb2cd062aaf1f751e6708cd0c"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-csr-access",
+      "image": "cpu-csr-access",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-2/logs/cpu-csr-access_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "3912aa2443e2f96cd5196aa08babada023ba250033ef6c45e4b787363f6335d6",
+      "image_sha256": "fa4c357d2155a9b81c9077fbd15b4757755ff6c680fbadc9a7b6dd9ad4099983"
+    },
+    {
+      "group": "cpu",
+      "tag": "cpu-compressed-hints",
+      "image": "cpu-compressed-hints",
+      "result": "PASS",
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/f2-hardened-run/cpu/20261108_233155_018664/shard-0/logs/cpu-compressed-hints_1_20261108.log",
+      "host_signature": false,
+      "log_sha256": "941693c3c0e2d8ae66079178b9b53d926e81cd00d1c1a22b2dee29604c634905",
+      "image_sha256": "5bb39d3e9322cd1615ab5414f2fb44a6cac9f2aaa10818c3d4939ef024de0edf"
+    }
+  ]
+}

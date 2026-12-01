@@ -1,0 +1,705 @@
+{
+  "repository": "https://github.com/riscv/riscv-arch-test",
+  "tag": "2.0",
+  "commit": "ff9358edda915263426801f485b5be24f788862c",
+  "files": {
+    "riscv-test-suite/rv32i_m/I/src/add-01.S": "68df536b40243c9aeb863c1099ee54ef202b7df0317c97444e05c81df774b12a",
+    "riscv-test-suite/rv32i_m/I/references/add-01.reference_output": "9714932d9b982d6f76ef3adb0be65e2eb77104e77096145c08a4294c888c161d",
+    "riscv-test-suite/rv32i_m/I/src/addi-01.S": "023c8d2ecafd55e2a52c8737de65be0847c50c4b51dce0f364c10d7640786d70",
+    "riscv-test-suite/rv32i_m/I/references/addi-01.reference_output": "e338093e97142085607583cae22978cff86aeb97aee36520c306d4086adcbee4",
+    "riscv-test-suite/rv32i_m/I/src/and-01.S": "ba3d7adbdf30f0a2689e4571a34a7219d515856a7d00587952987737f20e1c2f",
+    "riscv-test-suite/rv32i_m/I/references/and-01.reference_output": "f4ffb0454bc76d7437aec3dc44f4fa14aba2cade13d8415f9bff8779e07b9d20",
+    "riscv-test-suite/rv32i_m/I/src/andi-01.S": "ca6f6ab9839b894e5818e9f14ad667893697d0f2850f0905949d6ff712499b1d",
+    "riscv-test-suite/rv32i_m/I/references/andi-01.reference_output": "084717f68f90d5259349d68847301fa64a506402878cfec6525894dff1b59a61",
+    "riscv-test-suite/rv32i_m/I/src/auipc-01.S": "5f45654ccb1802146a1dcbd4b814c7219eb34cf640d99fa0d6cab2a5d6a09ea9",
+    "riscv-test-suite/rv32i_m/I/references/auipc-01.reference_output": "dcc2586e1ce7d55dae0ad7e0a98cd85241ee2129fcd5923018dd45b42ee88ac3",
+    "riscv-test-suite/rv32i_m/I/src/beq-01.S": "b8aa48a5656d09140ff78eeb353acd62baa48908b4f661903f2108f76b222573",
+    "riscv-test-suite/rv32i_m/I/references/beq-01.reference_output": "85dc28c634bce22c2d1b6a9a44db3df42a2068de6d28eb9ac98927a7123b0990",
+    "riscv-test-suite/rv32i_m/I/src/bge-01.S": "f0cd8c8b5808a479ff445137f3d1785a7acc1e699f6f02263c19fc085e94a644",
+    "riscv-test-suite/rv32i_m/I/references/bge-01.reference_output": "caba97c1e965fbfd0cdb8b19e28e953eb15dbd77be7ecc2c80c21cdea78ed444",
+    "riscv-test-suite/rv32i_m/I/src/bgeu-01.S": "e7d11f5ae9c7db688467eb863cb37956b6b02f85899decf7fc6c3e12e334df4e",
+    "riscv-test-suite/rv32i_m/I/references/bgeu-01.reference_output": "b179c9dbeee85abd08c1a3c507eb60efb6b99d640febb23d752d6436aa611b51",
+    "riscv-test-suite/rv32i_m/I/src/blt-01.S": "aed472a75a7610c577eb7533aba9ac21995ea5d81dc2901ec670072b4595cbd0",
+    "riscv-test-suite/rv32i_m/I/references/blt-01.reference_output": "6c27e91c6ec06f5ae3af9307b7903d8faa50fb7748d4f0f6f608286d5691f59b",
+    "riscv-test-suite/rv32i_m/I/src/bltu-01.S": "05c226bd8e7bb9477f409075cfe7ce2c22cccd36a030045a801ef4040326667f",
+    "riscv-test-suite/rv32i_m/I/references/bltu-01.reference_output": "0419253b8d235647348ca93656dd510946c89f1b5265a0782f7688922d6944b7",
+    "riscv-test-suite/rv32i_m/I/src/bne-01.S": "c9eb9052501a0ce538de9578fbcc92a0e008309a0a3b4769082234ff924d09c7",
+    "riscv-test-suite/rv32i_m/I/references/bne-01.reference_output": "94fca407fa6c82c8521a34ad323e61825044a743aa281aeb37baf39d2823b1a3",
+    "riscv-test-suite/rv32i_m/I/src/fence-01.S": "e625009b422edb9f2ccad88ddf21e623184bbd1860792ed65bfb1097fb84fa5a",
+    "riscv-test-suite/rv32i_m/I/references/fence-01.reference_output": "063bcb285d2474b5e36920dd0f256da64c0175489366958b6af971c81bc99cef",
+    "riscv-test-suite/rv32i_m/I/src/jal-01.S": "f019981fa9c79faadd5b8117986356fc5eb926974b3957095688cba8f8a453dc",
+    "riscv-test-suite/rv32i_m/I/references/jal-01.reference_output": "f765f27f160225ba18d765fe249bc5034822b4aa8dc2f8d468509e07717e97a0",
+    "riscv-test-suite/rv32i_m/I/src/jalr-01.S": "08e4bdae2ebb01fdfa6d48a9541db7eff8a70beb87442ebd2f80aa6002a7db44",
+    "riscv-test-suite/rv32i_m/I/references/jalr-01.reference_output": "99360d68e76c95b016a6d582b4682330f8c11a6f9df1d1cfb1a91c5d9170eee5",
+    "riscv-test-suite/rv32i_m/I/src/lb-align-01.S": "3cdc772a9f28b88056b4f7fc4ff63e87ceffc555eefcb68db02e0d13e3e6d91f",
+    "riscv-test-suite/rv32i_m/I/references/lb-align-01.reference_output": "134317e8d83fab07286eff2d3b2ad0c552c160193ba50919836c6af28daa219f",
+    "riscv-test-suite/rv32i_m/I/src/lbu-align-01.S": "542c30d5fd74e23933e814be3dd279fd9b622f40292efb751645e454885ee0db",
+    "riscv-test-suite/rv32i_m/I/references/lbu-align-01.reference_output": "9742bb9d9329ef64d522aa6f2e419a294ff4f65d8ba5306571ac5c6f93e28fc1",
+    "riscv-test-suite/rv32i_m/I/src/lh-align-01.S": "9eeb11add1b2b17e42de870dfcc28994fdff072ff4d50dd5bd85dda5c2be6c56",
+    "riscv-test-suite/rv32i_m/I/references/lh-align-01.reference_output": "88cc529341d89df623944dbaf8f962e78d1da3ece5a980f631f264a2e834c005",
+    "riscv-test-suite/rv32i_m/I/src/lhu-align-01.S": "99266e27fff4d98c93ea2761e072c658fd6a43466b9db61c878a9231a45efb6f",
+    "riscv-test-suite/rv32i_m/I/references/lhu-align-01.reference_output": "6005207824f7cc7e0123b88e66eeff74117cec09bb3eb0be6fe4ed637e3a6c2f",
+    "riscv-test-suite/rv32i_m/I/src/lui-01.S": "fbafc693556c09ffd85b66d51e174f034051e474a2c0bd427f02f49e38e89e9f",
+    "riscv-test-suite/rv32i_m/I/references/lui-01.reference_output": "051cb8819ddb69c8ee6bd1bc3e1ff57d04dd712de37eb83ff7b315fdd3c090ca",
+    "riscv-test-suite/rv32i_m/I/src/lw-align-01.S": "368455e1e2f4a5e601e4b0ae8b4da3a59e19c4124fd78b63681079088c7397b2",
+    "riscv-test-suite/rv32i_m/I/references/lw-align-01.reference_output": "22bc153a3f7763a9d5b31f176c67e449946e7f7303f850e67e4d9d52dc09443d",
+    "riscv-test-suite/rv32i_m/I/src/or-01.S": "d5edc685ece38a70ca3d6603eeaed9879cbf584efba54e80d9ffe84762f52bd1",
+    "riscv-test-suite/rv32i_m/I/references/or-01.reference_output": "f95b1c12d891873b3cc079e77b34b97e9af417c76372b2973ba931a9499d8e59",
+    "riscv-test-suite/rv32i_m/I/src/ori-01.S": "a122d656402d1abe6aa583c527651105e8d0ecc33a0b71b7e687a381511373f2",
+    "riscv-test-suite/rv32i_m/I/references/ori-01.reference_output": "e56a8e79a390cc4da3937765f43d8ed78403f33ea853a1d4a90662237e2ed41c",
+    "riscv-test-suite/rv32i_m/I/src/sb-align-01.S": "4d19b051204019f7ad8ca5d67b4c29e7cb61e0db45c01a868415253ec28a1481",
+    "riscv-test-suite/rv32i_m/I/references/sb-align-01.reference_output": "a52b65e69c250b3c967700d527b6506afa1b84c4fc28f86a3fe1cf5c7c757762",
+    "riscv-test-suite/rv32i_m/I/src/sh-align-01.S": "134266d4d33bd2738ec7a8bbe03ff55abf07ebeb50f5d1494c5915101b5cff43",
+    "riscv-test-suite/rv32i_m/I/references/sh-align-01.reference_output": "35fdb5cf6190f4d1314aef974c8cbcb63355acdb41e129fd0baf647e3fda637d",
+    "riscv-test-suite/rv32i_m/I/src/sll-01.S": "701c2cd7b3ec57e245839e1482288010b02c5746f15097a9cba645150f0e9b05",
+    "riscv-test-suite/rv32i_m/I/references/sll-01.reference_output": "ca1eb576d17c10801e6188ee4b74575293fcbe1c75a1b2884ff24347b66d37ac",
+    "riscv-test-suite/rv32i_m/I/src/slli-01.S": "91c12baafc4cbad78503362817afc1d9b330a62b193439c544d18dcab8674c7f",
+    "riscv-test-suite/rv32i_m/I/references/slli-01.reference_output": "b5bce4b952d01d12bc66cd728e1f81dad036e4bc19e27fcb8d0cfaa848325472",
+    "riscv-test-suite/rv32i_m/I/src/slt-01.S": "0456dfe4c0878585a07e49f0570e63deaf6e134942fd3c310d3b29975f5cb76e",
+    "riscv-test-suite/rv32i_m/I/references/slt-01.reference_output": "bfce177e38705cf93ea6ed9fa44dc94dcb65a13bf7462f08d471f219302f68ae",
+    "riscv-test-suite/rv32i_m/I/src/slti-01.S": "5e69a6928ab0a7b9e0e1b6ab24d159944fabb2636e3fe7d498c58c1c77ae3d15",
+    "riscv-test-suite/rv32i_m/I/references/slti-01.reference_output": "7ae09a43ec4cb0da447ebe7badbb38490847aa9f42354a94c878375890384cfc",
+    "riscv-test-suite/rv32i_m/I/src/sltiu-01.S": "24457e3681c58f5d8e4830de4ea55eb37a115891db37ec6deaf529658238bad9",
+    "riscv-test-suite/rv32i_m/I/references/sltiu-01.reference_output": "055cd6038e1ac39d1d5de19856f1947c21536f41c699cd89875980b4720bd8d7",
+    "riscv-test-suite/rv32i_m/I/src/sltu-01.S": "221bb3629a9a0b3af8ced26b60595d5cef0a0ff477940618d8b0ee3086f64206",
+    "riscv-test-suite/rv32i_m/I/references/sltu-01.reference_output": "16a8146997db669c22de47ab19caf20660eefbc88ca0ad97fb2b4223a3250727",
+    "riscv-test-suite/rv32i_m/I/src/sra-01.S": "a05ffdd3b3a0815b099448cd6f47297381513dced88f47d39e2923f63949940f",
+    "riscv-test-suite/rv32i_m/I/references/sra-01.reference_output": "6a77678c31c690d5b06d1e49a6a46e8542eff7b1d2ecf2cc4fd02d00c801281f",
+    "riscv-test-suite/rv32i_m/I/src/srai-01.S": "6dfb98bf2b7abf588aec98cd1c0df99092a928a0d2ef7aa492951224803b3b8f",
+    "riscv-test-suite/rv32i_m/I/references/srai-01.reference_output": "52cd5b0ff75d6aca181ab4354d9bc44080363e7f617a1a90b48e6eaa939de38b",
+    "riscv-test-suite/rv32i_m/I/src/srl-01.S": "72e2c3a837641cede9cadc9ec983adf20d3518af73a926f9c1d2c046d3bab6be",
+    "riscv-test-suite/rv32i_m/I/references/srl-01.reference_output": "db7c65ecb5fc5eb96db7b0c6d6e145c9f51053333bc31876cc832c5cd6f6a816",
+    "riscv-test-suite/rv32i_m/I/src/srli-01.S": "97f82b3936f0f9d983ecc6edfe019175f28ffcf78917ff7a8b1132bffe27a097",
+    "riscv-test-suite/rv32i_m/I/references/srli-01.reference_output": "dc4e5fd0779f3536ce1da796bd9125b84ef3a38a790ecde2d057404dde409c3e",
+    "riscv-test-suite/rv32i_m/I/src/sub-01.S": "155f43e39733e77231c5fd7b2185479c65f476f3f6845e813680d799bf44a287",
+    "riscv-test-suite/rv32i_m/I/references/sub-01.reference_output": "24aa40074719ad051ba6040dbc8d39f2ce2147e6b938963e54b4b96ac9727250",
+    "riscv-test-suite/rv32i_m/I/src/sw-align-01.S": "f9d7c95ce6cd8bdee7536c18fdc9e4b1265d667c0459cc584d8a5be1078bdf7e",
+    "riscv-test-suite/rv32i_m/I/references/sw-align-01.reference_output": "c296f8cd290468509b7c4a05cc076a48a240380a8ce8cebe1d87136caf135741",
+    "riscv-test-suite/rv32i_m/I/src/xor-01.S": "c272008c18e079ea1470645a1ee0c42fdb0ecd8bba34a09bb24b67ecc24d05b6",
+    "riscv-test-suite/rv32i_m/I/references/xor-01.reference_output": "2069fdbf849543b999d7776adf4550f094af22a3475b6035240437376c2555fc",
+    "riscv-test-suite/rv32i_m/I/src/xori-01.S": "8c8a7b1428d82801460657a2c77832c27b9cf33b21b69410245dd1f1b8c00e66",
+    "riscv-test-suite/rv32i_m/I/references/xori-01.reference_output": "40d0cb3f79ba3ed00a2fd02e00f4a7eed03c2ce906147deec6014c94c123ba89",
+    "riscv-test-suite/rv32i_m/M/src/div-01.S": "2b18089f6804b3b8dc6c228f56dd822146f2a6e8d1d1f4d26ebb358b9ff7ccc5",
+    "riscv-test-suite/rv32i_m/M/references/div-01.reference_output": "ec2054eb7a8a987326f1774f8e2624c6960545b53f97aff8264cabcf2845122d",
+    "riscv-test-suite/rv32i_m/M/src/divu-01.S": "79821ac7f19dd317e91d45ec0d4f0135556b4c34f61f683d406c4c11f6319151",
+    "riscv-test-suite/rv32i_m/M/references/divu-01.reference_output": "a3b19ea6bd8c9662473eb4e5870986959691f585bcbc6a2365192e035e744359",
+    "riscv-test-suite/rv32i_m/M/src/mul-01.S": "34763989c61d7ea01e649c85b9ff2e75e74e20b65d24905f15d2ca59d71941ef",
+    "riscv-test-suite/rv32i_m/M/references/mul-01.reference_output": "04da4144753c49fe5ea7611ed212ff84f67c9aeaa0902df0e485489fc1c1feea",
+    "riscv-test-suite/rv32i_m/M/src/mulh-01.S": "fd7d81951e285869be3629f6b21e647bcd18e5600244d7381416de6abeb04d86",
+    "riscv-test-suite/rv32i_m/M/references/mulh-01.reference_output": "c951aabfa0a6ebbb4f5ade920fd93731593bc0ad2ebb00b592628c2f4e35e70e",
+    "riscv-test-suite/rv32i_m/M/src/mulhsu-01.S": "c611eb6f81e4fb7a411131f1bc3d74717d8685515817f4cf3e5a126d3af3c02f",
+    "riscv-test-suite/rv32i_m/M/references/mulhsu-01.reference_output": "2a4dde6841be6b586f66cf2fd30b9fc9e1f247f3e09896ed9c9e574194be1162",
+    "riscv-test-suite/rv32i_m/M/src/mulhu-01.S": "678550b4730e68d318381046cc7adb1316e51514c718f07c534f61cfb532672d",
+    "riscv-test-suite/rv32i_m/M/references/mulhu-01.reference_output": "12f4afef2dd4e0d5ed445feefc315274a639e72b5577faa2e75ebbd7edf117bf",
+    "riscv-test-suite/rv32i_m/M/src/rem-01.S": "77f887a393a586c31416f224d84c0bd960392aafe95fcd81f025ccaf7caec1af",
+    "riscv-test-suite/rv32i_m/M/references/rem-01.reference_output": "0637e9ccf8b0761cf5a52136c5c2effc8bf1ef15df441a2305c7b00ba31e64a6",
+    "riscv-test-suite/rv32i_m/M/src/remu-01.S": "da846518eb92876b5d6facc87caefda38a1d6faa3d0f7d920e269972af086708",
+    "riscv-test-suite/rv32i_m/M/references/remu-01.reference_output": "22ea1a364016500c68e8b84ec0705542df6bc971a03c0d4cc9d27e8ee98fd714",
+    "riscv-test-suite/rv32i_m/C/src/cadd-01.S": "3ea999ef54006f1c005fe6e7d46ab1c519041ea2cd886fc8fd15016b9b94db50",
+    "riscv-test-suite/rv32i_m/C/references/cadd-01.reference_output": "4a71a157259aaa76614dd8de677e59d68f4643bfc0e3ad2113ded78d61576a13",
+    "riscv-test-suite/rv32i_m/C/src/caddi-01.S": "a28a012281b40a4643036303a8f0acae1418f893dfa72bd4988d4c2c0f6baabc",
+    "riscv-test-suite/rv32i_m/C/references/caddi-01.reference_output": "e900289522339333b8c8fa05d311c6eb69da9dc59d156c23abaf3c2ee55a82d5",
+    "riscv-test-suite/rv32i_m/C/src/caddi16sp-01.S": "f80ff726b3fa9f2e4d94c62a952e3d0a900d783a6ac291fe57ba36909b03cdc7",
+    "riscv-test-suite/rv32i_m/C/references/caddi16sp-01.reference_output": "9e4f619253180a12c51cc390062f620ef15704fb5c758d498b8e420fc760cf2d",
+    "riscv-test-suite/rv32i_m/C/src/caddi4spn-01.S": "1ac36395e3adc3c52c8e89f978bb1562f7ee740f158609a6b6a1ac9104c4004c",
+    "riscv-test-suite/rv32i_m/C/references/caddi4spn-01.reference_output": "d28a0a51c17ad06c5a8b8036ceef9fb8b0e369f034818c6319c07d889ead0385",
+    "riscv-test-suite/rv32i_m/C/src/cand-01.S": "9ef7ff829e0e75c7a5039a236b6fb8b88c4b96c794db720a691cdfe8df108db0",
+    "riscv-test-suite/rv32i_m/C/references/cand-01.reference_output": "08e539bc1796a03ad4d359ab14b578e7c67e454bf9255f33f63c8a0b835e7069",
+    "riscv-test-suite/rv32i_m/C/src/candi-01.S": "82dea4783da26741adba95b8a81a2e14faf11ba03d4ed3089430873b8897bdb5",
+    "riscv-test-suite/rv32i_m/C/references/candi-01.reference_output": "7d39f4d0b56444401cf8eff640fbaee45edd3f384527c2fa1cf0d19af48d6219",
+    "riscv-test-suite/rv32i_m/C/src/cbeqz-01.S": "787e330dc295bc4abf683ddbd935262e42f0efdeeb68d7c6fd42d00a8485b173",
+    "riscv-test-suite/rv32i_m/C/references/cbeqz-01.reference_output": "ae8f6c856580eada0e534628491f6611c87b55e704dc935575472b2221c144ba",
+    "riscv-test-suite/rv32i_m/C/src/cbnez-01.S": "79641d118ffefe920dc72bfd317542de7380c287bb2229641ac143f9d8317fdf",
+    "riscv-test-suite/rv32i_m/C/references/cbnez-01.reference_output": "6d4c172419f95e49b0846406a4e262702222e79b8bdec4497071710a595ef9eb",
+    "riscv-test-suite/rv32i_m/C/src/cebreak-01.S": "f8807a52b7e751e35b2b908f3140ca876e63a2b76f87886704bf2751d75ea8ce",
+    "riscv-test-suite/rv32i_m/C/references/cebreak-01.reference_output": "b7c0faf6d9e6e1240005e4165a1227047cfe2d528152505d9c67006441730f9c",
+    "riscv-test-suite/rv32i_m/C/src/cj-01.S": "b3c80506d202ebf2cf411ed9647cbf7d26484b7a9506d620fe44bf3b556f8f8e",
+    "riscv-test-suite/rv32i_m/C/references/cj-01.reference_output": "7a0738901d8088e252b44fbc0685243ff5a8a07136e56f352427a797f9f3a742",
+    "riscv-test-suite/rv32i_m/C/src/cjal-01.S": "d16f2692d6cc675e794ada19bebfb7666eeb78cd70e353edfe5b40cac262e055",
+    "riscv-test-suite/rv32i_m/C/references/cjal-01.reference_output": "0ad846d3126cf280505336945c727be19ec59c6cb0fc27e8303d3c8dcba44770",
+    "riscv-test-suite/rv32i_m/C/src/cjalr-01.S": "2f95e1b6b88e7cb1a9c3b9d0588e497f5d2c2ae86c05eb883229ac118510561f",
+    "riscv-test-suite/rv32i_m/C/references/cjalr-01.reference_output": "041a12ec30635fc35e2dc9bf86082074267bf87f5c51060c14fd13598093dea4",
+    "riscv-test-suite/rv32i_m/C/src/cjr-01.S": "a15f403095f5343510b3a1677fb2a5b6df80f8723d923d13aa1e0cc88e49435f",
+    "riscv-test-suite/rv32i_m/C/references/cjr-01.reference_output": "2a8406e4814e7ab254bf455b50271c03e78490e1eaf0a25c546fd673091deb80",
+    "riscv-test-suite/rv32i_m/C/src/cli-01.S": "acaa43770b41f15625f38d43a48491fd7c7ed738288deb68bf9ee1b4bacb744e",
+    "riscv-test-suite/rv32i_m/C/references/cli-01.reference_output": "09f4edc54451565a9cca8db35f0f79266914f9ab752f3c61eeff9741a728fa98",
+    "riscv-test-suite/rv32i_m/C/src/clui-01.S": "c752162df34c95f73f69e2b0bdc60afcda4e85c9e97c58339c5905085eacd05c",
+    "riscv-test-suite/rv32i_m/C/references/clui-01.reference_output": "d32befc1238d0480368c428e75d70a95ced0f41ad3e01126442c88dd394e6c93",
+    "riscv-test-suite/rv32i_m/C/src/clw-01.S": "a6396a7943dddf58346b1ef0eab0dc29fd40317667a6d5b661b5965b0e8885a5",
+    "riscv-test-suite/rv32i_m/C/references/clw-01.reference_output": "5b208a4005361e686537463aab8256e5292da3633cf5d7ca73a9bef6767aae66",
+    "riscv-test-suite/rv32i_m/C/src/clwsp-01.S": "e1337b69624e360e6f03159a04fecb7db8e91b13020f35d988e3e027d71f93cf",
+    "riscv-test-suite/rv32i_m/C/references/clwsp-01.reference_output": "130ac6706f9d148769d863c00f9016c67752894752aeefdcb223d9356de4dc04",
+    "riscv-test-suite/rv32i_m/C/src/cmv-01.S": "30d63841ad3d8f695e6a96f8aa835204c28ae4655c207dcd45e02fe33a55b08e",
+    "riscv-test-suite/rv32i_m/C/references/cmv-01.reference_output": "eadde9241c7b64784d12ea3d9dfbf6a0290e2e7cd398cbe3133922f7443887f3",
+    "riscv-test-suite/rv32i_m/C/src/cnop-01.S": "a61ab7fd072bd1a62a2e339970e2df1b0fd552216f12ee9a8316a28a3397922c",
+    "riscv-test-suite/rv32i_m/C/references/cnop-01.reference_output": "ce0933176c74a7f70051794bdb7ba975c92dde4183bc3cc40d092469df2c5c62",
+    "riscv-test-suite/rv32i_m/C/src/cor-01.S": "24281a19645dd0a8e8cb0de2680ab59a8a7cfbc6df4d9df07b4742483d452d41",
+    "riscv-test-suite/rv32i_m/C/references/cor-01.reference_output": "80e2a6c538becca4fd47a2796f6faeb0a3b1e7332a6f57ea07df1815b1625159",
+    "riscv-test-suite/rv32i_m/C/src/cslli-01.S": "2c1583cc8cde6e789324d646768d92dae09b524133c12330f6cbfe15b9d24f26",
+    "riscv-test-suite/rv32i_m/C/references/cslli-01.reference_output": "d13d09220d1f6ea427ded0d24e98ebcee2574b7aaaeef384adf640099bbefe61",
+    "riscv-test-suite/rv32i_m/C/src/csrai-01.S": "613bf6ed62c4b7a3c88052b7dc7ee5c82a9d9b197b09bf5e3c6e810d1f3843f3",
+    "riscv-test-suite/rv32i_m/C/references/csrai-01.reference_output": "0784d0f1ce20f680191ca0070e4e2093d51a2de0cc806dc742b3cc648b219111",
+    "riscv-test-suite/rv32i_m/C/src/csrli-01.S": "3ea52726b640fc32aecbf8111df85d5f4383459f5fc56ae34de34b4ec256f73f",
+    "riscv-test-suite/rv32i_m/C/references/csrli-01.reference_output": "c598cb20163337228f378ec99c8a340f3e7fdf88dd2d25fcd9d4098527e08487",
+    "riscv-test-suite/rv32i_m/C/src/csub-01.S": "0be4ad3d599ef8387c84b2c8a8d4e627e10238ed54c687b81fdf429075929c53",
+    "riscv-test-suite/rv32i_m/C/references/csub-01.reference_output": "d5d99ba7f8150ff41996376241b8611d115e423f1ae5dd1761fb98b4f8cbff67",
+    "riscv-test-suite/rv32i_m/C/src/csw-01.S": "36336a19b62789b6e42db7b2a565c29a75772e546205c164c2c51515e4d554f0",
+    "riscv-test-suite/rv32i_m/C/references/csw-01.reference_output": "849a42aee221c8ccc30d894b653b77c22504ceaf08219a6a3793eec256b3fecd",
+    "riscv-test-suite/rv32i_m/C/src/cswsp-01.S": "345a1f5e774d3ce4106aec09731efa6f762c8a4d8286ea46a5fae4806aa786e9",
+    "riscv-test-suite/rv32i_m/C/references/cswsp-01.reference_output": "be39c3249f412e9dff18d2ff99dc83cd8579c9213b50ac0ce65f5e6c1ee11a11",
+    "riscv-test-suite/rv32i_m/C/src/cxor-01.S": "89f34fca2a31d33371edd6776670afc0274b490640968996216090c5479db7e6",
+    "riscv-test-suite/rv32i_m/C/references/cxor-01.reference_output": "ab324bee0bc68b2e6c7d7b0e04b66ec70f09049f2b82c7810bd77f9d90c53fb9",
+    "riscv-test-suite/rv32i_m/Zifencei/src/Fencei.S": "34e5bb0e6052dd97e4374407d676e8cdb44e6fb5df93e41891f75fc504868f6c",
+    "riscv-test-suite/rv32i_m/Zifencei/references/Fencei.reference_output": "08a601afc8a24328d67b23fbecdb78f62c250918d21cd3a4892ea2aaf45915b9",
+    "riscv-test-suite/rv32i_m/privilege/src/ebreak.S": "f0c2c2a6d97aa935717a3f2918cb796b6678372cd32d443ffa7420383e7a7253",
+    "riscv-test-suite/rv32i_m/privilege/references/ebreak.reference_output": "b7c0faf6d9e6e1240005e4165a1227047cfe2d528152505d9c67006441730f9c",
+    "riscv-test-suite/rv32i_m/privilege/src/ecall.S": "5dafdde1d1ccb8c096fa40871c5a7faf45f6ffcd23869cc6f64eb44cda5b8cb1",
+    "riscv-test-suite/rv32i_m/privilege/references/ecall.reference_output": "86dfcc73748cd8ace61fdc9d289f1c2d4c0ebf9c40f90607a620379672f4515c",
+    "COPYING.BSD": "c0244a5bdfac2a90eca99d7e208752b85af1b19ace65801a82358d3e6ed0d8f6",
+    "COPYING.CC": "2a82ac9bbc3e3ee066908381e8d373896db5a6025d083fbd59692fe9ccfb9111",
+    "riscv-test-suite/env/arch_test.h": "d892a15c41ca16a8bbedea88b228187f2ccea66de9b1559d28d3dbced717eae9",
+    "riscv-test-suite/env/encoding.h": "9cfba469269bcf48a532c23a20089fc94a39afae59fd0dfde8d57f933834e963"
+  },
+  "tests": [
+    {
+      "name": "arch-i-add-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/add-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/add-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-addi-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/addi-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/addi-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-and-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/and-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/and-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-andi-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/andi-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/andi-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-auipc-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/auipc-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/auipc-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-beq-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/beq-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/beq-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-bge-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/bge-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/bge-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-bgeu-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/bgeu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/bgeu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-blt-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/blt-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/blt-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-bltu-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/bltu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/bltu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-bne-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/bne-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/bne-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-fence-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/fence-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/fence-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-jal-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/jal-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/jal-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "Unmodified test ELF exceeds 64 KiB ITCM"
+    },
+    {
+      "name": "arch-i-jalr-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/jalr-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/jalr-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "excluded",
+      "reason": "GCC 13 assembler rejects upstream la x0,5b"
+    },
+    {
+      "name": "arch-i-lb-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lb-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lb-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-lbu-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lbu-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lbu-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-lh-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lh-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lh-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-lhu-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lhu-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lhu-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-lui-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lui-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lui-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-lw-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/lw-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/lw-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-or-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/or-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/or-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-ori-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/ori-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/ori-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sb-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sb-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sb-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sh-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sh-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sh-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sll-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sll-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sll-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-slli-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/slli-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/slli-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-slt-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/slt-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/slt-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-slti-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/slti-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/slti-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sltiu-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sltiu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sltiu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sltu-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sltu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sltu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sra-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sra-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sra-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-srai-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/srai-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/srai-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-srl-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/srl-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/srl-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-srli-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/srli-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/srli-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sub-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sub-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sub-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-sw-align-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/sw-align-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/sw-align-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-xor-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/xor-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/xor-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-i-xori-01",
+      "source": "riscv-test-suite/rv32i_m/I/src/xori-01.S",
+      "reference": "riscv-test-suite/rv32i_m/I/references/xori-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-div-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/div-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/div-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-divu-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/divu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/divu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-mul-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/mul-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/mul-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-mulh-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/mulh-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/mulh-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-mulhsu-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/mulhsu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/mulhsu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-mulhu-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/mulhu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/mulhu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-rem-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/rem-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/rem-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-m-remu-01",
+      "source": "riscv-test-suite/rv32i_m/M/src/remu-01.S",
+      "reference": "riscv-test-suite/rv32i_m/M/references/remu-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cadd-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cadd-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cadd-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-caddi-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/caddi-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/caddi-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-caddi16sp-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/caddi16sp-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/caddi16sp-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-caddi4spn-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/caddi4spn-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/caddi4spn-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cand-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cand-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cand-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-candi-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/candi-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/candi-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cbeqz-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cbeqz-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cbeqz-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cbnez-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cbnez-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cbnez-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cebreak-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cebreak-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cebreak-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cj-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cj-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cj-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cjal-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cjal-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cjal-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cjalr-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cjalr-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cjalr-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cjr-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cjr-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cjr-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cli-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cli-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cli-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-clui-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/clui-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/clui-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-clw-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/clw-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/clw-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-clwsp-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/clwsp-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/clwsp-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cmv-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cmv-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cmv-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cnop-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cnop-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cnop-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cor-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cor-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cor-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cslli-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cslli-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cslli-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-csrai-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/csrai-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/csrai-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-csrli-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/csrli-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/csrli-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-csub-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/csub-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/csub-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-csw-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/csw-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/csw-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cswsp-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cswsp-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cswsp-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-c-cxor-01",
+      "source": "riscv-test-suite/rv32i_m/C/src/cxor-01.S",
+      "reference": "riscv-test-suite/rv32i_m/C/references/cxor-01.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-zifencei-fencei",
+      "source": "riscv-test-suite/rv32i_m/Zifencei/src/Fencei.S",
+      "reference": "riscv-test-suite/rv32i_m/Zifencei/references/Fencei.reference_output",
+      "trap_routine": false,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-privilege-ebreak",
+      "source": "riscv-test-suite/rv32i_m/privilege/src/ebreak.S",
+      "reference": "riscv-test-suite/rv32i_m/privilege/references/ebreak.reference_output",
+      "trap_routine": true,
+      "integration_status": "enabled"
+    },
+    {
+      "name": "arch-privilege-ecall",
+      "source": "riscv-test-suite/rv32i_m/privilege/src/ecall.S",
+      "reference": "riscv-test-suite/rv32i_m/privilege/references/ecall.reference_output",
+      "trap_routine": true,
+      "integration_status": "enabled"
+    }
+  ]
+}

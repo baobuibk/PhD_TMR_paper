@@ -1,0 +1,4 @@
+[SUPERVISOR-INJECT] case=9 target=reset-timer pre=00000003 post=00000103
+[SUPERVISOR-VIOLATION] case=9 cycle=73 BOOT_NOT_REACHED_WITHIN_BOUND
+[SUPERVISOR-RESULT] case=9 injections=1 violations=1 reset_samples=44
+TEST_FAIL [SUPERVISOR] hardware contract violated

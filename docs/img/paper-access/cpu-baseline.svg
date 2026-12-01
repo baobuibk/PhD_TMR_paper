@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 650" role="img"><title>TMR-oriented CPU: single execution replica and recovery boundary</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#233f5a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<text x="500" y="30" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="400" fill="#172b4d">Clock/reset, interrupts and development debug</text>
+<text x="500" y="62" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="20" font-weight="700" fill="#172b4d">RV32IMC + Zicsr/Zifencei; machine mode; 32 GPRs</text>
+<rect x="30" y="105" width="235" height="305" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="147.5" y="136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Stage 1: IFU</text>
+<text x="147.5" y="170" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">PC / redirect</text>
+<text x="147.5" y="199" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Instruction fetch</text>
+<text x="147.5" y="228" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">16/32-bit alignment</text>
+<text x="147.5" y="257" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Lite branch prediction</text>
+<rect x="300" y="105" width="390" height="305" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="495.0" y="136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Stage 2: EXU</text>
+<text x="495.0" y="170" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Decode / dispatch / dependencies</text>
+<text x="495.0" y="199" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">32 GPRs and machine CSRs</text>
+<text x="495.0" y="228" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">ALU / branch / address generation</text>
+<text x="495.0" y="257" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Iterative multiply and divide</text>
+<text x="495.0" y="286" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">OITF: two entries</text>
+<text x="495.0" y="315" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Commit / write-back / trap</text>
+<rect x="725" y="105" width="245" height="305" rx="7" fill="#eaf6ee" stroke="#226746" stroke-width="2"/>
+<text x="847.5" y="136" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Memory interfaces</text>
+<text x="847.5" y="170" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">LSU: one outstanding</text>
+<text x="847.5" y="199" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">BIU routing / handshake</text>
+<text x="847.5" y="228" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">ITCM: 64 KiB</text>
+<text x="847.5" y="257" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">DTCM: 64 KiB</text>
+<text x="847.5" y="286" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Boot / PLIC / CLINT / MMIO</text>
+<path d="M265 235H300" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M690 235H725" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M725 325H690" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="30" y="475" width="455" height="145" rx="7" fill="#f3eafa" stroke="#744e9b" stroke-width="2"/>
+<text x="257.5" y="506" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Architectural observations</text>
+<text x="257.5" y="540" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Qualified RF / CSR / trap updates</text>
+<text x="257.5" y="569" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Quiet, resume PC and restore strobes</text>
+<rect x="515" y="475" width="455" height="145" rx="7" fill="#f3eafa" stroke="#744e9b" stroke-width="2"/>
+<text x="742.5" y="506" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Recovery commands</text>
+<text x="742.5" y="540" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Quiesce; RF / CSR write; PC resume</text>
+<text x="742.5" y="569" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Inputs inactive in single-core baseline</text>
+<path d="M445 410V475" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M740 475V445H610V410" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="500" y="447" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="19" font-weight="700" fill="#172b4d">Typed state/recovery boundary</text>
+</svg>

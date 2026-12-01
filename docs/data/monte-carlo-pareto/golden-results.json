@@ -1,0 +1,1953 @@
+{
+  "profile": "tmro",
+  "core": "tmr",
+  "total": 6,
+  "completed": 6,
+  "passed": 6,
+  "tests": [
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-crc-immediate",
+      "image": "bench-crc",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 54.81,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-crc-immediate",
+        "workload": "crc",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-immediate/classification/shard-0/logs/state-mc-golden-crc-immediate_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-crc",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "36932",
+          "retire_events": "31276",
+          "elapsed_ns": "147728.000",
+          "period_ns": "4.000",
+          "frames": "0"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [],
+        "frames": [],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-immediate/simulation.log"
+    },
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-crc-claim",
+      "image": "bench-crc",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 31.132,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-crc-claim",
+        "workload": "crc",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-claim/classification/shard-0/logs/state-mc-golden-crc-claim_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-crc",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "36932",
+          "retire_events": "31276",
+          "elapsed_ns": "147728.000",
+          "period_ns": "4.000",
+          "frames": "0"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [],
+        "frames": [],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-claim/simulation.log"
+    },
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-crc-watchdog",
+      "image": "bench-crc",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 31.285,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-crc-watchdog",
+        "workload": "crc",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-watchdog/classification/shard-0/logs/state-mc-golden-crc-watchdog_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-crc",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "36932",
+          "retire_events": "31276",
+          "elapsed_ns": "147728.000",
+          "period_ns": "4.000",
+          "frames": "0"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [],
+        "frames": [],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-crc-watchdog/simulation.log"
+    },
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-periodic-immediate",
+      "image": "bench-periodic",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 46.902,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-periodic-immediate",
+        "workload": "periodic",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-immediate/classification/shard-0/logs/state-mc-golden-periodic-immediate_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-periodic",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "48274",
+          "retire_events": "44490",
+          "elapsed_ns": "193096.000",
+          "period_ns": "4.000",
+          "frames": "5"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          }
+        ],
+        "frames": [
+          {
+            "index": "0",
+            "cycles": "8247",
+            "response": "8268",
+            "jitter": "21",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "1",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "2",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "3",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "4",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          }
+        ],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-immediate/simulation.log"
+    },
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-periodic-claim",
+      "image": "bench-periodic",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 47.886,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-periodic-claim",
+        "workload": "periodic",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-claim/classification/shard-0/logs/state-mc-golden-periodic-claim_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-periodic",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "48274",
+          "retire_events": "44490",
+          "elapsed_ns": "193096.000",
+          "period_ns": "4.000",
+          "frames": "5"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          }
+        ],
+        "frames": [
+          {
+            "index": "0",
+            "cycles": "8247",
+            "response": "8268",
+            "jitter": "21",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "1",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "2",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "3",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "4",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          }
+        ],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-claim/simulation.log"
+    },
+    {
+      "group": "bench",
+      "tag": "state-mc-golden-periodic-watchdog",
+      "image": "bench-periodic",
+      "result": "PASS",
+      "exit_code": 0,
+      "seconds": 45.946,
+      "signature": true,
+      "control_oracle": null,
+      "state_classification": {
+        "tag": "state-mc-golden-periodic-watchdog",
+        "workload": "periodic",
+        "fault": false,
+        "classification": "clean",
+        "functional_pass": true,
+        "testbench_pass": true,
+        "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-watchdog/classification/shard-0/logs/state-mc-golden-periodic-watchdog_questa.log",
+        "injection": {},
+        "fi": {
+          "test": "bench-periodic",
+          "seed": "1",
+          "target": "none",
+          "core": "0",
+          "reg": "-",
+          "bit": "0",
+          "mode": "transient",
+          "expect": "recover",
+          "inj_cyc": "-1",
+          "det_cyc": "-1",
+          "det_lat": "-1",
+          "rcv_start": "-1",
+          "rcv_done": "-1",
+          "rcv_fall": "-1",
+          "rcv_lat": "-1",
+          "rcv_count": "0",
+          "exp_rcv": "0",
+          "err_events": "0",
+          "err_pre": "0",
+          "agree": "1",
+          "err_x": "0",
+          "x3": "1",
+          "fw_status": "0x0",
+          "fw_errcnt": "0",
+          "fw_rcvcnt": "0",
+          "verdict": "PASS",
+          "reason": "-"
+        },
+        "benchmark": {
+          "cycles": "48274",
+          "retire_events": "44490",
+          "elapsed_ns": "193096.000",
+          "period_ns": "4.000",
+          "frames": "5"
+        },
+        "end_voter_error": "000",
+        "recovery_events": {},
+        "csr_final": {},
+        "frame_signatures": [
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "0",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "1",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "2",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "3",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "0",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "1",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "0",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "1",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "2",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          },
+          {
+            "index": "4",
+            "copy": "2",
+            "word": "3",
+            "expected": "a9f48115",
+            "actual": "a9f48115",
+            "match": "1"
+          }
+        ],
+        "frames": [
+          {
+            "index": "0",
+            "cycles": "8247",
+            "response": "8268",
+            "jitter": "21",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "1",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "2",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "3",
+            "cycles": "8247",
+            "response": "8258",
+            "jitter": "11",
+            "deadline": "8350",
+            "miss": "0"
+          },
+          {
+            "index": "4",
+            "cycles": "8247",
+            "response": "8256",
+            "jitter": "9",
+            "deadline": "8350",
+            "miss": "0"
+          }
+        ],
+        "detail": "-"
+      },
+      "log": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mc-k31/golden/run/state-mc-golden-periodic-watchdog/simulation.log"
+    }
+  ]
+}

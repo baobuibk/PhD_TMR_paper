@@ -1,0 +1,4 @@
+[SUPERVISOR-INJECT] case=5 target=state-isolate pre=00000001 post=00000003
+[SUPERVISOR-VIOLATION] case=5 cycle=28 BOOT_BEFORE_RESET_COMPLETED
+[SUPERVISOR-RESULT] case=5 injections=1 violations=1 reset_samples=0
+TEST_FAIL [SUPERVISOR] hardware contract violated

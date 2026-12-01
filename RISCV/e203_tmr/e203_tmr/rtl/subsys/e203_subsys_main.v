@@ -17,8 +17,17 @@
 
 `include "e203_defines.v"
 
-module e203_subsys_main(
+module e203_subsys_main #(
+  // HMR/TMR F-2: board-specific safe pad values and enables.
+  parameter [31:0] SAFE_GPIOA_VALUE = 32'b0,
+  parameter [31:0] SAFE_GPIOB_VALUE = 32'b0,
+  parameter [31:0] SAFE_GPIOA_OE = 32'hffffffff,
+  parameter [31:0] SAFE_GPIOB_OE = 32'hffffffff
+) (
+`include "tmro_fi_bus_ports.vh"
+`include "tmro_fi_observe_ports.vh"
   output core_csr_clk,
+  output wire safety_reset_req,
 
   output hfxoscen,
 
@@ -194,6 +203,55 @@ module e203_subsys_main(
 
   );
 
+
+  wire safety_safe_active, safety_isolate;
+  wire [31:0] raw_io_pads_gpioA_o_oval;
+  assign io_pads_gpioA_o_oval = safety_safe_active ? SAFE_GPIOA_VALUE : raw_io_pads_gpioA_o_oval;
+
+  wire [31:0] raw_io_pads_gpioA_o_oe;
+  assign io_pads_gpioA_o_oe = safety_safe_active ? SAFE_GPIOA_OE : raw_io_pads_gpioA_o_oe;
+
+  wire [31:0] raw_io_pads_gpioB_o_oval;
+  assign io_pads_gpioB_o_oval = safety_safe_active ? SAFE_GPIOB_VALUE : raw_io_pads_gpioB_o_oval;
+
+  wire [31:0] raw_io_pads_gpioB_o_oe;
+  assign io_pads_gpioB_o_oe = safety_safe_active ? SAFE_GPIOB_OE : raw_io_pads_gpioB_o_oe;
+
+  wire raw_io_pads_qspi0_sck_o_oval;
+  assign io_pads_qspi0_sck_o_oval = safety_isolate ? 1'b0 : raw_io_pads_qspi0_sck_o_oval;
+
+  wire raw_io_pads_qspi0_sck_o_oe;
+  assign io_pads_qspi0_sck_o_oe = safety_isolate ? 1'b1 : raw_io_pads_qspi0_sck_o_oe;
+
+  wire raw_io_pads_qspi0_cs_0_o_oval;
+  assign io_pads_qspi0_cs_0_o_oval = safety_isolate ? 1'b1 : raw_io_pads_qspi0_cs_0_o_oval;
+
+  wire raw_io_pads_qspi0_cs_0_o_oe;
+  assign io_pads_qspi0_cs_0_o_oe = safety_isolate ? 1'b1 : raw_io_pads_qspi0_cs_0_o_oe;
+
+  wire raw_io_pads_qspi0_dq_0_o_oval;
+  assign io_pads_qspi0_dq_0_o_oval = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_0_o_oval;
+
+  wire raw_io_pads_qspi0_dq_0_o_oe;
+  assign io_pads_qspi0_dq_0_o_oe = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_0_o_oe;
+
+  wire raw_io_pads_qspi0_dq_1_o_oval;
+  assign io_pads_qspi0_dq_1_o_oval = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_1_o_oval;
+
+  wire raw_io_pads_qspi0_dq_1_o_oe;
+  assign io_pads_qspi0_dq_1_o_oe = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_1_o_oe;
+
+  wire raw_io_pads_qspi0_dq_2_o_oval;
+  assign io_pads_qspi0_dq_2_o_oval = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_2_o_oval;
+
+  wire raw_io_pads_qspi0_dq_2_o_oe;
+  assign io_pads_qspi0_dq_2_o_oe = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_2_o_oe;
+
+  wire raw_io_pads_qspi0_dq_3_o_oval;
+  assign io_pads_qspi0_dq_3_o_oval = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_3_o_oval;
+
+  wire raw_io_pads_qspi0_dq_3_o_oe;
+  assign io_pads_qspi0_dq_3_o_oe = safety_isolate ? 1'b0 : raw_io_pads_qspi0_dq_3_o_oe;
   wire [`E203_ADDR_SIZE-1:0] HMR_apb_paddr;
   wire HMR_apb_pwrite;
   wire HMR_apb_pselx;
@@ -220,81 +278,128 @@ module e203_subsys_main(
  wire  [32-1:0] gpioA_o_oval ;
  wire  [32-1:0] gpioA_o_oe   ;
 
- assign  io_pads_gpioA_o_oe[0]      = inspect_mode ? 1'b1          : gpioA_o_oe[0];
- assign  io_pads_gpioA_o_oe[1]      = inspect_mode ? 1'b1          : gpioA_o_oe[1];
- assign  io_pads_gpioA_o_oe[2]      = inspect_mode ? 1'b1          : gpioA_o_oe[2];
- assign  io_pads_gpioA_o_oe[3]      = inspect_mode ? 1'b1          : gpioA_o_oe[3];
- assign  io_pads_gpioA_o_oe[4]      = inspect_mode ? 1'b1          : gpioA_o_oe[4];
- assign  io_pads_gpioA_o_oe[5]      = inspect_mode ? 1'b1          : gpioA_o_oe[5];
- assign  io_pads_gpioA_o_oe[6]      = inspect_mode ? 1'b1          : gpioA_o_oe[6];
- assign  io_pads_gpioA_o_oe[7]      = inspect_mode ? 1'b1          : gpioA_o_oe[7];
- assign  io_pads_gpioA_o_oe[8]      = inspect_mode ? 1'b1          : gpioA_o_oe[8];
- assign  io_pads_gpioA_o_oe[9]      = inspect_mode ? 1'b1          : gpioA_o_oe[9];
- assign  io_pads_gpioA_o_oe[10]     = inspect_mode ? 1'b1          : gpioA_o_oe[10];
- assign  io_pads_gpioA_o_oe[11]     = inspect_mode ? 1'b1          : gpioA_o_oe[11];
- assign  io_pads_gpioA_o_oe[12]     = inspect_mode ? 1'b1          : gpioA_o_oe[12];
- assign  io_pads_gpioA_o_oe[13]     = inspect_mode ? 1'b1          : gpioA_o_oe[13];
- assign  io_pads_gpioA_o_oe[14]     = inspect_mode ? 1'b1          : gpioA_o_oe[14];
- assign  io_pads_gpioA_o_oe[15]     = inspect_mode ? 1'b1          : gpioA_o_oe[15];
- assign  io_pads_gpioA_o_oe[16]     = inspect_mode ? 1'b1          : gpioA_o_oe[16];
- assign  io_pads_gpioA_o_oe[17]     = inspect_mode ? 1'b1          : gpioA_o_oe[17];
- assign  io_pads_gpioA_o_oe[18]     = inspect_mode ? 1'b1          : gpioA_o_oe[18];
- assign  io_pads_gpioA_o_oe[19]     = inspect_mode ? 1'b1          : gpioA_o_oe[19];
- assign  io_pads_gpioA_o_oe[20]     = inspect_mode ? 1'b1          : gpioA_o_oe[20];
- assign  io_pads_gpioA_o_oe[21]     = inspect_mode ? 1'b1          : gpioA_o_oe[21];
- assign  io_pads_gpioA_o_oe[22]     = inspect_mode ? 1'b1          : gpioA_o_oe[22];
- assign  io_pads_gpioA_o_oe[23]     = inspect_mode ? 1'b1          : gpioA_o_oe[23];
- assign  io_pads_gpioA_o_oe[24]     = inspect_mode ? 1'b1          : gpioA_o_oe[24];
- assign  io_pads_gpioA_o_oe[25]     = inspect_mode ? 1'b1          : gpioA_o_oe[25];
- assign  io_pads_gpioA_o_oe[26]     = inspect_mode ? 1'b1          : gpioA_o_oe[26];
- assign  io_pads_gpioA_o_oe[27]     = inspect_mode ? 1'b1          : gpioA_o_oe[27];
- assign  io_pads_gpioA_o_oe[28]     = inspect_mode ? 1'b1          : gpioA_o_oe[28];
- assign  io_pads_gpioA_o_oe[29]     = inspect_mode ? 1'b1          : gpioA_o_oe[29];
- assign  io_pads_gpioA_o_oe[30]     = inspect_mode ? 1'b1          : gpioA_o_oe[30];
- assign  io_pads_gpioA_o_oe[31]     = inspect_mode ? 1'b1          : gpioA_o_oe[31];
+ assign  raw_io_pads_gpioA_o_oe[0]      = inspect_mode ? 1'b1          : gpioA_o_oe[0];
+ assign  raw_io_pads_gpioA_o_oe[1]      = inspect_mode ? 1'b1          : gpioA_o_oe[1];
+ assign  raw_io_pads_gpioA_o_oe[2]      = inspect_mode ? 1'b1          : gpioA_o_oe[2];
+ assign  raw_io_pads_gpioA_o_oe[3]      = inspect_mode ? 1'b1          : gpioA_o_oe[3];
+ assign  raw_io_pads_gpioA_o_oe[4]      = inspect_mode ? 1'b1          : gpioA_o_oe[4];
+ assign  raw_io_pads_gpioA_o_oe[5]      = inspect_mode ? 1'b1          : gpioA_o_oe[5];
+ assign  raw_io_pads_gpioA_o_oe[6]      = inspect_mode ? 1'b1          : gpioA_o_oe[6];
+ assign  raw_io_pads_gpioA_o_oe[7]      = inspect_mode ? 1'b1          : gpioA_o_oe[7];
+ assign  raw_io_pads_gpioA_o_oe[8]      = inspect_mode ? 1'b1          : gpioA_o_oe[8];
+ assign  raw_io_pads_gpioA_o_oe[9]      = inspect_mode ? 1'b1          : gpioA_o_oe[9];
+ assign  raw_io_pads_gpioA_o_oe[10]     = inspect_mode ? 1'b1          : gpioA_o_oe[10];
+ assign  raw_io_pads_gpioA_o_oe[11]     = inspect_mode ? 1'b1          : gpioA_o_oe[11];
+ assign  raw_io_pads_gpioA_o_oe[12]     = inspect_mode ? 1'b1          : gpioA_o_oe[12];
+ assign  raw_io_pads_gpioA_o_oe[13]     = inspect_mode ? 1'b1          : gpioA_o_oe[13];
+ assign  raw_io_pads_gpioA_o_oe[14]     = inspect_mode ? 1'b1          : gpioA_o_oe[14];
+ assign  raw_io_pads_gpioA_o_oe[15]     = inspect_mode ? 1'b1          : gpioA_o_oe[15];
+ assign  raw_io_pads_gpioA_o_oe[16]     = inspect_mode ? 1'b1          : gpioA_o_oe[16];
+ assign  raw_io_pads_gpioA_o_oe[17]     = inspect_mode ? 1'b1          : gpioA_o_oe[17];
+ assign  raw_io_pads_gpioA_o_oe[18]     = inspect_mode ? 1'b1          : gpioA_o_oe[18];
+ assign  raw_io_pads_gpioA_o_oe[19]     = inspect_mode ? 1'b1          : gpioA_o_oe[19];
+ assign  raw_io_pads_gpioA_o_oe[20]     = inspect_mode ? 1'b1          : gpioA_o_oe[20];
+ assign  raw_io_pads_gpioA_o_oe[21]     = inspect_mode ? 1'b1          : gpioA_o_oe[21];
+ assign  raw_io_pads_gpioA_o_oe[22]     = inspect_mode ? 1'b1          : gpioA_o_oe[22];
+ assign  raw_io_pads_gpioA_o_oe[23]     = inspect_mode ? 1'b1          : gpioA_o_oe[23];
+ assign  raw_io_pads_gpioA_o_oe[24]     = inspect_mode ? 1'b1          : gpioA_o_oe[24];
+ assign  raw_io_pads_gpioA_o_oe[25]     = inspect_mode ? 1'b1          : gpioA_o_oe[25];
+ assign  raw_io_pads_gpioA_o_oe[26]     = inspect_mode ? 1'b1          : gpioA_o_oe[26];
+ assign  raw_io_pads_gpioA_o_oe[27]     = inspect_mode ? 1'b1          : gpioA_o_oe[27];
+ assign  raw_io_pads_gpioA_o_oe[28]     = inspect_mode ? 1'b1          : gpioA_o_oe[28];
+ assign  raw_io_pads_gpioA_o_oe[29]     = inspect_mode ? 1'b1          : gpioA_o_oe[29];
+ assign  raw_io_pads_gpioA_o_oe[30]     = inspect_mode ? 1'b1          : gpioA_o_oe[30];
+ assign  raw_io_pads_gpioA_o_oe[31]     = inspect_mode ? 1'b1          : gpioA_o_oe[31];
 
- assign  io_pads_gpioA_o_oval[0]    = inspect_mode ? inspect_pc[0]         : gpioA_o_oval[0];
- assign  io_pads_gpioA_o_oval[1]    = inspect_mode ? inspect_pc[1]         : gpioA_o_oval[1];
- assign  io_pads_gpioA_o_oval[2]    = inspect_mode ? inspect_pc[2]         : gpioA_o_oval[2];
- assign  io_pads_gpioA_o_oval[3]    = inspect_mode ? inspect_pc[3]         : gpioA_o_oval[3];
- assign  io_pads_gpioA_o_oval[4]    = inspect_mode ? inspect_pc[4]         : gpioA_o_oval[4];
- assign  io_pads_gpioA_o_oval[5]    = inspect_mode ? inspect_pc[5]         : gpioA_o_oval[5];
- assign  io_pads_gpioA_o_oval[6]    = inspect_mode ? inspect_pc[6]         : gpioA_o_oval[6];
- assign  io_pads_gpioA_o_oval[7]    = inspect_mode ? inspect_pc[7]         : gpioA_o_oval[7];
- assign  io_pads_gpioA_o_oval[8]    = inspect_mode ? inspect_pc[8]         : gpioA_o_oval[8];
- assign  io_pads_gpioA_o_oval[9]    = inspect_mode ? inspect_pc[9]         : gpioA_o_oval[9];
- assign  io_pads_gpioA_o_oval[10]   = inspect_mode ? inspect_pc[10]        : gpioA_o_oval[10];
- assign  io_pads_gpioA_o_oval[11]   = inspect_mode ? inspect_pc[11]        : gpioA_o_oval[11];
- assign  io_pads_gpioA_o_oval[12]   = inspect_mode ? inspect_pc[12]        : gpioA_o_oval[12];
- assign  io_pads_gpioA_o_oval[13]   = inspect_mode ? inspect_pc[13]        : gpioA_o_oval[13];
- assign  io_pads_gpioA_o_oval[14]   = inspect_mode ? inspect_pc[14]        : gpioA_o_oval[14];
- assign  io_pads_gpioA_o_oval[15]   = inspect_mode ? inspect_pc[15]        : gpioA_o_oval[15];
- assign  io_pads_gpioA_o_oval[16]   = inspect_mode ? inspect_pc[16]        : gpioA_o_oval[16];
- assign  io_pads_gpioA_o_oval[17]   = inspect_mode ? inspect_pc[17]        : gpioA_o_oval[17];
- assign  io_pads_gpioA_o_oval[18]   = inspect_mode ? inspect_pc[18]        : gpioA_o_oval[18];
- assign  io_pads_gpioA_o_oval[19]   = inspect_mode ? inspect_pc[19]        : gpioA_o_oval[19];
- assign  io_pads_gpioA_o_oval[20]   = inspect_mode ? inspect_pc[20]        : gpioA_o_oval[20];
- assign  io_pads_gpioA_o_oval[21]   = inspect_mode ? inspect_pc[21]        : gpioA_o_oval[21];
- assign  io_pads_gpioA_o_oval[22]   = inspect_mode ? inspect_mem_cmd_valid : gpioA_o_oval[22];
- assign  io_pads_gpioA_o_oval[23]   = inspect_mode ? inspect_mem_cmd_ready : gpioA_o_oval[23];
- assign  io_pads_gpioA_o_oval[24]   = inspect_mode ? inspect_mem_rsp_valid : gpioA_o_oval[24];
- assign  io_pads_gpioA_o_oval[25]   = inspect_mode ? inspect_mem_rsp_ready : gpioA_o_oval[25];
- assign  io_pads_gpioA_o_oval[26]   = inspect_mode ? inspect_jtag_clk      : gpioA_o_oval[26];
- assign  io_pads_gpioA_o_oval[27]   = inspect_mode ? inspect_core_clk      : gpioA_o_oval[27];
- assign  io_pads_gpioA_o_oval[28]   = inspect_mode ? inspect_por_rst       : gpioA_o_oval[28];
- assign  io_pads_gpioA_o_oval[29]   = inspect_mode ? inspect_32k_clk       : gpioA_o_oval[29];
- assign  io_pads_gpioA_o_oval[30]   = inspect_mode ? inspect_16m_clk       : gpioA_o_oval[30];
- assign  io_pads_gpioA_o_oval[31]   = inspect_mode ? inspect_pll_clk       : gpioA_o_oval[31];
+ assign  raw_io_pads_gpioA_o_oval[0]    = inspect_mode ? inspect_pc[0]         : gpioA_o_oval[0];
+ assign  raw_io_pads_gpioA_o_oval[1]    = inspect_mode ? inspect_pc[1]         : gpioA_o_oval[1];
+ assign  raw_io_pads_gpioA_o_oval[2]    = inspect_mode ? inspect_pc[2]         : gpioA_o_oval[2];
+ assign  raw_io_pads_gpioA_o_oval[3]    = inspect_mode ? inspect_pc[3]         : gpioA_o_oval[3];
+ assign  raw_io_pads_gpioA_o_oval[4]    = inspect_mode ? inspect_pc[4]         : gpioA_o_oval[4];
+ assign  raw_io_pads_gpioA_o_oval[5]    = inspect_mode ? inspect_pc[5]         : gpioA_o_oval[5];
+ assign  raw_io_pads_gpioA_o_oval[6]    = inspect_mode ? inspect_pc[6]         : gpioA_o_oval[6];
+ assign  raw_io_pads_gpioA_o_oval[7]    = inspect_mode ? inspect_pc[7]         : gpioA_o_oval[7];
+ assign  raw_io_pads_gpioA_o_oval[8]    = inspect_mode ? inspect_pc[8]         : gpioA_o_oval[8];
+ assign  raw_io_pads_gpioA_o_oval[9]    = inspect_mode ? inspect_pc[9]         : gpioA_o_oval[9];
+ assign  raw_io_pads_gpioA_o_oval[10]   = inspect_mode ? inspect_pc[10]        : gpioA_o_oval[10];
+ assign  raw_io_pads_gpioA_o_oval[11]   = inspect_mode ? inspect_pc[11]        : gpioA_o_oval[11];
+ assign  raw_io_pads_gpioA_o_oval[12]   = inspect_mode ? inspect_pc[12]        : gpioA_o_oval[12];
+ assign  raw_io_pads_gpioA_o_oval[13]   = inspect_mode ? inspect_pc[13]        : gpioA_o_oval[13];
+ assign  raw_io_pads_gpioA_o_oval[14]   = inspect_mode ? inspect_pc[14]        : gpioA_o_oval[14];
+ assign  raw_io_pads_gpioA_o_oval[15]   = inspect_mode ? inspect_pc[15]        : gpioA_o_oval[15];
+ assign  raw_io_pads_gpioA_o_oval[16]   = inspect_mode ? inspect_pc[16]        : gpioA_o_oval[16];
+ assign  raw_io_pads_gpioA_o_oval[17]   = inspect_mode ? inspect_pc[17]        : gpioA_o_oval[17];
+ assign  raw_io_pads_gpioA_o_oval[18]   = inspect_mode ? inspect_pc[18]        : gpioA_o_oval[18];
+ assign  raw_io_pads_gpioA_o_oval[19]   = inspect_mode ? inspect_pc[19]        : gpioA_o_oval[19];
+ assign  raw_io_pads_gpioA_o_oval[20]   = inspect_mode ? inspect_pc[20]        : gpioA_o_oval[20];
+ assign  raw_io_pads_gpioA_o_oval[21]   = inspect_mode ? inspect_pc[21]        : gpioA_o_oval[21];
+ assign  raw_io_pads_gpioA_o_oval[22]   = inspect_mode ? inspect_mem_cmd_valid : gpioA_o_oval[22];
+ assign  raw_io_pads_gpioA_o_oval[23]   = inspect_mode ? inspect_mem_cmd_ready : gpioA_o_oval[23];
+ assign  raw_io_pads_gpioA_o_oval[24]   = inspect_mode ? inspect_mem_rsp_valid : gpioA_o_oval[24];
+ assign  raw_io_pads_gpioA_o_oval[25]   = inspect_mode ? inspect_mem_rsp_ready : gpioA_o_oval[25];
+ assign  raw_io_pads_gpioA_o_oval[26]   = inspect_mode ? inspect_jtag_clk      : gpioA_o_oval[26];
+ assign  raw_io_pads_gpioA_o_oval[27]   = inspect_mode ? inspect_core_clk      : gpioA_o_oval[27];
+ assign  raw_io_pads_gpioA_o_oval[28]   = inspect_mode ? inspect_por_rst       : gpioA_o_oval[28];
+ assign  raw_io_pads_gpioA_o_oval[29]   = inspect_mode ? inspect_32k_clk       : gpioA_o_oval[29];
+ assign  raw_io_pads_gpioA_o_oval[30]   = inspect_mode ? inspect_16m_clk       : gpioA_o_oval[30];
+ assign  raw_io_pads_gpioA_o_oval[31]   = inspect_mode ? inspect_pll_clk       : gpioA_o_oval[31];
 
+  // HMR/TMR F-2: this reset catcher is independent of safety_reset_req.
+  wire raw_main_rst;
+  wire main_rst_n;
+  wire [2:0] safety_pair_diff, safety_state, safety_suspect, safety_cause;
+  wire safety_compare_valid, safety_recover_done;
+  wire [31:0] safety_fatal_count;
+  wire [31:0] cpu_hmr_prdata;
+  wire safety_reg_sel = (HMR_apb_paddr[11:6] == 0) &&
+                       (HMR_apb_paddr[5:2] >= 4'hd);
+  wire safety_boot_ack = HMR_apb_pselx && HMR_apb_penable && HMR_apb_pwrite &&
+                         (HMR_apb_paddr[11:0] == 12'h034) &&
+                         (HMR_apb_pwdata == 32'h53414645);
+  // HMR/TMR F-8: reserve 0x10012800..0x10012fff for application IPC.
+  // This APB path is downstream of the CPU majority voter and safety isolation.
+`ifdef TMRO_BOARD_FI
+  wire ipc_reg_sel=HMR_apb_paddr[11];
+  assign lab_ipc_addr={1'b0,HMR_apb_paddr[10:0]};
+  assign lab_ipc_sel=HMR_apb_pselx && ipc_reg_sel;
+  assign lab_ipc_enable=HMR_apb_penable;
+  assign lab_ipc_write=HMR_apb_pwrite;
+  assign lab_ipc_wdata=HMR_apb_pwdata;
+  assign HMR_apb_prdata = ipc_reg_sel ? lab_ipc_rdata : !safety_reg_sel ? cpu_hmr_prdata :
+      (HMR_apb_paddr[5:2] == 4'hd) ? {20'b0, safety_cause, safety_suspect,
+                                     safety_state, safety_reset_req,
+                                     safety_isolate, safety_safe_active} :
+      (HMR_apb_paddr[5:2] == 4'he) ? safety_fatal_count : 32'h53414645;
+`else
+  wire ipc_reg_sel=1'b0;
+  assign HMR_apb_prdata = !safety_reg_sel ? cpu_hmr_prdata :
+      (HMR_apb_paddr[5:2] == 4'hd) ? {20'b0, safety_cause, safety_suspect,
+                                     safety_state, safety_reset_req,
+                                     safety_isolate, safety_safe_active} :
+      (HMR_apb_paddr[5:2] == 4'he) ? safety_fatal_count : 32'h53414645;
+`endif
+  sirv_ResetCatchAndSync_2 u_safety_ResetCatchAndSync (
+    .test_mode(test_mode), .clock(hfclk), .reset(corerst),
+    .io_sync_reset(raw_main_rst)
+  );
+  safety_supervisor u_safety_supervisor (
+    .clk(hfclk), .rst_n(~raw_main_rst), .domain_ready(main_rst_n),
+    .pair_diff(safety_pair_diff), .compare_valid(safety_compare_valid),
+    .recover_done(safety_recover_done), .boot_ack(safety_boot_ack),
+    .safe_active(safety_safe_active), .isolate(safety_isolate),
+    .reset_req(safety_reset_req), .state_q(safety_state),
+    .suspect_q(safety_suspect), .cause_q(safety_cause),
+    .fatal_count_q(safety_fatal_count)
+  );
   wire main_rst;
  sirv_ResetCatchAndSync_2 u_main_ResetCatchAndSync_2_1 (
     .test_mode(test_mode),
     .clock(hfclk),
-    .reset(corerst),
+    .reset(corerst | safety_reset_req),
     .io_sync_reset(main_rst)
   );
 
-  wire main_rst_n = ~main_rst;
+  assign main_rst_n = ~main_rst;
 
   wire pllbypass ;
   wire pll_RESET ;
@@ -345,6 +450,31 @@ module e203_subsys_main(
   wire                         ppi_icb_rsp_ready;
   wire                         ppi_icb_rsp_err  ;
   wire [`E203_XLEN-1:0]        ppi_icb_rsp_rdata;
+
+
+  // HMR/TMR F-5: complete open RTL SoC peripheral/DMA fabric.
+  wire cpu_ppi_icb_cmd_valid;
+  wire cpu_ppi_icb_cmd_ready;
+  wire [31:0] cpu_ppi_icb_cmd_addr;
+  wire cpu_ppi_icb_cmd_read;
+  wire [31:0] cpu_ppi_icb_cmd_wdata;
+  wire [3:0] cpu_ppi_icb_cmd_wmask;
+  wire cpu_ppi_icb_rsp_valid;
+  wire cpu_ppi_icb_rsp_ready;
+  wire cpu_ppi_icb_rsp_err;
+  wire [31:0] cpu_ppi_icb_rsp_rdata;
+  wire dma_tcm_icb_cmd_valid;
+  wire dma_tcm_icb_cmd_ready;
+  wire [31:0] dma_tcm_icb_cmd_addr;
+  wire dma_tcm_icb_cmd_read;
+  wire [31:0] dma_tcm_icb_cmd_wdata;
+  wire [3:0] dma_tcm_icb_cmd_wmask;
+  wire dma_tcm_icb_rsp_valid;
+  wire dma_tcm_icb_rsp_ready;
+  wire dma_tcm_icb_rsp_err;
+  wire [31:0] dma_tcm_icb_rsp_rdata;
+  wire dma_irq;
+
 
   wire                         clint_icb_cmd_valid;
   wire                         clint_icb_cmd_ready;
@@ -417,12 +547,18 @@ module e203_subsys_main(
   wire core_wfi;
 
   e203_cpu_top u_e203_cpu_top(
+`include "tmro_fi_bus_connect.vh"
+
   .HMR_apb_paddr(HMR_apb_paddr),
   .HMR_apb_pwrite(HMR_apb_pwrite),
-  .HMR_apb_pselx(HMR_apb_pselx),
+  .HMR_apb_pselx(HMR_apb_pselx && !ipc_reg_sel),
   .HMR_apb_penable(HMR_apb_penable),
   .HMR_apb_pwdata(HMR_apb_pwdata),
-  .HMR_apb_prdata(HMR_apb_prdata),
+  .HMR_apb_prdata(cpu_hmr_prdata),
+  .safety_isolate(safety_isolate),
+  .safety_pair_diff(safety_pair_diff),
+  .safety_compare_valid(safety_compare_valid),
+  .safety_recover_done(safety_recover_done),
   .hmr_irq(hmr_irq),
   .hmr_claim(hmr_claim),
   .hmr_irq_retract(hmr_irq_retract),
@@ -438,7 +574,12 @@ module e203_subsys_main(
   .core_csr_clk          (core_csr_clk      ),
 
     .tm_stop         (tm_stop),
+`ifdef TMRO_BOARD_FI
+    // HMR/TMR lab: retained ITCM image is the reset boot source, including fail-safe reboot.
+    .pc_rtvec        (lab_started ? lab_entry : pc_rtvec),
+`else
     .pc_rtvec        (pc_rtvec),
+`endif
 
     .tcm_sd          (tcm_sd),
     .tcm_ds          (tcm_ds),
@@ -489,30 +630,30 @@ module e203_subsys_main(
   `endif
 
   `ifdef E203_HAS_DTCM_EXTITF
-    .ext2dtcm_icb_cmd_valid  (ext2dtcm_icb_cmd_valid),
-    .ext2dtcm_icb_cmd_ready  (ext2dtcm_icb_cmd_ready),
-    .ext2dtcm_icb_cmd_addr   (ext2dtcm_icb_cmd_addr ),
-    .ext2dtcm_icb_cmd_read   (ext2dtcm_icb_cmd_read ),
-    .ext2dtcm_icb_cmd_wdata  (ext2dtcm_icb_cmd_wdata),
-    .ext2dtcm_icb_cmd_wmask  (ext2dtcm_icb_cmd_wmask),
+    .ext2dtcm_icb_cmd_valid  (dma_tcm_icb_cmd_valid),
+    .ext2dtcm_icb_cmd_ready  (dma_tcm_icb_cmd_ready),
+    .ext2dtcm_icb_cmd_addr   (dma_tcm_icb_cmd_addr[`E203_DTCM_ADDR_WIDTH-1:0]),
+    .ext2dtcm_icb_cmd_read   (dma_tcm_icb_cmd_read),
+    .ext2dtcm_icb_cmd_wdata  (dma_tcm_icb_cmd_wdata),
+    .ext2dtcm_icb_cmd_wmask  (dma_tcm_icb_cmd_wmask),
 
-    .ext2dtcm_icb_rsp_valid  (ext2dtcm_icb_rsp_valid),
-    .ext2dtcm_icb_rsp_ready  (ext2dtcm_icb_rsp_ready),
-    .ext2dtcm_icb_rsp_err    (ext2dtcm_icb_rsp_err  ),
-    .ext2dtcm_icb_rsp_rdata  (ext2dtcm_icb_rsp_rdata),
+    .ext2dtcm_icb_rsp_valid  (dma_tcm_icb_rsp_valid),
+    .ext2dtcm_icb_rsp_ready  (dma_tcm_icb_rsp_ready),
+    .ext2dtcm_icb_rsp_err    (dma_tcm_icb_rsp_err),
+    .ext2dtcm_icb_rsp_rdata  (dma_tcm_icb_rsp_rdata),
   `endif
 
-    .ppi_icb_cmd_valid     (ppi_icb_cmd_valid),
-    .ppi_icb_cmd_ready     (ppi_icb_cmd_ready),
-    .ppi_icb_cmd_addr      (ppi_icb_cmd_addr ),
-    .ppi_icb_cmd_read      (ppi_icb_cmd_read ),
-    .ppi_icb_cmd_wdata     (ppi_icb_cmd_wdata),
-    .ppi_icb_cmd_wmask     (ppi_icb_cmd_wmask),
+    .ppi_icb_cmd_valid     (cpu_ppi_icb_cmd_valid),
+    .ppi_icb_cmd_ready     (cpu_ppi_icb_cmd_ready),
+    .ppi_icb_cmd_addr      (cpu_ppi_icb_cmd_addr),
+    .ppi_icb_cmd_read      (cpu_ppi_icb_cmd_read),
+    .ppi_icb_cmd_wdata     (cpu_ppi_icb_cmd_wdata),
+    .ppi_icb_cmd_wmask     (cpu_ppi_icb_cmd_wmask),
 
-    .ppi_icb_rsp_valid     (ppi_icb_rsp_valid),
-    .ppi_icb_rsp_ready     (ppi_icb_rsp_ready),
-    .ppi_icb_rsp_err       (ppi_icb_rsp_err  ),
-    .ppi_icb_rsp_rdata     (ppi_icb_rsp_rdata),
+    .ppi_icb_rsp_valid     (cpu_ppi_icb_rsp_valid),
+    .ppi_icb_rsp_ready     (cpu_ppi_icb_rsp_ready),
+    .ppi_icb_rsp_err       (cpu_ppi_icb_rsp_err),
+    .ppi_icb_rsp_rdata     (cpu_ppi_icb_rsp_rdata),
 
     .plic_icb_cmd_valid     (plic_icb_cmd_valid),
     .plic_icb_cmd_ready     (plic_icb_cmd_ready),
@@ -567,6 +708,51 @@ module e203_subsys_main(
     .rst_n         (core_rst_n)
   );
 
+
+  tmro_soc_bus u_soc_bus (
+    .clk(hfclk),.rst_n(bus_rst_n),.kill(safety_safe_active),.dma_irq(dma_irq),
+    .cpu_cmd_valid(cpu_ppi_icb_cmd_valid),
+    .cpu_cmd_ready(cpu_ppi_icb_cmd_ready),
+    .cpu_cmd_addr(cpu_ppi_icb_cmd_addr),
+    .cpu_cmd_read(cpu_ppi_icb_cmd_read),
+    .cpu_cmd_wdata(cpu_ppi_icb_cmd_wdata),
+    .cpu_cmd_wmask(cpu_ppi_icb_cmd_wmask),
+    .cpu_rsp_valid(cpu_ppi_icb_rsp_valid),
+    .cpu_rsp_ready(cpu_ppi_icb_rsp_ready),
+    .cpu_rsp_err(cpu_ppi_icb_rsp_err),
+    .cpu_rsp_rdata(cpu_ppi_icb_rsp_rdata),
+    .per_cmd_valid(ppi_icb_cmd_valid),
+    .per_cmd_ready(ppi_icb_cmd_ready),
+    .per_cmd_addr(ppi_icb_cmd_addr),
+    .per_cmd_read(ppi_icb_cmd_read),
+    .per_cmd_wdata(ppi_icb_cmd_wdata),
+    .per_cmd_wmask(ppi_icb_cmd_wmask),
+    .per_rsp_valid(ppi_icb_rsp_valid),
+    .per_rsp_ready(ppi_icb_rsp_ready),
+    .per_rsp_err(ppi_icb_rsp_err),
+    .per_rsp_rdata(ppi_icb_rsp_rdata),
+    .loader_cmd_valid(ext2dtcm_icb_cmd_valid),
+    .loader_cmd_ready(ext2dtcm_icb_cmd_ready),
+    .loader_cmd_addr({16'h9000,ext2dtcm_icb_cmd_addr}),
+    .loader_cmd_read(ext2dtcm_icb_cmd_read),
+    .loader_cmd_wdata(ext2dtcm_icb_cmd_wdata),
+    .loader_cmd_wmask(ext2dtcm_icb_cmd_wmask),
+    .loader_rsp_valid(ext2dtcm_icb_rsp_valid),
+    .loader_rsp_ready(ext2dtcm_icb_rsp_ready),
+    .loader_rsp_err(ext2dtcm_icb_rsp_err),
+    .loader_rsp_rdata(ext2dtcm_icb_rsp_rdata),
+    .tcm_cmd_valid(dma_tcm_icb_cmd_valid),
+    .tcm_cmd_ready(dma_tcm_icb_cmd_ready),
+    .tcm_cmd_addr(dma_tcm_icb_cmd_addr),
+    .tcm_cmd_read(dma_tcm_icb_cmd_read),
+    .tcm_cmd_wdata(dma_tcm_icb_cmd_wdata),
+    .tcm_cmd_wmask(dma_tcm_icb_cmd_wmask),
+    .tcm_rsp_valid(dma_tcm_icb_rsp_valid),
+    .tcm_rsp_ready(dma_tcm_icb_rsp_ready),
+    .tcm_rsp_err(dma_tcm_icb_rsp_err),
+    .tcm_rsp_rdata(dma_tcm_icb_rsp_rdata)
+  );
+
   wire  qspi0_irq;
   wire  qspi1_irq;
   wire  qspi2_irq;
@@ -585,12 +771,17 @@ module e203_subsys_main(
 
   wire  gpioA_irq;
   wire  gpioB_irq;
+`ifdef TMRO_BOARD_FI
+  wire lab_raw_gpioB_irq;
+  assign gpioB_irq=lab_raw_gpioB_irq | lab_irq | lab_ipc_irq;
+`endif
 
  e203_subsys_plic u_e203_subsys_plic(
     .hmr_irq                (hmr_irq),
     .hmr_claim              (hmr_claim),
     .hmr_irq_retract        (hmr_irq_retract),
     .hmr_mem_irq            (hmr_mem_irq),
+    .dma_irq                (dma_irq),
     .plic_icb_cmd_valid     (plic_icb_cmd_valid),
     .plic_icb_cmd_ready     (plic_icb_cmd_ready),
     .plic_icb_cmd_addr      (plic_icb_cmd_addr ),
@@ -744,27 +935,27 @@ e203_subsys_clint u_e203_subsys_clint(
     .io_pads_gpioA_o_oe          (gpioA_o_oe),
 
     .io_pads_gpioB_i_ival        (io_pads_gpioB_i_ival),
-    .io_pads_gpioB_o_oval        (io_pads_gpioB_o_oval),
-    .io_pads_gpioB_o_oe          (io_pads_gpioB_o_oe),
+    .io_pads_gpioB_o_oval        (raw_io_pads_gpioB_o_oval),
+    .io_pads_gpioB_o_oe          (raw_io_pads_gpioB_o_oe),
 
     .io_pads_qspi0_sck_i_ival    (io_pads_qspi0_sck_i_ival    ),
-    .io_pads_qspi0_sck_o_oval    (io_pads_qspi0_sck_o_oval    ),
-    .io_pads_qspi0_sck_o_oe      (io_pads_qspi0_sck_o_oe      ),
+    .io_pads_qspi0_sck_o_oval    (raw_io_pads_qspi0_sck_o_oval    ),
+    .io_pads_qspi0_sck_o_oe      (raw_io_pads_qspi0_sck_o_oe      ),
     .io_pads_qspi0_dq_0_i_ival   (io_pads_qspi0_dq_0_i_ival   ),
-    .io_pads_qspi0_dq_0_o_oval   (io_pads_qspi0_dq_0_o_oval   ),
-    .io_pads_qspi0_dq_0_o_oe     (io_pads_qspi0_dq_0_o_oe     ),
+    .io_pads_qspi0_dq_0_o_oval   (raw_io_pads_qspi0_dq_0_o_oval   ),
+    .io_pads_qspi0_dq_0_o_oe     (raw_io_pads_qspi0_dq_0_o_oe     ),
     .io_pads_qspi0_dq_1_i_ival   (io_pads_qspi0_dq_1_i_ival   ),
-    .io_pads_qspi0_dq_1_o_oval   (io_pads_qspi0_dq_1_o_oval   ),
-    .io_pads_qspi0_dq_1_o_oe     (io_pads_qspi0_dq_1_o_oe     ),
+    .io_pads_qspi0_dq_1_o_oval   (raw_io_pads_qspi0_dq_1_o_oval   ),
+    .io_pads_qspi0_dq_1_o_oe     (raw_io_pads_qspi0_dq_1_o_oe     ),
     .io_pads_qspi0_dq_2_i_ival   (io_pads_qspi0_dq_2_i_ival   ),
-    .io_pads_qspi0_dq_2_o_oval   (io_pads_qspi0_dq_2_o_oval   ),
-    .io_pads_qspi0_dq_2_o_oe     (io_pads_qspi0_dq_2_o_oe     ),
+    .io_pads_qspi0_dq_2_o_oval   (raw_io_pads_qspi0_dq_2_o_oval   ),
+    .io_pads_qspi0_dq_2_o_oe     (raw_io_pads_qspi0_dq_2_o_oe     ),
     .io_pads_qspi0_dq_3_i_ival   (io_pads_qspi0_dq_3_i_ival   ),
-    .io_pads_qspi0_dq_3_o_oval   (io_pads_qspi0_dq_3_o_oval   ),
-    .io_pads_qspi0_dq_3_o_oe     (io_pads_qspi0_dq_3_o_oe     ),
+    .io_pads_qspi0_dq_3_o_oval   (raw_io_pads_qspi0_dq_3_o_oval   ),
+    .io_pads_qspi0_dq_3_o_oe     (raw_io_pads_qspi0_dq_3_o_oe     ),
     .io_pads_qspi0_cs_0_i_ival   (io_pads_qspi0_cs_0_i_ival   ),
-    .io_pads_qspi0_cs_0_o_oval   (io_pads_qspi0_cs_0_o_oval   ),
-    .io_pads_qspi0_cs_0_o_oe     (io_pads_qspi0_cs_0_o_oe     ),
+    .io_pads_qspi0_cs_0_o_oval   (raw_io_pads_qspi0_cs_0_o_oval   ),
+    .io_pads_qspi0_cs_0_o_oe     (raw_io_pads_qspi0_cs_0_o_oe     ),
 
     .qspi0_irq              (qspi0_irq  ),
     .qspi1_irq              (qspi1_irq  ),
@@ -783,7 +974,11 @@ e203_subsys_clint u_e203_subsys_clint(
     .i2c1_mst_irq           (i2c1_mst_irq),
 
     .gpioA_irq              (gpioA_irq ),
+`ifdef TMRO_BOARD_FI
+    .gpioB_irq              (lab_raw_gpioB_irq),
+`else
     .gpioB_irq              (gpioB_irq ),
+`endif
 
     .ls_clk        (ls_clk  ),
     .clk           (hfclk  ),
@@ -860,4 +1055,16 @@ fake_qspi0_model_top u_fake_qspi0_model_top(
   );
 `endif
 
+// HMR/TMR: observation is outside operational reset and has no control authority.
+`ifdef TMRO_BOARD_FI
+assign lab_clk=hfclk;
+assign lab_reset_n=main_rst_n;
+assign lab_pc=inspect_pc;
+assign lab_gpio_a=io_pads_gpioA_o_oval;
+assign lab_gpio_b=io_pads_gpioB_o_oval;
+assign lab_monitor={13'b0,main_rst_n,safety_pair_diff,safety_suspect,safety_state,
+                    safety_reset_req,safety_isolate,safety_safe_active,
+                    safety_recover_done,hmr_mem_irq,1'b0,hmr_claim,hmr_irq,
+                    ((lab_critical[0]&lab_critical[1])|(lab_critical[0]&lab_critical[2])|(lab_critical[1]&lab_critical[2]))};
+`endif
 endmodule

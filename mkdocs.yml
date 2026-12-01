@@ -4,13 +4,46 @@ docs_dir: docs
 site_dir: site
 nav:
   - Trang chủ: index.md
+  - Sơ đồ khối thiết kế: block-diagram.md
+  - TMR-oriented CPU — Baseline và TMR: control-core-architecture.md
+  - V1 — Hiện thực và kiểm chứng: tmro-v1-testing.md
+  - DTCM — ECC SECDED: dtcm-ecc.md
+  - PolarFire — Thiết kế hệ thống Linux–TMR: polarfire-system-design.md
+  - PolarFire — Cài đặt IP và mô phỏng: polarfire-install-simulation.md
+  - PolarFire — Libero và Questa: polarfire-port.md
+  - SoC TMR — Ngoại vi mã nguồn mở: tmr-open-soc.md
+  - Discovery Kit — Chạy thử UART và LED: discovery-kit-bringup.md
+  - MSS Linux — Điều khiển và thu thập FI: mss-fault-injection.md
+  - Linux–TMR — Giao thức thông điệp ứng dụng: linux-tmr-ipc.md
+  - Linux trên kit — Quy trình nạp, console, campaign: linux-board-test-procedure.md
+  - F-7 — CSR, TCM và hard MSS injection: extended-fault-injection.md
+  - Fail-safe tích hợp và waveform SoC: fail-safe-testing.md
+  - F-2 — Chạy lại và lỗi supervisor: f2-followup-testing.md
+  - F-2H — Sửa supervisor và kiểm thử: supervisor-hardening.md
+  - Chạy kiểm thử ISA trên terminal: isa-testing.md
+  - Kiểm tra CPU mở rộng và riscv-arch-test: cpu-arch-testing.md
+  - Mô hình kiểm thử và kiến trúc testbench: testbench-architecture.md
+  - G5 — Benchmark và recovery: g5-benchmark.md
+  - G5 — Lỗi RF, CSR và pipeline: g5-state-faults.md
+  - Formal FI — Controller và recovery: control-formal-testing.md
+  - Monte Carlo — Phương pháp và so sánh: monte-carlo-fault-injection.md
+  - Monte Carlo và Pareto — Pilot và tái lập: monte-carlo-pareto-testing.md
+  - Lợi ích và chi phí của defer recovery: defer-latency-testing.md
+  - Ước lượng công suất TMR và một core: power-estimation.md
+  - Lộ trình triển khai kiểm thử: test-implementation-plan.md
   - Tổng quan tài liệu và hướng phát triển: literature-review.md
-  - Paper draft: paper/draft.md
+  - Paper — IEEE Access: paper/draft.md
+  - IEEE Access — PDF và LaTeX: paper/ieee-access/README.md
+  - Paper — Bằng chứng phát triển: paper/development-evidence.md
   - Tài liệu tham khảo: references.md
-  - Build site: README.md
+  - Build site: build-site.md
 theme:
-  name: mkdocs
+  name: readthedocs
 markdown_extensions:
   - tables
   - toc:
       permalink: true
+
+extra_javascript:
+  - javascripts/mathjax.js
+  - https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js

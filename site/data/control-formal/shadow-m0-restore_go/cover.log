@@ -1,0 +1,11 @@
+##   0:00:00  Solver: z3
+##   0:00:00  Checking cover reachability in step 0..
+##   0:00:00  Checking cover reachability in step 1..
+##   0:00:00  Checking cover reachability in step 2..
+##   0:00:00  Checking cover reachability in step 3..
+##   0:00:00  Checking cover reachability in step 4..
+##   0:00:00  Checking cover reachability in step 5..
+##   0:00:00  Checking cover reachability in step 6..
+##   0:00:00  Reached cover statement at /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-restore_go/common.svh:21.36-22.62 ($cover$/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-restore_go/common.svh:21$1747) in step 6.
+##   0:00:00  Writing trace to VCD file: /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/shadow/shadow-m0-restore_go/cover.vcd
+##   0:00:00  Status: PASSED

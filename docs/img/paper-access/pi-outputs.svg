@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1220 500" role="img">
+<title>Integer PI critical task: independent oracle and actual GPIO outputs</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" fill="#172b4d" font-size="18">
+<text x="30" y="30" font-size="22" font-weight="bold">Critical PI task under one RF SEU: all 32 actuator outputs match</text>
+<text x="30" y="56">Fixed synthetic temperature sequence; green = actual GPIO pad, red circles = independent host oracle</text>
+<path d="M75 410.0 H1155" stroke="#d9e2ec"/>
+<text x="25" y="415.0">0</text>
+<path d="M75 327.1764705882353 H1155" stroke="#d9e2ec"/>
+<text x="25" y="332.1764705882353">64</text>
+<path d="M75 244.35294117647058 H1155" stroke="#d9e2ec"/>
+<text x="25" y="249.35294117647058">128</text>
+<path d="M75 161.52941176470588 H1155" stroke="#d9e2ec"/>
+<text x="25" y="166.52941176470588">192</text>
+<path d="M75 80.0 H1155" stroke="#d9e2ec"/>
+<text x="25" y="85.0">255</text>
+<polyline points="75.00,202.94 109.84,187.41 144.68,180.94 179.52,183.53 214.35,197.76 249.19,224.94 284.03,254.71 318.87,293.53 353.71,112.35 388.55,139.53 423.39,166.71 458.23,193.88 493.06,221.06 527.90,249.53 562.74,287.06 597.58,108.47 632.42,135.65 667.26,162.82 702.10,190.00 736.94,217.18 771.77,244.35 806.61,280.59 841.45,104.59 876.29,131.76 911.13,158.94 945.97,186.12 980.81,213.29 1015.65,240.47 1050.48,275.41 1085.32,100.71 1120.16,127.88 1155.00,155.06" fill="none" stroke="#226748" stroke-width="3"/>
+<circle cx="75.00" cy="202.94" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="109.84" cy="187.41" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="144.68" cy="180.94" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="179.52" cy="183.53" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="214.35" cy="197.76" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="249.19" cy="224.94" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="284.03" cy="254.71" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="318.87" cy="293.53" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="353.71" cy="112.35" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="388.55" cy="139.53" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="423.39" cy="166.71" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="458.23" cy="193.88" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="493.06" cy="221.06" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="527.90" cy="249.53" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="562.74" cy="287.06" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="597.58" cy="108.47" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="632.42" cy="135.65" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="667.26" cy="162.82" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="702.10" cy="190.00" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="736.94" cy="217.18" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="771.77" cy="244.35" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="806.61" cy="280.59" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="841.45" cy="104.59" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="876.29" cy="131.76" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="911.13" cy="158.94" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="945.97" cy="186.12" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="980.81" cy="213.29" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="1015.65" cy="240.47" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="1050.48" cy="275.41" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="1085.32" cy="100.71" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="1120.16" cy="127.88" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<circle cx="1155.00" cy="155.06" r="4" fill="white" stroke="#bb3636" stroke-width="2"/>
+<text x="75.00" y="442" text-anchor="middle">0</text>
+<text x="214.35" y="442" text-anchor="middle">4</text>
+<text x="353.71" y="442" text-anchor="middle">8</text>
+<text x="493.06" y="442" text-anchor="middle">12</text>
+<text x="632.42" y="442" text-anchor="middle">16</text>
+<text x="771.77" y="442" text-anchor="middle">20</text>
+<text x="911.13" y="442" text-anchor="middle">24</text>
+<text x="1050.48" y="442" text-anchor="middle">28</text>
+<text x="1155.00" y="442" text-anchor="middle">31</text>
+<text x="510" y="477">Sensor sample index</text>
+</g></svg>

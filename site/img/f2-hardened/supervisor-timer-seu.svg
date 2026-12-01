@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 305" role="img">
+<title>Protected timer SEU: reset duration preserved</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="20" y="30" font-size="21" font-weight="bold">Protected timer SEU: reset duration preserved</text>
+<text x="20" y="55">Measured RTL samples / mutation snapshots; time in ns. State: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED.</text>
+<path d="M170.00 85 V290" stroke="#d9e2ec"/>
+<text x="170.00" y="80" text-anchor="middle">18353.1</text>
+<path d="M303.75 85 V290" stroke="#d9e2ec"/>
+<text x="303.75" y="80" text-anchor="middle">18363.7</text>
+<path d="M437.50 85 V290" stroke="#d9e2ec"/>
+<text x="437.50" y="80" text-anchor="middle">18374.3</text>
+<path d="M571.25 85 V290" stroke="#d9e2ec"/>
+<text x="571.25" y="80" text-anchor="middle">18385.0</text>
+<path d="M705.00 85 V290" stroke="#d9e2ec"/>
+<text x="705.00" y="80" text-anchor="middle">18395.6</text>
+<path d="M838.75 85 V290" stroke="#d9e2ec"/>
+<text x="838.75" y="80" text-anchor="middle">18406.2</text>
+<path d="M972.50 85 V290" stroke="#d9e2ec"/>
+<text x="972.50" y="80" text-anchor="middle">18416.8</text>
+<path d="M1106.25 85 V290" stroke="#d9e2ec"/>
+<text x="1106.25" y="80" text-anchor="middle">18427.5</text>
+<path d="M1240.00 85 V290" stroke="#d9e2ec"/>
+<text x="1240.00" y="80" text-anchor="middle">18438.1</text>
+<text x="15" y="118">timer_raw</text>
+<rect x="170" y="100" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="119" font-size="12">4</text>
+<rect x="170.00" y="102" width="12.59" height="24" fill="none" stroke="#365c9b"/>
+<rect x="182.59" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="207.76" y="119" text-anchor="middle">1</text>
+<rect x="232.94" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="258.12" y="119" text-anchor="middle">0</text>
+<rect x="283.29" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="308.47" y="119" text-anchor="middle">1</text>
+<rect x="333.65" y="102" width="28.95" height="24" fill="none" stroke="#365c9b"/>
+<text x="348.12" y="119" text-anchor="middle">2</text>
+<rect x="362.60" y="102" width="21.40" height="24" fill="none" stroke="#365c9b"/>
+<text x="373.30" y="119" text-anchor="middle">258</text>
+<rect x="384.00" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="409.18" y="119" text-anchor="middle">3</text>
+<rect x="434.35" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="459.53" y="119" text-anchor="middle">4</text>
+<rect x="484.71" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="509.88" y="119" text-anchor="middle">5</text>
+<rect x="535.06" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="560.24" y="119" text-anchor="middle">6</text>
+<rect x="585.41" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="610.59" y="119" text-anchor="middle">7</text>
+<rect x="635.76" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="660.94" y="119" text-anchor="middle">8</text>
+<rect x="686.12" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="711.29" y="119" text-anchor="middle">9</text>
+<rect x="736.47" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="761.65" y="119" text-anchor="middle">10</text>
+<rect x="786.82" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="812.00" y="119" text-anchor="middle">11</text>
+<rect x="837.18" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="862.35" y="119" text-anchor="middle">12</text>
+<rect x="887.53" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="912.71" y="119" text-anchor="middle">13</text>
+<rect x="937.88" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="963.06" y="119" text-anchor="middle">14</text>
+<rect x="988.24" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="1013.41" y="119" text-anchor="middle">15</text>
+<rect x="1038.59" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="1063.76" y="119" text-anchor="middle">0</text>
+<rect x="1088.94" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="1114.12" y="119" text-anchor="middle">1</text>
+<rect x="1139.29" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="1164.47" y="119" text-anchor="middle">2</text>
+<rect x="1189.65" y="102" width="50.35" height="24" fill="none" stroke="#365c9b"/>
+<text x="1214.82" y="119" text-anchor="middle">3</text>
+<rect x="1240.00" y="102" width="0.10" height="24" fill="none" stroke="#365c9b"/>
+<text x="15" y="156">state</text>
+<text x="1248" y="157" font-size="12">3</text>
+<rect x="170.00" y="140" width="62.94" height="24" fill="none" stroke="#365c9b"/>
+<text x="201.47" y="157" text-anchor="middle">1</text>
+<rect x="232.94" y="140" width="805.65" height="24" fill="none" stroke="#365c9b"/>
+<text x="635.76" y="157" text-anchor="middle">2</text>
+<rect x="1038.59" y="140" width="201.41" height="24" fill="none" stroke="#365c9b"/>
+<text x="1139.29" y="157" text-anchor="middle">3</text>
+<text x="15" y="194">safe</text>
+<rect x="170" y="176" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="195" font-size="12">1</text>
+<path d="M170.00 180 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<text x="15" y="232">reset</text>
+<text x="1248" y="233" font-size="12">0</text>
+<path d="M170.00 239 H232.94" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M232.94 218 H1038.59" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M232.94 218 V239" stroke="#226748" stroke-width="2"/>
+<path d="M1038.59 239 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M1038.59 218 V239" stroke="#226748" stroke-width="2"/>
+<text x="15" y="270">gpio</text>
+<rect x="170" y="252" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="271" font-size="12">0</text>
+<rect x="170.00" y="254" width="1070.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="705.00" y="271" text-anchor="middle">0</text>
+</g></svg>

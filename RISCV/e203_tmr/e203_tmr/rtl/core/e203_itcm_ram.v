@@ -43,6 +43,9 @@ module e203_itcm_ram(
     .MW(`E203_ITCM_RAM_MW),
     .AW(`E203_ITCM_RAM_AW)
   ) u_e203_itcm_gnrl_ram(
+  .ecc_raw(1'b0),
+  .ecc_single(),
+  .ecc_double(),
   .sd  (sd  ),
   .ds  (ds  ),
   .ls  (ls  ),

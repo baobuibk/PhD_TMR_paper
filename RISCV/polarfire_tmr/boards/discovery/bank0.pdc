@@ -1,0 +1,15 @@
+# MPFS-DISCO-KIT, MPFS095T-1FCSG325E. Official Rev2 schematic and DS50003630E.
+# Bank 0 only: fixed 1.8 V. GPIO Bank 1 / J45 is not used by this profile.
+set_iobank -bank_name Bank0 -vcci 1.80 -fixed true
+set_io -port_name {ref_clk_50mhz} -pin_name R18 -fixed true -io_std LVCMOS18 -DIRECTION INPUT
+set_io -port_name {reset_button_n} -pin_name U18 -fixed true -io_std LVCMOS18 -DIRECTION INPUT
+# FPGA receives FTDI TXD at W21; FPGA transmits to FTDI RXD at Y21.
+set_io -port_name {uart_rx} -pin_name W21 -fixed true -io_std LVCMOS18 -DIRECTION INPUT
+set_io -port_name {uart_tx} -pin_name Y21 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[0]} -pin_name T18 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[1]} -pin_name V17 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[2]} -pin_name U20 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[3]} -pin_name U21 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[4]} -pin_name AA18 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[5]} -pin_name V16 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT
+set_io -port_name {leds[6]} -pin_name U15 -fixed true -io_std LVCMOS18 -DIRECTION OUTPUT

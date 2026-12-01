@@ -1,0 +1,892 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>PolarFire — Thiết kế hệ thống Linux–TMR - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "PolarFire \u2014 Thi\u1ebft k\u1ebf h\u1ec7 th\u1ed1ng Linux\u2013TMR";
+        var mkdocs_page_input_path = "polarfire-system-design.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-nen-tang-va-phan-cong-xu-ly">1. Nền tảng và phân công xử lý</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-so-o-tong-the-va-hierarchy-rtl">2. Sơ đồ tổng thể và hierarchy RTL</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-giao-tiep-mssfabric">3. Giao tiếp MSS–fabric</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-cpu-tmr-va-bo-nho-cuc-bo">4. CPU TMR và bộ nhớ cục bộ</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#dtcm-ecc-truoc-voting">DTCM ECC trước voting</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-phuc-hoi-theo-muc-uu-tien-plic">5. Phục hồi theo mức ưu tiên PLIC</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#giu-lenh-gpio-trong-restore-thong-thuong">Giữ lệnh GPIO trong restore thông thường</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-loi-tiep-theo-va-uong-fail-safe">6. Lỗi tiếp theo và đường fail-safe</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-clock-reset-va-tinh-ben-cua-du-lieu">7. Clock, reset và tính bền của dữ liệu</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#8-ngoai-vi-va-dma-cua-mien-ieu-khien">8. Ngoại vi và DMA của miền điều khiển</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#9-lab-nap-firmware-tiem-loi-va-thu-thap">9. Lab: nạp firmware, tiêm lỗi và thu thập</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#giao-dien-ieu-khien">Giao diện điều khiển</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#oi-tuong-tiem-loi">Đối tượng tiêm lỗi</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#trinh-tu-mot-campaign">Trình tự một campaign</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#10-ip-vendor-rtl-mo-va-cac-bien-the-top">10. IP vendor, RTL mở và các biến thể top</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#11-ma-nguon-va-cach-xay-dung">11. Mã nguồn và cách xây dựng</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#12-trang-thai-kiem-chung">12. Trạng thái kiểm chứng</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">PolarFire — Thiết kế hệ thống Linux–TMR</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="thiet-ke-chi-tiet-he-thong-polarfire-soc-linuxtmr">Thiết kế chi tiết hệ thống PolarFire SoC Linux–TMR<a class="headerlink" href="#thiet-ke-chi-tiet-he-thong-polarfire-soc-linuxtmr" title="Permanent link">&para;</a></h1>
+<p>Trang này mô tả kiến trúc đã hiện thực trong repository trên <strong>MPFS-DISCO-KIT / MPFS095T-1FCSG325E</strong>, cập nhật sau khi bổ sung ECC DTCM và mailbox ứng dụng F-8. Mục tiêu là một SoC dị thể: miền hard CPU chạy Linux phục vụ xử lý và lưu trữ dữ liệu; miền CPU TMR trong fabric thực hiện điều khiển bare-metal và xử lý lỗi theo chính sách phần mềm.</p>
+<p>Đây là mô tả thiết kế và bằng chứng hiện có, không phải xác nhận hệ thống đã chạy trên kit. RTL, công cụ Linux và các snapshot tổng hợp đã có; bản mới có ECC chưa hoàn tất triển khai vật lý toàn MSS system. <a href="#12-trang-thai-kiem-chung">Bảng trạng thái kiểm chứng</a> phân biệt từng phạm vi.</p>
+<h2 id="1-nen-tang-va-phan-cong-xu-ly">1. Nền tảng và phân công xử lý<a class="headerlink" href="#1-nen-tang-va-phan-cong-xu-ly" title="Permanent link">&para;</a></h2>
+<p>PolarFire SoC có MSS gồm một E51 và bốn U54; nền HSS dùng E51 cho dịch vụ khởi động, còn Linux chạy trên U54. Việc phân phối hart phụ thuộc HSS/BSP, không mặc định mọi U54 đều dành cho collector. <a href="https://github.com/polarfire-soc/polarfire-soc-documentation/blob/master/applications-and-demos/asymmetric-multiprocessing/amp.md">Tài liệu MSS/HSS của Microchip</a>.</p>
+<p>Discovery Kit dùng MPFS095T-1FCSG325E, có DDR4, microSD và Ethernet để xây dựng nền Linux. Đây là tài nguyên nền board/reference; khả năng payload cụ thể phải được đo bằng ứng dụng. <a href="https://www.microchip.com/en-us/development-tool/mpfs-disco-kit">Thông tin kit của Microchip</a>.</p>
+<table>
+<thead>
+<tr>
+<th>Miền</th>
+<th>Bộ xử lý / tài nguyên</th>
+<th>Trách nhiệm trong thiết kế</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>High-performance</td>
+<td>Hard U54, Linux, DDR, SD, Ethernet</td>
+<td>Xử lý ảnh/payload, lưu file, truyền dữ liệu, quản lý và thu thập thí nghiệm</td>
+</tr>
+<tr>
+<td>Điều khiển TMR</td>
+<td>Ba replica RV32IMC trong fabric, ITCM/DTCM cục bộ</td>
+<td>Một luồng điều khiển, ISR quan trọng, đọc cảm biến và phát lệnh chấp hành</td>
+</tr>
+<tr>
+<td>Lab</td>
+<td>APB control, loader, injector, timestamp và FIFO</td>
+<td>Nạp/chạy firmware, phát mutation có thời điểm xác định, giữ log qua reset vận hành</td>
+</tr>
+<tr>
+<td>Giám sát an toàn</td>
+<td>Supervisor và safe latch được bảo vệ</td>
+<td>Phát hiện mất tin cậy của cặp còn lại, ép đầu ra an toàn và điều khiển reset/boot release</td>
+</tr>
+<tr>
+<td>Host PC</td>
+<td>Phân tích độc lập, SSH/SCP</td>
+<td>Lấy campaign hoàn chỉnh, kiểm tra hash và đối chiếu kết quả</td>
+</tr>
+</tbody>
+</table>
+<p>Ba replica TMR tạo <strong>một logical hart</strong>, không phải ba CPU chạy ba tác vụ độc lập. Hard MSS không được tính vào ba replica và nằm ngoài miền bảo vệ TMR. Linux và CPU TMR chạy hai chương trình khác nhau; CPU TMR không boot Linux.</p>
+<p>Việc dùng cấu hình FPGA không bay hơi nhằm giảm rủi ro upset ở configuration. Microchip mô tả configuration PolarFire có tính miễn nhiễm SEE nhờ công nghệ không bay hơi; điều này không bảo vệ mọi trạng thái SRAM, logic dùng chung hay phần mềm. Thiết kế không tiêm lỗi configuration và không nhận là đã được radiation-qualified. <a href="https://onlinedocs.microchip.com/oxy/GUID-A4316BA3-FB6F-4E56-BB63-1CF8AC7EA371-en-US-1/GUID-C34B2DD5-6AB6-49B4-9202-C2DD3219CBDC.html">Tài liệu configuration-cell của Microchip</a>.</p>
+<h2 id="2-so-o-tong-the-va-hierarchy-rtl">2. Sơ đồ tổng thể và hierarchy RTL<a class="headerlink" href="#2-so-o-tong-the-va-hierarchy-rtl" title="Permanent link">&para;</a></h2>
+<p><img alt="Hệ thống PolarFire với miền Linux MSS, miền lab và CPU TMR" src="../img/polarfire-design/system.svg" /></p>
+<p><a href="../img/polarfire-design/system.svg">Mở sơ đồ đầy đủ</a>. Ranh giới trong hình là ranh giới chức năng/reset; chưa chứng minh cách ly vật lý hoặc thời gian giữa MSS và miền an toàn. GPIO của bản lab hiện được kích thích và quan sát nội bộ, chưa phải kết nối cảm biến/actuator ra connector.</p>
+<pre><code class="language-text">MPFS_DISCOVERY_KIT                      reference Linux của Microchip
+├── MSS_WRAPPER_0                       hard MSS, DDR/SD/Ethernet của reference
+├── CLOCKS_AND_RESETS_0
+└── TMRO_APB_ROUTER                     router trên đường FIC3
+    ├── M → FIC_3_PERIPHERALS_0         giữ ngoại vi reference
+    └── L → TMRO_LAB                    tmro_mss_lab_component
+        └── u_lab                      tmro_mss_lab_top
+            ├── lab                    tmro_fi_lab: CDC, loader, FI và FIFO
+            └── u_soc                  e203_soc_top: DUT điều khiển
+                └── u_e203_subsys_top
+                    └── u_e203_subsys_main
+                        ├── u_e203_cpu_top
+                        │   ├── u_e203_cpu       ba core, voter, shadow, recovery
+                        │   └── gen_srams[0..2]  ITCM + DTCM/ECC riêng
+                        ├── u_soc_bus           ICB fabric và DMA
+                        ├── u_e203_subsys_plic / u_e203_subsys_clint
+                        ├── u_e203_subsys_perips APB và pin-mux
+                        └── u_safety_supervisor retained, ngoài main reset
+</code></pre>
+<p>Đây là hierarchy rút gọn theo chức năng; các tên trung gian bên trong <code>u_soc</code> xem trong RTL. <code>scripts/integrate_mss.tcl</code> chèn router/lab vào reference được pin tại commit <code>f09b6e0d545c69406dd1e3b4582c3827d6d79efd</code> của <a href="https://github.com/polarfire-soc/polarfire-soc-discovery-kit-reference-design">Discovery reference design</a>. Reference được giữ DDR, SD và Ethernet; dự án không viết lại MSS/Linux từ đầu.</p>
+<h2 id="3-giao-tiep-mssfabric">3. Giao tiếp MSS–fabric<a class="headerlink" href="#3-giao-tiep-mssfabric" title="Permanent link">&para;</a></h2>
+<p>Đường điều khiển là <strong>MSS → FIC3 APB → router → APB CDC → lab</strong>. Router chọn lab tại <code>0x40010000–0x40010FFF</code> và IPC ứng dụng tại <code>0x40011000–0x40011FFF</code>; địa chỉ ngoài hai aperture chuyển sang ngoại vi reference. <code>tmro_apb_cdc</code> giữ command bundle và dùng request/acknowledge toggle để truyền qua clock domain; APB chờ đến khi có phản hồi.</p>
+<p>Linux dùng driver <code>tmro_uio.c</code> và device-tree overlay <code>tmro-lab.dts</code>. Driver giữ clock FIC3 khi bind, cung cấp MMIO qua UIO và collector hiện <strong>polling</strong>. Trong SmartDesign hiện tại, pin <code>TMRO_LAB:irq</code> được đánh dấu unused, không nối vào MSS interrupt fabric. Không nhầm IRQ lab này với PLIC bên trong CPU TMR.</p>
+<table>
+<thead>
+<tr>
+<th>Góc nhìn</th>
+<th>Địa chỉ / dữ liệu</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Linux MMIO lab</td>
+<td>Base <code>0x40010000</code>, kích thước 4 KiB</td>
+</tr>
+<tr>
+<td>Linux MMIO IPC</td>
+<td>Base <code>0x40011000</code>, kích thước 4 KiB</td>
+</tr>
+<tr>
+<td>CPU TMR IPC</td>
+<td>Base <code>0x10012800</code>, endpoint sau majority voter</td>
+</tr>
+<tr>
+<td>CPU TMR ITCM</td>
+<td><code>0x80000000–0x8000FFFF</code>, 64 KiB dữ liệu</td>
+</tr>
+<tr>
+<td>CPU TMR DTCM</td>
+<td><code>0x90000000–0x9000FFFF</code>, 64 KiB dữ liệu</td>
+</tr>
+<tr>
+<td>Loader ITCM</td>
+<td>Thanh ghi address chứa byte offset <code>0x00000–0x0FFFF</code></td>
+</tr>
+<tr>
+<td>Loader DTCM</td>
+<td>Address bit16 = 1, lower16 là offset; ví dụ <code>0x10100</code> là DTCM offset <code>0x100</code></td>
+</tr>
+<tr>
+<td>FI RAM</td>
+<td>Domain chọn ITCM/DTCM; object address là offset <code>0..65532</code>, căn chỉnh 4 byte</td>
+</tr>
+</tbody>
+</table>
+<p>Địa chỉ CPU TMR không phải địa chỉ virtual Linux. Linux không truy cập trực tiếp <code>0x80000000</code> để coi đó là ITCM: collector phát giao dịch qua loader. Ghi loader broadcast đến ba bản sao, đọc loader đi qua majority voter. Probe của injector mới đọc riêng từng replica.</p>
+<p>Đã có <a href="../linux-tmr-ipc/">mailbox ứng dụng hai chiều F-8</a>: hai queue 4 slot, frame 36 byte với payload tối đa 16 byte, epoch, sequence và CRC-32. Firmware TMR nhận lệnh và trả kết quả qua bus đã vote khi đang chạy; Linux dùng endpoint UIO riêng. RTL/firmware và khối IPC riêng đã được kiểm tra, nhưng chưa chạy trên kit. Shared-DDR ring, RPMsg/OpenAMP và streaming payload lớn vẫn chưa hiện thực. Linux vẫn là miền quản lý tin cậy; chưa có cách ly đầy đủ trước Linux bị lỗi hoặc xâm nhập.</p>
+<p><img alt="Mailbox ứng dụng Linux–TMR" src="../img/polarfire-design/ipc.svg" /></p>
+<h2 id="4-cpu-tmr-va-bo-nho-cuc-bo">4. CPU TMR và bộ nhớ cục bộ<a class="headerlink" href="#4-cpu-tmr-va-bo-nho-cuc-bo" title="Permanent link">&para;</a></h2>
+<p><img alt="Kiến trúc CPU TMR và các giao diện phục hồi" src="../img/control-core/tmr-v1.svg" /></p>
+<p>Hình CPU thể hiện tổ chức core/recovery; phần ECC DTCM mới được mô tả riêng bên dưới. Các replica dùng profile RV32IMC, 32 GPR, machine-mode CSR và pipeline nông dẫn xuất E203. ITCM phục vụ fetch và truy cập loader; DTCM phục vụ dữ liệu/stack. Đây là lõi điều khiển không có nền MMU/cache để chạy Linux.</p>
+<table>
+<thead>
+<tr>
+<th>Thuộc tính core điều khiển</th>
+<th>Cấu hình hiện tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>ISA / ABI</td>
+<td>RV32IMC với Zicsr/Zifencei cho toolchain; không bật A/F/D trong profile TMR-oriented</td>
+</tr>
+<tr>
+<td>Luồng thực thi</td>
+<td>Một logical hart trên ba replica, không SMP</td>
+</tr>
+<tr>
+<td>Pipeline</td>
+<td>IFU/EXU nông; load/store và mul/div có thể cần nhiều chu kỳ</td>
+</tr>
+<tr>
+<td>Trạng thái integer</td>
+<td>32 GPR; x0 giữ bằng 0, không là target FI</td>
+</tr>
+<tr>
+<td>Theo dõi lệnh dài</td>
+<td>OITF hai entry trong profile V1</td>
+</tr>
+<tr>
+<td>Khôi phục</td>
+<td>Kênh capture/restore GPR, CSR và resume PC; inventory restore 16 CSR slot</td>
+</tr>
+<tr>
+<td>Bộ nhớ chương trình/dữ liệu</td>
+<td>ITCM 64 KiB và DTCM 64 KiB mỗi replica; không dùng DDR của Linux như local RAM mặc định</td>
+</tr>
+</tbody>
+</table>
+<p>Pipeline nông phục vụ lõi điều khiển gọn; không có nghĩa mọi lệnh hoàn tất trong hai chu kỳ, hoặc đã chứng minh tiết kiệm công suất trên kit. Tần số và deadline phải dựa trên implementation/workload cụ thể.</p>
+<p>Các giao diện execution-state/restore đưa GPR, CSR và resume PC qua ranh giới phục hồi rõ ràng. Dữ liệu được vote và lưu trong shadow được bảo vệ. Khi phục hồi, hệ thống drain các thao tác đang bay, đạt quiet point, đóng băng shadow, reset pipeline, restore trạng thái rồi tiếp tục tại PC đã lưu. Cập nhật shadow vẫn tiếp tục trong khoảng trì hoãn phục hồi và trong quá trình drain.</p>
+<p>ITCM và DTCM có ba controller/RAM riêng. Lệnh ghi bình thường được phát tới các bản sao; dữ liệu và phản hồi đọc được vote. ITCM hiện có bộ quét nền <strong>chỉ đọc</strong> để phát hiện sai khác, chưa tự ghi sửa. Việc reset pipeline không mặc nhiên khôi phục nội dung RAM. Chi tiết core tại <a href="../control-core-architecture/">kiến trúc baseline/TMR</a>.</p>
+<h3 id="dtcm-ecc-truoc-voting">DTCM ECC trước voting<a class="headerlink" href="#dtcm-ecc-truoc-voting" title="Permanent link">&para;</a></h3>
+<p><img alt="Đường dữ liệu DTCM với ECC riêng từng replica rồi voting" src="../img/polarfire-design/dtcm-ecc.svg" /></p>
+<p><a href="../img/polarfire-design/dtcm-ecc.svg">Mở sơ đồ ECC đầy đủ</a>.</p>
+<p>Mỗi byte dùng SECDED extended Hamming <code>(13,8)</code>: sửa một bit và phát hiện hai bit trong codeword 13 bit. Một từ 32 bit có bốn codeword, tổng <strong>32 bit dữ liệu + 20 bit kiểm tra</strong> mỗi replica. Cách này giữ byte/halfword write mask mà không thêm chuỗi đọc–sửa–ghi cho mỗi store.</p>
+<p>Dữ liệu được ECC sửa trước khi đi vào controller/voter. Lỗi không sửa được gắn với phản hồi đọc tương ứng; majority error đi theo đường bus/trap. Các sự kiện ECC cũng được tổng hợp vào trạng thái/IRQ bộ nhớ hiện có. <code>DTCM_MULTI</code> có thể chỉ ra nhiều replica cùng báo corrected, không tự chứng minh dữ liệu majority sai hoặc phải reset.</p>
+<p>ECC sửa <strong>đầu ra đọc</strong>, chưa có DTCM scrub tự động. Firmware cần đọc dữ liệu tin cậy tại địa chỉ căn chỉnh word rồi ghi lại, sau đó mới clear W1C/complete IRQ. Loader/firmware phải khởi tạo đủ bốn byte của mỗi từ trước lần đọc đầu, kể cả load byte, vì decoder kiểm tra cả từ. Dữ liệu/check bits không bị xóa bởi reset vận hành. <a href="../dtcm-ecc/">Thiết kế và kiểm chứng DTCM ECC</a>.</p>
+<h2 id="5-phuc-hoi-theo-muc-uu-tien-plic">5. Phục hồi theo mức ưu tiên PLIC<a class="headerlink" href="#5-phuc-hoi-theo-muc-uu-tien-plic" title="Permanent link">&para;</a></h2>
+<p>PLIC của CPU TMR phân xử giữa recovery và các interrupt ứng dụng. Recovery dùng ID 15; IRQ bộ nhớ dùng ID 14. Firmware đặt mức ưu tiên/enable/threshold để lựa chọn nguồn nào được claim trước. Một nguồn ứng dụng được đặt ưu tiên cao hơn recovery có thể được phục vụ trước khi phần cứng bắt đầu restoration.</p>
+<p>Luồng lỗi có thể phục hồi:</p>
+<ol>
+<li>Phát hiện một replica khác hai replica còn lại; voting vẫn cung cấp kết quả đúng theo fault model.</li>
+<li>Tạo yêu cầu recovery; các critical interrupt được cấu hình cao hơn có thể được phục vụ trước.</li>
+<li>Claim recovery ID 15 kích hoạt sequencer phần cứng; watchdog cung cấp đường fallback khi chờ claim quá lâu.</li>
+<li>Drain, freeze shadow, reset/restore pipeline và chuyển tới resume PC.</li>
+<li>Hoàn tất phục hồi, dọn yêu cầu đã lỗi thời và tiếp tục thực thi.</li>
+</ol>
+<p>Việc có nhiều IRQ ưu tiên cao không tự tạo một scheduler RTOS hay bảo đảm schedulability. Deadline, thời gian ISR, mức ưu tiên và thời gian trì hoãn phục hồi vẫn cần phân tích cho ứng dụng. Các hiệu ứng MMIO đã được ngoại vi chấp nhận không bị rollback bởi restore CPU.</p>
+<h3 id="giu-lenh-gpio-trong-restore-thong-thuong">Giữ lệnh GPIO trong restore thông thường<a class="headerlink" href="#giu-lenh-gpio-trong-restore-thong-thuong" title="Permanent link">&para;</a></h3>
+<p>Restore do lỗi có thể sửa dùng reset riêng pipeline/core, không reset GPIO/peripheral bus. Vì vậy, khi không có ghi cập nhật khác, các thanh ghi output/direction GPIO giữ lệnh cuối đã được CPU vote chấp nhận theo fault model một replica lỗi. Trường hợp này không ép GPIO về <code>SAFE_GPIO*_VALUE</code> và không cần boot ACK. Với PWM/UART qua IOF, waveform có thể tiếp tục chạy theo ngoại vi; giữ lệnh không có nghĩa đóng băng mọi mức chân.</p>
+<p>Các khoảng restoration đã đo trong snapshot benchmark là 40–45 chu kỳ. Thời gian giữ lệnh tổng còn phụ thuộc deferral/drain và clock thực tế; phải so với chu kỳ cập nhật, deadline và giới hạn giữ lệnh của actuator cụ thể. Chưa có phép đo actuator thật để kết luận thời gian này luôn không đáng kể.</p>
+<p>Chặn transaction mới và giữ chân qua reset là hai chức năng khác nhau. <code>safety_isolate</code> hiện do supervisor tạo; operational reset còn reset các thanh ghi GPIO. Muốn bỏ override safe/boot ACK nhưng vẫn giữ lệnh cuối qua reset toàn DUT, cần bổ sung state ngõ ra ngoài reset đó và điều kiện cập nhật/nhả chặn phù hợp; đây chưa phải hành vi RTL hiện tại.</p>
+<h2 id="6-loi-tiep-theo-va-uong-fail-safe">6. Lỗi tiếp theo và đường fail-safe<a class="headerlink" href="#6-loi-tiep-theo-va-uong-fail-safe" title="Permanent link">&para;</a></h2>
+<p>Supervisor theo dõi disagreement đã được qualify và ghi nhận replica nghi ngờ. Nếu cặp replica trước đó được tin cậy không còn đồng thuận, hoặc trạng thái sai khác trở nên mơ hồ theo detector hiện có, supervisor ưu tiên containment thay cho quyết định trì hoãn của phần mềm. Đây là phát hiện <strong>mất đồng thuận quan sát được</strong>, không phải bộ đếm phát hiện mọi upset vật lý thứ hai; lỗi chưa biểu hiện và lỗi common-mode có thể nằm ngoài khả năng phát hiện.</p>
+<table>
+<thead>
+<tr>
+<th>Trạng thái</th>
+<th>Hành động</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>RUN</code></td>
+<td>Theo dõi các so sánh hợp lệ, ghi nhận suspect và theo dõi phục hồi</td>
+</tr>
+<tr>
+<td><code>ISOLATE</code></td>
+<td>Set safe latch, ép đầu ra GPIO/pin-mux về cấu hình an toàn, ngừng phát DMA mới</td>
+</tr>
+<tr>
+<td><code>RESET</code></td>
+<td>Giữ safe, yêu cầu reset miền vận hành DUT</td>
+</tr>
+<tr>
+<td><code>BOOT</code></td>
+<td>Nhả reset để firmware boot, tiếp tục giữ đầu ra safe; chờ boot acknowledgement cùng điều kiện khỏe</td>
+</tr>
+<tr>
+<td><code>LOCKED</code></td>
+<td>Giữ safe/reset khi boot timeout hoặc lỗi nghiêm trọng theo FSM; cần external reset</td>
+</tr>
+</tbody>
+</table>
+<p>Các giá trị mặc định của module là isolate 2 chu kỳ, reset 16 chu kỳ, settle 8 chu kỳ và boot timeout 65.536 chu kỳ; phải kiểm tra override ở cấu hình sử dụng trước khi đổi sang thời gian thực. Thời gian từ mutation tới safe còn bao gồm latency phát hiện/qualification, không bằng riêng <code>ISOLATE_CYCLES</code>.</p>
+<p>Supervisor và safe latch có lưu trữ triplicated với majority feedback. Chúng nằm ngoài main operational reset để giữ trạng thái qua reboot. DMA ngừng <strong>phát lệnh mới</strong> khi safe; một write đã được bus nhận không thể thu hồi. Khi boot đủ điều kiện, safe mới được nhả. Cấu hình safe phải chọn theo mạch thật: UART idle, CS không chọn, I2C nhả open-drain, PWM/enable về mức phù hợp; mức điện tại connector chưa được đo trong chiến dịch hiện có.</p>
+<p>Đường này reset miền DUT, <strong>không reset toàn bộ chip/MSS/Linux</strong>. Lab/FIFO tiếp tục ghi log. ECC uncorrectable hiện tạo phản hồi bus/trap và sự kiện bộ nhớ, chưa được thêm như một trigger riêng của retained supervisor. <a href="../supervisor-hardening/">Chi tiết supervisor</a> và <a href="../fail-safe-testing/">fail-safe toàn SoC</a>.</p>
+<h2 id="7-clock-reset-va-tinh-ben-cua-du-lieu">7. Clock, reset và tính bền của dữ liệu<a class="headerlink" href="#7-clock-reset-va-tinh-ben-cua-du-lieu" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Miền / reset</th>
+<th>Thiết kế hiện tại</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSS/FIC3</td>
+<td>Clock/reset từ reference; Linux driver giữ clock FIC3, HSS/BSP phải cấu hình đúng trước MMIO</td>
+</tr>
+<tr>
+<td>Clock HF DUT</td>
+<td>Cổng <code>clk_50mhz</code>; tên cổng/nguồn 50 MHz không chứng minh timing đã đạt</td>
+</tr>
+<tr>
+<td>Clock LF</td>
+<td>Component chia HF theo 1.526, khoảng 32,765 kHz nếu HF thực là 50 MHz; không phải RTC chính xác</td>
+</tr>
+<tr>
+<td>FIC3 → DUT</td>
+<td>APB CDC toggle; timestamp lấy trong clock DUT</td>
+</tr>
+<tr>
+<td>Fail-safe operational reset</td>
+<td>Reset main DUT, giữ supervisor/safe latch, lab/FIFO và MSS; không xóa nội dung TCM</td>
+</tr>
+<tr>
+<td>Lab command <code>DUT_RESET</code></td>
+<td>Reset ngoài vào DUT qua <code>lab_dut_reset_n</code>; khác reset main do supervisor, có thể reset cả AON/supervisor của DUT; lab/MSS vẫn tách biệt</td>
+</tr>
+<tr>
+<td>Reset chung của lab/fabric</td>
+<td>Xóa lab, FIFO và CDC; khác operational reset</td>
+</tr>
+<tr>
+<td>Mất nguồn toàn board</td>
+<td>Không bảo đảm sự kiện chưa drain/fsync còn tồn tại trong filesystem</td>
+</tr>
+</tbody>
+</table>
+<p>Profile FPGA dùng <code>FPGA_SOURCE</code> và <code>TMRO_BOARD_FI</code>; các hook được kiểm chứng với core/AON/RAM cùng nguồn clock và RF bằng flip-flop. Chưa suy rộng sang gated-clock ASIC hoặc latch RF. Clock/reset/control logic dùng chung vẫn là một phần ranh giới rủi ro.</p>
+<h2 id="8-ngoai-vi-va-dma-cua-mien-ieu-khien">8. Ngoại vi và DMA của miền điều khiển<a class="headerlink" href="#8-ngoai-vi-va-dma-cua-mien-ieu-khien" title="Permanent link">&para;</a></h2>
+<p>Các ngoại vi dưới đây là RTL mã nguồn mở trong fabric, khác với ngoại vi hard MSS phục vụ Linux. UART/SPI/I2C/PWM/GPIO tái sử dụng từ E203; DMA <code>tmro_icb_dma.sv</code> là IP mới của dự án. Ngoại vi và DMA hiện là một bản dùng chung sau voter, không tự trở thành TMR.</p>
+<table>
+<thead>
+<tr>
+<th>Khối</th>
+<th>Base CPU TMR</th>
+<th>PLIC ID</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HMR / recovery / safety ABI</td>
+<td><code>0x10012000</code></td>
+<td>Recovery 15, memory 14</td>
+</tr>
+<tr>
+<td>GPIO-A / GPIO-B</td>
+<td><code>0x11000000</code> / <code>0x10040000</code></td>
+<td>Chung 16</td>
+</tr>
+<tr>
+<td>UART0 / 1 / 2</td>
+<td><code>0x10013000</code> / <code>0x10023000</code> / <code>0x10033000</code></td>
+<td>3 / 4 / 5</td>
+</tr>
+<tr>
+<td>QSPI boot</td>
+<td><code>0x10014000</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>SPI1 / 2</td>
+<td><code>0x10024000</code> / <code>0x10034000</code></td>
+<td>7 / 8</td>
+</tr>
+<tr>
+<td>PWM, bốn timer / 16 channel</td>
+<td><code>0x10015000</code></td>
+<td>9–12</td>
+</tr>
+<tr>
+<td>I2C0 / 1</td>
+<td><code>0x10025000</code> / <code>0x10035000</code></td>
+<td>13 / chung 16</td>
+</tr>
+<tr>
+<td>DMA</td>
+<td><code>0x10043000</code></td>
+<td>Chung 16</td>
+</tr>
+<tr>
+<td>CLINT / PLIC</td>
+<td><code>0x02000000</code> / <code>0x0C000000</code></td>
+<td>Timer/software interrupt và bộ phân xử</td>
+</tr>
+</tbody>
+</table>
+<p>ISR ID 16 phải kiểm tra mọi nguồn GPIO-A/B, I2C1 và DMA rồi clear nguồn/complete. Pin-mux dùng hai bank GPIO-A/B; wrapper fabric-only mở 20 chân mỗi bank, nhưng bản MSS lab chưa xuất tất cả ra pin top-level.</p>
+<p>DMA một kênh truyền word 32 bit, một giao dịch đang chờ, có lựa chọn tăng/giữ địa chỉ và tối đa 16.384 word mỗi descriptor. Nó truy cập DTCM và các page ngoại vi được whitelist; không có scatter/gather, byte transfer hoặc pacing tự động theo FIFO. CPU được ưu tiên trước DMA ở PPI; loader được ưu tiên trước DMA tại cổng DTCM ngoài. Phải drain/abort DMA trước loader hoặc snapshot: <code>QUIET</code> xác nhận CPU dừng, chưa xác nhận mọi ngoại vi tự trị idle. <a href="../tmr-open-soc/">Memory map, IOF và API DMA</a>.</p>
+<h2 id="9-lab-nap-firmware-tiem-loi-va-thu-thap">9. Lab: nạp firmware, tiêm lỗi và thu thập<a class="headerlink" href="#9-lab-nap-firmware-tiem-loi-va-thu-thap" title="Permanent link">&para;</a></h2>
+<h3 id="giao-dien-ieu-khien">Giao diện điều khiển<a class="headerlink" href="#giao-dien-ieu-khien" title="Permanent link">&para;</a></h3>
+<p>Các offset dưới đây tương đối với Linux base <code>0x40010000</code>; không trộn với base HMR của CPU TMR.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Chức năng</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00/04</code></td>
+<td>ID <code>0x54464931</code>, ABI <code>0x00010000</code></td>
+</tr>
+<tr>
+<td><code>0x08/0C</code></td>
+<td>ARM/ABORT/CLEAR/DUT_RESET và status</td>
+</tr>
+<tr>
+<td><code>0x10–1C</code></td>
+<td>Count 0/1/2, trigger, timeout, sample period, trial ID</td>
+</tr>
+<tr>
+<td><code>0x20–38</code></td>
+<td>Hai descriptor replica/object, XOR mask và delay</td>
+</tr>
+<tr>
+<td><code>0x40–4C</code></td>
+<td>Tick diagnostic, FIFO count và dropped</td>
+</tr>
+<tr>
+<td><code>0x50–6C</code></td>
+<td>Ready/boot/monitor/PC, GPIO output và stimulus</td>
+</tr>
+<tr>
+<td><code>0x70/78</code></td>
+<td>Software IRQ yêu cầu công việc và capture enable</td>
+</tr>
+<tr>
+<td><code>0x80–9C</code>, <code>0xA0</code></td>
+<td>Head FIFO 8 word và POP</td>
+</tr>
+<tr>
+<td><code>0xB0–C0</code></td>
+<td>Loader address/data/command/status/result</td>
+</tr>
+<tr>
+<td><code>0xC4/C8</code></td>
+<td>HOLD/LAUNCH, QUIET và ENTRY PC</td>
+</tr>
+<tr>
+<td><code>0xCC</code></td>
+<td>Capabilities F-7 = <code>0xF</code>: baseline, loader watchdog, CSR FI, TCM FI</td>
+</tr>
+<tr>
+<td><code>0xD0/D4/D8</code></td>
+<td>Domain và object address của hai slot</td>
+</tr>
+</tbody>
+</table>
+<p>Collector kiểm tra ID/ABI/capabilities trước các lệnh ghi. Loader có watchdog 65.536 chu kỳ mặc định; timeout vào quarantine, không dùng lại response muộn và chặn launch/giao dịch tiếp theo cho tới reset lab/fabric. Watchdog này không cứu được APB khi FIC3 mất clock/reset.</p>
+<h3 id="oi-tuong-tiem-loi">Đối tượng tiêm lỗi<a class="headerlink" href="#oi-tuong-tiem-loi" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Domain</th>
+<th>Đối tượng</th>
+<th>Cơ chế / giới hạn</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>GPR x1–x31</td>
+<td>XOR tại storage từng replica, không tiêm x0; ACK chứa pre/post</td>
+</tr>
+<tr>
+<td>1</td>
+<td>CSR whitelist</td>
+<td>Mutate storage sau cập nhật bình thường, kiểm tra mask; không phải lệnh CSR do Linux thực thi trên DUT</td>
+</tr>
+<tr>
+<td>2</td>
+<td>ITCM</td>
+<td>HOLD/QUIET, drain, raw RMW/probe riêng replica; chọn lane 32 bit trong word 64 bit</td>
+</tr>
+<tr>
+<td>3</td>
+<td>DTCM</td>
+<td>HOLD/QUIET, raw RMW/probe; bypass sửa đầu ra và giữ check bits ECC khi mutation</td>
+</tr>
+</tbody>
+</table>
+<p>Hai slot chạy tuần tự, cùng domain trong một ARM. Delay slot hai tính từ ACK slot trước cộng latency FSM, nên khoảng cách thực phải lấy từ timestamp ACK. Với RAM, mask=0 là probe, không được đếm như một upset. Tiêm RAM đang chạy không quiesce và tiêm check bits DTCM trực tiếp từ MSS chưa hiện thực; check-bit coverage hiện đến từ testbench.</p>
+<p>Hard U54 nằm ngoài các hook fabric: có công cụ PC/OpenOCD halt–read–XOR–write–forced-read–resume cho GPR/CSR và công cụ Linux yêu cầu MSS L2 ECC injection qua debugfs BSP. Các backend này mới kiểm tra protocol/mock trên server, chưa có kết quả mutation silicon. MSS L2 ECC khác ECC DTCM của soft CPU. <a href="../extended-fault-injection/">ABI và giới hạn F-7</a>.</p>
+<h3 id="trinh-tu-mot-campaign">Trình tự một campaign<a class="headerlink" href="#trinh-tu-mot-campaign" title="Permanent link">&para;</a></h3>
+<ol>
+<li>Boot HSS/Linux của reference phù hợp, bind UIO và giữ FIC3 hoạt động.</li>
+<li>Dừng/abort DMA khi cần; HOLD và chờ QUIET. Nạp binary RV32 bắt đầu <code>0x80000000</code>, tối đa 64 KiB, rồi đọc lại. Collector hiện không phải ELF loader; chuẩn bị dữ liệu/khởi tạo DTCM phù hợp ECC trước khi chạy.</li>
+<li>Đặt ENTRY, LAUNCH và chờ boot counter mới cùng READY. Entry/started được giữ ngoài reset DUT để reboot lab vào ITCM đã nạp, thay vì QSPI chưa gắn trong wrapper.</li>
+<li>Chọn baseline/count=0 hoặc FI/count=1/2; đặt trigger/mask/delay/timeout, ARM và yêu cầu critical IRQ của fixture.</li>
+<li>Lab phát mutation theo clock DUT, ghi ACK và thay đổi monitor/GPIO/reset. Timestamp 64 bit là thời điểm DUT; thời điểm Linux đọc file không phải thời điểm fault.</li>
+<li>Collector drain FIFO, lưu <code>events.bin</code>, chữ ký <code>memory.csv</code>, metadata, verifier result và manifest SHA-256. FIFO mặc định 256 record × 32 byte; overflow/dropped hoặc log không đầy đủ làm acquisition không hợp lệ.</li>
+<li>Với lỗi đơn, kiểm tra kết quả điều khiển và restoration; với lỗi kép dẫn tới fail-safe, kiểm tra safe/reset/boot rồi kích <strong>job mới</strong>. Kết quả job mới không chứng minh job bị ngắt đã hoàn thành.</li>
+<li>Kết thúc capture, drain và hoàn tất manifest trước khi PC dùng SCP lấy campaign. Không chép một campaign đang chạy để coi là kết quả hoàn chỉnh.</li>
+</ol>
+<p>Mỗi record 32 byte little-endian gồm flags, tick-low/high, monitor, PC, GPIO-B và hai payload. ACK ghi pre/post; record thay đổi chỉ phản ánh quan sát đã lấy mẫu, không chứng minh mọi store actuator hay mức điện tại chân. Verifier tách <code>acquisition_valid</code> khỏi <code>dut_functional_pass</code>.</p>
+<p>PC lấy dữ liệu qua Ethernet/RJ45 của kit; có thể dùng adapter USB–Ethernet ở phía PC. Thiết kế chưa có USB Ethernet gadget trên USB-C. USB-C phục vụ các chức năng nguồn/debug/UART theo board. <a href="../mss-fault-injection/#chay-va-lay-du-lieu">Hướng dẫn deploy và SCP</a>.</p>
+<h2 id="10-ip-vendor-rtl-mo-va-cac-bien-the-top">10. IP vendor, RTL mở và các biến thể top<a class="headerlink" href="#10-ip-vendor-rtl-mo-va-cac-bien-the-top" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Nguồn / vai trò</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>MSS và kết nối DDR/SD/Ethernet</td>
+<td>Hard IP và reference Microchip; giữ nền Linux</td>
+</tr>
+<tr>
+<td>Clock/reset/init</td>
+<td>Các component reference như PF_CCC, CORERESET_PF, PFSOC_INIT_MONITOR; cấu hình theo reference/BSP</td>
+</tr>
+<tr>
+<td>Interconnect/cầu reference</td>
+<td>CoreAPB3, AXI/AHB và các IP được reference sử dụng; không đồng nhất với bus của CPU TMR</td>
+</tr>
+<tr>
+<td>TMR CPU, shadow, voter, supervisor, DTCM ECC</td>
+<td>RTL dự án dùng chung từ <code>RISCV/e203_tmr/e203_tmr/rtl/</code></td>
+</tr>
+<tr>
+<td>UART/SPI/I2C/PWM/GPIO của DUT</td>
+<td>RTL E203 mã nguồn mở; không cần thay bằng vendor IP cùng tên</td>
+</tr>
+<tr>
+<td>DMA điều khiển</td>
+<td><code>tmro_icb_dma.sv</code>, IP dự án; không phải COREAXI4DMACONTROLLER của reference</td>
+</tr>
+<tr>
+<td>Lab/router/CDC và công cụ Linux/host</td>
+<td><code>RISCV/polarfire_tmr/</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>filelist/mss_ip_requirements.tsv</code> liệt kê tập download của reference, không phải danh sách IP tối thiểu đều được instantiate. Các mục MIV_RV32/MIV_ESS trong danh mục vendor không có nghĩa CPU TMR đã bị thay bằng Mi-V. TMR ở đây vẫn dùng lõi điều khiển của dự án.</p>
+<table>
+<thead>
+<tr>
+<th>Top / flow</th>
+<th>Mục đích</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>MPFS_DISCOVERY_KIT</code></td>
+<td>Reference MSS Linux + router + lab + DUT; đích hệ thống dị thể</td>
+</tr>
+<tr>
+<td><code>tmro_mss_lab_top/component</code></td>
+<td>Ranh giới fabric/lab để mô phỏng và tích hợp SmartDesign</td>
+</tr>
+<tr>
+<td><code>polarfire_tmr_top</code></td>
+<td>SoC fabric-only, không có MSS/Linux</td>
+</tr>
+<tr>
+<td><code>discovery_tmr_top</code></td>
+<td>Bring-up ROM/UART/LED riêng, không thay thế MSS campaign</td>
+</tr>
+<tr>
+<td><code>e203_cpu_top</code></td>
+<td>Tổng hợp CPU dưới dạng block nội bộ; không ánh xạ bus ICB/APB thành chân package</td>
+</tr>
+</tbody>
+</table>
+<p>Bản bring-up độc lập có clock CPU chia xuống 12,5 MHz và pinout riêng; không áp pinout hay kết quả đó cho bản MSS lab. <a href="../discovery-kit-bringup/">Mapping kit và bring-up</a>.</p>
+<h2 id="11-ma-nguon-va-cach-xay-dung">11. Mã nguồn và cách xây dựng<a class="headerlink" href="#11-ma-nguon-va-cach-xay-dung" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Chức năng</th>
+<th>File / thư mục chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Reference integration</td>
+<td><code>RISCV/polarfire_tmr/scripts/prepare_mss.py</code>, <code>scripts/integrate_mss.tcl</code></td>
+</tr>
+<tr>
+<td>APB router / CDC</td>
+<td><code>rtl/tmro_apb_router.sv</code>, <code>rtl/tmro_apb_cdc.sv</code> trong port PolarFire</td>
+</tr>
+<tr>
+<td>Lab/FIFO/loader</td>
+<td><code>rtl/tmro_fi_lab.sv</code>, <code>rtl/tmro_mss_lab_top.sv</code>, <code>rtl/tmro_mss_lab_component.sv</code></td>
+</tr>
+<tr>
+<td>Core/TCM/recovery</td>
+<td>Canonical <code>rtl/core/</code>, <code>rtl/redundancy_cell/e203_cpu_triple.sv</code>, <code>tcm_voter.sv</code></td>
+</tr>
+<tr>
+<td>ECC RAM</td>
+<td>Canonical <code>rtl/core/e203_dtcm_ram.v</code>, <code>rtl/general/sirv_sim_ram.v</code></td>
+</tr>
+<tr>
+<td>Safety</td>
+<td>Canonical <code>rtl/redundancy_cell/safety_supervisor.sv</code> và reset/pad integration trong subsystem</td>
+</tr>
+<tr>
+<td>Driver / collection</td>
+<td><code>RISCV/polarfire_tmr/linux/</code></td>
+</tr>
+<tr>
+<td>Host verification</td>
+<td><code>RISCV/polarfire_tmr/host/</code></td>
+</tr>
+<tr>
+<td>Inventory / tests</td>
+<td>Canonical <code>filelist/</code>, <code>sim/cases.txt</code>, <code>tb/</code>; port <code>filelist/</code>, <code>tb/</code></td>
+</tr>
+</tbody>
+</table>
+<p>Chạy từ <code>RISCV/polarfire_tmr/</code>, chọn thư mục output mới:</p>
+<pre><code class="language-bash"># Mô phỏng SoC + loader/FI + ECC/voting, không cần board.
+python scripts/run_lab_tests.py --top tb_tcm_ecc_lab --work build/design-ecc-lab
+
+# Tổng hợp riêng block CPU TMR có ECC.
+python scripts/build_libero.py --top cpu --work build/design-cpu
+
+# Tích hợp toàn reference MSS đã checkout đúng commit; cần vault/IP tương thích.
+python scripts/prepare_mss.py --reference /path/to/discovery-reference \
+  --work build/design-mss --offline --generate --synthesize
+</code></pre>
+<p>Lệnh cuối là flow xây dựng <strong>bản hiện tại</strong>, không tái tạo tự động số liệu F-6 trước ECC. Đường reference/vault/runtime cần thay theo môi trường; hướng dẫn đầy đủ tại <a href="../polarfire-install-simulation/">cài đặt IP/mô phỏng</a> và <a href="../polarfire-port/">Libero/Questa</a>. Các lệnh này không gọi PROGRAMDEVICE; board implementation cần PDC/SDC đúng bản tích hợp và kiểm chứng timing.</p>
+<p>Hai sơ đồ mới được sinh lại bằng:</p>
+<pre><code class="language-bash">python scripts/draw_platform_architecture.py
+</code></pre>
+<h2 id="12-trang-thai-kiem-chung">12. Trạng thái kiểm chứng<a class="headerlink" href="#12-trang-thai-kiem-chung" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Snapshot / phạm vi</th>
+<th>Bằng chứng</th>
+<th>Điều chưa được suy ra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>F-6, toàn Discovery reference + hard MSS + lab/DUT trước ECC</td>
+<td><a href="../data/mss-lab/linux-mss-system-synthesis.json">Synthesis với IP vendor thật</a>: 69.293 LUT, 26.668 SLE, 215 RAM1K20, 153 RAM64x12 theo báo cáo snapshot</td>
+<td>Không đại diện cho RTL ECC mới; không chứng minh Linux boot hoặc timing board</td>
+</tr>
+<tr>
+<td>F-7, mở rộng CSR/TCM FI trước ECC</td>
+<td><a href="../data/extended-fi/validation.json">Validation F-7</a>: RTL/tool/software theo các phạm vi ghi trong manifest</td>
+<td>Không phải chiến dịch hard-MSS injection vật lý</td>
+</tr>
+<tr>
+<td>Bản DTCM ECC mới</td>
+<td><a href="../data/dtcm-ecc/validation.json">Validation ECC</a>: 93.451 kiểm tra codeword, 31 ca tích hợp, synthesis CPU block và audit ba nhóm RAM PASS</td>
+<td>Chưa tổng hợp lại toàn MSS system với ECC, chưa board execution</td>
+</tr>
+<tr>
+<td>Netlist CPU ECC</td>
+<td>252 RAM1K20; mỗi nhóm 64 khối dữ liệu ITCM/DTCM + 20 khối ECC</td>
+<td>Không chứng minh cách ly placement hoặc radiation tolerance</td>
+</tr>
+<tr>
+<td>Timing CPU ECC</td>
+<td>Synthesis clock suy diễn yêu cầu 100 MHz: slack −18,917 ns, ước lượng 20,9 MHz</td>
+<td>Timing chưa đạt; không xác nhận chạy 50 MHz hoặc tần số trên kit</td>
+</tr>
+</tbody>
+</table>
+<p>Bản tích hợp thực tế vẫn cần hoàn tất: full-MSS synthesis với ECC hiện tại, constraints và P&amp;R/timing, HSS/kernel/DTB/UIO đúng board, kiểm chứng boot/campaign/SCP trên kit, mapping cảm biến/actuator và mức fail-safe điện thực tế. Deadline điều khiển, throughput xử lý ảnh, công suất và độ tin cậy bức xạ là các phép đánh giá riêng.</p>
+<p>Các thành phần RTL/firmware hiện có tạo một reference system có thể phát triển ứng dụng; trạng thái này chưa đồng nghĩa một hệ thống flight-ready hoặc một bản programming image hoàn chỉnh đã kiểm chứng trên board.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../dtcm-ecc/" class="btn btn-neutral float-left" title="DTCM — ECC SECDED"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../polarfire-install-simulation/" class="btn btn-neutral float-right" title="PolarFire — Cài đặt IP và mô phỏng">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../dtcm-ecc/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../polarfire-install-simulation/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

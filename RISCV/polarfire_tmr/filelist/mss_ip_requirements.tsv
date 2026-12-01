@@ -1,0 +1,37 @@
+# Reference commit f09b6e0d545c69406dd1e3b4582c3827d6d79efd
+# Full reference download list; not a minimal instantiated-IP dependency closure.
+# * = version not pinned by reference; select a release compatible with Libero 2026.1.
+vendor	library	name	version	repository
+Actel	SgCore	PF_OSC	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_CCC	*	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	CORERESET_PF	*	www.microchip-ip.com/repositories/DirectCore
+Microsemi	SgCore	PFSOC_INIT_MONITOR	*	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	COREAXI4INTERCONNECT	2.9.100	www.microchip-ip.com/repositories/DirectCore
+Actel	SgCore	PF_CLK_DIV	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_DRI	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_NGMUX	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_PCIE	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_TX_PLL	*	www.microchip-ip.com/repositories/SgCore
+Actel	SgCore	PF_XCVR_REF_CLK	*	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	CoreAPB3	4.2.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREAXI4DMACONTROLLER	2.2.107	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	CoreGPIO	3.2.102	www.microchip-ip.com/repositories/DirectCore
+Actel	SystemBuilder	PF_SRAM_AHBL_AXI	*	www.microchip-ip.com/repositories/SgCore
+Actel	Simulation	CLK_GEN	*	www.microchip-ip.com/repositories/SgCore
+Actel	Simulation	RESET_GEN	*	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	corepwm	4.5.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREI2C	7.2.101	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	CoreUARTapb	5.7.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	CoreTimer	2.0.103	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREJTAGDEBUG	4.0.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREAXITOAHBL	3.6.101	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREAHBTOAPB3	3.2.101	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	CoreAHBLite	6.1.101	www.microchip-ip.com/repositories/DirectCore
+Microsemi	MiV	MIV_RV32	3.1.200	www.microchip-ip.com/repositories/DirectCore
+Actel	SystemBuilder	MIV_ESS	2.0.200	www.microchip-ip.com/repositories/SgCore
+Actel	SystemBuilder	PF_DDR3	2.4.124	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	CORESPI	5.2.104	www.microchip-ip.com/repositories/SgCore
+Actel	DirectCore	COREUART	5.7.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREFFT	8.1.100	www.microchip-ip.com/repositories/DirectCore
+Actel	DirectCore	COREFIR_PF	3.0.121	www.microchip-ip.com/repositories/DirectCore
+Microchip	MiV	MIV_IHC	2.0.100	www.microchip-ip.com/repositories/DirectCore

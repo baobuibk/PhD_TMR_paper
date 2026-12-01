@@ -29,6 +29,39 @@ RVTEST_CODE_BEGIN
 # region from where the program itself is loaded (ITCM, 0x8000_0000), so
 # placing the stack near the top of DTCM can't collide with program code or
 # data. 16-byte aligned per the RISC-V calling convention.
+# HMR/TMR: give every integer register a defined value before C code runs. A C
+# interrupt handler saves registers that were never written; in lockstep such
+# values are not guaranteed to agree between replicas, and in 4-state simulation
+# their X propagates through the DTCM ECC and hangs the core. gp is already 0.
+li x1, 0
+li x4, 0
+li x5, 0
+li x6, 0
+li x7, 0
+li x8, 0
+li x9, 0
+li x10, 0
+li x11, 0
+li x12, 0
+li x13, 0
+li x14, 0
+li x15, 0
+li x16, 0
+li x17, 0
+li x18, 0
+li x19, 0
+li x20, 0
+li x21, 0
+li x22, 0
+li x23, 0
+li x24, 0
+li x25, 0
+li x26, 0
+li x27, 0
+li x28, 0
+li x29, 0
+li x30, 0
+li x31, 0
 li   sp, 0x9000fff0
 
 call main

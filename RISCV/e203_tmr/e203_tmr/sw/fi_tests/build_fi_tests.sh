@@ -13,8 +13,9 @@
 # 02_tb/sw/toolchain/ (runs natively from Git Bash; no WSL needed).
 # Override with RISCV_PREFIX=<path/prefix->.
 #
-# Image conversion is identical to riscv-tests/isa/Makefile's %.dump rule:
-# objcopy -O verilog, then sed @800->@000 and @00002FB8->@00002000.
+# HMR/TMR: GCC 13-compatible ISA flags; disable build-id to preserve the boot
+# entry and rebase exported bytes by -0x80000000 without changing ELF addresses.
+# Set FI_IMAGE_DIR to keep generated images outside sw/images/.
 #
 # The TB detects the end of a test when the core commits the instruction at
 # write_tohost (riscv-tests env). The prebuilt ISA images have it at
@@ -33,7 +34,7 @@ winpwd() { pwd -W 2>/dev/null || pwd; }
 SCRIPT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && winpwd)"
 HB_DIR="$(cd "${SCRIPT_DIR}/../.." && winpwd)"
 RVT_DIR="${HB_DIR}/sw/riscv-tests"
-GEN_DIR="${HB_DIR}/sw/images"
+GEN_DIR="${FI_IMAGE_DIR:-${HB_DIR}/sw/images}"
 TC_BIN="${HB_DIR}/02_tb/sw/toolchain/riscv64-unknown-elf-toolchain-10.2.0-2020.12.8-x86_64-w64-mingw32/riscv64-unknown-elf-toolchain-10.2.0-2020.12.8-x86_64-w64-mingw32/bin"
 RISCV_PREFIX="${RISCV_PREFIX:-riscv64-unknown-elf-}"
 
@@ -49,15 +50,15 @@ build_one() {
   local name="$1"; shift
   local out="${GEN_DIR}/${name}"
   echo "==> ${name}  (defines: $*)"
-  "${GCC}" -march=rv32imac -mabi=ilp32 -static -mcmodel=medany \
+  "${GCC}" -march="${RISCV_MARCH:-rv32imac_zicsr_zifencei}" -mabi=ilp32 -static -mcmodel=medany \
     -fvisibility=hidden -nostdlib -nostartfiles -mno-relax \
+    -Wl,--build-id=none -Dmbadaddr=0x343 \
     -I"${RVT_DIR}/env/p" -I"${RVT_DIR}/isa/macros/scalar" \
     -T"${RVT_DIR}/env/p/link.ld" "$@" ${C_FLAGS:-} \
     ${CRT_SRC:+"${CRT_SRC}"} "${SRC}" -o "${out}"
   "${OBJDUMP}" --disassemble-all "${out}" > "${out}.dump"
-  "${OBJCOPY}" -O verilog "${out}" "${out}.verilog"
-  sed -i 's/@800/@000/g' "${out}.verilog"
-  sed -i 's/@00002FB8/@00002000/g' "${out}.verilog"
+  # HMR/TMR: keep ELF CPU addresses; rebase only the exported byte image.
+  "${OBJCOPY}" -O verilog --change-addresses=-0x80000000 "${out}" "${out}.verilog"
   cp -f "${out}.verilog" "${out}.riscv.verilog"
   local tohost
   tohost="$(sed -n 's/^\([0-9a-f]\{8\}\) <write_tohost>:.*/\1/p' "${out}.dump")"

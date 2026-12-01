@@ -1,0 +1,78 @@
+{
+ "change": "PLIC triplicated by default",
+ "rtl_sha256": {
+  "rtl/perips/sirv_plic_top.v": "f5984f8b5ae4b37ec55f52b2571cc774e76962138097831817694daa387aadb3",
+  "rtl/perips/sirv_plic_man.v": "93f38177e0e0f07a8a92502c2fd1625bea43459facb2c605573bf2ceb0097adf",
+  "rtl/perips/sirv_LevelGateway.v": "54663f97a6cdb2182f70039e85396998ecd3107c5d5ea3c5da7df1c4095aa0b4",
+  "tb/unit/tb_plic_tmr.sv": "48d4cb069042e89a17aa9c1bf36679c91bc7ad48c13ccebd537a61797bfda4c6"
+ },
+ "unit_test": {
+  "log_sha256": "23793162570dd878d469533f12db6f248ef907ad681281ef4df0e04ce465148e",
+  "lines": [
+   "[PLIC] fault-free cycles=100000 tmr_mismatch=0 single_mismatch=0",
+   "[PLIC] injections=378 tmr_output_visible=0 tmr_state_not_repaired=0",
+   "[PLIC] pipeline-flop upsets needing a second clock=4 still_divergent_after_two=0",
+   "[PLIC] single-copy control: injections=126 output_visible=94",
+   "TEST_PASS"
+  ]
+ },
+ "regression": {
+  "tmr": "236/236",
+  "single": "127/127",
+  "legacy_controls": "12/12"
+ },
+ "tmr_benchmarks": {
+  "runs": 20,
+  "passed": 20,
+  "cycles_identical_to_previous": true,
+  "profiles": [
+   "tmro",
+   "e203"
+  ]
+ },
+ "lab_synthesis": {
+  "luts": 66707,
+  "sles": 23308,
+  "ram1k20": 252,
+  "ram64x12": 106,
+  "plic_copy_sles": {
+   "0": 170,
+   "2": 170,
+   "1": 170
+  },
+  "previous": {
+   "luts": 65737,
+   "sles": 22981
+  }
+ },
+ "place_and_route": {
+  "build": "standalone Discovery TMR bring-up SoC, boot_power.S, 12.5 MHz core clock",
+  "only_rtl_difference_from_previous": [
+   "sirv_LevelGateway.v",
+   "sirv_plic_man.v",
+   "sirv_plic_top.v"
+  ],
+  "previous": {
+   "lut4": 52097,
+   "dff": 26656,
+   "core_setup_slack_ns": 17.208,
+   "core_hold_slack_ns": 0.053
+  },
+  "current": {
+   "lut4": 53161,
+   "dff": 26996,
+   "usram": 12,
+   "lsram": 252,
+   "core_setup_slack_ns": 17.545,
+   "core_hold_slack_ns": 0.072,
+   "design_worst_setup_slack_ns": 16.046,
+   "design_worst_hold_slack_ns": 0.069,
+   "timing_violations": "none (multi-corner)"
+  },
+  "not_repeated": [
+   "single-core post-layout build",
+   "power estimate",
+   "full MSS platform synthesis"
+  ]
+ }
+}

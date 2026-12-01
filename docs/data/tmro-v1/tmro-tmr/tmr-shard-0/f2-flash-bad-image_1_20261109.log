@@ -1,0 +1,41 @@
+
+****** xsim v2026.1 (64-bit)
+  **** SW Build 6511674 on Tue Jun 16 11:01:26 MDT 2026
+  **** IP Build 6504888 on Tue Jun 09 09:05:25 MDT 2026
+  **** SharedData Build 6501428 on Mon Jun 08 17:34:18 MDT 2026
+  **** Start of session at: Mon Nov  9 05:08:35 2026
+    ** Copyright 1986-2022 Xilinx, Inc. All Rights Reserved.
+    ** Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+
+source xsim.dir/tb_top_sim/xsim_script.tcl
+# xsim {tb_top_sim} -testplusarg TESTCASE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/critical-control -testplusarg DUMPWAVE=0 -testplusarg SEED=1 -testplusarg SPI_LOADER=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/spi-loader.verilog -testplusarg FOLLOWUP_CSV=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/followup/f2-flash-bad-image.csv -testplusarg FOLLOWUP_GPIO=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/followup/f2-flash-bad-image-gpio.csv -testplusarg FOLLOWUP_SIGNATURE=/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/followup/f2-flash-bad-image.sig -testplusarg FOLLOWUP_CASE=31 -wdb {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/waves/f2-flash-bad-image_1_20261109.wdb} -autoloadwcfg -tclbatch {/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/snap_followup_spi/dump_f2-flash-bad-image.tcl}
+Time resolution is 10 ps
+source /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/snap_followup_spi/dump_f2-flash-bad-image.tcl
+## log_wave [get_objects /tb_top/pw_*]
+## open_vcd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/validation/tmr/shard-0/waves/f2-flash-bad-image.vcd
+## log_vcd [get_objects /tb_top/pw_fu_*]
+## run -all
+!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!!
+TESTCASE=                                                                                                                                                                                                     /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/critical-control
+~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+[SPI] SPI_LOAD: ITCM not written by the testbench; boot from SPI flash at 0x20000000
+[SPI] loader file /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/images/spi-loader.verilog
+[SPI] program image: 616 bytes at flash offset 0x1000 (4 unset bytes written as 0)
+[SPI] flash 0x0000: 100142b7  flash 0x1000: 00000093
+[SPI] flash READ #1 at 1860200: address 0x000000, data 100142b7
+[SPI] flash READ #2 at 3129000: address 0x000048, data 20001537
+[SPI] flash READ #3 at 3298600: address 0x00002c, data 00450513
+[SPI] flash READ #4 at 3634600: address 0x000024, data 00052383
+[SPI] first instruction at 0x80000000 executed at cycle 64197 (time 25691000)
+[SPI] flash READ transactions 39, data bytes 960, first address 0x000000, last address 0x000ffc
+[SPI] ITCM (all copies) compared with the image: 616 bytes, 0 mismatches
+[FOLLOWUP-INJECT] case=31 cycle=60001 core=0 target=0 bit=0 pre=000000dc post=000000dd phase=-1
+[FOLLOWUP-INJECT] case=31 cycle=60014 core=1 target=0 bit=0 pre=000000dc post=000000dd phase=-1
+[FOLLOWUP-RESULT] case=31 outcome=BAD_FLASH_LOCKED checks=191178 injections=2 first=60001 second=60014 fatal=60064 recoveries=0 resets=2 release=59984 start=60001 finish=-1 response=-59985 deadline=2400 signature=0
+TEST_PASS [FOLLOWUP]
+$finish called at time : 519888 ns : File "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/tb/tb_followup.svh" Line 270
+run: Time (s): cpu = 00:00:00.04 ; elapsed = 00:00:12 . Memory (MB): peak = 1523.656 ; gain = 8.004 ; free physical = 4455 ; free virtual = 33719
+## close_vcd
+## quit
+INFO: xsimkernel Simulation Memory Usage: 330720 KB (Peak: 369760 KB), Simulation CPU Usage: 14310 ms
+INFO: [Common 17-206] Exiting xsim at Mon Nov  9 05:08:52 2026...

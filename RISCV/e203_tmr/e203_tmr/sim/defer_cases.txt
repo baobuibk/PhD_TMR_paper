@@ -1,0 +1,12 @@
+# Defer-benefit sweep: same stored RF SEU, deferred (PLIC claim, RCV_MODE=1) vs immediate (RCV_MODE=0).
+# +FOLLOWUP_DELAY is the offset of the SEU after the critical job is released (hfclk edges).
+followup|defer-clean-claim|critical-control|+FOLLOWUP_CASE=0
+followup|defer-clean-imm|critical-immediate|+FOLLOWUP_CASE=0
+followup|defer-claim-d0|critical-control|+FOLLOWUP_CASE=1 +FOLLOWUP_DELAY=0
+followup|defer-imm-d0|critical-immediate|+FOLLOWUP_CASE=16 +FOLLOWUP_DELAY=0
+followup|defer-claim-d300|critical-control|+FOLLOWUP_CASE=1 +FOLLOWUP_DELAY=300
+followup|defer-imm-d300|critical-immediate|+FOLLOWUP_CASE=16 +FOLLOWUP_DELAY=300
+followup|defer-claim-d600|critical-control|+FOLLOWUP_CASE=1 +FOLLOWUP_DELAY=600
+followup|defer-imm-d600|critical-immediate|+FOLLOWUP_CASE=16 +FOLLOWUP_DELAY=600
+followup|defer-claim-d1200|critical-control|+FOLLOWUP_CASE=1 +FOLLOWUP_DELAY=1200
+followup|defer-imm-d1200|critical-immediate|+FOLLOWUP_CASE=16 +FOLLOWUP_DELAY=1200

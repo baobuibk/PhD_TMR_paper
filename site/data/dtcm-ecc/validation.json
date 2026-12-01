@@ -1,0 +1,110 @@
+{
+  "passed": true,
+  "feature": "Byte SECDED DTCM before TMR voting",
+  "codeword": {
+    "data_bits": 8,
+    "check_bits": 5,
+    "per_word_data_bits": 32,
+    "per_word_check_bits": 20
+  },
+  "unit_checks": 93451,
+  "integrated_cases": 31,
+  "checks": {
+    "codeword": {
+      "passed": true,
+      "source_current": true,
+      "codeword_checks": 93451,
+      "evidence": "build/dtcm-ecc-unit-final/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-unit-final/results.json": "f082a57041cc7566a5223237455e3bd444c3d187abfa3065bdd7c332356dce79",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-unit-final/simulation.log": "98a0b787acda2175cde6296dfd794639f2af47cebb80bf89112d58d3f29c8100"
+      }
+    },
+    "controller": {
+      "passed": true,
+      "source_current": true,
+      "codeword_checks": null,
+      "evidence": "build/dtcm-ecc-ctrl-final/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-ctrl-final/results.json": "b015ace4cd001db9ced7fb179d651e07dcd7be8cd9a2f18eedff0125173189b7",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-ctrl-final/simulation.log": "e7197456917706ff396327a4db430bb2aee2cf2ba61e89907579f74e13216bdc"
+      }
+    },
+    "tmr_lab": {
+      "passed": true,
+      "source_current": true,
+      "codeword_checks": null,
+      "evidence": "build/dtcm-ecc-tmr-parity-final-03/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-tmr-parity-final-03/results.json": "4ae2e18b8ad69183eef8873cc4118b8b4a37e750d3efa0b7369ea4ea1d8e4469",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-tmr-parity-final-03/simulation.log": "372c637d11538892a8ba6aa99400f407c9354ac84240baa44e4c58234bd1203d"
+      }
+    },
+    "tmr": {
+      "passed": true,
+      "total": 21,
+      "completed": 21,
+      "passed_cases": 21,
+      "source_current": true,
+      "evidence": "build/dtcm-ecc-regression-final/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-regression-final/manifest.json": "b110aa1d60175a696a9cfc1a790e156ceec2a718e8f7715c01ebb90464f17d52",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-regression-final/results.json": "f1c9d3c940e332ed1baf9f8b06b51a891cde5e6c1421434e8cb00dba08b427ef"
+      }
+    },
+    "single": {
+      "passed": true,
+      "total": 8,
+      "completed": 8,
+      "passed_cases": 8,
+      "source_current": true,
+      "evidence": "build/dtcm-ecc-single-final/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-single-final/manifest.json": "2f339b6ea25c0d9f142b16768fa3ab69bc7795a66436fb8736c9079e9f84e542",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-single-final/results.json": "1e478ef6d919a4de00dfc4fd9fe840502a29135a9e82b7692c2ba0bfff591a87"
+      }
+    },
+    "fpga": {
+      "passed": true,
+      "total": 2,
+      "completed": 2,
+      "passed_cases": 2,
+      "source_current": true,
+      "evidence": "build/dtcm-ecc-fpga-final/results.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-fpga-final/manifest.json": "30e9dd86514327298a1ced579ad54bf5279363ea5b279b00a5be19e7a85c2fff",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-fpga-final/results.json": "09c8418d98084f3fbfe527fa24f29c49782367c65b99ecd2f142d861202b338f"
+      }
+    },
+    "cpu_synthesis": {
+      "passed": true,
+      "source_current": true,
+      "dtcm_ecc_check_blocks": {
+        "0": 20,
+        "1": 20,
+        "2": 20
+      },
+      "timing": {
+        "requested_mhz": 100.0,
+        "estimated_mhz": 20.9,
+        "slack_ns": -18.917,
+        "timing_met": false,
+        "scope": "Unrouted inferred-clock estimate, not board timing signoff"
+      },
+      "scope": "PolarFire MPFS095T CPU top synthesis and structural TMR audit; no route/timing signoff",
+      "evidence": "build/dtcm-ecc-cpu-synthesis-01/final-block-mode-verification/audited-result.json",
+      "artifacts_sha256": {
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/dtcm-ecc-cpu-synthesis-01/project/synthesis/e203_cpu_top.srr": "22ac4a59211e3d806100438eb3677be4f1bf8a2d4807271e5d46abc6d47fd5c0",
+        "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/check_netlist.py": "2474ed999176f7fc9b07fcb8ad06b7091f581a6d2b2e41f46f245cac01fcdb93",
+        "build/dtcm-ecc-cpu-synthesis-01/final-block-mode-verification/audited-result.json": "34ed329f8edf5ca5d6ad36542d3b34de02144cf3f27b8056a33acffa81b34e9a"
+      }
+    }
+  },
+  "timing_closed": false,
+  "limitations": [
+    "CPU synthesis has negative inferred-clock slack; no board operating frequency is established",
+    "No autonomous DTCM writeback scrubber",
+    "SECDED guarantees are per byte codeword; no arbitrary multi-bit/common-mode coverage",
+    "Board execution, physical fault injection, place-and-route and timing signoff unverified"
+  ]
+}

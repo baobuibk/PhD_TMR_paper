@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>DTCM — ECC SECDED - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "DTCM \u2014 ECC SECDED";
+        var mkdocs_page_input_path = "dtcm-ecc.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">DTCM — ECC SECDED</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#to-chuc-va-pham-vi-bao-ve">Tổ chức và phạm vi bảo vệ</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#bao-loi-va-sua-noi-dung">Báo lỗi và sửa nội dung</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#tuong-thich-tiem-loi">Tương thích tiêm lỗi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#kiem-chung-va-tai-lap">Kiểm chứng và tái lập</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#pham-vi-tong-hop-cpu">Phạm vi tổng hợp CPU</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua-kiem-chung-cua-ban-ecc">Kết quả kiểm chứng của bản ECC</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">DTCM — ECC SECDED</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="dtcm-ecc-secded-ket-hop-tmr">DTCM: ECC SECDED kết hợp TMR<a class="headerlink" href="#dtcm-ecc-secded-ket-hop-tmr" title="Permanent link">&para;</a></h1>
+<p>DTCM hiện có ECC trên từng bản sao RAM, trước tầng majority voting. ITCM không thay đổi. Đường ECC này độc lập với macro ECC stock E203 vốn chưa có implementation đầy đủ.</p>
+<h2 id="to-chuc-va-pham-vi-bao-ve">Tổ chức và phạm vi bảo vệ<a class="headerlink" href="#to-chuc-va-pham-vi-bao-ve" title="Permanent link">&para;</a></h2>
+<p>Mỗi byte dùng extended Hamming <strong>(13,8)</strong>: 8 bit dữ liệu, 4 bit Hamming và 1 bit parity tổng. Một từ DTCM 32 bit có <strong>20 bit kiểm tra</strong>, tương ứng 52 bit lưu trữ logic mỗi bản sao. TMR giữ ba bản sao, tổng cộng 156 bit cho mỗi từ dữ liệu logic 32 bit, chưa tính chi phí ánh xạ RAM FPGA.</p>
+<p>SECDED theo byte giữ nguyên write mask: ghi byte/halfword chỉ cập nhật dữ liệu và check bits của byte được chọn, không cần đọc–sửa–ghi cả từ. Giao thức vẫn dùng lịch đọc RAM hiện có; chưa có bằng chứng timing sau place-and-route cho đường decode ECC mới.</p>
+<table>
+<thead>
+<tr>
+<th>Tình huống trong một codeword 13 bit</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không lỗi</td>
+<td>Trả dữ liệu bình thường</td>
+</tr>
+<tr>
+<td>Lật một bit dữ liệu</td>
+<td>Sửa dữ liệu ở đầu ra, báo corrected</td>
+</tr>
+<tr>
+<td>Lật một bit kiểm tra</td>
+<td>Giữ dữ liệu đúng, báo corrected</td>
+</tr>
+<tr>
+<td>Lật hai bit</td>
+<td>Báo uncorrectable; không cam kết dữ liệu trả về đúng</td>
+</tr>
+<tr>
+<td>Mỗi byte có một lỗi riêng</td>
+<td>Các byte được sửa độc lập</td>
+</tr>
+<tr>
+<td>Từ ba bit trong cùng codeword</td>
+<td>Ngoài bảo đảm SECDED; có thể bị sửa nhầm hoặc không phát hiện</td>
+</tr>
+</tbody>
+</table>
+<p>ECC không bảo vệ mọi lỗi địa chỉ, controller hoặc lỗi chung giữa các replica. Các khối đó vẫn dựa vào cơ chế TMR và giới hạn fault model của hệ thống.</p>
+<h2 id="bao-loi-va-sua-noi-dung">Báo lỗi và sửa nội dung<a class="headerlink" href="#bao-loi-va-sua-noi-dung" title="Permanent link">&para;</a></h2>
+<p>Dữ liệu đã giải mã đi vào DTCM controller rồi mới được vote. Lỗi không sửa được được gắn vào <strong>phản hồi đọc tương ứng</strong>, giữ ổn định khi backpressure; phản hồi ghi không nhận nhầm lỗi tồn từ lần đọc trước. Một replica báo lỗi có thể được hai replica còn lại outvote. Nếu majority báo lỗi, đường bus/trap hiện có nhận lỗi; ECC không tự tạo thêm một trigger fail-safe mới.</p>
+<p>Trong TMR, một lần đọc corrected hoặc uncorrectable được chấp nhận cũng tạo sự kiện trên cờ <code>HMR_MEM_STATUS.DTCM_ERR[2:0]</code>, địa chỉ lỗi, bộ đếm và memory IRQ hiện có. Đây là cờ tổng hợp lỗi ECC/voting/controller, không phải các bộ đếm CE/UE riêng. <code>DTCM_MULTI</code> có thể được đặt khi nhiều replica cùng được ECC sửa đúng; không được diễn giải riêng bit này thành mất majority hay lỗi thứ hai cần reset.</p>
+<p><strong>Sửa đầu ra không sửa nội dung RAM.</strong> Firmware cần căn địa chỉ về đầu từ (<code>địa_chỉ_lỗi &amp; ~3</code>), đọc dữ liệu corrected/voted rồi ghi lại bằng store bình thường để tái tạo check bits. Sau khi ghi sửa mới clear các cờ W1C và complete memory IRQ. Chỉ ghi sửa khi lần đọc trả dữ liệu tin cậy; majority uncorrectable đi theo đường bus/trap, không được coi payload là dữ liệu đã sửa. Chưa bổ sung bộ scrub tự động cho DTCM. Reset hoạt động giữ cả dữ liệu lẫn check RAM. Firmware/loader phải khởi tạo đầy đủ bốn byte của mỗi từ sẽ được đọc bằng ghi bình thường, kể cả trước một lệnh load byte/halfword, vì decoder kiểm tra cả từ 32 bit; việc testbench zero cả data/parity không phải cơ chế khởi tạo phần cứng.</p>
+<h2 id="tuong-thich-tiem-loi">Tương thích tiêm lỗi<a class="headerlink" href="#tuong-thich-tiem-loi" title="Permanent link">&para;</a></h2>
+<p>Trong profile <code>TMRO_BOARD_FI</code>, cổng FI đã quiesce dùng <code>ecc_raw</code> khi bộ tiêm DTCM đang busy:</p>
+<ul>
+<li>Đọc raw trả dữ liệu vật lý, không trả dữ liệu đã ECC sửa.</li>
+<li>Mutation ghi dữ liệu và <strong>giữ nguyên check bits</strong>, tạo lỗi thực sự đối với decoder.</li>
+<li>Trở lại truy cập bình thường thì ECC hoạt động trở lại trước voting.</li>
+</ul>
+<p>Cổng MSS hiện tiêm vào data bits. Testbench riêng tiêm cả data/check bits; chưa có giao diện MSS tiêm tùy ý mọi bit của codeword.</p>
+<h2 id="kiem-chung-va-tai-lap">Kiểm chứng và tái lập<a class="headerlink" href="#kiem-chung-va-tai-lap" title="Permanent link">&para;</a></h2>
+<p>Chạy từ <code>RISCV/polarfire_tmr/</code>, dùng cùng môi trường Questa/Libero đã cấu hình:</p>
+<pre><code class="language-bash">python scripts/run_lab_tests.py --top tb_dtcm_ecc --work build/ecc-unit
+python scripts/run_lab_tests.py --top tb_dtcm_ecc_ctrl --work build/ecc-controller
+python scripts/run_lab_tests.py --top tb_tcm_ecc_lab --work build/ecc-tmr-lab
+python scripts/run_questa.py --work build/ecc-regression \
+  --images ../e203_tmr/e203_tmr/build/tmro-v1/images --groups all \
+  --only 'rv32ui-p-l*,rv32ui-p-sb,rv32ui-p-sh,rv32ui-p-sw,mem-dtcm-*,mem-core-rf-c0-dtcm-*,mem-nofault,f2-control-clean,f2-control-rf-single,f2-rf-double-gap8,ecc-dtcm-*'
+python scripts/run_questa.py --core single --groups isa \
+  --work build/ecc-single --images ../e203_tmr/e203_tmr/build/tmro-v1/images \
+  --only 'rv32ui-p-lb,rv32ui-p-lbu,rv32ui-p-lh,rv32ui-p-lhu,rv32ui-p-lw,rv32ui-p-sb,rv32ui-p-sh,rv32ui-p-sw'
+python scripts/run_questa.py --fpga-model --work build/ecc-fpga \
+  --images ../e203_tmr/e203_tmr/build/tmro-v1/images \
+  --only 'f2-control-rf-single,f2-rf-double-gap8'
+python scripts/build_libero.py --top cpu --work build/ecc-cpu-synthesis
+</code></pre>
+<p>Mỗi <code>--work</code> phải là thư mục mới. Test tops unit/controller được liệt kê trong <code>filelist/dtcm_ecc_tb.f</code> của project canonical; runner cũng hỗ trợ tìm top trong <code>tb/</code> canonical.</p>
+<ul>
+<li><code>tb_dtcm_ecc</code>: 256 giá trị byte × 4 lane × (13 lỗi đơn + 78 cặp lỗi kép), cùng byte masks, giữ địa chỉ và raw FI; <strong>93.451 kiểm tra</strong>.</li>
+<li><code>tb_dtcm_ecc_ctrl</code>: corrected read, lỗi kép chỉ ở parity vẫn phải báo bus error, backpressure, masked store và giữ RAM qua reset.</li>
+<li><code>tb_tcm_ecc_lab</code>: tiêm lỗi dữ liệu vật lý vào cả ba replica; ECC phục hồi dữ liệu ngay cả khi majority của dữ liệu raw sai; ghi lại dữ liệu xóa điều kiện lỗi ECC; lỗi kép ở parity vẫn tạo sự kiện có địa chỉ, và majority uncorrectable trả bus error.</li>
+<li>Hồi quy tích hợp: tải/lưu byte, halfword, word; lỗi DTCM từng replica; kết hợp lỗi RF/DTCM và phục hồi/fail-safe của workload điều khiển.</li>
+</ul>
+<p>Kết quả mới được ghi riêng với các snapshot F-6/F-7 trước ECC. Số tài nguyên và các tổng regression lịch sử trong paper không tự trở thành phép đo của cấu hình ECC mới. Các kết quả thực thi xem <a href="../data/dtcm-ecc/validation.json">báo cáo ECC</a>.</p>
+<h3 id="pham-vi-tong-hop-cpu">Phạm vi tổng hợp CPU<a class="headerlink" href="#pham-vi-tong-hop-cpu" title="Permanent link">&para;</a></h3>
+<p><code>build_libero.py --top cpu</code> dùng <strong>block mode</strong> vì các cổng ICB/APB của CPU là giao diện nội bộ. Không ánh xạ các bus này thành chân package. Với project CPU cũ, bật bằng <code>project_settings -block_mode TRUE</code> rồi tổng hợp lại; không chèn <code>set_option -disable_io_insertion</code> vào Additional Options vì Libero quản lý tùy chọn này. Cách dùng block flow được mô tả trong <a href="https://onlinedocs.microchip.com/oxy/GUID-AFCB5DCC-964F-4BE7-AA46-C756FA87ED7B-en-US-22/GUID-FDAEB233-DEC2-417A-BE54-07259F52AB82.html">tài liệu Microchip</a>.</p>
+<h2 id="ket-qua-kiem-chung-cua-ban-ecc">Kết quả kiểm chứng của bản ECC<a class="headerlink" href="#ket-qua-kiem-chung-cua-ban-ecc" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Phạm vi</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Codeword, data/check-bit injection, masked stores và raw FI</td>
+<td>PASS — 93.451 kiểm tra</td>
+</tr>
+<tr>
+<td>DTCM controller: backpressure, bus error, ghi byte và reset</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>SoC lab: ECC trước voting, parity-only event, majority UE và ghi sửa</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>CPU TMR: load/store, FI DTCM/RF và control recovery/fail-safe</td>
+<td>21/21 PASS</td>
+</tr>
+<tr>
+<td>CPU một core: load/store byte, halfword, word</td>
+<td>8/8 PASS</td>
+</tr>
+<tr>
+<td>Profile RAM FPGA: control workload với lỗi đơn/kép</td>
+<td>2/2 PASS</td>
+</tr>
+<tr>
+<td>Libero/Synplify: CPU TMR ở block mode</td>
+<td>SYNTHESIS PASS</td>
+</tr>
+<tr>
+<td>Audit netlist với checker ECC cập nhật</td>
+<td>PASS — ba nhóm RAM, mỗi nhóm có 64 LSRAM dữ liệu và 20 LSRAM ECC</td>
+</tr>
+</tbody>
+</table>
+<p>Tổng cộng <strong>31 ca tích hợp PASS</strong>, ngoài ba testbench chuyên biệt. Netlist CPU dùng <strong>252 RAM1K20</strong>. Audit yêu cầu đủ 20 khối parity trong từng replica, không chỉ tăng ngưỡng tổng RAM để bỏ qua sai khác so với cấu hình trước ECC. Các hash nguồn/kết quả nằm trong <a href="../data/dtcm-ecc/validation.json">validation.json</a>.</p>
+<p><strong>Timing chưa đạt:</strong> báo cáo synthesis CPU block với clock suy diễn yêu cầu 100 MHz có slack <strong>−18,917 ns</strong>, tần số ước lượng <strong>20,9 MHz</strong>. Đây là ước lượng trước định tuyến của khối CPU, không phải tần số đo trên kit và không xác lập khả năng chạy ở 50 MHz. Synthesis thành công không đồng nghĩa timing closure. Chưa tổng hợp lại toàn bộ MSS system với ECC, chưa place-and-route và chưa chạy trên board cho bản mở rộng này.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../tmro-v1-testing/" class="btn btn-neutral float-left" title="V1 — Hiện thực và kiểm chứng"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../polarfire-system-design/" class="btn btn-neutral float-right" title="PolarFire — Thiết kế hệ thống Linux–TMR">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../tmro-v1-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../polarfire-system-design/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

@@ -1,0 +1,474 @@
+$date
+	Thu Nov  5 11:29:44 2026
+$end
+$version
+	Icarus Verilog
+$end
+$timescale
+	1ps
+$end
+$scope module replay_tb $end
+$var wire 8 ! bad [7:0] $end
+$var reg 1 " clk $end
+$var reg 8 # env [7:0] $end
+$var reg 1 $ fi_fire $end
+$var reg 8 % fi_index [7:0] $end
+$var reg 32 & pre [31:0] $end
+$scope module top $end
+$var wire 8 ' bad [7:0] $end
+$var wire 1 ( claim $end
+$var wire 1 " clk $end
+$var wire 8 ) env [7:0] $end
+$var wire 1 $ fi_fire $end
+$var wire 8 * fi_index [7:0] $end
+$var wire 2 + mon_state [1:0] $end
+$var wire 32 , mon_wd [31:0] $end
+$var wire 1 - penable $end
+$var wire 1 . psel $end
+$var wire 1 / reset_n $end
+$var wire 1 0 request $end
+$var wire 32 1 pwdata [31:0] $end
+$var wire 32 2 prdata [31:0] $end
+$var wire 12 3 paddr [11:0] $end
+$var wire 1 4 irq $end
+$var wire 32 5 fi_mask [31:0] $end
+$var wire 1 6 enabled $end
+$var wire 1 7 done $end
+$var reg 1 8 completed $end
+$var reg 8 9 cycle [7:0] $end
+$var reg 8 : errors [7:0] $end
+$var reg 1 ; injected $end
+$var reg 1 < outstanding $end
+$var reg 4 = service_age [3:0] $end
+$var reg 1 > started $end
+$scope module dut $end
+$var wire 12 ? PADDR [11:0] $end
+$var wire 1 " PCLK $end
+$var wire 1 - PENABLE $end
+$var wire 1 @ PREADY $end
+$var wire 1 / PRESETn $end
+$var wire 1 . PSEL $end
+$var wire 1 A PSLVERR $end
+$var wire 32 B PWDATA [31:0] $end
+$var wire 1 C PWRITE $end
+$var wire 1 D abort_wait $end
+$var wire 1 E drain_tmo $end
+$var wire 16 F dtcm_err_addr [15:0] $end
+$var wire 3 G dtcm_err_ev [2:0] $end
+$var wire 1 H dtcm_multi_ev $end
+$var wire 1 I dtcm_resync_ev $end
+$var wire 1 6 enable $end
+$var wire 1 J enter_wait $end
+$var wire 1 K err_onehot $end
+$var wire 3 L error [2:0] $end
+$var wire 1 M error_event $end
+$var wire 3 N error_mask [2:0] $end
+$var wire 3 O error_masked [2:0] $end
+$var wire 1 ( hmr_claim $end
+$var wire 16 P itcm_err_addr [15:0] $end
+$var wire 3 Q itcm_err_ev [2:0] $end
+$var wire 1 R itcm_multi_ev $end
+$var wire 1 S itcm_scrub_hit $end
+$var wire 1 T leave_idle $end
+$var wire 1 U limit_hit $end
+$var wire 1 V mem_ctrl_wr $end
+$var wire 1 W mem_err_any_ev $end
+$var wire 1 X mem_status_w1c $end
+$var wire 1 4 o_hmr_irq $end
+$var wire 1 Y o_hmr_mem_irq $end
+$var wire 1 Z o_scrub_en $end
+$var wire 16 [ o_scrub_interval [15:0] $end
+$var wire 1 \ recover_complete $end
+$var wire 1 7 recover_done $end
+$var wire 1 ] retract_evt $end
+$var wire 1 ^ retry_exhausted $end
+$var wire 1 _ s_apb_wr $end
+$var wire 1 ` scrub_pass_ev $end
+$var wire 1 a status_w1c $end
+$var wire 1 b tcm_ctrl_err_ev $end
+$var wire 1 c wd_fire $end
+$var wire 1 d wd_recover $end
+$var wire 3 e sticky_clr [2:0] $end
+$var wire 1 f s_apb_hit $end
+$var wire 4 g s_apb_addr [3:0] $end
+$var wire 1 h recover_en $end
+$var wire 1 i o_hmr_irq_retract $end
+$var wire 1 j error_any $end
+$var wire 3 k auto_mask_set [2:0] $end
+$var reg 32 l PRDATA [31:0] $end
+$var reg 2 m cd_cnt_d [1:0] $end
+$var reg 2 n cd_cnt_q [1:0] $end
+$var reg 1 o drain_tmo_q $end
+$var reg 16 p dtcm_err_addr_q [15:0] $end
+$var reg 3 q dtcm_err_q [2:0] $end
+$var reg 1 r dtcm_multi_q $end
+$var reg 32 s err_cnt_q [31:0] $end
+$var reg 1 t error_any_q $end
+$var reg 1 u hmr_enable_q $end
+$var reg 3 v hmr_error_mask_q [2:0] $end
+$var reg 1 w irq_en_q $end
+$var reg 1 x irq_pend_q $end
+$var reg 32 y irq_tmo_q [31:0] $end
+$var reg 16 z itcm_err_addr_q [15:0] $end
+$var reg 3 { itcm_err_q [2:0] $end
+$var reg 1 | itcm_multi_q $end
+$var reg 32 } mem_err_cnt_q [31:0] $end
+$var reg 1 ~ mem_irq_en_q $end
+$var reg 3 !" perm_q [2:0] $end
+$var reg 32 "" rcv_cnt_q [31:0] $end
+$var reg 1 #" rcv_mode_q $end
+$var reg 3 $" retract_sr_q [2:0] $end
+$var reg 4 %" retry_cnt_q [3:0] $end
+$var reg 32 &" scrub_cnt_q [31:0] $end
+$var reg 1 '" scrub_en_q $end
+$var reg 1 (" scrub_hit_q $end
+$var reg 16 )" scrub_interval_q [15:0] $end
+$var reg 2 *" state_d [1:0] $end
+$var reg 2 +" state_q [1:0] $end
+$var reg 3 ," sticky_q [2:0] $end
+$var reg 1 -" tcm_ctrl_err_q $end
+$var reg 1 ." tcm_resync_q $end
+$var reg 32 /" tmo_cnt_q [31:0] $end
+$var reg 1 0" tmo_flag_q $end
+$var reg 1 1" unrec_q $end
+$var reg 32 2" wd_cnt_q [31:0] $end
+$var reg 1 3" wd_started_q $end
+$var reg 7 4" win_cnt_q [6:0] $end
+$upscope $end
+$upscope $end
+$upscope $end
+$enddefinitions $end
+#0
+$dumpvars
+bx 4"
+x3"
+bx 2"
+x1"
+x0"
+bx /"
+x."
+x-"
+bx ,"
+bx +"
+b0 *"
+bx )"
+x("
+x'"
+bx &"
+bx %"
+bx $"
+x#"
+bx ""
+bx !"
+x~
+bx }
+x|
+bx {
+bx z
+bx y
+xx
+xw
+bx v
+xu
+xt
+bx s
+xr
+bx q
+bx p
+xo
+bx n
+b0 m
+bx l
+b0 k
+0j
+xi
+xh
+b101 g
+1f
+b0 e
+xd
+xc
+0b
+0a
+0`
+0_
+x^
+x]
+0\
+bx [
+xZ
+xY
+0X
+0W
+0V
+0U
+0T
+0S
+0R
+b0 Q
+b0 P
+b0 O
+bx N
+0M
+b0 L
+0K
+0J
+0I
+0H
+b0 G
+b0 F
+0E
+xD
+1C
+b100 B
+0A
+1@
+b10100 ?
+0>
+b0 =
+0<
+0;
+b0 :
+b0 9
+08
+07
+x6
+b0 5
+x4
+b10100 3
+bx 2
+b100 1
+00
+0/
+0.
+0-
+bx ,
+bx +
+b0 *
+b0 )
+0(
+b0 '
+bx &
+b0 %
+0$
+b0 #
+0"
+b0 !
+$end
+#4000
+0d
+0]
+0c
+0D
+0i
+0^
+04
+0Y
+b10011100010000 2
+b10011100010000 l
+b10011100010000 y
+b0 N
+b0 v
+0w
+1#"
+0u
+0t
+b0 n
+06
+0h
+b0 +
+b0 +"
+b0 ,
+b0 2"
+03"
+b0 $"
+b0 %"
+b0 4"
+b0 /"
+00"
+0x
+01"
+b0 !"
+0o
+b0 ""
+b0 s
+b0 ,"
+b1000000 [
+b1000000 )"
+0Z
+0'"
+0~
+b0 &"
+b0 }
+b0 p
+b0 z
+0."
+0("
+0-"
+0r
+b0 q
+0|
+b0 {
+b1 9
+1"
+#10000
+0"
+#14000
+1.
+1/
+b10 9
+1"
+#20000
+0"
+#24000
+1_
+1-
+b11 9
+1"
+#30000
+0"
+#34000
+0_
+b0 g
+b10 2
+b10 l
+0-
+b0 3
+b0 ?
+b111 1
+b111 B
+b100 y
+b100 9
+1"
+#40000
+0"
+#44000
+1_
+1-
+b101 9
+1"
+#50000
+0"
+#54000
+0_
+b111 2
+b111 l
+0.
+0-
+1w
+1u
+b110 9
+1"
+#60000
+0"
+#64000
+1J
+1T
+1K
+1M
+b11 *"
+1j
+b1 O
+b111 2
+b111 l
+b1 L
+10
+b111 9
+1"
+#70000
+b10000000 5
+b111 %
+b111 *
+1$
+0"
+#74000
+0K
+0M
+14
+0J
+0T
+0j
+b0 O
+b111 2
+b111 l
+b1 s
+b1 ,"
+1x
+b1 %"
+b11 +
+b11 +"
+1t
+1;
+b0 L
+00
+b1000 9
+1"
+#75000
+1d
+b1 *"
+1c
+b10000000 ,
+b10000000 2"
+b0 &
+#80100
+b0 5
+b0 %
+b0 *
+0$
+0"
+#84100
+0d
+b111 2
+b111 l
+0t
+16
+1h
+b1 +
+b1 +"
+b10000001 ,
+b10000001 2"
+13"
+b1 /"
+10"
+b1001 9
+1"
+#90100
+0"
+#94100
+0c
+1(
+b0 ,
+b0 2"
+b10000 !
+b10000 '
+b10000 :
+1>
+1<
+b1 =
+b1010 9
+1"
+#100100
+b1011 %
+b1011 *
+0"
+#104100
+0(
+b1011 9
+b10 =
+1"
+#110100
+b0 %
+b0 *
+0"
+#114100
+b11 =
+b1100 9
+1"
+#120100
+0"
+#124100
+b1101 9
+b100 =
+1"
+#130100
+0"

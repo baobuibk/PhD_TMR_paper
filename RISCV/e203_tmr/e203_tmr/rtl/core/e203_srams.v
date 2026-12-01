@@ -34,6 +34,9 @@ module e203_srams(
   `endif
 
   `ifdef E203_HAS_DTCM
+  input  dtcm_ecc_raw,
+  output dtcm_ecc_single,
+  output dtcm_ecc_double,
   input  dtcm_ram_sd,
   input  dtcm_ram_ds,
   input  dtcm_ram_ls,
@@ -77,6 +80,9 @@ module e203_srams(
   wire [`E203_DTCM_RAM_DW-1:0]  dtcm_ram_dout_pre;
 
   e203_dtcm_ram u_e203_dtcm_ram (
+    .ecc_raw(dtcm_ecc_raw),
+    .ecc_single(dtcm_ecc_single),
+    .ecc_double(dtcm_ecc_double),
     .sd   (dtcm_ram_sd),
     .ds   (dtcm_ram_ds),
     .ls   (dtcm_ram_ls),

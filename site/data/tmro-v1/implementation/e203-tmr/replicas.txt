@@ -1,0 +1,4 @@
+core=0 flip_flops=1812
+core=1 flip_flops=1812
+core=2 flip_flops=1812
+profile=e203 mode=tmr definitions=FPGA_SOURCE TMRO_LEGACY_E203

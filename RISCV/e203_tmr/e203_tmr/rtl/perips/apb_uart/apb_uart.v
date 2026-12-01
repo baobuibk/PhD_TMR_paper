@@ -156,6 +156,8 @@ module apb_uart_sv
         trigger_level_n = trigger_level_q;
 
         fifo_tx_valid   = 1'b0;
+        // HMR/TMR F-6: inactive FIFO payload must not infer transparent latches.
+        fifo_tx_data    = 8'b0;
         tx_fifo_clr_n   = 1'b0;
         rx_fifo_clr_n   = 1'b0;
 

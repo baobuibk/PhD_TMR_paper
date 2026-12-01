@@ -1,0 +1,242 @@
+[
+ {
+  "variant": "claim-base",
+  "fault": "clean",
+  "frame0_cycles": 8247,
+  "frame0_response": 8268,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-base",
+  "fault": "rf0003",
+  "frame0_cycles": 8398,
+  "frame0_response": 8419,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-base",
+  "fault": "rf0005",
+  "frame0_cycles": 8397,
+  "frame0_response": 8418,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-base",
+  "fault": "rf0007",
+  "frame0_cycles": 8398,
+  "frame0_response": 8419,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-clearpend",
+  "fault": "clean",
+  "frame0_cycles": 8247,
+  "frame0_response": 8268,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-clearpend",
+  "fault": "rf0003",
+  "frame0_cycles": 8352,
+  "frame0_response": 8373,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-clearpend",
+  "fault": "rf0005",
+  "frame0_cycles": 8351,
+  "frame0_response": 8372,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-clearpend",
+  "fault": "rf0007",
+  "frame0_cycles": 8352,
+  "frame0_response": 8373,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-holdcomplete",
+  "fault": "clean",
+  "frame0_cycles": 9271,
+  "frame0_response": 9293,
+  "frame0_miss": 1,
+  "misses": 5,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-holdcomplete",
+  "fault": "rf0003",
+  "frame0_cycles": 9377,
+  "frame0_response": 9399,
+  "frame0_miss": 1,
+  "misses": 5,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-holdcomplete",
+  "fault": "rf0005",
+  "frame0_cycles": 9271,
+  "frame0_response": 9293,
+  "frame0_miss": 1,
+  "misses": 5,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-holdcomplete",
+  "fault": "rf0007",
+  "frame0_cycles": 9378,
+  "frame0_response": 9400,
+  "frame0_miss": 1,
+  "misses": 5,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min",
+  "fault": "clean",
+  "frame0_cycles": 8247,
+  "frame0_response": 8268,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-min-clearpend",
+  "fault": "clean",
+  "frame0_cycles": 8247,
+  "frame0_response": 8268,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "claim-min-clearpend",
+  "fault": "rf0003",
+  "frame0_cycles": 8328,
+  "frame0_response": 8349,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min-clearpend",
+  "fault": "rf0005",
+  "frame0_cycles": 8327,
+  "frame0_response": 8348,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min-clearpend",
+  "fault": "rf0007",
+  "frame0_cycles": 8328,
+  "frame0_response": 8349,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 1,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min",
+  "fault": "rf0003",
+  "frame0_cycles": 8350,
+  "frame0_response": 8371,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min",
+  "fault": "rf0005",
+  "frame0_cycles": 8349,
+  "frame0_response": 8370,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "claim-min",
+  "fault": "rf0007",
+  "frame0_cycles": 8350,
+  "frame0_response": 8371,
+  "frame0_miss": 1,
+  "misses": 1,
+  "traps": 2,
+  "recoveries": 1
+ },
+ {
+  "variant": "imm",
+  "fault": "clean",
+  "frame0_cycles": 8247,
+  "frame0_response": 8268,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 0
+ },
+ {
+  "variant": "imm",
+  "fault": "rf0003",
+  "frame0_cycles": 8289,
+  "frame0_response": 8310,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 1
+ },
+ {
+  "variant": "imm",
+  "fault": "rf0005",
+  "frame0_cycles": 8289,
+  "frame0_response": 8310,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 1
+ },
+ {
+  "variant": "imm",
+  "fault": "rf0007",
+  "frame0_cycles": 8289,
+  "frame0_response": 8310,
+  "frame0_miss": 0,
+  "misses": 0,
+  "traps": 0,
+  "recoveries": 1
+ }
+]

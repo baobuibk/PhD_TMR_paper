@@ -1,0 +1,13 @@
+# Representative port checks; authoritative args from shared sim/cases.txt
+isa|rv32ui-p-add|rv32ui-p-add|
+fi|rf-c1|fi-p-sum|+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000
+fi|irqc-tmo-rf-c1|fi-irqc-tmo|+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_TIME=1000 +TB_TIMEOUT_NS=1000000
+fi|irqc-prio3-rf-c1|fi-irqc-prio3|+FI_TARGET=rf +FI_CORE=1 +FI_REG=8 +FI_BIT=3 +FI_MODE=transient +FI_IO_IRQ=1010 +FI_UART_IRQ=1020 +FI_TIME=1000 +TB_TIMEOUT_NS=1000000
+fi|mem-scrub-c2|fi-mem-scrub|+FI_TARGET=itcm +FI_CORE=2 +FI_ADDR=3000 +FI_BIT=13 +FI_TIME=1000 +TB_TIMEOUT_NS=6000000
+spi|spi-add|rv32ui-p-add|+TB_TIMEOUT_NS=38000000
+arch|arch-i-add-01|arch-i-add-01|+TB_TIMEOUT_NS=3000000
+safety|safety-double-c0-c1|safety-control|+SAFETY_CASE=5
+followup|f2-control-rf-single|critical-control|+FOLLOWUP_CASE=1
+followup|f2-rf-double-gap8|critical-control|+FOLLOWUP_CASE=4
+followup_spi|f2-flash-fatal-reboot|critical-control|+FOLLOWUP_CASE=30
+cpu|cpu-tmro-profile|cpu-tmro-profile|+TB_TIMEOUT_NS=1000000

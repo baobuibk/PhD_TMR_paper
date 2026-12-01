@@ -233,6 +233,8 @@ module e203_cpu #(
   output [`E203_DTCM_RAM_MW-1:0] dtcm_ram_wem,
   output [`E203_DTCM_RAM_DW-1:0] dtcm_ram_din,
   input  [`E203_DTCM_RAM_DW-1:0] dtcm_ram_dout,
+  input                          dtcm_ecc_double,
+  input                          dtcm_ecc_single,
   output                         clk_dtcm_ram,
   `endif
 
@@ -457,7 +459,282 @@ module e203_cpu #(
    );
   `endif
 
+`ifdef TMRO_V1
+  wire tmro_core_pkg::recovery_cmd_t tmro_recovery;
+  wire tmro_core_pkg::csr_channel_t tmro_voted_csr;
+  wire tmro_core_pkg::observation_t tmro_observation;
+  assign tmro_recovery.rf_data = 32'b0;
+  assign tmro_recovery.rf_address = 5'b0;
+  assign tmro_recovery.rf_write = 1'b0;
+  assign tmro_recovery.select_restore = 1'b0;
+  assign tmro_recovery.csr.enable = 1'b0;
+  assign tmro_recovery.csr.write = 1'b0;
+  assign tmro_recovery.csr.read = 1'b0;
+  assign tmro_recovery.csr.address = 12'b0;
+  assign tmro_recovery.csr.data = 32'b0;
+  assign tmro_recovery.resume = 1'b0;
+  assign tmro_recovery.resume_pc = 32'b0;
+  assign tmro_recovery.quiesce = 1'b0;
+  assign tmro_voted_csr.enable = 1'b0;
+  assign tmro_voted_csr.write = 1'b0;
+  assign tmro_voted_csr.read = 1'b0;
+  assign tmro_voted_csr.address = 12'b0;
+  assign tmro_voted_csr.data = 32'b0;
+  tmro_ctrl_core u_e203_core(
+    .recovery_i(tmro_recovery),
+    .voted_csr_i(tmro_voted_csr),
+    .observation_o(tmro_observation),
+    // HMR/TMR: tie inactive restoration inputs for the single-core baseline.
+    .inspect_pc            (inspect_pc),
+
+  `ifdef E203_HAS_CSR_NICE
+    .nice_csr_valid (nice_csr_valid),
+    .nice_csr_ready (nice_csr_ready),
+    .nice_csr_addr  (nice_csr_addr ),
+    .nice_csr_wr    (nice_csr_wr   ),
+    .nice_csr_wdata (nice_csr_wdata),
+    .nice_csr_rdata (nice_csr_rdata),
+  `endif
+    .tcm_cgstop              (tcm_cgstop),
+    .core_cgstop             (core_cgstop),
+    .tm_stop                 (tm_stop),
+
+    .pc_rtvec                (pc_rtvec),
+
+    .ifu_active              (core_ifu_active),
+    .exu_active              (core_exu_active),
+    .lsu_active              (core_lsu_active),
+    .biu_active              (core_biu_active),
+    .core_wfi                (core_wfi),
+
+    .core_mhartid            (core_mhartid),
+    .dbg_irq_r               (dbg_irq_r),
+    .lcl_irq_r               (`E203_LIRQ_NUM'b0),
+    .ext_irq_r               (ext_irq_r),
+    .sft_irq_r               (sft_irq_r),
+    .tmr_irq_r               (tmr_irq_r),
+    .evt_r                   (`E203_EVT_NUM'b0),
+
+    .cmt_dpc                 (cmt_dpc        ),
+    .cmt_dpc_ena             (cmt_dpc_ena    ),
+    .cmt_dcause              (cmt_dcause     ),
+    .cmt_dcause_ena          (cmt_dcause_ena ),
+
+    .wr_dcsr_ena     (wr_dcsr_ena    ),
+    .wr_dpc_ena      (wr_dpc_ena     ),
+    .wr_dscratch_ena (wr_dscratch_ena),
+
+    .wr_csr_nxt      (wr_csr_nxt    ),
+
+    .dcsr_r          (dcsr_r         ),
+    .dpc_r           (dpc_r          ),
+    .dscratch_r      (dscratch_r     ),
+
+    .dbg_mode                (dbg_mode       ),
+    .dbg_halt_r              (dbg_halt_r     ),
+    .dbg_step_r              (dbg_step_r     ),
+    .dbg_ebreakm_r           (dbg_ebreakm_r),
+    .dbg_stopcycle           (dbg_stopcycle),
+
+  `ifdef E203_HAS_ITCM
+
+    .itcm_region_indic       (`E203_ITCM_ADDR_BASE),
+  `endif
+   `ifdef E203_HAS_DTCM
+
+    .dtcm_region_indic       (`E203_DTCM_ADDR_BASE),
+  `endif
+
+  `ifdef E203_HAS_ITCM
+
+    .ifu2itcm_holdup         (ifu2itcm_holdup       ),
+
+    .ifu2itcm_icb_cmd_valid  (ifu2itcm_icb_cmd_valid),
+    .ifu2itcm_icb_cmd_ready  (ifu2itcm_icb_cmd_ready),
+    .ifu2itcm_icb_cmd_addr   (ifu2itcm_icb_cmd_addr ),
+    .ifu2itcm_icb_rsp_valid  (ifu2itcm_icb_rsp_valid),
+    .ifu2itcm_icb_rsp_ready  (ifu2itcm_icb_rsp_ready),
+    .ifu2itcm_icb_rsp_err    (ifu2itcm_icb_rsp_err  ),
+    .ifu2itcm_icb_rsp_rdata  (ifu2itcm_icb_rsp_rdata),
+
+    .lsu2itcm_icb_cmd_valid  (lsu2itcm_icb_cmd_valid),
+    .lsu2itcm_icb_cmd_ready  (lsu2itcm_icb_cmd_ready),
+    .lsu2itcm_icb_cmd_addr   (lsu2itcm_icb_cmd_addr ),
+    .lsu2itcm_icb_cmd_read   (lsu2itcm_icb_cmd_read ),
+    .lsu2itcm_icb_cmd_wdata  (lsu2itcm_icb_cmd_wdata),
+    .lsu2itcm_icb_cmd_wmask  (lsu2itcm_icb_cmd_wmask),
+    .lsu2itcm_icb_cmd_lock   (lsu2itcm_icb_cmd_lock ),
+    .lsu2itcm_icb_cmd_excl   (lsu2itcm_icb_cmd_excl ),
+    .lsu2itcm_icb_cmd_size   (lsu2itcm_icb_cmd_size ),
+
+    .lsu2itcm_icb_rsp_valid  (lsu2itcm_icb_rsp_valid),
+    .lsu2itcm_icb_rsp_ready  (lsu2itcm_icb_rsp_ready),
+    .lsu2itcm_icb_rsp_err    (lsu2itcm_icb_rsp_err  ),
+    .lsu2itcm_icb_rsp_excl_ok(1'b0),
+    .lsu2itcm_icb_rsp_rdata  (lsu2itcm_icb_rsp_rdata),
+
+  `endif
+
+  `ifdef E203_HAS_DTCM
+
+    .lsu2dtcm_icb_cmd_valid  (lsu2dtcm_icb_cmd_valid),
+    .lsu2dtcm_icb_cmd_ready  (lsu2dtcm_icb_cmd_ready),
+    .lsu2dtcm_icb_cmd_addr   (lsu2dtcm_icb_cmd_addr ),
+    .lsu2dtcm_icb_cmd_read   (lsu2dtcm_icb_cmd_read ),
+    .lsu2dtcm_icb_cmd_wdata  (lsu2dtcm_icb_cmd_wdata),
+    .lsu2dtcm_icb_cmd_wmask  (lsu2dtcm_icb_cmd_wmask),
+    .lsu2dtcm_icb_cmd_lock   (lsu2dtcm_icb_cmd_lock ),
+    .lsu2dtcm_icb_cmd_excl   (lsu2dtcm_icb_cmd_excl ),
+    .lsu2dtcm_icb_cmd_size   (lsu2dtcm_icb_cmd_size ),
+
+    .lsu2dtcm_icb_rsp_valid  (lsu2dtcm_icb_rsp_valid),
+    .lsu2dtcm_icb_rsp_ready  (lsu2dtcm_icb_rsp_ready),
+    .lsu2dtcm_icb_rsp_err    (lsu2dtcm_icb_rsp_err  ),
+    .lsu2dtcm_icb_rsp_excl_ok(1'b0),
+    .lsu2dtcm_icb_rsp_rdata  (lsu2dtcm_icb_rsp_rdata),
+
+  `endif
+
+    .ppi_icb_enable        (ppi_icb_enable),
+    .ppi_region_indic      (ppi_region_indic ),
+    .ppi_icb_cmd_valid     (ppi_icb_cmd_valid),
+    .ppi_icb_cmd_ready     (ppi_icb_cmd_ready),
+    .ppi_icb_cmd_addr      (ppi_icb_cmd_addr ),
+    .ppi_icb_cmd_read      (ppi_icb_cmd_read ),
+    .ppi_icb_cmd_wdata     (ppi_icb_cmd_wdata),
+    .ppi_icb_cmd_wmask     (ppi_icb_cmd_wmask),
+    .ppi_icb_cmd_lock      (ppi_icb_cmd_lock ),
+    .ppi_icb_cmd_excl      (ppi_icb_cmd_excl ),
+    .ppi_icb_cmd_size      (ppi_icb_cmd_size ),
+
+    .ppi_icb_rsp_valid     (ppi_icb_rsp_valid),
+    .ppi_icb_rsp_ready     (ppi_icb_rsp_ready),
+    .ppi_icb_rsp_err       (ppi_icb_rsp_err  ),
+    .ppi_icb_rsp_excl_ok   (ppi_icb_rsp_excl_ok),
+    .ppi_icb_rsp_rdata     (ppi_icb_rsp_rdata),
+
+    .plic_icb_enable        (plic_icb_enable),
+    .plic_region_indic      (plic_region_indic ),
+    .plic_icb_cmd_valid     (plic_icb_cmd_valid),
+    .plic_icb_cmd_ready     (plic_icb_cmd_ready),
+    .plic_icb_cmd_addr      (plic_icb_cmd_addr ),
+    .plic_icb_cmd_read      (plic_icb_cmd_read ),
+    .plic_icb_cmd_wdata     (plic_icb_cmd_wdata),
+    .plic_icb_cmd_wmask     (plic_icb_cmd_wmask),
+    .plic_icb_cmd_lock      (plic_icb_cmd_lock ),
+    .plic_icb_cmd_excl      (plic_icb_cmd_excl ),
+    .plic_icb_cmd_size      (plic_icb_cmd_size ),
+
+    .plic_icb_rsp_valid     (plic_icb_rsp_valid),
+    .plic_icb_rsp_ready     (plic_icb_rsp_ready),
+    .plic_icb_rsp_err       (plic_icb_rsp_err  ),
+    .plic_icb_rsp_excl_ok   (plic_icb_rsp_excl_ok),
+    .plic_icb_rsp_rdata     (plic_icb_rsp_rdata),
+
+    .clint_icb_enable        (clint_icb_enable),
+    .clint_region_indic      (clint_region_indic ),
+    .clint_icb_cmd_valid     (clint_icb_cmd_valid),
+    .clint_icb_cmd_ready     (clint_icb_cmd_ready),
+    .clint_icb_cmd_addr      (clint_icb_cmd_addr ),
+    .clint_icb_cmd_read      (clint_icb_cmd_read ),
+    .clint_icb_cmd_wdata     (clint_icb_cmd_wdata),
+    .clint_icb_cmd_wmask     (clint_icb_cmd_wmask),
+    .clint_icb_cmd_lock      (clint_icb_cmd_lock ),
+    .clint_icb_cmd_excl      (clint_icb_cmd_excl ),
+    .clint_icb_cmd_size      (clint_icb_cmd_size ),
+
+    .clint_icb_rsp_valid     (clint_icb_rsp_valid),
+    .clint_icb_rsp_ready     (clint_icb_rsp_ready),
+    .clint_icb_rsp_err       (clint_icb_rsp_err  ),
+    .clint_icb_rsp_excl_ok   (clint_icb_rsp_excl_ok),
+    .clint_icb_rsp_rdata     (clint_icb_rsp_rdata),
+
+  `ifdef E203_HAS_FIO
+    .fio_icb_enable        (fio_icb_enable),
+    .fio_region_indic      (fio_region_indic ),
+    .fio_icb_cmd_valid     (fio_icb_cmd_valid),
+    .fio_icb_cmd_ready     (fio_icb_cmd_ready),
+    .fio_icb_cmd_addr      (fio_icb_cmd_addr ),
+    .fio_icb_cmd_read      (fio_icb_cmd_read ),
+    .fio_icb_cmd_wdata     (fio_icb_cmd_wdata),
+    .fio_icb_cmd_wmask     (fio_icb_cmd_wmask),
+    .fio_icb_cmd_lock      (fio_icb_cmd_lock ),
+    .fio_icb_cmd_excl      (fio_icb_cmd_excl ),
+    .fio_icb_cmd_size      (fio_icb_cmd_size ),
+
+    .fio_icb_rsp_valid     (fio_icb_rsp_valid),
+    .fio_icb_rsp_ready     (fio_icb_rsp_ready),
+    .fio_icb_rsp_err       (fio_icb_rsp_err  ),
+    .fio_icb_rsp_excl_ok   (fio_icb_rsp_excl_ok),
+    .fio_icb_rsp_rdata     (fio_icb_rsp_rdata),
+  `endif
+
+  `ifdef E203_HAS_MEM_ITF
+    .mem_icb_enable     (mem_icb_enable),
+    .mem_icb_cmd_valid  (mem_icb_cmd_valid),
+    .mem_icb_cmd_ready  (mem_icb_cmd_ready),
+    .mem_icb_cmd_addr   (mem_icb_cmd_addr ),
+    .mem_icb_cmd_read   (mem_icb_cmd_read ),
+    .mem_icb_cmd_wdata  (mem_icb_cmd_wdata),
+    .mem_icb_cmd_wmask  (mem_icb_cmd_wmask),
+    .mem_icb_cmd_lock   (mem_icb_cmd_lock ),
+    .mem_icb_cmd_excl   (mem_icb_cmd_excl ),
+    .mem_icb_cmd_size   (mem_icb_cmd_size ),
+    .mem_icb_cmd_burst  (mem_icb_cmd_burst ),
+    .mem_icb_cmd_beat   (mem_icb_cmd_beat ),
+
+    .mem_icb_rsp_valid  (mem_icb_rsp_valid),
+    .mem_icb_rsp_ready  (mem_icb_rsp_ready),
+    .mem_icb_rsp_err    (mem_icb_rsp_err  ),
+    .mem_icb_rsp_excl_ok(mem_icb_rsp_excl_ok  ),
+    .mem_icb_rsp_rdata  (mem_icb_rsp_rdata),
+  `endif
+
+  `ifdef E203_HAS_NICE
+
+    .nice_mem_holdup         (nice_mem_holdup),
+
+    .nice_req_valid     (nice_req_valid ),
+    .nice_req_ready     (nice_req_ready ),
+    .nice_req_inst      (nice_req_inst  ),
+    .nice_req_rs1       (nice_req_rs1   ),
+    .nice_req_rs2       (nice_req_rs2   ),
+
+    .nice_rsp_multicyc_valid (nice_rsp_multicyc_valid),
+    .nice_rsp_multicyc_ready (nice_rsp_multicyc_ready),
+    .nice_rsp_multicyc_dat   (nice_rsp_multicyc_dat  ),
+    .nice_rsp_multicyc_err   (nice_rsp_multicyc_err  ),
+
+    .nice_icb_cmd_valid  (nice_icb_cmd_valid),
+    .nice_icb_cmd_ready  (nice_icb_cmd_ready),
+    .nice_icb_cmd_addr   (nice_icb_cmd_addr ),
+    .nice_icb_cmd_read   (nice_icb_cmd_read ),
+    .nice_icb_cmd_wdata  (nice_icb_cmd_wdata),
+    .nice_icb_cmd_size   (nice_icb_cmd_size),
+
+    .nice_icb_rsp_valid  (nice_icb_rsp_valid),
+    .nice_icb_rsp_ready  (nice_icb_rsp_ready),
+    .nice_icb_rsp_rdata  (nice_icb_rsp_rdata ),
+    .nice_icb_rsp_err    (nice_icb_rsp_err),
+  `endif
+
+    .clk_aon           (clk_aon           ),
+    .clk_core_ifu      (clk_core_ifu      ),
+    .clk_core_exu      (clk_core_exu      ),
+    .clk_core_lsu      (clk_core_lsu      ),
+    .clk_core_biu      (clk_core_biu      ),
+    .test_mode         (test_mode),
+    .rst_n             (rst_core )
+    );
+`else
   e203_core u_e203_core(
+    // HMR/TMR: tie inactive restoration inputs for the single-core baseline.
+    .i_core_sel(1'b0), .i_hmr_drain(1'b0), .HMR_pc_ena(1'b0), .HMR_pc(32'b0),
+    .i_core_wbck_wdat(32'b0), .i_core_wbck_rdidx(5'b0), .i_core_wbck_ena(1'b0),
+    .i_csr_ena(1'b0), .i_csr_wr_en(1'b0), .i_csr_rd_en(1'b0),
+    .i_csr_idx(12'b0), .i_wbck_csr_dat(32'b0),
+    .i_voted_csr_ena(1'b0), .i_voted_csr_wr_en(1'b0), .i_voted_csr_rd_en(1'b0),
+    .i_voted_csr_idx(12'b0), .i_voted_wbck_csr_dat(32'b0),
     .inspect_pc            (inspect_pc),
 
   `ifdef E203_HAS_CSR_NICE
@@ -699,6 +976,7 @@ module e203_cpu #(
     .test_mode         (test_mode),
     .rst_n             (rst_core )
   );
+`endif
 
   `ifdef E203_HAS_ITCM
   e203_itcm_ctrl u_e203_itcm_ctrl(
@@ -784,6 +1062,7 @@ module e203_cpu #(
     .dtcm_ram_wem            (dtcm_ram_wem ),
     .dtcm_ram_din            (dtcm_ram_din ),
     .dtcm_ram_dout           (dtcm_ram_dout),
+    .dtcm_ecc_double         (dtcm_ecc_double),
     .clk_dtcm_ram            (clk_dtcm_ram ),
 
   `ifdef E203_HAS_DTCM_EXTITF

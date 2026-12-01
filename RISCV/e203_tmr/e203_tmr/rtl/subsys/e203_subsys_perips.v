@@ -313,6 +313,28 @@ module e203_subsys_perips(
   wire [32-1:0]            hclkgen_icb_rsp_rdata;
   wire                     hclkgen_icb_rsp_err;
 
+
+  // HMR/TMR F-5: GPIO-A has its own MMIO page; legacy 0x10012000 remains HMR.
+  wire extper_icb_cmd_valid;
+  wire extper_icb_cmd_ready;
+  wire [31:0] extper_icb_cmd_addr;
+  wire extper_icb_cmd_read;
+  wire [31:0] extper_icb_cmd_wdata;
+  wire [3:0] extper_icb_cmd_wmask;
+  wire extper_icb_rsp_valid;
+  wire extper_icb_rsp_ready;
+  wire extper_icb_rsp_err;
+  wire [31:0] extper_icb_rsp_rdata;
+  wire gpioA_real_icb_cmd_valid;
+  wire gpioA_real_icb_cmd_ready;
+  wire [31:0] gpioA_real_icb_cmd_addr;
+  wire gpioA_real_icb_cmd_read;
+  wire [31:0] gpioA_real_icb_cmd_wdata;
+  wire [3:0] gpioA_real_icb_cmd_wmask;
+  wire gpioA_real_icb_rsp_valid;
+  wire gpioA_real_icb_rsp_ready;
+  wire gpioA_real_icb_rsp_err;
+  wire [31:0] gpioA_real_icb_rsp_rdata;
   sirv_icb1to16_bus # (
   .ICB_FIFO_DP        (2),
   .ICB_FIFO_CUT_READY (1),
@@ -632,23 +654,23 @@ module e203_subsys_perips(
 
     .o12_icb_enable     (1'b1),
 
-    .o12_icb_cmd_valid  (sysper_icb_cmd_valid),
-    .o12_icb_cmd_ready  (sysper_icb_cmd_ready),
-    .o12_icb_cmd_addr   (sysper_icb_cmd_addr ),
-    .o12_icb_cmd_read   (sysper_icb_cmd_read ),
-    .o12_icb_cmd_wdata  (sysper_icb_cmd_wdata),
-    .o12_icb_cmd_wmask  (sysper_icb_cmd_wmask),
+    .o12_icb_cmd_valid  (extper_icb_cmd_valid),
+    .o12_icb_cmd_ready  (extper_icb_cmd_ready),
+    .o12_icb_cmd_addr   (extper_icb_cmd_addr ),
+    .o12_icb_cmd_read   (extper_icb_cmd_read ),
+    .o12_icb_cmd_wdata  (extper_icb_cmd_wdata),
+    .o12_icb_cmd_wmask  (extper_icb_cmd_wmask),
     .o12_icb_cmd_lock   (),
     .o12_icb_cmd_excl   (),
     .o12_icb_cmd_size   (),
     .o12_icb_cmd_burst  (),
     .o12_icb_cmd_beat   (),
 
-    .o12_icb_rsp_valid  (sysper_icb_rsp_valid),
-    .o12_icb_rsp_ready  (sysper_icb_rsp_ready),
-    .o12_icb_rsp_err    (sysper_icb_rsp_err),
+    .o12_icb_rsp_valid  (extper_icb_rsp_valid),
+    .o12_icb_rsp_ready  (extper_icb_rsp_ready),
+    .o12_icb_rsp_err    (extper_icb_rsp_err),
     .o12_icb_rsp_excl_ok(1'b0  ),
-    .o12_icb_rsp_rdata  (sysper_icb_rsp_rdata),
+    .o12_icb_rsp_rdata  (extper_icb_rsp_rdata),
 
     .o13_icb_enable     (1'b1),
 
@@ -870,18 +892,77 @@ sirv_gnrl_icb2apb # (
     .rst_n         (bus_rst_n)
   );
 
+
+  sirv_icb1to2_bus #(.AW(32),.DW(32),.ICB_FIFO_DP(0),
+    .SPLT_FIFO_OUTS_NUM(1),.O0_BASE_ADDR(32'h11000000),.O0_BASE_REGION_LSB(12)) u_gpioA_decode (
+    .i_icb_cmd_valid(extper_icb_cmd_valid),
+    .i_icb_cmd_ready(extper_icb_cmd_ready),
+    .i_icb_cmd_addr(extper_icb_cmd_addr),
+    .i_icb_cmd_read(extper_icb_cmd_read),
+    .i_icb_cmd_wdata(extper_icb_cmd_wdata),
+    .i_icb_cmd_wmask(extper_icb_cmd_wmask),
+    .i_icb_rsp_valid(extper_icb_rsp_valid),
+    .i_icb_rsp_ready(extper_icb_rsp_ready),
+    .i_icb_rsp_err(extper_icb_rsp_err),
+    .i_icb_rsp_rdata(extper_icb_rsp_rdata),
+    .i_icb_cmd_burst(2'b0),.i_icb_cmd_beat(2'b0),.i_icb_cmd_lock(1'b0),.i_icb_cmd_excl(1'b0),.i_icb_cmd_size(2'b0),.i_icb_rsp_excl_ok(),
+    .o0_icb_cmd_valid(gpioA_real_icb_cmd_valid),
+    .o0_icb_cmd_ready(gpioA_real_icb_cmd_ready),
+    .o0_icb_cmd_addr(gpioA_real_icb_cmd_addr),
+    .o0_icb_cmd_read(gpioA_real_icb_cmd_read),
+    .o0_icb_cmd_wdata(gpioA_real_icb_cmd_wdata),
+    .o0_icb_cmd_wmask(gpioA_real_icb_cmd_wmask),
+    .o0_icb_rsp_valid(gpioA_real_icb_rsp_valid),
+    .o0_icb_rsp_ready(gpioA_real_icb_rsp_ready),
+    .o0_icb_rsp_err(gpioA_real_icb_rsp_err),
+    .o0_icb_rsp_rdata(gpioA_real_icb_rsp_rdata),
+    .o0_icb_cmd_burst(),.o0_icb_cmd_beat(),.o0_icb_cmd_lock(),.o0_icb_cmd_excl(),.o0_icb_cmd_size(),.o0_icb_rsp_excl_ok(1'b0),
+    .o1_icb_cmd_valid(sysper_icb_cmd_valid),
+    .o1_icb_cmd_ready(sysper_icb_cmd_ready),
+    .o1_icb_cmd_addr(sysper_icb_cmd_addr),
+    .o1_icb_cmd_read(sysper_icb_cmd_read),
+    .o1_icb_cmd_wdata(sysper_icb_cmd_wdata),
+    .o1_icb_cmd_wmask(sysper_icb_cmd_wmask),
+    .o1_icb_rsp_valid(sysper_icb_rsp_valid),
+    .o1_icb_rsp_ready(sysper_icb_rsp_ready),
+    .o1_icb_rsp_err(sysper_icb_rsp_err),
+    .o1_icb_rsp_rdata(sysper_icb_rsp_rdata),
+    .o1_icb_cmd_burst(),.o1_icb_cmd_beat(),.o1_icb_cmd_lock(),.o1_icb_cmd_excl(),.o1_icb_cmd_size(),.o1_icb_rsp_excl_ok(1'b0),
+    .clk(clk),.rst_n(bus_rst_n)
+  );
+  sirv_gnrl_icb2apb #(.AW(32),.DW(32)) u_gpioA_real_icb2apb (
+    .i_icb_cmd_valid(gpioA_real_icb_cmd_valid),
+    .i_icb_cmd_ready(gpioA_real_icb_cmd_ready),
+    .i_icb_cmd_addr(gpioA_real_icb_cmd_addr),
+    .i_icb_cmd_read(gpioA_real_icb_cmd_read),
+    .i_icb_cmd_wdata(gpioA_real_icb_cmd_wdata),
+    .i_icb_cmd_wmask(gpioA_real_icb_cmd_wmask),
+    .i_icb_rsp_valid(gpioA_real_icb_rsp_valid),
+    .i_icb_rsp_ready(gpioA_real_icb_rsp_ready),
+    .i_icb_rsp_err(gpioA_real_icb_rsp_err),
+    .i_icb_rsp_rdata(gpioA_real_icb_rsp_rdata),
+    .i_icb_cmd_size(2'b0),
+    .apb_paddr(gpioA_apb_paddr),
+    .apb_pwrite(gpioA_apb_pwrite),
+    .apb_pselx(gpioA_apb_pselx),
+    .apb_penable(gpioA_apb_penable),
+    .apb_pwdata(gpioA_apb_pwdata),
+    .apb_prdata(gpioA_apb_prdata),
+    .clk(clk),.rst_n(bus_rst_n)
+  );
+
 apb_gpio # (
   .APB_ADDR_WIDTH (32)
 ) u_perips_apb_gpioA (
     .HCLK           (clk),
     .HRESETn        (rst_n),
 
-    .PADDR          ('h0),
-    .PWDATA         ('h0),
-    .PWRITE         (1'b0),
-    .PSEL           (1'b0),
-    .PENABLE        (1'b0),
-    .PRDATA         (),
+    .PADDR(gpioA_apb_paddr),
+    .PWDATA(gpioA_apb_pwdata),
+    .PWRITE(gpioA_apb_pwrite),
+    .PSEL(gpioA_apb_pselx),
+    .PENABLE(gpioA_apb_penable),
+    .PRDATA(gpioA_apb_prdata),
 
     .PREADY         (),
     .PSLVERR        (),

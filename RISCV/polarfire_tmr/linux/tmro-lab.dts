@@ -1,0 +1,27 @@
+/dts-v1/;
+/plugin/;
+/ {
+ compatible = "microchip,mpfs";
+ fragment@0 {
+  target-path = "/soc";
+  __overlay__ {
+   #address-cells = <2>;
+   #size-cells = <2>;
+   tmro_ipc@40011000 {
+    compatible = "tmro,ipc-1.0";
+    reg = <0x0 0x40011000 0x0 0x1000>;
+    clocks = <&clkcfg 30>;
+    clock-names = "fic3";
+    status = "okay";
+   };
+   tmro_fi@40010000 {
+    compatible = "tmro,fi-lab-1.0";
+    reg = <0x0 0x40010000 0x0 0x1000>;
+    // CLK_FIC3 = 30 in Linux microchip,mpfs-clock.h.
+    clocks = <&clkcfg 30>;
+    clock-names = "fic3";
+    status = "okay";
+   };
+  };
+ };
+};

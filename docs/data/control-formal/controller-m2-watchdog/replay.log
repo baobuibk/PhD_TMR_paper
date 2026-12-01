@@ -1,0 +1,3 @@
+VCD info: dumpfile /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/formal/runs/20261105_112923_final/controller/controller-m2-watchdog/replay.vcd opened for output.
+REPLAY_INJECT step=7 target=wd_cnt_q bit=15 pre=00000000 post=00008000
+REPLAY_PASS counterexample reproduced on original RTL

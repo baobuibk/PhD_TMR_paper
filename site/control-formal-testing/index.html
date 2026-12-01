@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Formal FI — Controller và recovery - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "Formal FI \u2014 Controller v\u00e0 recovery";
+        var mkdocs_page_input_path = "control-formal-testing.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Formal FI — Controller và recovery</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pham-vi-va-mo-hinh-loi">1. Phạm vi và mô hình lỗi</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-moi-truong-va-cac-thuoc-tinh">2. Môi trường và các thuộc tính</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-chay-tu-terminal">3. Chạy từ terminal</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-kiem-tra-tich-hop-bang-vivado-va-workload-crc">4. Kiểm tra tích hợp bằng Vivado và workload CRC</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-ket-qua-thuc-thi">5. Kết quả thực thi</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ket-qua-tren-soc-voi-crc">Kết quả trên SoC với CRC</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#du-lieu-va-tai-lap-bao-cao">Dữ liệu và tái lập báo cáo</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-dien-giai-va-buoc-tiep-theo">6. Diễn giải và bước tiếp theo</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Formal FI — Controller và recovery</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="formal-fi-cho-controller-va-trinh-tu-recovery">Formal FI cho controller và trình tự recovery<a class="headerlink" href="#formal-fi-cho-controller-va-trinh-tu-recovery" title="Permanent link">&para;</a></h1>
+<p>Đây là pilot kiểm chứng trên <strong>RTL thực tế</strong> của E203 TMR: controller recovery, toàn bộ <code>shadow_register</code> cùng RF/CSR shadow, và ITCM scrubber. Golden controls, fault queries, replay phản ví dụ và kiểm tra SoC được báo cáo riêng. Không sửa logic RTL sản phẩm để làm các finding biến mất.</p>
+<p>Phương pháp lấy ý tưởng từ <em>A Novel Formal Fault Injection Methodology for Control-Flow Dominated Digital Blocks</em>, DOI <a href="https://doi.org/10.1109/TCAD.2026.3710633">10.1109/TCAD.2026.3710633</a>. Phiên bản này dùng <strong>Yosys SMTBMC/Z3 bounded model checking</strong>, chưa tái hiện thuật toán trích golden FSM, chia phase và dichotomy của bài, chưa chứng minh không giới hạn và chưa chạy MBU.</p>
+<h2 id="1-pham-vi-va-mo-hinh-loi">1. Phạm vi và mô hình lỗi<a class="headerlink" href="#1-pham-vi-va-mo-hinh-loi" title="Permanent link">&para;</a></h2>
+<ul>
+<li>25 query: controller 12, shadow/restore 9, scrubber 4; trong đó 5 baseline không lỗi và 20 query có fault target.</li>
+<li>Controller: immediate, IRQ claim và watchdog; mỗi mode có baseline cùng target <code>state_q</code>, <code>wd_cnt_q</code>, <code>hmr_enable_q</code>.</li>
+<li>Shadow: <code>freeze_q</code>, <code>crst_cnt_q</code>, <code>restore_go_q</code>, <code>rf_done_seen_q</code>, <code>csr_done_seen_q</code>, <code>pc_reload_issued_q</code>, RF/CSR <code>wr_cnt</code>.</li>
+<li>Scrubber: <code>state_q</code>, <code>x_outs_q</code>, <code>word_q</code>.</li>
+<li>Controller/shadow kiểm tra 64 bước; scrubber 32 bước. Đây là số bước từ reset, không phải 64 bước sau mỗi lỗi.</li>
+</ul>
+<p>Mỗi query chọn symbolic <strong>một bit bất kỳ trong target register</strong> và <strong>một cạnh clock bất kỳ trong cửa sổ</strong>: controller cycle 7–20, shadow 4–40, scrubber 4–24. Không ép lỗi phải xuất hiện trong mọi trace; cover riêng kiểm tra injection có thể xảy ra. Một query không tương đương một mẫu Monte Carlo hoặc một lượt quét hết bit.</p>
+<p>Runner hạ RTL thành FF/mux, giữ cấu trúc state encoding (không chạy FSM recoding), rồi thêm XOR ở D <strong>sau mux hold</strong> của bit được chọn. Khi injection hoạt động, trạng thái mới bằng giá trị bình thường sau cạnh clock XOR mask. Đó là upset lưu trữ tại cạnh, không phải force output liên tục. Lỗi tồn tại cho đến lần cập nhật tiếp theo; reset ban đầu không bị chèn lỗi. RTL gốc không bị sửa.</p>
+<p><code>BOUNDED_PASS</code> chỉ nói không có vi phạm trong bound, assumptions và tập property đã khai báo. Timeout/ERROR không được đổi thành PASS. Query có counterexample trả exit code 1, ngay cả khi replay thành công.</p>
+<h2 id="2-moi-truong-va-cac-thuoc-tinh">2. Môi trường và các thuộc tính<a class="headerlink" href="#2-moi-truong-va-cac-thuoc-tinh" title="Permanent link">&para;</a></h2>
+<p>Các harness nằm trong <code>formal/</code>; monitor và môi trường không thuộc fault population.</p>
+<table>
+<thead>
+<tr>
+<th>Khối</th>
+<th>Môi trường</th>
+<th>Property chính</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller</td>
+<td>Reset hai bước; APB cấu hình watchdog=4, enable/mode; error pulse cycle 7; claim cycle 10 ở IRQ mode; dịch vụ restore trả done sau 8 cạnh enable</td>
+<td>Không hạ enable trước done; không bỏ yêu cầu; không recovery trước trigger của mode; kết thúc đúng bound; IRQ xuất hiện</td>
+</tr>
+<tr>
+<td>Shadow</td>
+<td>Recovery giữ từ cycle 3; quiet đến trong cycle 4–8 rồi giữ; resume PC cố định; các input cập nhật datapath được buộc 0</td>
+<td>Không freeze/reset trước quiet; reset đúng 3 cạnh; không ghi restore lặp; đủ 32 RF slot và 21 CSR địa chỉ trước PC reload; PC reload một lần; done đúng thứ tự và hoàn tất</td>
+</tr>
+<tr>
+<td>Scrubber</td>
+<td>AW=16, interval=2; external command đọc địa chỉ 0x40; source giữ valid; một outstanding memory transaction; response xuất hiện trong tối đa 3 bước và receiver luôn ready</td>
+<td>Không mất/đổi chủ response; không sai địa chỉ; scrub tuần tự; không nhận thêm khi memory bận; response không treo quá bound</td>
+</tr>
+</tbody>
+</table>
+<p>Controller chưa quét cấu hình watchdog/retry tùy ý, chuỗi APB tùy ý hoặc nhiều recovery. Shadow chưa khảo sát nhánh drain timeout 255 chu kỳ; môi trường quiet đến sớm. Không kiểm tra nội dung toàn bộ datapath shadow ở đây; kiểm tra độc lập tập trung thứ tự/địa chỉ giao dịch restore. Scrubber không chứng minh liveness dưới backpressure vô hạn.</p>
+<p>Monitor shadow xây bitmap từ <strong>các lần ghi thực tế</strong> vào RF/CSR. Nó không dùng cờ done đã bị chèn lỗi để tự xác nhận restore đầy đủ. Cover baseline yêu cầu đi tới completion; cover fault yêu cầu đi tới injection, không ép một lỗi gây treo phải hoàn thành.</p>
+<p>Các bit <code>bad</code> trong waveform:</p>
+<table>
+<thead>
+<tr>
+<th>Khối</th>
+<th>Bit → vi phạm</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Controller</td>
+<td>0: hạ recovery sớm; 1: không bắt đầu đúng hạn; 2: không hoàn tất; 3: thiếu IRQ; 4: bắt đầu trước trigger</td>
+</tr>
+<tr>
+<td>Shadow</td>
+<td>0: freeze/reset trước quiet; 1: restore sai số cạnh reset; 2: ghi lặp/CSR không hợp lệ; 3: PC reload thiếu RF/CSR; 4: PC reload lặp; 5: done sai thứ tự; 6: không hoàn tất</td>
+</tr>
+<tr>
+<td>Scrubber</td>
+<td>0: nhận thêm khi đang pending; 1: mất CPU response; 2: response sai chủ; 3: sai external command; 4: sai scrub address/read; 5: pending quá lâu</td>
+</tr>
+</tbody>
+</table>
+<h2 id="3-chay-tu-terminal">3. Chạy từ terminal<a class="headerlink" href="#3-chay-tu-terminal" title="Permanent link">&para;</a></h2>
+<p>Từ project root:</p>
+<pre><code class="language-bash">cd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr
+# Debian 12: tải và giải nén công cụ vào build/, không cần sudo.
+scripts/formal/bootstrap_tools.sh
+
+# Chạy đủ 25 query và tự động replay mọi counterexample.
+python3 scripts/formal/run_control_fi.py --timeout 240
+formal_status=$?
+printf 'Formal runner status: %s\n' &quot;$formal_status&quot;
+
+# Hoặc chọn một nhóm/case.
+python3 scripts/formal/run_control_fi.py --only 'controller-*' --timeout 240
+python3 scripts/formal/run_control_fi.py --only shadow-m0-rf_done --timeout 240
+</code></pre>
+<p>Toolchain đã dùng: Yosys 0.23, Z3 4.8.12, Icarus 11.0; package version được pin trong bootstrap. <code>--timeout</code> là giới hạn wall time cho từng lệnh công cụ. Giữ cả TIMEOUT để đánh giá scalability, không loại khỏi báo cáo của lượt chạy đó.</p>
+<p>Mỗi run tạo <code>build/formal/runs/&lt;timestamp&gt;/</code> với <code>results.json</code>, <code>provenance.json</code>, source hash, tool version và từng thư mục case chứa:</p>
+<ul>
+<li><code>fault-map.json</code>: target bit ↔ FF sau hạ RTL.</li>
+<li><code>mutated.v</code>, <code>harness.sv</code>, snapshot <code>common.svh</code>, <code>model.smt2</code>, các script <code>.ys</code>.</li>
+<li><code>bmc.log</code>, <code>cover.log</code>, <code>trace.vcd</code> khi có counterexample.</li>
+<li><code>replay-harness.sv</code>, <code>replay_tb.sv</code>, <code>replay.log</code>, <code>replay.vcd</code>.</li>
+</ul>
+<p>Replay dùng stimulus trong VCD, deposit vào RTL tại cạnh tương ứng, xác nhận readback, rồi so bit lỗi monitor <strong>ở từng bước</strong> với trace formal. Icarus cần hai biến đổi cú pháp tương đương trên bản sao trong build/: enum ternary → if/else ở controller, và kiểu của hằng RF dương → integer. Assertion phụ của thư viện DFF được tắt cho simulator. RTL sản phẩm không thay đổi.</p>
+<p>Có thể replay lại một run đã hoàn tất:</p>
+<pre><code class="language-bash">python3 scripts/formal/run_control_fi.py --replay-only build/formal/runs/&lt;timestamp&gt;
+# Nếu đã có GTKWave:
+gtkwave build/formal/runs/&lt;timestamp&gt;/shadow-m0-rf_done/replay.vcd
+</code></pre>
+<h2 id="4-kiem-tra-tich-hop-bang-vivado-va-workload-crc">4. Kiểm tra tích hợp bằng Vivado và workload CRC<a class="headerlink" href="#4-kiem-tra-tich-hop-bang-vivado-va-workload-crc" title="Permanent link">&para;</a></h2>
+<p><code>sim/control_fi_cases.txt</code> chứa hai đối chứng và ba tình huống lỗi controller. Testbench mới <code>tb/tb_control_fault.svh</code> chỉ hoạt động khi có <code>+CONTROL_AUDIT</code> hoặc <code>+CONTROL_FI</code>.</p>
+<pre><code class="language-bash">source /home/buildmachine/AMD/2026.1/Vivado/settings64.sh
+export LIBRARY_PATH=&quot;/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}&quot;
+export RISCV_PREFIX=/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+export E203_PYTHON=&quot;$(command -v python3)&quot;
+python3 sw/benchmarks/build_benchmarks.py
+
+vivado -mode batch -nojournal -nolog \
+  -source scripts/sim/run_sim.tcl \
+  -tclargs -cases sim/control_fi_cases.txt -images build/g5/images \
+  -work build/formal/soc-replay -dump probes
+soc_status=$?
+printf 'SoC runner status: %s\n' &quot;$soc_status&quot;
+</code></pre>
+<p>Ba case có control upset dùng lỗi PC-output để tạo yêu cầu recovery, rồi đảo bit điều khiển trong recovery. Vì thế đây là <strong>hai sự kiện lỗi ở cấp SoC</strong>, không phải thử nghiệm một SEU duy nhất của CPU. Chúng kiểm tra cùng loại vi phạm với formal; không phải replay nguyên xi stimulus/bit/cycle của mọi counterexample cấp khối.</p>
+<p>Các marker <code>[CONTROL-INJECT]</code>, <code>[CONTROL-RESULT]</code> và <code>TEST_FAIL [CONTROL]</code> độc lập với signature workload. Giới hạn 350 chu kỳ là ngưỡng kiểm tra directed trong cấu hình này, không phải WCET đã được chứng minh.</p>
+<pre><code class="language-bash">CONTROL_WDB=$(find build/formal/soc-replay/waves -type f \
+  -name 'control-crc-state_*.wdb' -print -quit)
+vivado -mode gui -source scripts/vivado/open_isa_wave.tcl -tclargs &quot;$CONTROL_WDB&quot;
+</code></pre>
+<p>Xem <code>pw_control_injected</code>, <code>pw_control_pending</code>, <code>pw_control_failures</code>, <code>pw_recover_en</code>, <code>pw_core_rst</code>, <code>pw_rf_restore_we</code>, <code>pw_csr_restore_we</code>, <code>pw_pc_reload</code>, <code>pw_recover_done</code>. Probes có WDB cho cả năm case; VCD cấp khối chứa trace chi tiết của counterexample.</p>
+<h2 id="5-ket-qua-thuc-thi">5. Kết quả thực thi<a class="headerlink" href="#5-ket-qua-thuc-thi" title="Permanent link">&para;</a></h2>
+<p>Lượt cuối ngày <strong>05/11/2026</strong>, source hash được kiểm tra lại sau chạy: <strong>25 query hoàn tất, 25/25 cover đạt, không TIMEOUT/ERROR</strong>. Có <strong>18 counterexample và 18/18 replay khớp trên RTL</strong>; 7 query đạt trong bound. Trong 7 query này có 5 baseline và 2 fault query của immediate mode (<code>wd_cnt_q</code>, <code>hmr_enable_q</code>) không vi phạm tập property trong cửa sổ đã chọn.</p>
+<table>
+<thead>
+<tr>
+<th>Nhóm</th>
+<th style="text-align: right;">Query</th>
+<th style="text-align: right;">Bounded PASS</th>
+<th style="text-align: right;">Counterexample</th>
+<th style="text-align: right;">Replay CEX đạt</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>controller</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">7</td>
+<td style="text-align: right;">7</td>
+</tr>
+<tr>
+<td>shadow</td>
+<td style="text-align: right;">9</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">8</td>
+<td style="text-align: right;">8</td>
+</tr>
+<tr>
+<td>scrubber</td>
+<td style="text-align: right;">4</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">3</td>
+<td style="text-align: right;">3</td>
+</tr>
+</tbody>
+</table>
+<p>Các finding tiêu biểu:</p>
+<ul>
+<li>FSM recovery có thể thoát trước done, hoặc bắt đầu trước trigger của IRQ/watchdog mode.</li>
+<li>Lỗi watchdog có thể kích hoạt recovery sớm; lỗi enable có thể làm mất yêu cầu trong WAIT_CLAIM.</li>
+<li>Cờ RF-done sai có thể cho PC reload trước khi RF restore đủ. Cờ CSR-done/PC-issued sai có thể ngăn completion.</li>
+<li>Lỗi index restore gây địa chỉ ghi lặp; monitor kiểm tra giao dịch thực tế bắt được lỗi này.</li>
+<li>Scrubber có counterexample mất response CPU, treo pending và sai địa chỉ scrub.</li>
+</ul>
+<h3 id="ket-qua-tren-soc-voi-crc">Kết quả trên SoC với CRC<a class="headerlink" href="#ket-qua-tren-soc-voi-crc" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Case</th>
+<th>Signature CRC</th>
+<th>Monitor control / kết quả runner</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Không lỗi</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Chỉ PC-output trigger</td>
+<td>PASS</td>
+<td>PASS</td>
+</tr>
+<tr>
+<td>Trigger + FSM bit 0</td>
+<td>PASS</td>
+<td>FAIL: recovery hạ trước done</td>
+</tr>
+<tr>
+<td>Trigger + reset counter bit 0</td>
+<td>PASS</td>
+<td>FAIL: restore sau 2 cạnh reset thay vì 3</td>
+</tr>
+<tr>
+<td>Trigger + PC-issued bit 0</td>
+<td>Không có signature hoàn tất</td>
+<td>FAIL: recovery không hoàn tất, timeout 200 µs</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Hai case signature đúng vẫn FAIL</strong> nhờ monitor protocol. Case timeout không sử dụng signature cũ. Cả ba control injection được xác nhận bằng giá trị trước/sau và readback.</p>
+<p>Đã mở lại WDB <code>control-crc-state_1_20261105.wdb</code> bằng Vivado batch thành công. Kiểm tra tương thích <code>nofi</code>, <code>rf-c1</code>, <code>spi-add</code> với đúng bộ image của baseline trước (<code>build/cpu-fix-fi-images-v2</code>) đạt <strong>3/3 PASS</strong>. Lượt thử đầu dùng <code>sw/images</code> cũ dừng với <code>x3=1337</code>; log của cả hai lượt được giữ, không tính lượt đó là kết quả tương đương với baseline image rebuilt.</p>
+<h3 id="du-lieu-va-tai-lap-bao-cao">Dữ liệu và tái lập báo cáo<a class="headerlink" href="#du-lieu-va-tai-lap-bao-cao" title="Permanent link">&para;</a></h3>
+<p><a href="../data/control-formal/results.json">JSON đầy đủ</a> · <a href="../data/control-formal/queries.csv">CSV query</a> · <a href="../data/control-formal/soc-provenance.json">SoC provenance</a> · <a href="../data/control-formal/legacy-rebuilt-images-summary.txt">Legacy rebuilt summary</a> · <a href="../data/control-formal/legacy-old-images-summary.txt">Legacy old-image summary</a>.</p>
+<p>Ví dụ bằng chứng: <a href="../data/control-formal/controller-m0-state/replay.log">controller replay log</a>, <a href="../data/control-formal/shadow-m0-rf_done/replay.vcd">RF-done replay VCD</a>, <a href="../data/control-formal/scrubber-m0-state/replay.log">scrubber response replay log</a>. Các thư mục case trong <code>docs/data/control-formal/</code> giữ BMC/cover/replay log, VCD và harness.</p>
+<p>Artifact gốc của lượt cuối: <code>build/formal/runs/20261105_112923_final/{controller,shadow,scrubber}/</code>. Ba nhóm được chạy bằng ba process độc lập với cùng source. SoC log/WDB ở <code>build/formal/soc-replay/</code>.</p>
+<pre><code class="language-bash">python3 scripts/formal/report_control_fi.py \
+  build/formal/runs/20261105_112923_final/controller \
+  build/formal/runs/20261105_112923_final/shadow \
+  build/formal/runs/20261105_112923_final/scrubber \
+  --soc build/formal/soc-replay --output build/formal/report
+python3 scripts/formal/check_control_results.py build/formal/report/results.json
+</code></pre>
+<p><code>check_control_results.py</code> kiểm tra <strong>finding đã biết được tái hiện</strong> cùng baseline/cover/replay, không chuyển counterexample thành DUT PASS. Khi sửa/harden RTL, cần review và cập nhật kỳ vọng này. Runner formal và SoC vẫn trả exit code 1 khi có vi phạm.</p>
+<h2 id="6-dien-giai-va-buoc-tiep-theo">6. Diễn giải và bước tiếp theo<a class="headerlink" href="#6-dien-giai-va-buoc-tiep-theo" title="Permanent link">&para;</a></h2>
+<p>Đặc tả <code>doc/e203_tmr_spec.md</code> xác định controller, sequencer, voter và scrubber là phần dùng chung chưa được bảo vệ như các core/shadow storage (K-8). Vì vậy finding ở đây mở rộng đánh giá ra ngoài fault-containment scope hiện tại; không tự động phủ nhận các kết quả ISA hoặc G5 trước đó.</p>
+<p>Giữ <a href="../g5-state-faults/">G5 RF/CSR/pipeline</a> để kiểm tra output và đo latency của workload. Formal pilot bổ sung khả năng tìm lỗi ở chính cơ chế recovery. Tỷ lệ counterexample trên 20 query không phải xác suất hỏng hoặc coverage SEU của toàn CPU.</p>
+<p>Bước tiếp theo: lựa chọn hardening cho các target dùng chung, sau đó chạy lại property và replay; mở rộng mode, drain timeout, dữ liệu shadow, CPU pipeline, lỗi đôi và phase-boundary. MBU phải mô hình hóa các replica/voter thực tế, không đơn giản loại target đã được coi là hardened khỏi fault population.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../g5-state-faults/" class="btn btn-neutral float-left" title="G5 — Lỗi RF, CSR và pipeline"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../monte-carlo-fault-injection/" class="btn btn-neutral float-right" title="Monte Carlo — Phương pháp và so sánh">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../g5-state-faults/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../monte-carlo-fault-injection/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

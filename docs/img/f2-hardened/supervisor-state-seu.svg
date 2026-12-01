@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 381" role="img">
+<title>Protected state SEU: raw state flips, voted state and safe GPIO hold</title>
+<rect width="100%" height="100%" fill="white"/>
+<g font-family="Arial,Helvetica,sans-serif" font-size="14" fill="#172b4d">
+<text x="20" y="30" font-size="21" font-weight="bold">Protected state SEU: raw state flips, voted state and safe GPIO hold</text>
+<text x="20" y="55">Measured RTL samples / mutation snapshots; time in ns. State: 0 RUN, 1 ISOLATE, 2 RESET, 3 BOOT, 4 LOCKED.</text>
+<path d="M170.00 85 V366" stroke="#d9e2ec"/>
+<text x="170.00" y="80" text-anchor="middle">18340.1</text>
+<path d="M303.75 85 V366" stroke="#d9e2ec"/>
+<text x="303.75" y="80" text-anchor="middle">18345.1</text>
+<path d="M437.50 85 V366" stroke="#d9e2ec"/>
+<text x="437.50" y="80" text-anchor="middle">18350.1</text>
+<path d="M571.25 85 V366" stroke="#d9e2ec"/>
+<text x="571.25" y="80" text-anchor="middle">18355.1</text>
+<path d="M705.00 85 V366" stroke="#d9e2ec"/>
+<text x="705.00" y="80" text-anchor="middle">18360.1</text>
+<path d="M838.75 85 V366" stroke="#d9e2ec"/>
+<text x="838.75" y="80" text-anchor="middle">18365.1</text>
+<path d="M972.50 85 V366" stroke="#d9e2ec"/>
+<text x="972.50" y="80" text-anchor="middle">18370.1</text>
+<path d="M1106.25 85 V366" stroke="#d9e2ec"/>
+<text x="1106.25" y="80" text-anchor="middle">18375.1</text>
+<path d="M1240.00 85 V366" stroke="#d9e2ec"/>
+<text x="1240.00" y="80" text-anchor="middle">18380.1</text>
+<text x="15" y="118">state_raw</text>
+<rect x="170" y="100" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="119" font-size="12">2</text>
+<rect x="170.00" y="102" width="267.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="303.75" y="119" text-anchor="middle">0</text>
+<rect x="437.50" y="102" width="61.53" height="24" fill="none" stroke="#365c9b"/>
+<text x="468.26" y="119" text-anchor="middle">1</text>
+<rect x="499.03" y="102" width="45.47" height="24" fill="none" stroke="#365c9b"/>
+<text x="521.76" y="119" text-anchor="middle">0</text>
+<rect x="544.50" y="102" width="107.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="598.00" y="119" text-anchor="middle">1</text>
+<rect x="651.50" y="102" width="588.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="945.75" y="119" text-anchor="middle">2</text>
+<text x="15" y="156">state</text>
+<text x="1248" y="157" font-size="12">2</text>
+<rect x="170.00" y="140" width="267.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="303.75" y="157" text-anchor="middle">0</text>
+<rect x="437.50" y="140" width="214.00" height="24" fill="none" stroke="#365c9b"/>
+<text x="544.50" y="157" text-anchor="middle">1</text>
+<rect x="651.50" y="140" width="588.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="945.75" y="157" text-anchor="middle">2</text>
+<text x="15" y="194">safe_latched</text>
+<rect x="170" y="176" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="195" font-size="12">1</text>
+<path d="M170.00 201 H437.50" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M437.50 180 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M437.50 180 V201" stroke="#226748" stroke-width="2"/>
+<text x="15" y="232">safe</text>
+<text x="1248" y="233" font-size="12">1</text>
+<path d="M170.00 239 H437.50" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M437.50 218 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M437.50 218 V239" stroke="#226748" stroke-width="2"/>
+<text x="15" y="270">reset</text>
+<rect x="170" y="252" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="271" font-size="12">1</text>
+<path d="M170.00 277 H651.50" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M651.50 256 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+<path d="M651.50 256 V277" stroke="#226748" stroke-width="2"/>
+<text x="15" y="308">gpio</text>
+<text x="1248" y="309" font-size="12">0</text>
+<rect x="170.00" y="292" width="267.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="303.75" y="309" text-anchor="middle">160</text>
+<rect x="437.50" y="292" width="802.50" height="24" fill="none" stroke="#365c9b"/>
+<text x="838.75" y="309" text-anchor="middle">0</text>
+<text x="15" y="346">critical</text>
+<rect x="170" y="328" width="1070" height="29" fill="#f4f7fc"/>
+<text x="1248" y="347" font-size="12">1</text>
+<path d="M170.00 332 H1240.00" stroke="#226748" stroke-width="2" fill="none"/>
+</g></svg>

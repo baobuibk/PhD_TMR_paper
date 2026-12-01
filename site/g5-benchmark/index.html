@@ -1,0 +1,748 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>G5 — Benchmark và recovery - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "G5 \u2014 Benchmark v\u00e0 recovery";
+        var mkdocs_page_input_path = "g5-benchmark.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">G5 — Benchmark và recovery</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#1-pham-vi-va-cau-hinh-o">1. Phạm vi và cấu hình đo</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#workload-va-reference">Workload và reference</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#2-cach-o-va-y-nghia-so-lieu">2. Cách đo và ý nghĩa số liệu</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#deadline-va-jitter">Deadline và jitter</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#3-tu-build-va-chay-tren-terminal">3. Tự build và chạy trên terminal</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#chuan-bi-moi-truong-bien-dich">Chuẩn bị môi trường, biên dịch</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chay-mot-bai-e-kiem-tra-flow">Chạy một bài để kiểm tra flow</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#chay-u-ma-tran">Chạy đủ ma trận</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#phan-tich-va-ve-o-thi">Phân tích và vẽ đồ thị</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#xem-waveform-a-luu">Xem waveform đã lưu</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#4-ket-qua-campaign">4. Kết quả campaign</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#khong-loi-cung-clock-cung-binary">Không lỗi: cùng clock, cùng binary</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#co-loi-completion-overhead">Có lỗi: completion overhead</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#tach-cac-khoang-latency">Tách các khoảng latency</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#deadline-cua-periodic">Deadline của periodic</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#5-oi-chieu-voi-cac-bai-bao">5. Đối chiếu với các bài báo</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#6-phan-con-lai-e-cong-bo-ay-u">6. Phần còn lại để công bố đầy đủ</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#7-mo-rong-loi-trang-thai">7. Mở rộng lỗi trạng thái</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">G5 — Benchmark và recovery</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="g5-benchmark-hieu-nang-va-anh-huong-cua-recovery">G5 — Benchmark hiệu năng và ảnh hưởng của recovery<a class="headerlink" href="#g5-benchmark-hieu-nang-va-anh-huong-cua-recovery" title="Permanent link">&para;</a></h1>
+<p>G5 đo thời gian thực thi tại RTL, kiểm tra output và đối chiếu cơ chế recovery với các bài báo. Source, cấu hình, checker, báo cáo CSV/JSON và waveform đều có thể tái tạo bằng terminal. Đây là phép đo XSim; tần số stimulus không phải Fmax sau place-and-route.</p>
+<h2 id="1-pham-vi-va-cau-hinh-o">1. Phạm vi và cấu hình đo<a class="headerlink" href="#1-pham-vi-va-cau-hinh-o" title="Permanent link">&para;</a></h2>
+<p>Chạy từ <code>RISCV/e203_tmr/e203_tmr/</code>. Toàn bộ workload dùng cùng compiler GCC 13.4.0, <code>-O2 -march=rv32imac_zicsr_zifencei -mabi=ilp32</code>, không libc, boot tối giản trong <code>sw/benchmarks/start.S</code>. Các flags đầy đủ và SHA-256 image nằm trong <code>build/g5/build-manifest.json</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Thành phần</th>
+<th>Cấu hình</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Công cụ</td>
+<td>Vivado/XSim 2026.1; seed runner 1, không chọn fault ngẫu nhiên</td>
+</tr>
+<tr>
+<td>Single-core</td>
+<td><code>-core single</code> → <code>TRIPLE_CASE</code>, một <code>e203_cpu</code>, một bản TCM; các input restore/HMR không dùng được buộc về 0</td>
+</tr>
+<tr>
+<td>TMR</td>
+<td><code>-core tmr</code>, ba core, voting và shadow recovery hiện tại</td>
+</tr>
+<tr>
+<td>Baseline</td>
+<td>Cùng core E203 <strong>đã có các bản sửa của repository</strong>, không phải checkout upstream nguyên bản</td>
+</tr>
+<tr>
+<td>Bộ nhớ</td>
+<td>Code/data/signature ITCM; stack và buffer DTCM; cùng địa chỉ và cùng ELF giữa các chế độ</td>
+</tr>
+<tr>
+<td>Clock</td>
+<td>Đo trực tiếp miền CPU không gated: 4 ns/chu kỳ trong lượt chạy này, tương đương stimulus 250 MHz</td>
+</tr>
+<tr>
+<td>Clock gating</td>
+<td>Boot ghi CSR <code>0xbfe=3</code> để tắt core/TCM clock gating ở cả hai baseline; không đo lợi ích low-power</td>
+</tr>
+<tr>
+<td>Không lỗi</td>
+<td>Single, TMR, TMR bật scrub interval 64, IRQ-clean, watchdog-clean</td>
+</tr>
+<tr>
+<td>Chèn lỗi</td>
+<td>Đảo bit 3 của <code>inspect_pc</code> tại output một core trong một chu kỳ (<code>FI_TARGET=pcout</code>)</td>
+</tr>
+<tr>
+<td>Recovery</td>
+<td>Immediate; IRQ qua PLIC claim/complete; watchdog khi IRQ không được CPU phục vụ</td>
+</tr>
+<tr>
+<td>Sweep</td>
+<td>Core 0/1/2 × ba thời điểm × ba chế độ = 27 trial/workload</td>
+</tr>
+<tr>
+<td>Thời điểm</td>
+<td>64/128/256 chu kỳ sau marker đầu; periodic dùng 64/4000/8000</td>
+</tr>
+</tbody>
+</table>
+<p>Đây là <strong>microbenchmark kích hoạt recovery</strong>: lỗi PC output kích thích voter/controller nhưng không nhất thiết làm hỏng trạng thái kiến trúc bên trong core. 162 trial có lỗi không đại diện cho campaign SEU toàn bộ RF/CSR/pipeline, không cho xác suất bao phủ lỗi hay kết quả chiếu xạ. Các điểm sweep là xác định; min/median/max là mô tả tập điểm, không phải khoảng tin cậy thống kê.</p>
+<h3 id="workload-va-reference">Workload và reference<a class="headerlink" href="#workload-va-reference" title="Permanent link">&para;</a></h3>
+<p>Input chung gồm 128 word <code>input[i]=(37*i+11)&amp;255</code>. Source ở <code>sw/benchmarks/kernels.c</code>; reference độc lập được tạo bằng Python trong <code>build_benchmarks.py</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th>Công việc trong vùng đo</th>
+<th>Kiểm tra</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>CRC</td>
+<td>CRC32 IEEE 128 byte, lặp 4 lần</td>
+<td><code>zlib.crc32</code></td>
+</tr>
+<tr>
+<td>FIR</td>
+<td>64 output, 8 taps hệ số 1…8</td>
+<td>Tổng scalar Python</td>
+</tr>
+<tr>
+<td>Matrix</td>
+<td>Nhân hai ma trận 8×8</td>
+<td>Ba vòng lặp Python</td>
+</tr>
+<tr>
+<td>Sort</td>
+<td>Insertion sort 64 phần tử</td>
+<td><code>sorted()</code></td>
+</tr>
+<tr>
+<td>Copy</td>
+<td>Copy 128 word, lặp 8 lần; xuất 128 word</td>
+<td>So sánh toàn bộ output</td>
+</tr>
+<tr>
+<td>Periodic</td>
+<td>5 job CRC32 32 byte ×4, period 10.000 chu kỳ</td>
+<td>Signature cuối và timing từng job</td>
+</tr>
+<tr>
+<td>CoreMark</td>
+<td>Source upstream, 2.000 byte, một iteration</td>
+<td>CRC <code>e714</code>, <code>1fd7</code>, <code>8e3a</code>, <code>e9f5</code></td>
+</tr>
+</tbody>
+</table>
+<p>Mỗi workload thường có 32 case: 5 cấu hình không lỗi và 27 trial recovery. CoreMark chỉ chạy single/TMR không lỗi, tổng cộng <strong>194 case</strong>. Signature của ba bản ITCM đều được đối chiếu ở TMR; single kiểm tra một bản. Periodic kiểm tra output cuối, chưa có signature riêng cho từng job trung gian.</p>
+<p>CoreMark được pin ở commit <code>1f483d5b8316753a742cbf5590caf5bd0a4e4777</code>; source upstream và license trong <code>sw/coremark/</code>, port trong <code>sw/benchmarks/coremark_port/</code>. Builder kiểm tra checksum source. Một iteration dùng để kiểm tra chức năng và so sánh chu kỳ trên cùng image, <strong>không phải điểm CoreMark/MHz hợp lệ</strong>: chưa đạt thời gian đo tối thiểu 10 giây của <a href="https://github.com/eembc/coremark">quy tắc CoreMark</a>. Không dùng kết quả này để xếp hạng với điểm CoreMark công bố của processor khác.</p>
+<h2 id="2-cach-o-va-y-nghia-so-lieu">2. Cách đo và ý nghĩa số liệu<a class="headerlink" href="#2-cach-o-va-y-nghia-so-lieu" title="Permanent link">&para;</a></h2>
+<p><code>tb/tb_benchmark.svh</code> nhận địa chỉ marker từ symbol ELF. Bắt đầu/kết thúc vùng đo khi instruction tại marker có handshake commit <code>valid &amp;&amp; ready</code>; boot, tạo input và cấu hình HMR nằm ngoài vùng đo. Timer host chạy trên clock CPU không gated, không bị rollback cùng CSR <code>mcycle</code>. Analyzer kiểm tra <code>elapsed_ns = cycles × period_ns</code>.</p>
+<ul>
+<li><code>cycles</code>: thời gian hoàn tất vùng đo, bao gồm marker/call overhead chung.</li>
+<li><code>delta_cycles = cycles_fault − cycles_clean_same_mode</code>; IRQ và watchdog có baseline không lỗi riêng.</li>
+<li><code>overhead_pct = 100 × delta_cycles / cycles_clean_same_mode</code>.</li>
+<li>Detection: <code>det_cyc − inj_cyc</code>.</li>
+<li>Chờ kích hoạt: <code>rcv_start − det_cyc</code>.</li>
+<li>Recovery: <code>rcv_done − rcv_start</code>, từ cạnh lên <code>recover_en</code> đến <code>o_recover_done</code>.</li>
+<li>Cửa sổ chưa hoàn tất recovery: <code>rcv_done − inj_cyc</code>. Không đồng nghĩa toàn bộ khoảng này CPU ngừng làm việc.</li>
+</ul>
+<p>Case có lỗi đợi <code>HMR_RCV_CNT</code> khác 0 trước <code>bench_end</code>. Vì vậy phép đo completion yêu cầu recovery đã hoàn tất kể cả khi kernel ngắn hơn thời gian watchdog; chi phí polling phần mềm này cũng nằm trong delta. Không diễn giải delta là riêng số chu kỳ stall phần cứng. <code>retire_events</code> trong raw log là tín hiệu chẩn đoán; không dùng để công bố IPC.</p>
+<h3 id="deadline-va-jitter">Deadline và jitter<a class="headerlink" href="#deadline-va-jitter" title="Permanent link">&para;</a></h3>
+<p>Periodic dùng mailbox DTCM <code>0x90000020</code> do testbench cập nhật bằng timer độc lập mỗi chu kỳ. Đây là <strong>mô hình platform timer trong mô phỏng</strong>, không phải CLINT đã được kiểm chứng; chạy trên FPGA cần thay bằng timer phần cứng phù hợp. Firmware công bố release đầu tại config ITCM <code>0x8000e010</code>, các release sau cách nhau 10.000 chu kỳ.</p>
+<ul>
+<li>Service time: marker cuối job trừ marker đầu job.</li>
+<li>Jitter: marker đầu job trừ thời điểm release đã định.</li>
+<li>Response: marker cuối job trừ release; bằng service + jitter.</li>
+<li>Miss: response <strong>lớn hơn 8.350 chu kỳ</strong>. Deadline được chốt từ pilot single-core (response tối đa 8.268, khoảng 1% headroom), trước campaign fault; đây là stress deadline của thí nghiệm, không phải yêu cầu ứng dụng vệ tinh đã xác nhận.</li>
+</ul>
+<p>Mỗi trial có 5 job. Không gộp tất cả job thành một xác suất miss ngoài phạm vi tập thử này. PASS chức năng và deadline miss được báo cáo riêng: output đúng vẫn có thể trễ hạn.</p>
+<h2 id="3-tu-build-va-chay-tren-terminal">3. Tự build và chạy trên terminal<a class="headerlink" href="#3-tu-build-va-chay-tren-terminal" title="Permanent link">&para;</a></h2>
+<h3 id="chuan-bi-moi-truong-bien-dich">Chuẩn bị môi trường, biên dịch<a class="headerlink" href="#chuan-bi-moi-truong-bien-dich" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">cd /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr
+source /home/buildmachine/AMD/2026.1/Vivado/settings64.sh
+export LIBRARY_PATH=&quot;/usr/lib/x86_64-linux-gnu${LIBRARY_PATH:+:$LIBRARY_PATH}&quot;
+export RISCV_PREFIX=/home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+export E203_PYTHON=&quot;$(command -v python3)&quot;
+python3 sw/benchmarks/build_benchmarks.py
+awk -F'|' '$1 == &quot;bench&quot; {n++} END {print &quot;G5 cases:&quot;, n}' build/g5/cases.txt
+</code></pre>
+<p>Thay đường dẫn Vivado/compiler nếu cài ở nơi khác. Builder tạo ELF, disassembly, image Verilog, địa chỉ <code>tohost</code>, signature/reference và case list trong <code>build/g5/</code>. Không cần download source tại thời điểm build.</p>
+<h3 id="chay-mot-bai-e-kiem-tra-flow">Chạy một bài để kiểm tra flow<a class="headerlink" href="#chay-mot-bai-e-kiem-tra-flow" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">vivado -mode batch -nojournal -nolog \
+  -source scripts/sim/run_sim.tcl \
+  -tclargs -cases build/g5/cases.txt -core single \
+  -only crc-single -images build/g5/images \
+  -work build/g5/manual-single -dump all
+
+vivado -mode batch -nojournal -nolog \
+  -source scripts/sim/run_sim.tcl \
+  -tclargs -cases build/g5/cases.txt -core tmr \
+  -only crc-immediate-c0-t64 -images build/g5/images \
+  -work build/g5/manual-recovery -dump probes
+</code></pre>
+<p>Runner compile RTL bằng <code>xvlog</code>, elaborate bằng <code>xelab</code>, truyền <code>TESTCASE</code>, marker và FI plusargs cho XSim. Testbench nạp image vào ITCM; boot chạy kernel, checker xuất/so sánh signature sau <code>tohost</code>. Log cần có <code>TEST_PASS</code>, <code>[SIGNATURE] PASS</code>, <code>[BENCH-RESULT]</code>; case recovery còn phải có <code>[FI-RESULT] verdict=PASS</code> và một recovery.</p>
+<h3 id="chay-u-ma-tran">Chạy đủ ma trận<a class="headerlink" href="#chay-u-ma-tran" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">python3 scripts/sim/run_benchmarks.py --jobs 6 --dump probes
+run_status=$?
+printf 'G5 exit status: %s\n' &quot;$run_status&quot;
+</code></pre>
+<p><code>--jobs 6</code> tạo sáu worker TMR và một worker single-core, mỗi worker có snapshot/workdir riêng. Giảm <code>--jobs</code> nếu thiếu RAM. Dùng <code>--only 'periodic-*'</code> để chạy riêng periodic; <code>--dump all</code> để dump toàn bộ hierarchy, tốn dung lượng hơn. Runner in đường dẫn <code>build/g5/runs/&lt;timestamp&gt;/</code>, lưu <code>results.json</code>, <code>results.csv</code>, summary/log/WDB của từng worker. Phiên bản runner hiện tại kiểm tra hash image trước khi chạy và lưu <code>provenance.json</code> gồm hash source, case list và tùy chọn. Giữ đường dẫn của <strong>đúng lượt chạy</strong>, không trộn log pilot và campaign chính.</p>
+<h3 id="phan-tich-va-ve-o-thi">Phân tích và vẽ đồ thị<a class="headerlink" href="#phan-tich-va-ve-o-thi" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">python3 -m venv build/g5/plot-venv
+build/g5/plot-venv/bin/python -m pip install -r sw/benchmarks/requirements-plots.txt
+G5_RUN=build/g5/runs/20261104_204527
+build/g5/plot-venv/bin/python scripts/sim/analyze_benchmarks.py \
+  &quot;$G5_RUN/results.json&quot; --plots
+</code></pre>
+<p>Đổi <code>G5_RUN</code> theo lượt chạy của bạn. Analyzer từ chối campaign có case FAIL/INVALID/NOT_RUN, kiểm tra tính nhất quán timer/deadline rồi tạo <code>analysis/summary.json</code>, <code>clean.csv</code>, <code>recovery-trials.csv</code>, <code>periodic-jobs.csv</code> và hình SVG/PNG. Có thể bỏ <code>--plots</code> để chỉ dùng Python standard library. Script phân tích đầy đủ cần các baseline; với <code>--only</code>, chọn cả nhóm workload như <code>periodic-*</code>, không chỉ một fault trial.</p>
+<h3 id="xem-waveform-a-luu">Xem waveform đã lưu<a class="headerlink" href="#xem-waveform-a-luu" title="Permanent link">&para;</a></h3>
+<pre><code class="language-bash">G5_RUN=build/g5/runs/20261104_204527
+G5_WDB=$(find &quot;$G5_RUN&quot; -type f -name 'crc-immediate-c0-t64_*.wdb' -print -quit)
+vivado -mode gui -source scripts/vivado/open_isa_wave.tcl -tclargs &quot;$G5_WDB&quot;
+</code></pre>
+<p>Tên script chứa <code>isa</code> nhưng mở được WDB của benchmark. Xem <code>pw_voter_error</code>, <code>pw_recover_en</code>, <code>pw_cores_quiet</code>, <code>pw_restore_active</code>, <code>pw_rf_restore_idx</code>, <code>pw_csr_restore_we</code>, <code>pw_pc_reload</code>, <code>pw_recover_done</code>. IRQ thêm <code>pw_hmr_irq</code>, <code>pw_plic_claim_hmr</code>; watchdog thêm <code>pw_hmr_wd_cnt</code>, <code>pw_hmr_timeout</code>. <code>-dump probes</code> lưu các <code>pw_*</code>; muốn xem biến <code>bench_active</code>, marker/commit hoặc single-core chi tiết, chạy bài riêng với <code>-dump all</code> rồi thêm <code>/tb_top/bench_*</code> và hierarchy core trong GUI.</p>
+<h2 id="4-ket-qua-campaign">4. Kết quả campaign<a class="headerlink" href="#4-ket-qua-campaign" title="Permanent link">&para;</a></h2>
+<p>Campaign <code>20261104_204527</code>: <strong>194/194 PASS</strong>, gồm 162 trial có lỗi; tất cả worker trả exit code 0. Kiểm tra tương thích <code>nofi</code> (image ADD), <code>rf-c1</code>, <code>spi-add</code>: <strong>3/3 PASS</strong>. Runner có provenance được kiểm tra thêm bằng <code>crc-single -dump all</code>: <strong>1/1 PASS</strong>. Mở lại WDB recovery bằng Vivado thành công.</p>
+<p>Dữ liệu tải về: <a href="../data/g5/results.json">raw results JSON</a>, <a href="../data/g5/summary.json">summary JSON</a>, <a href="../data/g5/clean.csv">clean CSV</a>, <a href="../data/g5/recovery-trials.csv">162 recovery trial CSV</a>, <a href="../data/g5/periodic-jobs.csv">160 periodic job CSV</a>, <a href="../data/g5/cases.txt">case list</a>, <a href="../data/g5/source-snapshot.json">snapshot hash source sau campaign</a>. Raw log/WDB nằm trong <code>build/g5/runs/20261104_204527/</code>; không đưa waveform vào cây tài liệu.</p>
+<h3 id="khong-loi-cung-clock-cung-binary">Không lỗi: cùng clock, cùng binary<a class="headerlink" href="#khong-loi-cung-clock-cung-binary" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">Single (cycles)</th>
+<th style="text-align: right;">TMR (cycles)</th>
+<th style="text-align: right;">TMR + scrub (cycles)</th>
+<th style="text-align: right;">Scrub so với TMR</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>crc</td>
+<td style="text-align: right;">36,932</td>
+<td style="text-align: right;">36,932</td>
+<td style="text-align: right;">37,491</td>
+<td style="text-align: right;">1.514%</td>
+</tr>
+<tr>
+<td>fir</td>
+<td style="text-align: right;">12,626</td>
+<td style="text-align: right;">12,626</td>
+<td style="text-align: right;">12,678</td>
+<td style="text-align: right;">0.412%</td>
+</tr>
+<tr>
+<td>matrix</td>
+<td style="text-align: right;">13,206</td>
+<td style="text-align: right;">13,206</td>
+<td style="text-align: right;">13,265</td>
+<td style="text-align: right;">0.447%</td>
+</tr>
+<tr>
+<td>sort</td>
+<td style="text-align: right;">10,576</td>
+<td style="text-align: right;">10,576</td>
+<td style="text-align: right;">10,684</td>
+<td style="text-align: right;">1.021%</td>
+</tr>
+<tr>
+<td>copy</td>
+<td style="text-align: right;">6,333</td>
+<td style="text-align: right;">6,333</td>
+<td style="text-align: right;">6,408</td>
+<td style="text-align: right;">1.184%</td>
+</tr>
+<tr>
+<td>periodic</td>
+<td style="text-align: right;">48,274</td>
+<td style="text-align: right;">48,274</td>
+<td style="text-align: right;">48,427</td>
+<td style="text-align: right;">0.317%</td>
+</tr>
+<tr>
+<td>coremark</td>
+<td style="text-align: right;">556,298</td>
+<td style="text-align: right;">556,298</td>
+<td style="text-align: right;">—</td>
+<td style="text-align: right;">—</td>
+</tr>
+</tbody>
+</table>
+<p>Cả 7 cặp single/TMR không lỗi có cùng số chu kỳ trong cấu hình này (<strong>0% overhead chu kỳ</strong>). Điều này không có nghĩa 0% overhead tài nguyên, power hay thời gian thực trên FPGA nếu Fmax khác nhau. CoreMark ở bảng chỉ là một iteration chức năng, không phải điểm chuẩn hợp lệ.</p>
+<p><img alt="Chu kỳ không lỗi, chuẩn hóa theo single-core" src="../img/g5/clean-cycles.svg" /></p>
+<h3 id="co-loi-completion-overhead">Có lỗi: completion overhead<a class="headerlink" href="#co-loi-completion-overhead" title="Permanent link">&para;</a></h3>
+<p>Mỗi ô là <strong>median [min–max] chu kỳ tăng thêm</strong>, 9 trial/workload/mode; baseline theo đúng chế độ. Periodic đo tổng 5 job, có thời gian chờ release.</p>
+<table>
+<thead>
+<tr>
+<th>Workload</th>
+<th style="text-align: right;">Immediate</th>
+<th style="text-align: right;">IRQ</th>
+<th style="text-align: right;">Watchdog</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>crc</td>
+<td style="text-align: right;">52 [52]</td>
+<td style="text-align: right;">160 [160]</td>
+<td style="text-align: right;">52 [52]</td>
+</tr>
+<tr>
+<td>fir</td>
+<td style="text-align: right;">52 [52]</td>
+<td style="text-align: right;">163 [163–168]</td>
+<td style="text-align: right;">52 [52]</td>
+</tr>
+<tr>
+<td>matrix</td>
+<td style="text-align: right;">52 [52]</td>
+<td style="text-align: right;">170 [160–175]</td>
+<td style="text-align: right;">52 [52]</td>
+</tr>
+<tr>
+<td>sort</td>
+<td style="text-align: right;">52 [52]</td>
+<td style="text-align: right;">160 [160–161]</td>
+<td style="text-align: right;">52 [52]</td>
+</tr>
+<tr>
+<td>copy</td>
+<td style="text-align: right;">52 [52–53]</td>
+<td style="text-align: right;">160 [160]</td>
+<td style="text-align: right;">3852 [3788–3980]</td>
+</tr>
+<tr>
+<td>periodic</td>
+<td style="text-align: right;">12 [12]</td>
+<td style="text-align: right;">12 [9–12]</td>
+<td style="text-align: right;">12 [12]</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Completion overhead với median và range" src="../img/g5/recovery-overhead.svg" /></p>
+<p>Trục đứng dùng symlog để thể hiện cả delta nhỏ và thời gian chờ lớn. Copy ngắn hơn thời gian watchdog: phần tăng mạnh chủ yếu đến từ điều kiện phải hoàn tất recovery trước <code>bench_end</code>, không phải kernel bị stall suốt 10.000 chu kỳ. Với CRC dài, watchdog có thể chờ song song với tính toán nên completion overhead nhỏ hơn rất nhiều cửa sổ chưa recovery. Periodic có slack giữa các release nên tổng thời gian 5 job có thể che mất một job trễ hạn.</p>
+<h3 id="tach-cac-khoang-latency">Tách các khoảng latency<a class="headerlink" href="#tach-cac-khoang-latency" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Chế độ (54 trial/chế độ)</th>
+<th style="text-align: right;">Injection → detect</th>
+<th style="text-align: right;">Detect → start</th>
+<th style="text-align: right;">Start → done</th>
+<th style="text-align: right;">Injection → done</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>immediate</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">40–53</td>
+<td style="text-align: right;">42–55</td>
+</tr>
+<tr>
+<td>irq</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">34–35</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">80–81</td>
+</tr>
+<tr>
+<td>watchdog</td>
+<td style="text-align: right;">1</td>
+<td style="text-align: right;">10001</td>
+<td style="text-align: right;">40–54</td>
+<td style="text-align: right;">10042–10056</td>
+</tr>
+</tbody>
+</table>
+<p>Đơn vị: chu kỳ CPU (4 ns trong mô phỏng). Range phản ánh các điểm sweep và trạng thái pipeline/drain; không phải cam kết WCET cho mọi chương trình hoặc lỗi.</p>
+<h3 id="deadline-cua-periodic">Deadline của periodic<a class="headerlink" href="#deadline-cua-periodic" title="Permanent link">&para;</a></h3>
+<table>
+<thead>
+<tr>
+<th>Cấu hình</th>
+<th style="text-align: right;">Số job</th>
+<th style="text-align: right;">Response tối đa (cycles)</th>
+<th style="text-align: right;">Jitter tối đa (cycles)</th>
+<th style="text-align: right;">Job trễ deadline</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>single</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8268</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>tmr</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8268</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>scrub</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8424</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">5/5</td>
+</tr>
+<tr>
+<td>irq-clean</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8268</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>watchdog-clean</td>
+<td style="text-align: right;">5</td>
+<td style="text-align: right;">8268</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/5</td>
+</tr>
+<tr>
+<td>immediate</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">8310</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/45</td>
+</tr>
+<tr>
+<td>irq</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">8419</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">9/45</td>
+</tr>
+<tr>
+<td>watchdog</td>
+<td style="text-align: right;">45</td>
+<td style="text-align: right;">8300</td>
+<td style="text-align: right;">21</td>
+<td style="text-align: right;">0/45</td>
+</tr>
+</tbody>
+</table>
+<p><img alt="Response từng job và deadline" src="../img/g5/periodic-response.svg" /></p>
+<p>Với deadline cố định 8.350 chu kỳ, scrub làm trễ cả 5 job của lượt không lỗi; IRQ làm trễ một job mỗi trial (9/45 job). Đây là số đếm trong tập thử này, không phải xác suất lỗi ngẫu nhiên. Các miss không bị loại khỏi đồ thị và không đổi verdict chức năng PASS.</p>
+<h2 id="5-oi-chieu-voi-cac-bai-bao">5. Đối chiếu với các bài báo<a class="headerlink" href="#5-oi-chieu-voi-cac-bai-bao" title="Permanent link">&para;</a></h2>
+<p>So sánh phải giữ rõ điểm bắt đầu/kết thúc recovery, kiến trúc và workload. Số chu kỳ trên các chương trình/input khác nhau không phải thước đo tốc độ trực tiếp giữa processor.</p>
+<table>
+<thead>
+<tr>
+<th>Công trình và nguồn gốc số liệu</th>
+<th>Số liệu công bố</th>
+<th>Đối chiếu hợp lệ với G5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Iturbe et al., Arm TCLS, 2019, §4.2, tr. 7:20 (<a href="https://doi.org/10.1145/3323917">DOI</a>)</td>
+<td>Full resynchronization 2.351 cycles = save 1.171 + restore 1.180; selective &lt;400 cycles; full &lt;8 µs tại 300 MHz</td>
+<td>Cơ chế software save/restore và phạm vi Cortex-R5 khác shadow restore E203. Không lấy tỷ số 2.351/G5 để tuyên bố speedup tương đương</td>
+</tr>
+<tr>
+<td>Barbirotta et al., dfT03, 2023, §7, tr. 10 (<a href="https://ris.utwente.nl/ws/portalfiles/portal/292613090/jlpea_13_00002.pdf">PDF</a>)</td>
+<td>Recovery trung bình 4 cycles, đưa lại instruction bị lỗi vào pipeline</td>
+<td>Recovery cấp instruction trong core đa luồng, khác restore RF/CSR/reset của E203; không thể nói E203 tốt/xấu hơn chỉ bằng 4 so với khoảng recovery G5</td>
+</tr>
+<tr>
+<td>Barbirotta et al., Table 1</td>
+<td>CRC32: T03 18.563, fT03 20.037, dfT03 15.042 cycles; FIR: 64.653 / 72.566 / 49.140 cycles</td>
+<td>So overhead <strong>trong cùng bài báo</strong>, với T03 làm baseline; không so absolute cycles với kernel tự viết ở đây</td>
+</tr>
+<tr>
+<td>Santos et al., 2021, Table IV (<a href="https://doi.org/10.1016/j.microrel.2021.114346">DOI</a>)</td>
+<td>TMR+Hamming: LUT 1,70×, FF 1,19×, Fmax 49,99 MHz</td>
+<td>Đây là dữ liệu tài nguyên/timing implementation. G5 RTL chưa đo PPA nên chưa có giá trị tương ứng để xếp hạng</td>
+</tr>
+</tbody>
+</table>
+<p>Từ Table 1 của Barbirotta, fT03 tăng khoảng <strong>7,94% CRC32</strong> và <strong>12,24% FIR</strong> so với T03; dfT03 giảm khoảng <strong>18,97%</strong> và <strong>23,99%</strong>. Các tỷ lệ này được tính lại từ bảng, không phải số đo G5. dfT03 hoạt động DMR khi không lỗi rồi chuyển sang TMR; T03 là core interleaved-multithreading với một thread hoạt động, hai thread WFI. Do khác kiến trúc, tỷ lệ không thể quy hoàn toàn cho cùng một cơ chế voting.</p>
+<p>Kết luận có thể dùng trong paper: G5 cung cấp dữ liệu timing cùng binary cho single/TMR và cho thấy khác biệt giữa recovery latency, completion overhead và deadline. Muốn so sánh hiệu năng/PPA định lượng ngang hàng với literature cần port cùng workload/input, đủ thời gian CoreMark, cùng điều kiện memory, và báo cáo timing/tài nguyên sau implementation. Chưa có dữ liệu để tuyên bố thiết kế này nhanh hơn hoặc tiết kiệm hơn các bài báo.</p>
+<h2 id="6-phan-con-lai-e-cong-bo-ay-u">6. Phần còn lại để công bố đầy đủ<a class="headerlink" href="#6-phan-con-lai-e-cong-bo-ay-u" title="Permanent link">&para;</a></h2>
+<ul>
+<li>CoreMark đủ thời gian, port được thẩm định và báo cáo đầy đủ flags/memory; có thể cần chạy FPGA thay vì RTL để đủ 10 giây đo.</li>
+<li>Cùng device/constraints: single/TMR utilization, post-route timing/Fmax, power với hoạt động phù hợp.</li>
+<li>Mở rộng lỗi RF/CSR/pipeline, bus, bộ nhớ và lỗi liên tiếp; output từng periodic job; workload lớn hơn và nhiều deadline/slack.</li>
+<li>Đổi timer mailbox sang platform timer thực cho thử nghiệm FPGA; workload ứng dụng có yêu cầu deadline đã xác định.</li>
+<li>Các số đo hiện tại không thay thế <a href="../test-implementation-plan/">G2/G3/G4 và coverage còn thiếu</a>.</li>
+</ul>
+<h2 id="7-mo-rong-loi-trang-thai">7. Mở rộng lỗi trạng thái<a class="headerlink" href="#7-mo-rong-loi-trang-thai" title="Permanent link">&para;</a></h2>
+<p><a href="../g5-state-faults/">Xem campaign RF/CSR/pipeline</a>: stored-state upset, reference độc lập, kiểm tra CSR cuối và output từng job periodic. Campaign này báo cả lỗi tiềm ẩn, không thay thế số liệu PC-output của trang hiện tại.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../testbench-architecture/" class="btn btn-neutral float-left" title="Mô hình kiểm thử và kiến trúc testbench"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../g5-state-faults/" class="btn btn-neutral float-right" title="G5 — Lỗi RF, CSR và pipeline">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../testbench-architecture/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../g5-state-faults/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

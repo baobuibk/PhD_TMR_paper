@@ -1,0 +1,11 @@
+{
+  "passed": true,
+  "exit_code": 0,
+  "vendor_interfaces_stubbed": true,
+  "claim": "Real SmartDesign Tcl API/HDL elaboration only; no vendor MSS integration, Linux boot or board result",
+  "inputs_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-smartdesign-01/test-overlay.tcl": "93c16ee5366c4e2b080f81971bdc7efc623635884e4318f31dc4013106fc9df1",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/ipc-smartdesign-01/vendor_interfaces_stub.v": "42b8d01e9ea5db29198d3a4a2f6eff550aba542cf47abdac57edf042836fda71",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/integrate_mss.tcl": "cb8efa2244bc624d9b468484686f692882c1cf004e5a83c6d93bcf13f415b454"
+  }
+}

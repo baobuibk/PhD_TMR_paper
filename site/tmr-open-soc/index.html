@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>SoC TMR — Ngoại vi mã nguồn mở - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "SoC TMR \u2014 Ngo\u1ea1i vi m\u00e3 ngu\u1ed3n m\u1edf";
+        var mkdocs_page_input_path = "tmr-open-soc.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">SoC TMR — Ngoại vi mã nguồn mở</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#nhung-ket-noi-a-hoan-thien">Những kết nối đã hoàn thiện</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#dma-va-giao-dien-phan-mem">DMA và giao diện phần mềm</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chay-kiem-chung">Chạy kiểm chứng</a>
+        <ul>
+    <li class="toctree-l3"><a class="reference internal" href="#ket-qua-mo-phong-revision-f-5">Kết quả mô phỏng revision F-5</a>
+    </li>
+    <li class="toctree-l3"><a class="reference internal" href="#ket-qua-tong-hop-f-5-tren-polarfire-soc">Kết quả tổng hợp F-5 trên PolarFire SoC</a>
+    </li>
+        </ul>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#xuat-file-e-nap-discovery-kit">Xuất file để nạp Discovery Kit</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../power-estimation/">Ước lượng công suất TMR và một core</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">SoC TMR — Ngoại vi mã nguồn mở</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="soc-tmr-voi-ngoai-vi-ma-nguon-mo-e203">SoC TMR với ngoại vi mã nguồn mở E203<a class="headerlink" href="#soc-tmr-voi-ngoai-vi-ma-nguon-mo-e203" title="Permanent link">&para;</a></h1>
+<p>Bản F-5 hoàn thiện SoC điều khiển dùng CPU TMR: ba replica tạo thành một hart RV32IMC, dùng chung bus ngoại vi sau voter. UART, SPI, I2C, PWM, GPIO và interconnect được tái sử dụng từ nguồn E203 trong repository. Các IP này được tổng hợp thành logic fabric; chúng không phụ thuộc IP UART/SPI/I2C/DMA thương mại của Libero.</p>
+<p>Nguồn E203 hiện có <strong>không chứa DMA</strong>. <code>tmro_icb_dma.sv</code> là DMA mới của dự án, phát hành với SPDX Apache-2.0; không ghi nhận nó là IP gốc E203. Những file tái sử dụng giữ nguyên thông báo bản quyền/license Apache-2.0 hoặc Solderpad 0.51 ở đầu file.</p>
+<pre><code class="language-mermaid">flowchart TB
+  CPU[Ba core TMR: một logical hart] --&gt; V[Voter / bus CPU]
+  V --&gt; PLIC[PLIC: ưu tiên và critical task]
+  V --&gt; CFG[Decode MMIO DMA: 0x10043000]
+  CFG --&gt; DMA[DMA ICB một kênh]
+  CFG --&gt; ARB[Bộ phân xử PPI E203]
+  DMA --&gt; ARB
+  ARB --&gt; FAB[Fabric ICB / cầu APB E203]
+  FAB --&gt; UART[3 UART]
+  FAB --&gt; SPI[2 SPI + QSPI boot]
+  FAB --&gt; I2C[2 I2C]
+  FAB --&gt; PWM[4 timer / 16 kênh PWM]
+  FAB --&gt; GPIO[GPIO-A / GPIO-B và pin-mux]
+  UART --&gt; GPIO
+  SPI --&gt; GPIO
+  I2C --&gt; GPIO
+  PWM --&gt; GPIO
+  DMA --&gt; TARB[Bộ phân xử cổng DTCM ngoài]
+  LOADER[Loader / test port] --&gt; TARB
+  TARB --&gt; DTCM[Ba DTCM: broadcast write / voted read]
+  DMA --&gt; IRQ[IRQ chung ID 16]
+  GPIO --&gt; IRQ
+  I2C --&gt; IRQ
+  IRQ --&gt; PLIC
+  SAFE[Supervisor fail-safe] --&gt;|dừng phát lệnh DMA| DMA
+  SAFE --&gt;|override mức và OE| GPIO
+  SAFE --&gt; RESET[Reset hệ thống DUT]
+</code></pre>
+<p>TMR bảo vệ core, TCM và các khối bảo vệ đã mô tả trong kiến trúc CPU. Ngoại vi APB và DMA là <strong>khối dùng chung một bản</strong>; việc tích hợp không làm chúng trở thành ngoại vi TMR. Bộ phân xử PPI ưu tiên CPU hơn DMA; cổng ngoài DTCM ưu tiên loader hơn DMA. CPU truy cập DTCM qua controller gốc. DMA có thể phải chờ khi các master ưu tiên cao truy cập liên tục; chưa có bảo đảm thời gian hoàn tất cho mọi tải bus.</p>
+<h2 id="nhung-ket-noi-a-hoan-thien">Những kết nối đã hoàn thiện<a class="headerlink" href="#nhung-ket-noi-a-hoan-thien" title="Permanent link">&para;</a></h2>
+<p>GPIO-A của bản trước bị ngắt cổng APB vì địa chỉ <code>0x10012000</code> đã chuyển sang thanh ghi HMR. Điều này khiến UART0/SPI1/I2C0 không ra được chân qua pin-mux, dù các module đã có trong RTL. F-5 giữ nguyên ABI HMR và đưa GPIO-A về page riêng <code>0x11000000–0x11000FFF</code>; phần còn lại của cửa sổ sysper vẫn được chuyển ra giao diện mở rộng.</p>
+<p>Wrapper <code>polarfire_tmr_top</code> mở rộng hai bank GPIO từ 8 lên 20 chân để dùng đầy đủ các chức năng IOF hiện có. Đây là thay đổi giao diện top-level; PDC bên ngoài phải được cập nhật theo đúng connector/điện áp của board. Chưa gán số chân FPGA bằng suy đoán.</p>
+<table>
+<thead>
+<tr>
+<th>Khối</th>
+<th>Base MMIO</th>
+<th>IRQ PLIC</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HMR / supervisor ABI cũ</td>
+<td><code>0x10012000</code></td>
+<td>Core lỗi: 15; bộ nhớ: 14</td>
+</tr>
+<tr>
+<td>GPIO-A, bao gồm IOF</td>
+<td><code>0x11000000</code></td>
+<td>Chung 16</td>
+</tr>
+<tr>
+<td>GPIO-B, bao gồm IOF</td>
+<td><code>0x10040000</code></td>
+<td>Chung 16</td>
+</tr>
+<tr>
+<td>UART0 / UART1 / UART2</td>
+<td><code>0x10013000</code> / <code>0x10023000</code> / <code>0x10033000</code></td>
+<td>3 / 4 / 5</td>
+</tr>
+<tr>
+<td>QSPI0 cấu hình boot</td>
+<td><code>0x10014000</code></td>
+<td>6</td>
+</tr>
+<tr>
+<td>SPI1 / SPI2</td>
+<td><code>0x10024000</code> / <code>0x10034000</code></td>
+<td>7 / 8</td>
+</tr>
+<tr>
+<td>PWM, bốn timer</td>
+<td><code>0x10015000</code></td>
+<td>9–12</td>
+</tr>
+<tr>
+<td>I2C0 / I2C1</td>
+<td><code>0x10025000</code> / <code>0x10035000</code></td>
+<td>13 / chung 16</td>
+</tr>
+<tr>
+<td>DMA</td>
+<td><code>0x10043000</code></td>
+<td>Chung 16</td>
+</tr>
+<tr>
+<td>ITCM / DTCM</td>
+<td><code>0x80000000</code> / <code>0x90000000</code></td>
+<td>Lỗi bộ nhớ: 14</td>
+</tr>
+</tbody>
+</table>
+<p>ISR ID 16 phải kiểm tra <strong>tất cả</strong> trạng thái GPIO-A, GPIO-B, I2C1 và DMA, xóa nguồn đã phục vụ rồi complete PLIC. Không thể suy ra thiết bị chỉ từ claim ID. Firmware vẫn cấu hình priority ID 16 như nguồn ngắt thông thường; ID 14/15 và cơ chế critical task không đổi ID.</p>
+<table>
+<thead>
+<tr>
+<th>Chân logic</th>
+<th>GPIO-A khi IOF=1</th>
+<th>GPIO-B khi IOF=1</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0–3</td>
+<td>PWM timer0 CH0–CH3</td>
+<td>PWM timer2 CH0–CH3</td>
+</tr>
+<tr>
+<td>4–7</td>
+<td>PWM timer1 CH0–CH3</td>
+<td>PWM timer3 CH0–CH3</td>
+</tr>
+<tr>
+<td>8, 9</td>
+<td>SPI1 SCK, CS0</td>
+<td>SPI2 SCK, CS0</td>
+</tr>
+<tr>
+<td>10–13</td>
+<td>SPI1 DQ0–DQ3</td>
+<td>SPI2 DQ0–DQ3</td>
+</tr>
+<tr>
+<td>14, 15</td>
+<td>I2C0 SCL, SDA</td>
+<td>I2C1 SCL, SDA</td>
+</tr>
+<tr>
+<td>16, 17</td>
+<td>UART0 RX, TX</td>
+<td>UART1 RX, TX</td>
+</tr>
+<tr>
+<td>18, 19</td>
+<td>UART2 RX, TX</td>
+<td>GPIO thông thường</td>
+</tr>
+</tbody>
+</table>
+<p>IOF tại offset <code>0x1C</code> của từng GPIO bank chọn chức năng cho mỗi bit. SPI một đường dùng DQ0 làm MOSI, DQ1 làm MISO; mỗi port đưa CS0 ra pin-mux. I2C dùng open-drain/OE và cần pull-up bên ngoài. Init UART phải cấu hình divisor/LCR rồi xóa FIFO RX/TX trước khi dùng để bỏ mẫu nhận trong giai đoạn pin-mux chưa ổn định.</p>
+<h2 id="dma-va-giao-dien-phan-mem">DMA và giao diện phần mềm<a class="headerlink" href="#dma-va-giao-dien-phan-mem" title="Permanent link">&para;</a></h2>
+<p>DMA thực hiện một read 32-bit rồi một write 32-bit, một giao dịch đang chờ, tối đa 16.384 word mỗi descriptor. Hỗ trợ tăng địa chỉ hoặc giữ cố định riêng cho source/destination; có thể sao chép DTCM → DTCM, DTCM → thanh ghi ngoại vi hoặc ngoại vi → DTCM. Không hỗ trợ linked-list, scatter/gather, truy cập byte/halfword, hardware request pacing hay tự polling mức đầy/rỗng FIFO. Với ngoại vi, phần mềm phải bảo đảm FIFO có đủ dữ liệu/chỗ trống, hoặc chia transfer thành đoạn phù hợp; một lần ghi UART đơn lẻ đã được kiểm tra trong firmware.</p>
+<p>DMA chỉ được truy cập DTCM <code>0x90000000–0x9000FFFF</code> và các page UART/SPI1–2/I2C/PWM trong bảng. Kiểm tra địa chỉ/căn chỉnh diễn ra trước mỗi word. Không cho DMA ghi PLIC, HMR/supervisor, DMA descriptor, GPIO hoặc boot flash. Đây là giới hạn chức năng bằng decode, chưa phải khẳng định bảo vệ khỏi mọi SEU trong trạng thái DMA.</p>
+<table>
+<thead>
+<tr>
+<th>Offset</th>
+<th>Thanh ghi</th>
+<th>Ý nghĩa</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>0x00</code></td>
+<td>ID</td>
+<td>Read-only <code>0x54444D31</code></td>
+</tr>
+<tr>
+<td><code>0x04</code></td>
+<td>CTRL</td>
+<td>Bit0 START; bit1 IRQ enable; bit2 source increment; bit3 destination increment; bit4 software ABORT</td>
+</tr>
+<tr>
+<td><code>0x08</code></td>
+<td>STATUS</td>
+<td>Bit0 BUSY; bit1 DONE; bit2 ERROR; bit3 ABORTED. Bits1–3 write-one-to-clear</td>
+</tr>
+<tr>
+<td><code>0x0C</code>, <code>0x10</code></td>
+<td>SOURCE, DESTINATION</td>
+<td>Địa chỉ byte, căn chỉnh 4 byte</td>
+</tr>
+<tr>
+<td><code>0x14</code></td>
+<td>WORDS</td>
+<td>Số word, từ 1 đến 16.384</td>
+</tr>
+<tr>
+<td><code>0x18</code></td>
+<td>REMAINING</td>
+<td>Số write còn lại</td>
+</tr>
+<tr>
+<td><code>0x1C</code></td>
+<td>COMPLETED</td>
+<td>Số write đã có phản hồi thành công</td>
+</tr>
+</tbody>
+</table>
+<p>Ghi cấu hình yêu cầu đủ bốn byte enable. Descriptor đang BUSY không cho sửa source/destination/count hoặc start lại; software ABORT vẫn được chấp nhận. Trạng thái lỗi/hủy/hoàn tất giữ đến khi W1C hoặc start descriptor mới. API địa chỉ và helper có tại <code>RISCV/e203_tmr/e203_tmr/sw/soc/tmro_soc.h</code>; caller phải kiểm tra kênh rảnh, sở hữu buffer và xử lý timeout. Dùng <code>fence iorw,iorw</code> trước START và trước khi dùng kết quả.</p>
+<p>Khi supervisor bật <code>safe_active</code>, DMA ngừng phát lệnh mới ngay. Read/write đã được bus chấp nhận phải nhận phản hồi trước khi DMA về ABORTED; một write đã được chấp nhận không thể thu hồi. Pad override và reset DUT tiếp tục do supervisor hiện có điều khiển. Nếu target không bao giờ trả phản hồi, DMA vẫn BUSY nhưng không phát lệnh mới; reset mới xóa được giao dịch kẹt. Không có watchdog DMA riêng trong revision này. Các giá trị <code>SAFE_GPIO*_VALUE/OE</code> mặc định của SoC vẫn cần chọn theo ngoại vi thực tế: CS không chọn, UART idle, I2C nhả đường và PWM ở mức an toàn; chưa có phép đo điện tại chân kit.</p>
+<h2 id="chay-kiem-chung">Chạy kiểm chứng<a class="headerlink" href="#chay-kiem-chung" title="Permanent link">&para;</a></h2>
+<p>Từ <code>RISCV/polarfire_tmr/</code>, dùng thư mục output mới:</p>
+<pre><code class="language-bash">python3 scripts/build_soc_smoke.py --work build/soc-fw-new \
+  --prefix /home/buildmachine/AMD/2026.1/gnu/riscv/lin/bin/riscv64-unknown-elf-
+python3 scripts/run_lab_tests.py --top tb_soc_open \
+  --image build/soc-fw-new/program.hex --work build/soc-open-new
+python3 scripts/run_lab_tests.py --top tb_soc_dma --work build/soc-dma-new
+python3 scripts/build_libero.py --top soc --work build/soc-open-synth-new
+</code></pre>
+<p>Prefix compiler có thể đổi theo máy; bản firmware này dùng RV32IMC + Zicsr/Zifencei, không cần libc. Testbench dùng lab loader để nạp firmware thật vào ITCM. Mô hình môi trường nối UART TX→RX, kéo lên các đường I2C được nhả và quan sát SPI/PWM; không force bus CPU hoặc trạng thái peripheral. Inventory test bổ sung ở <code>sim/soc-cases.txt</code>, độc lập với inventory chạy <code>tb_top</code>. Dùng <code>build_soc_smoke.py --variant b</code> để kiểm tra UART1/SPI2/I2C1/PWM2 trên GPIO-B; truyền thêm <code>--plusarg +BANK_B</code> cho runner. Dùng <code>--variant uart2</code> và <code>--plusarg +UART2</code> để kiểm tra UART2. Variant mặc định <code>a</code> chạy UART0/SPI1/I2C0/PWM0.</p>
+<p>Test SoC xác minh byte UART, byte SPI <code>0xA5</code> và số bit trên pin, START/STOP I2C + NACK khi không có slave, các cạnh PWM, đủ 16 word DMA, hai đường DTCM ↔ UART và claim/complete PLIC16. Test DMA riêng kiểm tra backpressure, FIFO địa chỉ cố định, lỗi bus, descriptor sai/cross-boundary, ABORT, fail-safe ở bốn pha và reset khi target kẹt. Đây chưa phải kiểm tra mọi mode UART/SPI/I2C/PWM hoặc thử trên board.</p>
+<p>Kết quả và hash nguồn của revision này được lưu riêng, không cộng vào các số liệu regression/synthesis của baseline cũ. Kết quả MSS tích hợp ngày 14-11-2026 trong <code>mss-system-synthesis.json</code> thuộc nguồn trước F-5; cần generate và tổng hợp lại toàn MSS nếu muốn xác nhận chính revision mới với Linux platform. Trong bản F-5, phép tổng hợp SoC fabric độc lập không chứa vendor DMA/UART/I2C/SPI của reference MSS.</p>
+<h3 id="ket-qua-mo-phong-revision-f-5">Kết quả mô phỏng revision F-5<a class="headerlink" href="#ket-qua-mo-phong-revision-f-5" title="Permanent link">&para;</a></h3>
+<p>Ngày 15-11-2026, các phép chạy sau đã PASS trên Questa Microchip Edition:</p>
+<table>
+<thead>
+<tr>
+<th>Phép chạy</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Firmware SoC, bank A</td>
+<td>UART0; SPI1 <code>0xA5</code> đủ 8 bit; I2C0 START/STOP + NACK; PWM0; DMA 16 word + hai chiều UART; PLIC16</td>
+</tr>
+<tr>
+<td>Firmware SoC, bank B</td>
+<td>UART1; SPI2; I2C1; PWM2; DMA 16 word + hai chiều UART; PLIC16</td>
+</tr>
+<tr>
+<td>Firmware SoC, UART2</td>
+<td>UART2 loopback và hai chiều DMA qua GPIO-A bits18–19</td>
+</tr>
+<tr>
+<td>DMA độc lập</td>
+<td>Copy/FIFO, backpressure, descriptor/range, lỗi bus, ABORT, kill bốn pha, reset khi target kẹt</td>
+</tr>
+<tr>
+<td>Lab SoC smoke</td>
+<td>Nạp ITCM/DTCM, chạy CPU, hai mutation, fail-safe và giữ log</td>
+</tr>
+<tr>
+<td>PI critical, một lỗi</td>
+<td>Kết quả PI theo oracle vẫn đúng</td>
+</tr>
+<tr>
+<td>PI critical, hai lỗi</td>
+<td>Fail-safe/reset, reboot và một job PI mới</td>
+</tr>
+<tr>
+<td>Compatibility, instrumentation tắt</td>
+<td><code>rf-c1</code>, <code>cpu-csr-id</code>, <code>f2-rf-double-gap8</code>: 3/3 PASS</td>
+</tr>
+<tr>
+<td>QSPI boot</td>
+<td><code>spi-sum-nofault</code>: nạp/so sánh đủ 8.208 byte ITCM trên ba bản, chạy firmware PASS</td>
+</tr>
+<tr>
+<td>Header C cho firmware</td>
+<td>GCC RV32IMC, <code>-Wall -Wextra -Werror -fsyntax-only</code>: PASS</td>
+</tr>
+</tbody>
+</table>
+<p>Có <strong>11 case mô phỏng</strong> hoàn tất trong bảng (ba variant SoC, DMA, lab smoke, hai PI, ba compatibility và QSPI boot); không coi từng assertion trong một case là một bài test độc lập. Các lần FAIL UART ban đầu được giữ trong <code>build/soc-open-01</code> đến <code>-08</code>: chúng dẫn đến phát hiện APB GPIO-A bị ngắt và sửa trình tự init UART/FIFO. Lượt <code>-08</code> đã qua UART nhưng chưa qua I2C khi prescaler quá nhỏ so với đường đồng bộ/lọc; fixture cuối dùng prescaler 32 và xóa IRQ trước giao dịch. Những kết quả này không chứng minh tất cả mode SPI, tất cả PWM channel, I2C với slave ACK/read/clock-stretch hoặc mọi mẫu lỗi của DMA.</p>
+<h3 id="ket-qua-tong-hop-f-5-tren-polarfire-soc">Kết quả tổng hợp F-5 trên PolarFire SoC<a class="headerlink" href="#ket-qua-tong-hop-f-5-tren-polarfire-soc" title="Permanent link">&para;</a></h3>
+<p>Libero SoC 2026.1 đã hoàn tất <code>Synthesis completed</code> và <code>POLARFIRE_BUILD_PASS</code>
+cho top <code>polarfire_tmr_top</code>, part <strong>MPFS095T-1FCSG325E</strong> của Discovery Kit.
+Cả Synplify mapping và native netlist compile đều hoàn tất, mã thoát runner 0.</p>
+<table>
+<thead>
+<tr>
+<th>Hạng mục sau mapping</th>
+<th>Kết quả</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>LUT</td>
+<td>44.831</td>
+</tr>
+<tr>
+<td>SLE</td>
+<td>18.088</td>
+</tr>
+<tr>
+<td>RAM1K20</td>
+<td>192 / 308</td>
+</tr>
+<tr>
+<td>RAM64x12</td>
+<td>20 / 876</td>
+</tr>
+<tr>
+<td>UART / SPI / I2C</td>
+<td>3 / 2 / 2 instance</td>
+</tr>
+<tr>
+<td>Advanced timer / GPIO / DMA</td>
+<td>1 / 2 / 1 instance; timer gồm 4 timer con, 16 PWM channel</td>
+</tr>
+<tr>
+<td>TMR CPU / SRAM</td>
+<td>Ba core, ba nhóm SRAM riêng, mỗi nhóm 64 RAM1K20</td>
+</tr>
+<tr>
+<td>TCM controller / supervisor</td>
+<td>Sáu controller; ba bank supervisor, mỗi bank 138 bit</td>
+</tr>
+</tbody>
+</table>
+<p>Các số tài nguyên trên là <strong>synthesis counts trước P&amp;R</strong>, chưa bao gồm logic
+interface RAM mà mapper ước tính sẽ thêm ở implementation. Không dùng con số
+“after P&amp;R” trong file <code>.srr</code> như số đo placement/routing đã thực hiện.
+57 cổng I/O logic đã tổng hợp; chưa có PDC được duyệt cho giao diện GPIO mở rộng.
+Native compile đã chuyển một số global net sang row/global routing phù hợp;
+điều này không thay thế kiểm tra clock/reset, constraints và timing sau P&amp;R.</p>
+<p><a href="../data/open-soc/validation.json">Báo cáo F-5 với hash nguồn, log, netlist và 11 case mô phỏng</a>
+lưu riêng với các kết quả baseline/MSS. Runner kiểm tra đủ số instance ngoại vi,
+đủ cấu trúc TMR và source hash không thay đổi sau khi chạy. Auditor cũng được
+kiểm tra đối chứng: transcript có <code>TEST_FAIL</code> phải bị loại dù chứa <code>TEST_PASS</code>.
+Chưa chạy place-and-route, timing signoff, tạo bitstream hoặc nạp/chạy trên kit.</p>
+<h2 id="xuat-file-e-nap-discovery-kit">Xuất file để nạp Discovery Kit<a class="headerlink" href="#xuat-file-e-nap-discovery-kit" title="Permanent link">&para;</a></h2>
+<p>Đường đưa thiết kế lên board là <strong>board wrapper + pin/clock constraints + firmware
+boot → place-and-route → kiểm tra timing/coverage → programming data → FlashPro
+Express <code>.job</code></strong>. Netlist <code>.vm</code> sau synthesis không phải file nạp FPGA.</p>
+<p>Revision F-5 hiện có chưa phải một board image tự khởi động: wrapper còn input
+<code>clk_32khz</code>, boot-select và cổng QSPI/debug chung; SRAM không có firmware được
+khởi tạo trong bitstream này. ROM mặc định nhảy vào ITCM. Mô phỏng đã nạp ITCM
+qua lab loader, nhưng bản fabric-only không có MSS/lab loader đó. Cần chốt một
+đường boot thật, chẳng hạn ROM bring-up chứa firmware, loader/JTAG ngoài hoặc
+bản tích hợp MSS, và kiểm tra nó trước khi nạp kit.</p>
+<p>Đã đối chiếu <a href="https://ww1.microchip.com/downloads/aemDocuments/documents/FPGA/ProductDocuments/UserGuides/PolarFire_SoC_FPGA_Discovery_Kit_User_Guide.pdf">User Guide DS50003630E của Microchip</a>
+và constraints của reference pinned: clock fabric 50 MHz ở R18; UART/LED,
+mikroBUS và Raspberry Pi có bảng chân riêng. Các file reference có chi tiết
+cần rà soát, ví dụ comment device cũ ở <code>RV32_IO.pdc</code> và direction UART trong một
+file PDC; không chép nguyên các file này sang top khác. Chưa chốt mapping của
+GPIO-A/B mở rộng cho revision PCB của user. Bank voltage/jumper, hướng UART,
+reset và boot cần khớp board thực tế.</p>
+<p>Sau khi đã có <strong>project được implementation đúng board</strong>, dùng helper xuất job:</p>
+<pre><code class="language-bash"># Từ RISCV/polarfire_tmr/. Thay đường project bằng project đã route đúng kit.
+python3 scripts/export_discovery_job.py \
+  --project /absolute/path/to/implemented_project.prjx \
+  --work build/discovery-job-new
+</code></pre>
+<p>Có thể thêm <code>--prepare-only</code> để tạo Tcl/manifest cho review trước khi chạy
+Libero. Helper kiểm tra part MPFS095T/FCSG325, yêu cầu place-and-route thành công,
+chạy VERIFYTIMING và yêu cầu trạng thái <code>Timing constraints met</code>, rồi chạy
+GENERATEPROGRAMMINGDATA và <code>export_prog_job</code> với thành phần FABRIC. Script chỉ
+xuất programming job, không gọi PROGRAMDEVICE hoặc ghi SPI flash. Kết quả và
+hash file xuất nằm trong <code>result.json</code>; file <code>.job</code> thực nằm dưới <code>programming/</code>.
+Tool state không chứng minh constraints đã bao phủ đủ mọi đường timing hoặc
+pinout đã đúng; phải review các báo cáo này cho board profile.</p>
+<p>Kiểm tra helper ngày 15-11-2026: Python syntax PASS; tạo Tcl/manifest PASS;
+thử trên project <code>build/soc-open-synth-01/project/polarfire_tmr.prjx</code> bị từ chối
+đúng với <code>DISCOVERY_ROUTE_STATE=Tool has not run yet</code>. Log nằm ở
+<code>build/discovery-export-negative-01/export.log</code>. <strong>Chưa có file <code>.job</code> được xuất</strong>;
+đường export thành công chỉ có thể kiểm tra sau khi implementation đạt yêu cầu.</p>
+<p>Khi có <code>.job</code>, chuyển sang PC nối kit qua USB-C J4, dùng FlashPro Express và
+onboard FlashPro5 để mở programming job, chọn đúng programmer rồi thực hiện
+PROGRAM theo Appendix A của User Guide. Sau đó kiểm tra UART/LED hoặc giao diện
+đã định nghĩa trong firmware bring-up. Server hiện chỉ thấy USB QEMU, chưa thấy
+kit/FlashPro được chuyển tiếp qua USB; chưa có phép nạp hay chạy thử phần cứng.</p>
+<p>Bản bring-up Bank-0 có ROM firmware và board wrapper riêng được mô tả tại <a href="../discovery-kit-bringup/">Discovery Kit: UART/LED</a>. Đây là profile khác với wrapper fabric-only tổng quát F-5 ở trên.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../polarfire-port/" class="btn btn-neutral float-left" title="PolarFire — Libero và Questa"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../discovery-kit-bringup/" class="btn btn-neutral float-right" title="Discovery Kit — Chạy thử UART và LED">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../polarfire-port/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../discovery-kit-bringup/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

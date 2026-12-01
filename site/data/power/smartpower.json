@@ -1,0 +1,205 @@
+{
+  "method": "SmartPower, typical process, 25 C, VCD from zero-delay post-layout netlist simulation; estimate, not a board measurement",
+  "variants": {
+    "tmr": {
+      "activity": {
+        "window_ns": 400000,
+        "led_toggles": 49
+      },
+      "annotated_pins_percent": 100.0,
+      "zero_frequency_pins_percent": 78.79,
+      "vcd": {
+        "summary_mw": {
+          "Total Power": 130.31,
+          "Static Power": 84.974,
+          "Dynamic Power": 45.336
+        },
+        "by_type_mw": {
+          "Type Net": 3.74,
+          "Type Gate": 2.066,
+          "Type I/O": 0.083,
+          "Type Memory": 39.448,
+          "Type Core Static": 84.524,
+          "Type Other Rails Static": 0.45
+        },
+        "by_rail_mw": {
+          "Rail VDD": 117.288,
+          "Rail VDD18": 0.451,
+          "Rail VDDI 1.8": 0.072,
+          "Rail VDD25": 12.5
+        },
+        "by_clock_mw": {
+          "core_clk:Q (clocks)": 40.381,
+          "core_clk:Q (register outputs)": 0.979,
+          "core_clk:Q (primary inputs)": 0.0,
+          "core_clk:Q (combinational outputs)": 3.629,
+          "core_clk:Q (set/reset nets)": 0.0,
+          "lf_clk:Q (clocks)": 0.001,
+          "lf_clk:Q (register outputs)": 0.0,
+          "lf_clk:Q (primary inputs)": 0.0,
+          "lf_clk:Q (combinational outputs)": 0.0,
+          "lf_clk:Q (set/reset nets)": 0.0,
+          "ref_clk_50mhz (clocks)": 0.311,
+          "ref_clk_50mhz (register outputs)": 0.009,
+          "ref_clk_50mhz (primary inputs)": 0.0,
+          "ref_clk_50mhz (combinational outputs)": 0.009,
+          "ref_clk_50mhz (set/reset nets)": 0.0,
+          "Input to Output": 0.0
+        }
+      },
+      "vectorless": {
+        "summary_mw": {
+          "Total Power": 324.178,
+          "Static Power": 84.974,
+          "Dynamic Power": 239.204
+        },
+        "by_type_mw": {
+          "Type Net": 55.156,
+          "Type Gate": 22.109,
+          "Type I/O": 0.87,
+          "Type Memory": 161.069,
+          "Type Core Static": 84.524,
+          "Type Other Rails Static": 0.45
+        },
+        "by_rail_mw": {
+          "Rail VDD": 310.398,
+          "Rail VDD18": 0.594,
+          "Rail VDDI 1.8": 0.685,
+          "Rail VDD25": 12.5
+        },
+        "by_clock_mw": {
+          "core_clk:Q (clocks)": 166.264,
+          "core_clk:Q (register outputs)": 17.0,
+          "core_clk:Q (primary inputs)": 0.0,
+          "core_clk:Q (combinational outputs)": 51.711,
+          "core_clk:Q (set/reset nets)": 0.0,
+          "lf_clk:Q (clocks)": 1.29,
+          "lf_clk:Q (register outputs)": 1.269,
+          "lf_clk:Q (primary inputs)": 0.0,
+          "lf_clk:Q (combinational outputs)": 1.309,
+          "lf_clk:Q (set/reset nets)": 0.0,
+          "ref_clk_50mhz (clocks)": 0.315,
+          "ref_clk_50mhz (register outputs)": 0.025,
+          "ref_clk_50mhz (primary inputs)": 0.0,
+          "ref_clk_50mhz (combinational outputs)": 0.022,
+          "ref_clk_50mhz (set/reset nets)": 0.0,
+          "Input to Output": 0.0
+        }
+      },
+      "resources": {
+        "4LUT": 52097,
+        "DFF": 26656,
+        "uSRAM": 12,
+        "LSRAM": 252
+      },
+      "single_core": false,
+      "firmware": "boot_power.S",
+      "sha256": {
+        "RISCV/polarfire_tmr/build/power-flow/tmr/project/designer/discovery_tmr_top/discovery_tmr_top_ba.v": "b4ba3afc2ed4ac85eab8d0debcd1b17b41ef007e1d86181939668eaa8e7340a6",
+        "RISCV/polarfire_tmr/build/power-tmr/manifest.json": "0e2dcbede16096529c12ca836fb11e25d312540c558888368825d71968d90e85"
+      }
+    },
+    "single": {
+      "activity": {
+        "window_ns": 400000,
+        "led_toggles": 49
+      },
+      "annotated_pins_percent": 100.0,
+      "zero_frequency_pins_percent": 85.92,
+      "vcd": {
+        "summary_mw": {
+          "Total Power": 98.512,
+          "Static Power": 83.184,
+          "Dynamic Power": 15.328
+        },
+        "by_type_mw": {
+          "Type Net": 1.102,
+          "Type Gate": 0.993,
+          "Type I/O": 0.083,
+          "Type Memory": 13.15,
+          "Type Core Static": 82.734,
+          "Type Other Rails Static": 0.45
+        },
+        "by_rail_mw": {
+          "Rail VDD": 85.489,
+          "Rail VDD18": 0.451,
+          "Rail VDDI 1.8": 0.072,
+          "Rail VDD25": 12.5
+        },
+        "by_clock_mw": {
+          "lf_clk:Q (clocks)": 0.001,
+          "lf_clk:Q (register outputs)": 0.0,
+          "lf_clk:Q (primary inputs)": 0.0,
+          "lf_clk:Q (combinational outputs)": 0.0,
+          "lf_clk:Q (set/reset nets)": 0.0,
+          "core_clk:Q (clocks)": 13.665,
+          "core_clk:Q (register outputs)": 0.313,
+          "core_clk:Q (primary inputs)": 0.0,
+          "core_clk:Q (combinational outputs)": 1.009,
+          "core_clk:Q (set/reset nets)": 0.0,
+          "ref_clk_50mhz (clocks)": 0.313,
+          "ref_clk_50mhz (register outputs)": 0.011,
+          "ref_clk_50mhz (primary inputs)": 0.0,
+          "ref_clk_50mhz (combinational outputs)": 0.011,
+          "ref_clk_50mhz (set/reset nets)": 0.0,
+          "Input to Output": 0.0
+        }
+      },
+      "vectorless": {
+        "summary_mw": {
+          "Total Power": 171.038,
+          "Static Power": 83.184,
+          "Dynamic Power": 87.854
+        },
+        "by_type_mw": {
+          "Type Net": 22.451,
+          "Type Gate": 10.824,
+          "Type I/O": 0.87,
+          "Type Memory": 53.71,
+          "Type Core Static": 82.734,
+          "Type Other Rails Static": 0.45
+        },
+        "by_rail_mw": {
+          "Rail VDD": 157.258,
+          "Rail VDD18": 0.594,
+          "Rail VDDI 1.8": 0.685,
+          "Rail VDD25": 12.5
+        },
+        "by_clock_mw": {
+          "lf_clk:Q (clocks)": 1.335,
+          "lf_clk:Q (register outputs)": 1.274,
+          "lf_clk:Q (primary inputs)": 0.0,
+          "lf_clk:Q (combinational outputs)": 1.256,
+          "lf_clk:Q (set/reset nets)": 0.0,
+          "core_clk:Q (clocks)": 56.655,
+          "core_clk:Q (register outputs)": 7.54,
+          "core_clk:Q (primary inputs)": 0.0,
+          "core_clk:Q (combinational outputs)": 19.431,
+          "core_clk:Q (set/reset nets)": 0.0,
+          "ref_clk_50mhz (clocks)": 0.316,
+          "ref_clk_50mhz (register outputs)": 0.025,
+          "ref_clk_50mhz (primary inputs)": 0.0,
+          "ref_clk_50mhz (combinational outputs)": 0.022,
+          "ref_clk_50mhz (set/reset nets)": 0.0,
+          "Input to Output": 0.0
+        }
+      },
+      "resources": {
+        "4LUT": 21736,
+        "DFF": 12231,
+        "uSRAM": 12,
+        "LSRAM": 84
+      },
+      "single_core": true,
+      "firmware": "boot_power.S",
+      "sha256": {
+        "RISCV/polarfire_tmr/build/power-flow/single/project/designer/discovery_tmr_top/discovery_tmr_top_ba.v": "482579e24dc6b56eff65f2707b60d1ccb9921a0fb38aefa794419c90cdd03940",
+        "RISCV/polarfire_tmr/build/power-single/manifest.json": "e14d4566d9f1cf352d23048a925fac6953dec4888542befdca643b8680f2cf4c"
+      }
+    }
+  },
+  "testbench_sha256": {
+    "RISCV/polarfire_tmr/sw/discovery/boot_power.S": "3e4d3c0ee6a0d03aeec5f781d54165d6a43f8cacdc124d5829d62b380f5fb748",
+    "RISCV/polarfire_tmr/tb/tb_power.sv": "55e03db2957de34a1987fde9a8b93fe6b093aba8f015b9b700dedc25dd567b6f"
+  }
+}

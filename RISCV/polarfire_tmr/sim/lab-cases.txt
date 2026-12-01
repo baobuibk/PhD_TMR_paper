@@ -1,0 +1,16 @@
+# top|tag|program|options (standalone APB lab tops, run_lab_tests.py)
+tb_rf_lab|lab-rf-storage|-|-
+tb_lab|lab-apb-cdc-fifo|-|-
+tb_apb_router|lab-fic3-router|-|-
+tb_lab_soc|lab-soc-smoke|tb/lab_smoke.hex|-
+tb_lab_pi|lab-critical-pi-single|critical-control.hex|--image PATH
+tb_lab_pi|lab-critical-pi-double|critical-control.hex|--image PATH --double
+tb_lab_pi|lab-critical-pi-baseline|critical-control.hex|--image PATH --plusarg +BASELINE
+tb_lab_pi|lab-critical-pi-reload|critical-control.hex|--image PATH --plusarg +BASELINE --plusarg +RELOAD
+tb_csr_lab|lab-csr-storage|-|-
+tb_tcm_lab|lab-tcm-replica-rmw|-|-
+tb_lab_pi|lab-critical-csr-single|critical-control.hex|--image PATH --plusarg +CSR
+tb_lab_pi|lab-critical-csr-double|critical-control.hex|--image PATH --plusarg +CSR --double
+
+tb_ipc|ipc-bounded-duplex|-|-
+tb_ipc_soc|ipc-real-tmr-service|ipc.hex|--image PATH

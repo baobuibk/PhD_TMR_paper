@@ -1,0 +1,80 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Mon Nov  9 05:06:17 2026
+| Host         : server running 64-bit Debian GNU/Linux 12 (bookworm)
+| Command      : report_utilization -hierarchical -file /home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/build/tmro-v1/implementation/e203-single/synthesis-hierarchy.rpt
+| Design       : e203_cpu_top
+| Device       : xc7k325tffg900-2
+| Speed File   : -2
+| Design State : Synthesized
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Utilization Design Information
+
+Table of Contents
+-----------------
+1. Utilization by Hierarchy
+
+1. Utilization by Hierarchy
+---------------------------
+
++--------------------------------------------------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+|                           Instance                           |                Module                | Total LUTs | Logic LUTs | LUTRAMs | SRLs |  FFs | RAMB36 | RAMB18 | DSP Blocks |
++--------------------------------------------------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+| e203_cpu_top                                                 |                                (top) |       4066 |       4066 |       0 |    0 | 1967 |     32 |      0 |          0 |
+|   (e203_cpu_top)                                             |                                (top) |          0 |          0 |       0 |    0 |    0 |      0 |      0 |          0 |
+|   u_e203_cpu                                                 |                             e203_cpu |       4025 |       4025 |       0 |    0 | 1940 |      0 |      0 |          0 |
+|     u_e203_itcm_ctrl                                         |                       e203_itcm_ctrl |         79 |         79 |       0 |    0 |   66 |      0 |      0 |          0 |
+|       u_sram_icb_ctrl                                        |                   sirv_sram_icb_ctrl |         50 |         50 |       0 |    0 |   59 |      0 |      0 |          0 |
+|         u_byp_icb_cmd_buf                                    |     sirv_gnrl_bypbuf__parameterized0 |         43 |         43 |       0 |    0 |   57 |      0 |      0 |          0 |
+|           u_bypbuf_fifo                                      |       sirv_gnrl_fifo__parameterized2 |         43 |         43 |       0 |    0 |   57 |      0 |      0 |          0 |
+|             dp_gt0.fifo_rf[0].fifo_rf_dffl                   |       sirv_gnrl_dffl__parameterized9 |         38 |         38 |       0 |    0 |   55 |      0 |      0 |          0 |
+|     u_e203_core                                              |                            e203_core |       3913 |       3913 |       0 |    0 | 1806 |      0 |      0 |          0 |
+|       u_e203_biu                                             |                             e203_biu |        108 |        108 |       0 |    0 |  115 |      0 |      0 |          0 |
+|         u_sirv_gnrl_icb_buffer                               |                 sirv_gnrl_icb_buffer |         29 |         29 |       0 |    0 |  106 |      0 |      0 |          0 |
+|           u_sirv_gnrl_cmd_fifo                               |       sirv_gnrl_fifo__parameterized0 |         22 |         22 |       0 |    0 |   71 |      0 |      0 |          0 |
+|             dp_gt0.fifo_rf[0].fifo_rf_dffl                   |       sirv_gnrl_dffl__parameterized6 |         21 |         21 |       0 |    0 |   69 |      0 |      0 |          0 |
+|         u_biu_icb_splt                                       |                   sirv_gnrl_icb_splt |         75 |         75 |       0 |    0 |    7 |      0 |      0 |          0 |
+|           splt_num_gt_1_gen.fifo_dp_1.u_sirv_gnrl_rspid_fifo | sirv_gnrl_pipe_stage__parameterized1 |         75 |         75 |       0 |    0 |    7 |      0 |      0 |          0 |
+|             dp_gt_0.dat_dfflr                                |       sirv_gnrl_dffl__parameterized8 |         74 |         74 |       0 |    0 |    6 |      0 |      0 |          0 |
+|       u_e203_exu                                             |                             e203_exu |       1163 |       1163 |       0 |    0 | 1432 |      0 |      0 |          0 |
+|         u_e203_exu_alu                                       |                         e203_exu_alu |        455 |        455 |       0 |    0 |   82 |      0 |      0 |          0 |
+|           u_e203_exu_alu_dpath                               |                   e203_exu_alu_dpath |         38 |         38 |       0 |    0 |   66 |      0 |      0 |          0 |
+|           u_e203_exu_alu_lsuagu                              |                  e203_exu_alu_lsuagu |         86 |         86 |       0 |    0 |    4 |      0 |      0 |          0 |
+|             icb_state_dfflr                                  |      sirv_gnrl_dfflr__parameterized4 |         85 |         85 |       0 |    0 |    3 |      0 |      0 |          0 |
+|           u_e203_exu_alu_muldiv                              |                  e203_exu_alu_muldiv |        294 |        294 |       0 |    0 |   12 |      0 |      0 |          0 |
+|             muldiv_state_dfflr                               |      sirv_gnrl_dfflr__parameterized5 |        285 |        285 |       0 |    0 |    3 |      0 |      0 |          0 |
+|         u_e203_exu_csr                                       |                         e203_exu_csr |         28 |         28 |       0 |    0 |  275 |      0 |      0 |          0 |
+|         u_e203_exu_oitf                                      |                        e203_exu_oitf |         95 |         95 |       0 |    0 |   80 |      0 |      0 |          0 |
+|         u_e203_exu_regfile                                   |                     e203_exu_regfile |        573 |        573 |       0 |    0 |  992 |      0 |      0 |          0 |
+|           regfile[7].rfno0.rf_dffl                           |    sirv_gnrl_dffl__parameterized2_81 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[11].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_54 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[15].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_58 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[19].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_62 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[23].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_67 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[27].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_71 |         96 |         96 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[31].rfno0.rf_dffl                          |    sirv_gnrl_dffl__parameterized2_76 |         64 |         64 |       0 |    0 |   32 |      0 |      0 |          0 |
+|           regfile[3].rfno0.rf_dffl                           |    sirv_gnrl_dffl__parameterized2_77 |         91 |         91 |       0 |    0 |   32 |      0 |      0 |          0 |
+|       u_e203_ifu                                             |                             e203_ifu |       2428 |       2428 |       0 |    0 |  182 |      0 |      0 |          0 |
+|         u_e203_ifu_ifetch                                    |                      e203_ifu_ifetch |       2106 |       2106 |       0 |    0 |  120 |      0 |      0 |          0 |
+|           ifu_lo_ir_dfflr                                    |   sirv_gnrl_dfflr__parameterized0_42 |       1678 |       1678 |       0 |    0 |   16 |      0 |      0 |          0 |
+|           ifu_hi_ir_dfflr                                    |      sirv_gnrl_dfflr__parameterized0 |        357 |        357 |       0 |    0 |   16 |      0 |      0 |          0 |
+|         u_e203_ifu_ift2icb                                   |                     e203_ifu_ift2icb |        322 |        322 |       0 |    0 |   62 |      0 |      0 |          0 |
+|           u_e203_ifetch_rsp_bypbuf                           |                     sirv_gnrl_bypbuf |        195 |        195 |       0 |    0 |   35 |      0 |      0 |          0 |
+|             u_bypbuf_fifo                                    |                       sirv_gnrl_fifo |        195 |        195 |       0 |    0 |   35 |      0 |      0 |          0 |
+|               dp_gt0.fifo_rf[0].fifo_rf_dffl                 |                       sirv_gnrl_dffl |        194 |        194 |       0 |    0 |   33 |      0 |      0 |          0 |
+|           icb_addr_2_1_dffl                                  |    sirv_gnrl_dffl__parameterized0_31 |         50 |         50 |       0 |    0 |    2 |      0 |      0 |          0 |
+|       u_e203_lsu                                             |                             e203_lsu |        214 |        214 |       0 |    0 |   77 |      0 |      0 |          0 |
+|         u_e203_lsu_ctrl                                      |                        e203_lsu_ctrl |        214 |        214 |       0 |    0 |   77 |      0 |      0 |          0 |
+|           u_e203_lsu_splt_stage                              |                 sirv_gnrl_pipe_stage |        213 |        213 |       0 |    0 |   44 |      0 |      0 |          0 |
+|             dp_gt_0.dat_dfflr                                |       sirv_gnrl_dffl__parameterized5 |        163 |        163 |       0 |    0 |   43 |      0 |      0 |          0 |
+|             dp_gt_0.vld_dfflr                                |                   sirv_gnrl_dfflr_28 |         50 |         50 |       0 |    0 |    1 |      0 |      0 |          0 |
+|     u_e203_dtcm_ctrl                                         |                       e203_dtcm_ctrl |         24 |         24 |       0 |    0 |   56 |      0 |      0 |          0 |
+|       u_sram_icb_ctrl                                        |   sirv_sram_icb_ctrl__parameterized0 |         15 |         15 |       0 |    0 |   54 |      0 |      0 |          0 |
+|         u_byp_icb_cmd_buf                                    |     sirv_gnrl_bypbuf__parameterized1 |         12 |         12 |       0 |    0 |   53 |      0 |      0 |          0 |
+|           u_bypbuf_fifo                                      |       sirv_gnrl_fifo__parameterized3 |         12 |         12 |       0 |    0 |   53 |      0 |      0 |          0 |
+|             dp_gt0.fifo_rf[0].fifo_rf_dffl                   |      sirv_gnrl_dffl__parameterized10 |          8 |          8 |       0 |    0 |   51 |      0 |      0 |          0 |
++--------------------------------------------------------------+--------------------------------------+------------+------------+---------+------+------+--------+--------+------------+
+
+

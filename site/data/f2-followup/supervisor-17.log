@@ -1,0 +1,4 @@
+[SUPERVISOR-INJECT] case=17 target=boot-timer pre=00000000 post=00008000
+[SUPERVISOR-VIOLATION] case=17 cycle=91 BOOT_TIMEOUT_NOT_LOCKED
+[SUPERVISOR-RESULT] case=17 injections=1 violations=1 reset_samples=16
+TEST_FAIL [SUPERVISOR] hardware contract violated

@@ -53,6 +53,8 @@ module e203_subsys_plic(
 
   input  gpioA_irq,
   input  gpioB_irq,
+  // HMR/TMR F-5: shared peripheral source; software demultiplexes status.
+  input  tri0 dma_irq,
 
   input  hmr_irq,
   output hmr_claim,
@@ -104,7 +106,7 @@ module e203_subsys_plic(
   wire plic_irq_i_12 = i2c0_mst_irq;
   wire plic_irq_i_13 = hmr_mem_irq;
   wire plic_irq_i_14 = hmr_irq;
-  wire plic_irq_i_15 = gpioB_irq;
+  wire plic_irq_i_15 = gpioB_irq | gpioA_irq | i2c1_mst_irq | dma_irq;
 
   sirv_plic_top u_sirv_plic_top(
     .clk             (clk   ),

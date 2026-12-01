@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 665" role="img"><title>Recovery controller and architectural-state restoration</title><defs><marker id="a" markerWidth="9" markerHeight="9" refX="8" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#233f5a"/></marker></defs><rect width="100%" height="100%" fill="white"/>
+<rect x="30" y="45" width="250" height="115" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="155.0" y="76" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">IDLE</text>
+<text x="155.0" y="110" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Voted execution; policy enabled</text>
+<rect x="375" y="45" width="250" height="115" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="500.0" y="76" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">WAIT_CLAIM</text>
+<text x="500.0" y="110" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Recovery IRQ pending</text>
+<rect x="720" y="45" width="250" height="115" rx="7" fill="#f3eafa" stroke="#744e9b" stroke-width="2"/>
+<text x="845.0" y="76" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">RECOVER</text>
+<text x="845.0" y="110" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Drain and restore state</text>
+<path d="M280 95H375" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="325" y="73" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#172b4d">Deferred</text>
+<path d="M625 95H720" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="675" y="192" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#172b4d">Claim / watchdog</text>
+<path d="M155 160V215H845V160" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="430" y="207" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="17" font-weight="400" fill="#172b4d">Immediate policy</text>
+<rect x="30" y="265" width="940" height="215" rx="7" fill="#f3eafa" stroke="#744e9b" stroke-width="2"/>
+<text x="500.0" y="296" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">Protected-state sequencer</text>
+<rect x="42" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="113.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">DRAIN</text>
+<text x="113.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Quiet / timeout</text>
+<path d="M185 393H195" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="195" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="266.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">FREEZE</text>
+<text x="266.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Shadow capture off</text>
+<path d="M338 393H348" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="348" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="419.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">PIPE RESET</text>
+<text x="419.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Reset execution</text>
+<path d="M491 393H501" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="501" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="572.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">RF / CSR</text>
+<text x="572.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Parallel restore</text>
+<path d="M644 393H654" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="654" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="725.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">PC RESUME</text>
+<text x="725.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Saved resume PC</text>
+<path d="M797 393H807" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="807" y="345" width="143" height="105" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="878.5" y="376" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">COMPLETE</text>
+<text x="878.5" y="415" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="14" font-weight="400" fill="#172b4d">Return to control</text>
+<path d="M845 215V265" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<rect x="375" y="530" width="250" height="95" rx="7" fill="#edf4fa" stroke="#28547a" stroke-width="2"/>
+<text x="500.0" y="561" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="21" font-weight="700" fill="#172b4d">COOLDOWN</text>
+<text x="500.0" y="595" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">Qualified return to IDLE</text>
+<path d="M500 480V530" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<path d="M375 575H15V100H30" stroke="#233f5a" stroke-width="2" fill="none" marker-end="url(#a)"/>
+<text x="500" y="652" text-anchor="middle" font-family="Arial,Helvetica,sans-serif" font-size="18" font-weight="400" fill="#172b4d">RF: 32 slots; CSR: 16 slots in parallel. Fatal supervision can override ordinary recovery.</text>
+</svg>

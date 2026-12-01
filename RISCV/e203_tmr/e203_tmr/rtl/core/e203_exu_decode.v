@@ -258,7 +258,8 @@ module e203_exu_decode(
   wire rv16_addi16sp     = rv16_lui_addi16sp & rv32_rd_x2;
   wire rv16_lui          = rv16_lui_addi16sp & (~rv32_rd_x0) & (~rv32_rd_x2);
 
-  wire rv16_li_ilgl = rv16_li & (rv16_rd_x0);
+  // HMR/TMR: C.LI rd=x0 is a HINT; execute with x0 writeback suppressed.
+  wire rv16_li_ilgl = 1'b0;
 
   wire rv16_lui_ilgl = rv16_lui & (rv16_rd_x0 | rv16_rd_x2 | (rv16_instr_6_2_is0s & rv16_instr_12_is0));
 
@@ -275,14 +276,16 @@ module e203_exu_decode(
 
   wire rv16_jr           = rv16_jalr_mv_add
                          & (~rv16_instr[12]) & (~rv16_rs1_x0) & (rv16_rs2_x0);
+  // HMR/TMR: C.MV/C.ADD rd=x0, rs2!=x0 are HINTs. Keep rs2=0
+  // reserved for C.JR/C.JALR/C.EBREAK; do not broaden those decodes.
   wire rv16_mv           = rv16_jalr_mv_add
-                         & (~rv16_instr[12]) & (~rv16_rd_x0) & (~rv16_rs2_x0);
+                         & (~rv16_instr[12]) & (~rv16_rs2_x0);
   wire rv16_ebreak       = rv16_jalr_mv_add
                          & (rv16_instr[12]) & (rv16_rd_x0) & (rv16_rs2_x0);
   wire rv16_jalr         = rv16_jalr_mv_add
                          & (rv16_instr[12]) & (~rv16_rs1_x0) & (rv16_rs2_x0);
   wire rv16_add          = rv16_jalr_mv_add
-                         & (rv16_instr[12]) & (~rv16_rd_x0) & (~rv16_rs2_x0);
+                         & (rv16_instr[12]) & (~rv16_rs2_x0);
 
   `ifdef E203_HAS_NICE
 

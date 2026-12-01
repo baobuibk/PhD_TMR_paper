@@ -1,0 +1,562 @@
+{
+  "passed": true,
+  "scope": "Complete pinned Discovery Kit reference + FIC3 router + TMR laboratory",
+  "evidence": "Libero/Synplify synthesis with real vendor IP, not FPGA/board measurements",
+  "vendor_interfaces_stubbed": false,
+  "device": "MPFS095T-1FCSG325E",
+  "top": "MPFS_DISCOVERY_KIT",
+  "result": {
+    "passed": true,
+    "exit_code": 0,
+    "generation_passed": true,
+    "synthesis_requested": true,
+    "synthesis_passed": true
+  },
+  "provenance": {
+    "reference_commit": "f09b6e0d545c69406dd1e3b4582c3827d6d79efd",
+    "legacy_runtime": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/vendor-ip/runtime-i386/root",
+    "offline": true,
+    "pf_ccc_version": "2.2.222",
+    "transformations": [
+      "Skipped reference download block; use installed vault",
+      "Pinned PF_CCC:2.2.222"
+    ],
+    "vault_location": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/vendor-ip/megavault-2026.1/extracted/MegaVault/Libero_SoC_v2026.1_MegaVault",
+    "installed_vault_sha256": {
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/vendor-ip/megavault-2026.1/extracted/MegaVault/Libero_SoC_v2026.1_MegaVault/index.xml": "6edd90e7516eee71f4777cdb2a990dac8129129a3f8e02f6bec38c5de729db3d"
+    },
+    "reference_url": "https://github.com/polarfire-soc/polarfire-soc-discovery-kit-reference-design",
+    "rtl_sha256": {
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/config.v": "2f344c3dff549639b5102147fd7eb7f3910a3d8b967c0c9bbc699ef252a655dc",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_biu.v": "a9d6e2c92133a44c3a2a2f4fef955b348b30e43ab386002c153f90e42167bd73",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_clk_ctrl.v": "bc858478394cb10f82ad910a4a004fa0e71f46fb38da8bc4825284d36b86599b",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_clkgate.v": "740ce7bcdb7058668ad99fc3d1e4622e5f66a00a18c9e00c278e165325e0f400",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_core.v": "fa4ea2a56330cca22c4fa4ea6aef0501b27c13e8e7aab25e3dfa3dc56cd61f79",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_core_body.vh": "59580429ff02d9310e724ad47e66ad89cb5f1292943dc4773c80a1385dddbf9c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_cpu.v": "9519ea8d2fbfdb3d9143e904f9722df1626e11a305ab43aea212f2e50a938f98",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_cpu_top.v": "940ede4833c79675fad882369b6f62b391389baa12dec26c476d0cf73b025c90",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_defines.v": "5293e1f75d4cf19b7f4eef9db5933e2d74d3870e2107410a0a227fe6e6e4acbb",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_dtcm_ctrl.v": "94272083c79a09ab29d69088c7b7bd0beb8cdfa14b77541b7e80967820f8bb74",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_dtcm_ram.v": "6bbfd1f72fe2c9b5e98c9f37d44c46fcf752aed03df39427b23e84fedfa6f4e9",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_extend_csr.v": "fec1978376c066395b4f554914731306eed3ccded9457843b74da57cf2a1686a",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu.v": "aa04e9e9cc748f2a7cab67055a2e17e4bf9ad544f9b4ad33cda8a09c7363a0ef",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu.v": "ea5737ded2d847a0090e31648c5c5ea8aface7cbe5cd0b0d1c6069f2c167797f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_bjp.v": "6f2784b19fe94cb47f251a8cf449e841018448f7457333211ea8fc873d4296b5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_csrctrl.v": "2783953281de3e7cf166727f81891e44f2fc44d8487d823d5bbcdf17be169f92",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_dpath.v": "23d2356b8f42a6ed9a43fd980bfb111e78554d87657be6c38c0038b27252b10f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_lsuagu.v": "e81f2995de78ab3574f96fa82c94c30868d1fe2b099d32ec922692c79e5359a1",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_muldiv.v": "4383c3ad44ab03f48cd36798b7c15a895cba6727795dd7210410024d93f65436",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_alu_rglr.v": "54fbdcce0f4d674ddfb391975fee9199691dbdf4ea1755dd7d909735f210af38",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_branchslv.v": "4d8bcb8b9561cfe5d0c9c4435b8bdf8f09cb09e5c204b5bc13b463b0eb0733d8",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_commit.v": "9dea17c10cc5c682e36d51a3fb5fd6c1a69a76a76042759f7c2e615b198d8985",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_csr.v": "225f9bf7bda32a94e57f3f49eb172d94a822b4d9837a3756f0628187d62f042f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_decode.v": "76c3a431fb877087bc5395a9b50034a1a7249bddf85102cf867c902c2f6ca14e",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_disp.v": "509de8e8566423190b1d669634e1ad9e5272e2314c648cf9e08b9482b2ad97f6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_excp.v": "d8ca8aabe9b61b0c31236d2716a5677e67a2997247515df0cacde8ffbde81709",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_longpwbck.v": "94b479a35ffbf25eac77eb9d2e4e7470cd735877b70e105e80daa42d7b04bbf5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_nice.v": "9641ffe396ba34efc327460d74aee1099308c8d3ce11c80dc06e17caa12f5531",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_oitf.v": "7df784d92392a6166a8b533e15f9a7400e395b2448aa8a83c07088d29d5e28b5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_regfile.v": "8ea43e1265d98e6d4f838a2172437c4472226a9f5283cedffb217b75540974ba",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_exu_wbck.v": "b3854c97be5549c38e9746ea88c17c254e9c3dfb2a807fa01d2e90ef94f71638",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_ifu.v": "89440948ce012267b19231429b0c574032c2ae302fd2bb8ea13e5a60990200b0",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_ifu_ifetch.v": "94051d7c28b9ca8222a09295509c494211b01c74a9af943ccd48f23d14d78920",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_ifu_ift2icb.v": "c86b43c908d698c707c73c82b1d08fc88ee91c0cb4a98bf7851757f0f95aa697",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_ifu_litebpu.v": "83ff12fab397ab217e28187dbe50f33e1fc85c0bfbab409eb14b139d09f7e88c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_ifu_minidec.v": "a222481afe6dc7b8a94563008ab897c45a42431ab1ef0ad0436060452af9ad68",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_irq_sync.v": "3db2b9f7130e3adff687b213a6404d86de8a95f3edb86f35f3196cd0b39312c9",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_itcm_ctrl.v": "ee5503ea4722f2c75fcbc335f9ad5c69b2a14ba0a3055fceadd6da6f54548cdf",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_itcm_ram.v": "2f21ecef4c78258caeb1decb2aab9b423a7cbdf8998fd9b22462b16ecc1f88d6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_lsu.v": "25395e49586edf60c308224aa500280cdcc33c2d50b62eb48cf679b2091f919a",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_lsu_ctrl.v": "aa11e1c2f60a3339dc234d57a0b1fe94c54d2c7a5ea4dde2d5fe566d8be3fced",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_reset_ctrl.v": "aa1ca8a604a3ceb787cf43e4117917b0707ed170476e979c49ed5c2b93c1bed8",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/e203_srams.v": "3c5131a4737d4eaef4b31f117abc7a868878a282c9bf7606e4fb85db551af0f5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_core_pkg.sv": "a6a07a0720e259d00f263eae873041eea12b3d228528049123dee5be22e07994",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_ctrl_core.sv": "58fcfeec06a9786c3ec7c6684de3506b90a3fdad8b80e572bc59b9951157fbe5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_bus_connect.vh": "e1163927a7b1aef1b19d4a19ceb91f7bbdbd3c9388fb2a2994b3c5410e299ae6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_bus_ports.vh": "6389805ea7caed257cfe09184ef42aad966c38442c5ce9006ed0d2831386b39c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_connect.vh": "ebf5f1265799778012ab59d33cebfa8f53469b81c437844d6092a3a7ca29a2c6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_core_ports.vh": "535ad9a3996dcb91eaa1ba4373f6faa4bdefbebcf42d51c1ed7e084ab119cdc6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_observe_connect.vh": "76e1bfd480889dd4543014906065bae149c365347e9d3aaf00be28c90eecadb5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/core/tmro_fi_observe_ports.vh": "2a077dda877aeff1bf3e22634dd2f4c43dc25e325ce0c919f1a2f7c563cfa71f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/debug/sirv_debug_csr.v": "7beab17c5789c5c0c29dda26fd030e5d0778e7a5b5f09886e42e849e32346ac8",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/debug/sirv_debug_module.v": "85406ed5bbdc404dab2ab00ecc93f1fd4a54d9ebc40a28e6bcebec3b4e9e6ced",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/debug/sirv_debug_ram.v": "ab93512ed8077da2ab961bfcbcf6f3b7a74819b22428eb1cd4ad83691d5f4c6c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/debug/sirv_debug_rom.v": "d99842ace362dfbdf534e6a8e12ef04f5be9c88f4b80639e648970942cfde9b8",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/debug/sirv_jtag_dtm.v": "40262966112e22e583f698a1c5a2dc215c13f300e092e9faa4836fdc8721034e",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/fab/sirv_icb1to16_bus.v": "e7dc3f3437f8b0c90fbfe55a2ba37c321083fbad0f3e5fe092499d5001fddc1e",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/fab/sirv_icb1to2_bus.v": "6a03149cb5d33c3115c8ffdb614fccce6abe33f4d8e2686a4e34232b2741d9e5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/fab/sirv_icb1to8_bus.v": "20fe4725eae253c6077d66f1024eed95c684da6cf59a777d26489c72bd8b7972",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_1cyc_sram_ctrl.v": "b7deab4399b663ac19b1539357c6ac6d4e354a8eac4fd82a4973a65b7bd95c8d",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_gnrl_bufs.v": "852006f65b20d2f9c6656704281a907bbfbdc52500d9dc7cd2207318aa96d108",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_gnrl_dffs.v": "c24bb091aa8645b0396060be96cf314bd7bc76ccb8bf97524a49324edaa973e5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_gnrl_icbs.v": "e153021647badaad2ca3b88928e5e89c911bffe1dd12909cf7d35dfb7803fc30",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_gnrl_ram.v": "40cb41567cad08cfd07e301498d64635de12a0c6ac3beb700f7fccc91a70e94f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_gnrl_xchecker.v": "97382c165023a79c23a696d21d0482a1f50e5370d1ba5e5c25e069a5b2048340",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_sim_ram.v": "4e888ad5d81647853eb49a1e00deb14e8eb5881422d0b0e50b0ce392178711c3",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/general/sirv_sram_icb_ctrl.v": "2338bec6abee8045fc56416dad7a4119a5b97710dea3e76ac205a5e0e55ca96c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/mems/sirv_mrom.v": "0b4150b81b9352a45e6a00c58646b132b4545340382685c665ced1834e7b0931",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/mems/sirv_mrom_top.v": "50ec6cd7247ffb399d1ea4dcbcadde28d5bb150b24c33e4392e498eb23b744ac",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/adv_timer_apb_if.v": "7488b1b30ac1d0518767d5265ece0ca4dff84bf9bbda3088d89d1d6af9ccbc06",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/apb_adv_timer.v": "5a834e56c19c949fdb1472c9baba6403f7cc278741c3f2b76440a203116e323c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/comparator.v": "436877a9a0da2334ab7219d8784d5e7360d10ce4f4f956526a93475d4182a58f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/input_stage.v": "63237abc8cfd60f1a1daba038657a7e0988ec50370710e1aeaedbe3a5a1a6100",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/prescaler.v": "728935ad3eb5032beb63fc72ba96dc9ea009531c134693078023873a70c88285",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/timer_cntrl.v": "b2393c24c7a9b5fcc471641e8a6a088158e7a58bd8f62ad32a9e00ef6c219acc",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/timer_module.v": "30b8428f7bb14fbd3f195ac106a368edaa630fbb5486f515c4f362780e13ef8b",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_adv_timer/up_down_counter.v": "5dac1fa4a064c6ad0c63588df04b08ad09949ea653675ef42c50a774fbcae4d1",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_gpio/apb_gpio.v": "a8abe6ef37967616a151d70e2231a7e7f3ebd4d53a4080d725441cc49285263d",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_i2c/apb_i2c.v": "9db47d11a3fdfde14f0b524f51f1d55a629444a46f5ccce7a46619795b4b4aab",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_i2c/i2c_master_bit_ctrl.v": "e5fd85563a667981b40e034b0b6d863b6408431cd1fd773029261f534a7115bb",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_i2c/i2c_master_byte_ctrl.v": "69df86de6ed3ad03db81c6a0a264443bed07d051aa44cf17960d62b53c74b4ab",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_i2c/i2c_master_defines.v": "2fa096593a8d59b6129e83490167609d9c3d33d1203caa68a6a6bbee34dc65cb",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/apb_spi_master.v": "f7b2a3135f113ac0ba24a66710f4b2aa46243c7d4f2c1005e38b5038a4c9c204",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_apb_if.v": "7dd556aa7c401ebb5e16a0243c6fbf47d786a24e4fe5b037db9d2af46495231f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_clkgen.v": "3d8a88c10f52f90c40b51c220e299ca470fdaf61853376f79065bfe48486177b",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_controller.v": "24a43ae93551bcf7aad7ec59559c1332bd298735f20fc1c8fbc11c552a1a7191",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_fifo.v": "57fb8a8bbb8b689916d0c22c756340f6019cdb1a7c7a12789d3c4cdcaf2f4dba",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_rx.v": "f96487aebe3dd918acd787be1774b9904c2d6c4bc60415e54b8341bb63027ba5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_spi_master/spi_master_tx.v": "64c9abba9e35ce9c94ab76e212152b9aa867e3ae29eb1b8bdb7a88d6779677af",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_uart/apb_uart.v": "ff40077ec583a6364068a70701f22d2f8225eaec40bd2d073f910ecd62f8eb5c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_uart/io_generic_fifo.v": "576319341a94e0daec0b47262d7c6385c611b778c8869658a96f912664c38884",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_uart/uart_interrupt.v": "7fea241404936ffb83027634292766fc89eb39ab16459e512ccc8ac12a8ec5bd",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_uart/uart_rx.v": "2780d9ed76bb56d8c7f8a666410b6b1c7bec325eb94468083d260b3bce7fdd3f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/apb_uart/uart_tx.v": "81bffe559846edd25710f6551afa9752481706fcfe2319899ad354a05422a48c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_AsyncResetReg.v": "c60cead1b528349b75a295d75cef1fcd5461f9c5023d0043bb5ae992f68a2591",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_AsyncResetRegVec.v": "64f4cefc5e77e5f4d9cc50a4cac4b713efa8cc6a62dc73b7ff2f8c292cd6efb2",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_AsyncResetRegVec_1.v": "1cd8d7fc070976cda097ef080bf2f3c5268afd8df49807e2c4fc3db0ba4b07a0",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_AsyncResetRegVec_129.v": "329d5f65a35cfd0d472feb796a5938eeb58ababff9988f0c7c9c162c79f8fb84",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_AsyncResetRegVec_36.v": "dba19c495a2b836a8579547aa93246aad4f23428345c24a9bf1d667a7dce389b",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_DeglitchShiftRegister.v": "f14b9ae4f39fbef77248b707aa52205fa486b67462953688129103d97ae6cba0",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_LevelGateway.v": "dbfede9d340964bdb0b8397c0eac4159bbe2e8b7d1f0d8b5a6a06f921478bf8c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_ResetCatchAndSync.v": "900aa535a9fb08a04cb767e45c4c0878fbb02772cabeac65af7df95aff80582c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_ResetCatchAndSync_2.v": "99b640bc83bcdf46fd7ec0888b2c3e6e9bf52e3af179685811425a6f83f2c1d5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_aon.v": "206e824c1f63a48e03c88d2335c7648ca8c5b507ff7a341141ac392d45a8cc45",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_aon_lclkgen_regs.v": "56984e7c6fdd2d91064b90bd0e1c2ad07cd5064621d13e0f2ce11a3d2f7c4f93",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_aon_porrst.v": "63e76ab015ce4af2c9cf094e7d210cbbdd5e23177ab1f73954393179a3b95ed5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_aon_top.v": "a09b8a291ba0c1f9b715a1916d15339cd0ba58630c1f5ecf4809036710a5953a",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_aon_wrapper.v": "0ad3d306f65663156d8fe5153c252a210028ac7894e8191315bee38a6e468605",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_clint.v": "1833e12c25f40fe7c9a23ae75888335da3febb2f421aa5d9a8622ef51f668ac9",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_clint_top.v": "5c99098488e10c4e89d5df60965ecbf716f4793cfa3ceb3dad1aaae693401d97",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_expl_axi_slv.v": "935204292af77bd09caedd5c56ef04aa853f26313515976d1f56bfe909cb8b97",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_flash_qspi.v": "6533e70c45f2683e245ad57d54bbd8139ed4b3f6c772231ddb3a14441763b092",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_flash_qspi_top.v": "7cc4329a461def305d4e1b513e26622d125acd534c7dc0cedab9ae093e4c76ed",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_hclkgen_regs.v": "ed0d62ef062b5bb0bbb2fd138fd0b5e26f15c1e63132d3e43f604252bfe7e126",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_jtaggpioport.v": "4bc0c2535723ee3307a43f97d53ce649e6c795eb1f94cda64f654259698c46e5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_plic_man.v": "dbbc5359ef6035c0c3e852a506163545323415a10ad9d9b9cc26d8a40cc0dba9",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_plic_top.v": "32382b2caeb991890498e58991eba0e6ba8ab0be75233547a89ea53484c5226e",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_pmu.v": "0d7e5a9ace269ef08f90a5c08178101a15727248dcf28708caec4f8c1a66a7ee",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_pmu_core.v": "37fe25ff4069a793846b10473681b2613efc0fd149b0a2f9d4d352ca83fd9248",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_qspi_arbiter.v": "2f1d6e3692b1e99ea1d2510741e2d2055c0a422ae56fac5c391d01bf07f5eaaa",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_qspi_fifo.v": "5858b03a2d2abbdf00cca2f8e283a0bc62dc14a0702e0cc6d3414572fbe67df6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_qspi_media.v": "3c59f1c2bd80bd9055ac5615ec5dd272b2eb7ade63818686856a0f831219e011",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_qspi_physical.v": "6f1c9e40e0c25f0b9ca811214b3b97ca0e168dbbddc3cbb7c016d5c4076954bb",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_queue.v": "691b4ef3b9bb76f01dc154b4fdcb764f1c43e9380302c2617ebd23efb245ced5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_queue_1.v": "3bcff7688116d70bda1146813c385b375e6e97f0d279b3a2afb817239c224591",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_repeater_6.v": "1f53a0c7b5abcf894ec3c8488312eff0b6f42e7f3264ecc0be7dd27964981cdd",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_rtc.v": "897ce3ba8fbf8a45205ff3f9ee94cd432b2b88536d35f0610f8a0be83373cbdf",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_spi_flashmap.v": "e2f1a9219bdbd102193f74b67f25cb66874057c959e85c6e9b82e3548f08435f",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_tl_repeater_5.v": "f5bcf6525ca6be44d31488d65318935523d254d014a5ad659fd9e1327afdd9f5",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_tlfragmenter_qspi_1.v": "0371ef945229599973d810c719a9d1ef956e9be4260ed4c5c84bcb2bbd0823c1",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_tlwidthwidget_qspi.v": "cc96bb2c8b9b3adcf492fa9d1b149e52a4f039d89161f5996dd0e1b802d18a0d",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/sirv_wdog.v": "092c4873492a77fe2b3639bd9fdb0529c23076a5f82190435d546bfddaa5df49",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/tmro_icb_dma.sv": "8feb3a1670679576038954bf99c26f6b5076e53b6791f0f170df3f2457ca18ee",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/perips/tmro_soc_bus.sv": "9aa5b2c0e5b054f0dcd50038c48a1ac8f6a24ddc2f201e80743b182d6c960dcd",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/core_typedef.sv": "066145e89b1025e671acddc3bcae81ab22363e80173058aa57b82c3008fbfd19",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/csr_triple_controller.sv": "677c7c0f4c3e6a11531e1840ed37a126e927df5ddf5b5c7fc5d52501c0747b41",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/e023_rf_shadow.sv": "c40d3a7d04d46ffd3c9cf12dcd319235aeaa027f98941a887ce439af869c95be",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/e203_cpu_triple.sv": "f57c678b8ccdf21be3821f941e6abbe8773fd9756576fb10c8442c03c9738cc8",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/e203_csr_shadow.sv": "1ca50dd56df19f0e64f615485a933227759ab4ce318bd88325e864eb1618fb26",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/safety_supervisor.sv": "f69597d21cae2a482d749bf7a28ef36ce43998cfb3058d9d1e805b85aa326739",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/shadow_reg.sv": "d875753176a3ebe0e1903dbf71908cb097aadc24c68346636897b77c22982fb0",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/tcm_scrubber.sv": "04a126af2708432d9082485b0d4f50c6e2c7b4ac226ebd91d59fee53184ef83c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/tcm_voter.sv": "e576c0005c178727a6e6d9f7c401513926ea7f0004f0efee6b9cafecbe8b1db6",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/triple_unit.sv": "0644e4db727d09ff210b08fa44e988555f01c561e8bfbefc400708ffee823594",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/voter/TMR_voter.sv": "6be2cfc52ac6e4791f8bd3689d2cf3c25af62dfb46fb0ba191020b1f34eece72",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/voter/TMR_voter_detect.sv": "6e08e3b570645dd3078d9e4381f25196b79037c3f4e7e33b6d681b3e8984a8cc",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/voter/bitwise_TMR_voter.sv": "6f59bed14c2540ce4a8a0a4acbdda0d3c53ea6880306bbb874b5a36abd966558",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/redundancy_cell/voter_logic.sv": "748f6ad941b8feeb6dd0ccfb0e4bf4e0a86ddc0399e66af0f2c963d2c53c5c9c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/soc/e203_soc_top.v": "17a088b2bde55114a2edb276196ee30ddf1def4ca0a6143a94d6988e1bc9a740",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_clint.v": "167306c774eb30705b2dfb4c1e158be6f9fa5c2d4765d6e4f643ff06048f87f2",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_gfcm.v": "236ad7fa9dc934c561c82c94ba4b53b66810c2f51ae38694e9673b29ad8637ea",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_hclkgen.v": "8f3427e8a3680a1b69914e696e16643ea8d10c53ab8fca826abd97753a919a9b",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_hclkgen_rstsync.v": "60a3d43995241582f037c46347df7690c47c77c09a7f95d823e8f8296c099006",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_main.v": "9d91721bd03b819e677869550b8b662f0fafd310b93b64178754e55d989eacd4",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_mems.v": "25e4d6cfbf1e6828e25f1cc3e8480f72abfe7b13fc34c2a4946d1bb348835a66",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_nice_core.v": "a813a152377148ff48e718a784f33abcc015d5cb617cf3739e5ea540dee9108c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_perips.v": "9ad8d62b25eb627d5f4f004403c5fac74c79d47c501bc1a3b51761e8376a68b2",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_plic.v": "ee5ddc645d1ec7799988cbc5b68b8d1cad8539e7f4f7bab71db8a2b823f11fa4",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_pll.v": "3ad53347ed826665b7549422970833763f4b821181ae5c292d79785469d550bd",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_pllclkdiv.v": "42377d8c338b59f0e5344bb1ab28cf5d75d43546dd40629a19bb08a046214621",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/e203_tmr/e203_tmr/rtl/subsys/e203_subsys_top.v": "7812fd4f74a9a52a3b13439aa0f9127419ff012ae5a9b8eee488d505ad6dc1ad"
+    },
+    "platform_sha256": {
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/discovery_tmr_top.sv": "508ad043c89faad8a04383ea16098391276aa3cabd5b881ab6b20d5835c57050",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/polarfire_tmr_top.sv": "a4be5357b14c989850e3b2e5b9e2df362a3f3ff380256505e5f5a361428901fa",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_apb_cdc.sv": "5462357bd47649c6f2f6382a18e8ee1be355758ca729e08190a180de433a5d90",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_apb_router.sv": "52683a3aae4101eaf909652d2be1910fff72422a40218629107bdbf64ddbdce3",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_fi_lab.sv": "539164dfb67a37d1359d2490d3561ad35b9f2dd2625d6603497d6cad544580c7",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_mss_lab_component.sv": "d53cdae7aa6e8849177377be382de371956499730b15d8ae3f04d737861bf32c",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/rtl/tmro_mss_lab_top.sv": "ec85d16f292bb488912974b0fe69c3035bbd5363a2d40df3c4677f7b351a5b65"
+    },
+    "generate_script_sha256": {
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/generate_tmro.tcl": "7218a934a20d3b04010d18dece8ed910455207df34262539426bb4155bfa4db2",
+      "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/scripts/integrate_mss.tcl": "cb8efa2244bc624d9b468484686f692882c1cf004e5a83c6d93bcf13f415b454"
+    }
+  },
+  "official_megavault": null,
+  "configured_vendor_components": [
+    {
+      "component": "CORERESET",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CORERESET_PF",
+      "version": "2.3.100"
+    },
+    {
+      "component": "INIT_MONITOR",
+      "vendor": "Microsemi",
+      "library": "SgCore",
+      "core": "PFSOC_INIT_MONITOR",
+      "version": "1.0.309"
+    },
+    {
+      "component": "PF_CCC_C0",
+      "vendor": "Actel",
+      "library": "SgCore",
+      "core": "PF_CCC",
+      "version": "2.2.222"
+    },
+    {
+      "component": "DMA_CONTROLLER",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "COREAXI4DMACONTROLLER",
+      "version": "2.2.107"
+    },
+    {
+      "component": "DMA_INITIATOR",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "COREAXI4INTERCONNECT",
+      "version": "2.9.100"
+    },
+    {
+      "component": "FIC0_INITIATOR",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "COREAXI4INTERCONNECT",
+      "version": "2.9.100"
+    },
+    {
+      "component": "MSS_LSRAM",
+      "vendor": "Actel",
+      "library": "SystemBuilder",
+      "core": "PF_SRAM_AHBL_AXI",
+      "version": "1.2.116"
+    },
+    {
+      "component": "COREI2C_C0",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "COREI2C",
+      "version": "7.2.101"
+    },
+    {
+      "component": "CoreUARTapb_C0",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CoreUARTapb",
+      "version": "5.7.100"
+    },
+    {
+      "component": "FIC_3_0x4000_0xxx",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CoreAPB3",
+      "version": "4.2.100"
+    },
+    {
+      "component": "FIC_3_0x4xxx_xxxx",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CoreAPB3",
+      "version": "4.2.100"
+    },
+    {
+      "component": "GPIO",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CoreGPIO",
+      "version": "3.2.102"
+    },
+    {
+      "component": "MIV_IHC_C0",
+      "vendor": "Microchip",
+      "library": "MiV",
+      "core": "MIV_IHC",
+      "version": "2.0.100"
+    },
+    {
+      "component": "RECONFIGURATION_INTERFACE",
+      "vendor": "Actel",
+      "library": "SgCore",
+      "core": "PF_DRI",
+      "version": "1.1.104"
+    },
+    {
+      "component": "SPI_FOR_7_SEG",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "CORESPI",
+      "version": "5.2.104"
+    },
+    {
+      "component": "corepwm_C0",
+      "vendor": "Actel",
+      "library": "DirectCore",
+      "core": "corepwm",
+      "version": "4.5.100"
+    }
+  ],
+  "hard_mss_primitive_types": [
+    "MSS"
+  ],
+  "netlist_check": {
+    "passed": true,
+    "scope": "soc",
+    "netlist": "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/synthesis/MPFS_DISCOVERY_KIT.vm",
+    "netlist_sha256": "8828148d33f761945926a4b8c0af420155feac20f6dc974ee83ce9d677229559",
+    "cores": {
+      "0": {
+        "module": "tmro_ctrl_core_e203_cpu_top_1",
+        "resources": {
+          "ARI1": 2779,
+          "CFG4": 3555,
+          "CFG3": 3236,
+          "CFG2": 744,
+          "SLE": 1813,
+          "GND": 152,
+          "VCC": 152,
+          "CFG1": 6
+        }
+      },
+      "2": {
+        "module": "tmro_ctrl_core_e203_cpu_top_1_0",
+        "resources": {
+          "ARI1": 2779,
+          "CFG4": 3614,
+          "CFG3": 3262,
+          "CFG2": 703,
+          "SLE": 1829,
+          "GND": 152,
+          "VCC": 152,
+          "CFG1": 6
+        }
+      },
+      "1": {
+        "module": "tmro_ctrl_core_e203_cpu_top_1_1",
+        "resources": {
+          "ARI1": 2779,
+          "CFG4": 3670,
+          "CFG3": 3201,
+          "CFG2": 688,
+          "SLE": 1823,
+          "GND": 152,
+          "VCC": 152,
+          "CFG1": 6
+        }
+      }
+    },
+    "memory_replicas": {
+      "1": {
+        "SLE": 27,
+        "RAM1K20": 64,
+        "CFG3": 28,
+        "CFG4": 16,
+        "GND": 7,
+        "VCC": 7
+      },
+      "2": {
+        "SLE": 27,
+        "RAM1K20": 64,
+        "CFG3": 28,
+        "CFG4": 16,
+        "GND": 7,
+        "VCC": 7
+      },
+      "0": {
+        "SLE": 27,
+        "RAM1K20": 64,
+        "CFG3": 28,
+        "CFG4": 16,
+        "GND": 7,
+        "VCC": 7
+      }
+    },
+    "tcm_controllers": {
+      "0-itcm": {
+        "CFG2": 19,
+        "CFG4": 121,
+        "CFG3": 130,
+        "SLE": 65,
+        "GND": 23,
+        "VCC": 23,
+        "CFG1": 1
+      },
+      "2-itcm": {
+        "CFG2": 7,
+        "CFG4": 129,
+        "CFG3": 133,
+        "SLE": 65,
+        "GND": 23,
+        "VCC": 23,
+        "CFG1": 1
+      },
+      "1-itcm": {
+        "CFG2": 7,
+        "CFG4": 125,
+        "CFG3": 133,
+        "SLE": 65,
+        "GND": 23,
+        "VCC": 23,
+        "CFG1": 1
+      },
+      "1-dtcm": {
+        "CFG3": 72,
+        "CFG4": 14,
+        "SLE": 55,
+        "GND": 13,
+        "VCC": 13,
+        "CFG1": 1
+      },
+      "0-dtcm": {
+        "CFG3": 83,
+        "CFG4": 20,
+        "CFG2": 1,
+        "SLE": 55,
+        "GND": 13,
+        "VCC": 13,
+        "CFG1": 1
+      },
+      "2-dtcm": {
+        "CFG3": 54,
+        "CFG4": 55,
+        "SLE": 55,
+        "GND": 13,
+        "VCC": 13,
+        "CFG1": 1,
+        "CFG2": 1
+      }
+    },
+    "supervisor_stored_bits": {
+      "1": 138,
+      "0": 138,
+      "2": 138
+    },
+    "shared_peripheral_instances": {
+      "uart": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_uart0",
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_uart1",
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_uart2"
+      ],
+      "spi": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_spi1",
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_spi2"
+      ],
+      "i2c": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_i2c0",
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_i2c1"
+      ],
+      "pwm": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_pwm"
+      ],
+      "gpio": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_gpioA",
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_e203_subsys_perips.u_perips_apb_gpioB"
+      ],
+      "dma": [
+        "TMRO_LAB.u_lab.u_soc.u_e203_subsys_top.u_e203_subsys_main.u_soc_bus.u_dma"
+      ]
+    },
+    "resources": {
+      "INBUF": 19,
+      "OUTBUF": 57,
+      "OR2": 7,
+      "SLE": 26668,
+      "CFG2": 7694,
+      "CFG3": 18758,
+      "CFG4": 26261,
+      "GND": 3108,
+      "VCC": 3108,
+      "RAM64x12": 153,
+      "CFG1": 174,
+      "ARI1": 16406,
+      "RAM1K20": 215,
+      "CLKINT": 13,
+      "OR4": 64,
+      "AND4": 2,
+      "AND3": 1,
+      "PLL": 1,
+      "INIT": 1,
+      "INV": 6,
+      "DRI": 1,
+      "BIBUF": 47,
+      "AND2": 3,
+      "INBUF_DIFF": 2,
+      "MSS": 1,
+      "OUTBUF_DIFF": 2,
+      "BIBUF_DIFF": 2
+    },
+    "errors": []
+  },
+  "mapped_resources": {
+    "luts": 69293,
+    "sles": 26668,
+    "ram1k20": 215,
+    "ram64x12": 153,
+    "scope": "Whole Discovery reference plus instrumented TMR lab; synthesis counts, before P&R interface logic"
+  },
+  "artifact_sha256": {
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/MPFS_DISCOVERY.prjx": "2c961344fa9af82988720b380a1820a37864d0164218555d5476b669f83c4030",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/component/work/MPFS_DISCOVERY_KIT/MPFS_DISCOVERY_KIT.v": "4f0aca0ff62fda1f24a8b38616a523654e9a96bb31322945e54f5d7c94e9a50f",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/constraint/MPFS_DISCOVERY_KIT_derived_constraints.sdc": "9f67dc711fa6efd564418ae21e051e107812b934ca71ec6df72633bacab98be0",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/designer/MPFS_DISCOVERY_KIT/MPFS_DISCOVERY_KIT_compile_netlist.log": "e8a209b6ba62c8f48ef8be4471c1277fb83e0ae9ba6b3a6430971b6a3a5f7d62",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/synthesis/MPFS_DISCOVERY_KIT.srr": "3b7bb0da62f4ac4c7640345dabace50e34305cc820aa7c345450a838f7f82b81",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/synthesis/MPFS_DISCOVERY_KIT.vm": "8828148d33f761945926a4b8c0af420155feac20f6dc974ee83ce9d677229559",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/MPFS_DISCOVERY/tooldata/MPFS_DISCOVERY_KIT_tools.xml": "fcea616f75665564b4c29cc971836a25f9916ac5f74f9deee13b603e3fd30936",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/generate_tmro.tcl": "7218a934a20d3b04010d18dece8ed910455207df34262539426bb4155bfa4db2",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/generation-result.json": "40ef9ee6a0b1de58d7d61487bf071fbd48e10623ab35cdfb83786a0a1f2a597c",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/generation.log": "b3ce6ac9b91cc73a9ed354fa8f6ccd64170a4862613bd9ddbfe1ffa624374616",
+    "/home/buildmachine/TMR_FPGA/PhD_TMR_paper/RISCV/polarfire_tmr/build/mss-linux-f6-system-02/provenance.json": "df2322abc10e43b4fd6a8f061294316a0e9d168a40bf57b0295077e07ea5b1af"
+  },
+  "smartdesign_warnings": [
+    "Warning:  There is an ID width mismatch between FIC0_INITIATOR:AXI4mslave0:SLAVE0_AWID[0-8] and DMA_CONTROLLER:AXI4TargetCtrl_IF:[0--1] which may result in a loss of data.",
+    "Warning:  There is an ID width mismatch between FIC0_INITIATOR:AXI4mslave1:SLAVE1_AWID[0-8] and MSS_LSRAM:AXI4_Slave:AWID[0-7] which may result in a loss of data.",
+    "Warning: Floating output pin SPI_FOR_7_SEG_0:SPIOEN",
+    "Warning: Floating output pin MPFS_DISCOVERY_KIT_MSS_0:MMUART_0_TXD_OE_M2F",
+    "Warning: Floating output pin MPFS_DISCOVERY_KIT_MSS_0:SPI_0_DO_OE_M2F",
+    "Warning: Target 'FIC_0_PERIPHERALS_0/DMA_CONTROLLER:AXI4TargetCtrl_IF' with address space 0x6001_0000 - 0x6001_FFFF cannot be accessed by Initiator address space 0x20_0000_0000 - 0x2F_FFFF_FFFF",
+    "Warning: Target 'FIC_0_PERIPHERALS_0/MSS_LSRAM:AXI4_Slave' with address space 0x6000_0000 - 0x6000_0FFF cannot be accessed by Initiator address space 0x20_0000_0000 - 0x2F_FFFF_FFFF",
+    "Warning: Floating output pin CLOCKS_AND_RESETS_0:RESETN_FIC2_CLK",
+    "Warning: Floating output pin CLOCKS_AND_RESETS_0:RESETN_FIC_1_CLK",
+    "Warning:  There is an ID width mismatch between FIC_0_PERIPHERALS_0:AXI4mslave0:AXI4mslave0_SLAVE0_AWID[0-8] and MSS_WRAPPER_0:FIC_0_AXI4_TARGET:FIC_0_AXI4_TARGET_FIC_0_AXI4_S_AWID[0-3] which may result in a loss of data."
+  ],
+  "validated": {
+    "project_generation": true,
+    "synthesis": true,
+    "mapped_tmr_storage": true,
+    "physical_placement": false,
+    "timing_signoff": false,
+    "bitstream": false,
+    "board_boot_linux": false,
+    "board_injection": false,
+    "filesystem_and_scp_on_board": false
+  },
+  "limits": [
+    "Hard MSS is a silicon primitive, not three soft CPU replicas",
+    "Mapped logical cell separation is not physical placement separation",
+    "Libero COMPILE acceptance is recorded separately from physical implementation",
+    "No place-and-route, FPGA programming, Linux boot, or board SCP result",
+    "Reference AXI address/ID warnings require review before board operation"
+  ]
+}

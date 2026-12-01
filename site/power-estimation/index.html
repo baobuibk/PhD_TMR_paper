@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html class="writer-html5" lang="en" >
+<head>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+      <link rel="shortcut icon" href="../img/favicon.ico" />
+    <title>Ước lượng công suất TMR và một core - E203 TMR Research Notes</title>
+    <link rel="stylesheet" href="../css/theme.css" />
+    <link rel="stylesheet" href="../css/theme_extra.css" />
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/styles/github.min.css" />
+    
+      <script>
+        // Current page data
+        var mkdocs_page_name = "\u01af\u1edbc l\u01b0\u1ee3ng c\u00f4ng su\u1ea5t TMR v\u00e0 m\u1ed9t core";
+        var mkdocs_page_input_path = "power-estimation.md";
+        var mkdocs_page_url = null;
+      </script>
+    
+    <!--[if lt IE 9]>
+      <script src="../js/html5shiv.min.js"></script>
+    <![endif]-->
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.8.0/highlight.min.js"></script>
+      <script>hljs.highlightAll();</script> 
+</head>
+
+<body class="wy-body-for-nav" role="document">
+
+  <div class="wy-grid-for-nav">
+    <nav data-toggle="wy-nav-shift" class="wy-nav-side stickynav">
+    <div class="wy-side-scroll">
+      <div class="wy-side-nav-search">
+          <a href=".." class="icon icon-home"> E203 TMR Research Notes
+        </a><div role="search">
+  <form id ="rtd-search-form" class="wy-form" action="../search.html" method="get">
+      <input type="text" name="q" placeholder="Search docs" aria-label="Search docs" title="Type search term here" />
+  </form>
+</div>
+      </div>
+
+      <div class="wy-menu wy-menu-vertical" data-spy="affix" role="navigation" aria-label="Navigation menu">
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="..">Trang chủ</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../block-diagram/">Sơ đồ khối thiết kế</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-core-architecture/">TMR-oriented CPU — Baseline và TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmro-v1-testing/">V1 — Hiện thực và kiểm chứng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../dtcm-ecc/">DTCM — ECC SECDED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-system-design/">PolarFire — Thiết kế hệ thống Linux–TMR</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-install-simulation/">PolarFire — Cài đặt IP và mô phỏng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../polarfire-port/">PolarFire — Libero và Questa</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../tmr-open-soc/">SoC TMR — Ngoại vi mã nguồn mở</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../discovery-kit-bringup/">Discovery Kit — Chạy thử UART và LED</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../mss-fault-injection/">MSS Linux — Điều khiển và thu thập FI</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-tmr-ipc/">Linux–TMR — Giao thức thông điệp ứng dụng</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../linux-board-test-procedure/">Linux trên kit — Quy trình nạp, console, campaign</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../extended-fault-injection/">F-7 — CSR, TCM và hard MSS injection</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../fail-safe-testing/">Fail-safe tích hợp và waveform SoC</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../f2-followup-testing/">F-2 — Chạy lại và lỗi supervisor</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../supervisor-hardening/">F-2H — Sửa supervisor và kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../isa-testing/">Chạy kiểm thử ISA trên terminal</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../cpu-arch-testing/">Kiểm tra CPU mở rộng và riscv-arch-test</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../testbench-architecture/">Mô hình kiểm thử và kiến trúc testbench</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-benchmark/">G5 — Benchmark và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../g5-state-faults/">G5 — Lỗi RF, CSR và pipeline</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../control-formal-testing/">Formal FI — Controller và recovery</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-fault-injection/">Monte Carlo — Phương pháp và so sánh</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../monte-carlo-pareto-testing/">Monte Carlo và Pareto — Pilot và tái lập</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../defer-latency-testing/">Lợi ích và chi phí của defer recovery</a>
+                </li>
+              </ul>
+              <ul class="current">
+                <li class="toctree-l1 current"><a class="reference internal current" href="#">Ước lượng công suất TMR và một core</a>
+    <ul class="current">
+    <li class="toctree-l2"><a class="reference internal" href="#cau-hinh">Cấu hình</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#ket-qua">Kết quả</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#gioi-han">Giới hạn</a>
+    </li>
+    <li class="toctree-l2"><a class="reference internal" href="#chay-lai">Chạy lại</a>
+    </li>
+    </ul>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../test-implementation-plan/">Lộ trình triển khai kiểm thử</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../literature-review/">Tổng quan tài liệu và hướng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/draft/">Paper — IEEE Access</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/ieee-access/">IEEE Access — PDF và LaTeX</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../paper/development-evidence/">Paper — Bằng chứng phát triển</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../references/">Tài liệu tham khảo</a>
+                </li>
+              </ul>
+              <ul>
+                <li class="toctree-l1"><a class="reference internal" href="../build-site/">Build site</a>
+                </li>
+              </ul>
+      </div>
+    </div>
+    </nav>
+
+    <section data-toggle="wy-nav-shift" class="wy-nav-content-wrap">
+      <nav class="wy-nav-top" role="navigation" aria-label="Mobile navigation menu">
+          <i data-toggle="wy-nav-top" class="fa fa-bars"></i>
+          <a href="..">E203 TMR Research Notes</a>
+        
+      </nav>
+      <div class="wy-nav-content">
+        <div class="rst-content"><div role="navigation" aria-label="breadcrumbs navigation">
+  <ul class="wy-breadcrumbs">
+    <li><a href=".." class="icon icon-home" aria-label="Docs"></a></li>
+      <li class="breadcrumb-item active">Ước lượng công suất TMR và một core</li>
+    <li class="wy-breadcrumbs-aside">
+    </li>
+  </ul>
+  <hr/>
+</div>
+          <div role="main" class="document" itemscope="itemscope" itemtype="http://schema.org/Article">
+            <div class="section" itemprop="articleBody">
+              
+                <h1 id="uoc-luong-cong-suat-tmr-va-mot-core-tren-polarfire-soc">Ước lượng công suất TMR và một core trên PolarFire SoC<a class="headerlink" href="#uoc-luong-cong-suat-tmr-va-mot-core-tren-polarfire-soc" title="Permanent link">&para;</a></h1>
+<p>Đây là <strong>ước lượng SmartPower từ mô phỏng</strong>, không phải số đo trên kit. Phép so sánh chỉ trả lời: nhân bản TMR tốn thêm bao nhiêu công suất so với bản một core trong cùng cấu hình bring-up. Nó không so kiến trúc dị thể với đồng nhất và không gồm MSS/Linux.</p>
+<h2 id="cau-hinh">Cấu hình<a class="headerlink" href="#cau-hinh" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Thiết bị MPFS095T-1FCSG325E, Libero 2026.1, cấu hình standalone <code>discovery_tmr_top</code>, clock hệ thống 12,5 MHz (chia từ 50 MHz). Cả hai bản đạt timing sau place-and-route.</li>
+<li>Bản một core dùng <code>TRIPLE_CASE</code>: một <code>e203_cpu</code>, không có bộ điều khiển phục hồi/HMR, một bộ TCM.</li>
+<li>Firmware <code>sw/discovery/boot_power.S</code>: tự kiểm tra, chép vòng lặp kiểu điều khiển PI (load/store DTCM, <code>mul</code>, ghi GPIO) vào ITCM rồi chạy liên tục. Cùng compiler (GCC 13.4.0).</li>
+<li>Hoạt động: netlist sau layout, mô phỏng Questa <strong>không trễ</strong> (không SDF), ghi VCD 400 µs sau khi workload chạy 50 µs. Cả hai bản PASS với cùng 49 lần LED2 đổi trạng thái.</li>
+<li>SmartPower: typical, 25 °C, <code>VDD</code> 1,0 V; 100% chân được gán hoạt động ở cả hai bản.</li>
+</ul>
+<h2 id="ket-qua">Kết quả<a class="headerlink" href="#ket-qua" title="Permanent link">&para;</a></h2>
+<table>
+<thead>
+<tr>
+<th>Công suất (mW)</th>
+<th style="text-align: right;">Một core</th>
+<th style="text-align: right;">TMR</th>
+<th style="text-align: right;">Chênh</th>
+<th style="text-align: right;">Tỷ lệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Tổng</td>
+<td style="text-align: right;">98,51</td>
+<td style="text-align: right;">130,31</td>
+<td style="text-align: right;">+31,80</td>
+<td style="text-align: right;">1,32×</td>
+</tr>
+<tr>
+<td>Tĩnh</td>
+<td style="text-align: right;">83,18</td>
+<td style="text-align: right;">84,97</td>
+<td style="text-align: right;">+1,79</td>
+<td style="text-align: right;">1,02×</td>
+</tr>
+<tr>
+<td>Động</td>
+<td style="text-align: right;">15,33</td>
+<td style="text-align: right;">45,34</td>
+<td style="text-align: right;">+30,01</td>
+<td style="text-align: right;">2,96×</td>
+</tr>
+<tr>
+<td>– Bộ nhớ</td>
+<td style="text-align: right;">13,15</td>
+<td style="text-align: right;">39,45</td>
+<td style="text-align: right;">+26,30</td>
+<td style="text-align: right;">3,00×</td>
+</tr>
+<tr>
+<td>– Net</td>
+<td style="text-align: right;">1,10</td>
+<td style="text-align: right;">3,74</td>
+<td style="text-align: right;">+2,64</td>
+<td style="text-align: right;">3,39×</td>
+</tr>
+<tr>
+<td>– Gate</td>
+<td style="text-align: right;">0,99</td>
+<td style="text-align: right;">2,07</td>
+<td style="text-align: right;">+1,07</td>
+<td style="text-align: right;">2,08×</td>
+</tr>
+<tr>
+<td>– I/O</td>
+<td style="text-align: right;">0,08</td>
+<td style="text-align: right;">0,08</td>
+<td style="text-align: right;">0</td>
+<td style="text-align: right;">1,00×</td>
+</tr>
+</tbody>
+</table>
+<table>
+<thead>
+<tr>
+<th>Tài nguyên sau P&amp;R</th>
+<th style="text-align: right;">Một core</th>
+<th style="text-align: right;">TMR</th>
+<th style="text-align: right;">Tỷ lệ</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>4LUT</td>
+<td style="text-align: right;">21.736</td>
+<td style="text-align: right;">52.097</td>
+<td style="text-align: right;">2,40×</td>
+</tr>
+<tr>
+<td>DFF</td>
+<td style="text-align: right;">12.231</td>
+<td style="text-align: right;">26.656</td>
+<td style="text-align: right;">2,18×</td>
+</tr>
+<tr>
+<td>uSRAM</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">12</td>
+<td style="text-align: right;">1,00×</td>
+</tr>
+<tr>
+<td>LSRAM</td>
+<td style="text-align: right;">84</td>
+<td style="text-align: right;">252</td>
+<td style="text-align: right;">3,00×</td>
+</tr>
+</tbody>
+</table>
+<p>Đọc kết quả:</p>
+<ul>
+<li>Phần tăng công suất động chủ yếu đến từ bộ nhớ (26,3 trên 30,0 mW, khoảng 88%) vì có ba bản TCM.</li>
+<li>Tổng chỉ tăng 32% vì công suất tĩnh của thiết bị chiếm phần lớn ở tần số 12,5 MHz. Không nên dùng riêng con số 1,32× hoặc 2,96× mà không nêu phần còn lại.</li>
+<li>Báo cáo vectorless (tỷ lệ chuyển mạch mặc định) cho động 87,85 mW (một core) và 239,20 mW (TMR), cao hơn nhiều so với hoạt động mô phỏng. Không dùng làm kết quả.</li>
+</ul>
+<h2 id="gioi-han">Giới hạn<a class="headerlink" href="#gioi-han" title="Permanent link">&para;</a></h2>
+<ul>
+<li>Mô phỏng không trễ nên không có công suất glitch do trễ thật.</li>
+<li>Một workload, một cửa sổ 400 µs, một điểm hoạt động; không có worst-case, nhiệt độ cao hay fault/recovery.</li>
+<li>Mô hình RAM của hãng phát cảnh báo <code>Illegal address</code> rất nhiều trong lúc boot. Bản một core: toàn bộ xảy ra trước khi workload chạy. Bản TMR: cảnh báo được đếm nhưng không lưu, nên chưa kiểm tra thời điểm.</li>
+<li>SmartPower chỉ ước lượng phần FPGA của thiết kế này; không gồm MSS, DDR hay phần còn lại của board.</li>
+</ul>
+<h2 id="chay-lai">Chạy lại<a class="headerlink" href="#chay-lai" title="Permanent link">&para;</a></h2>
+<p>Từ <code>RISCV/polarfire_tmr/</code>, với <code>LIBERO_HOME</code> đã đặt và <code>&lt;prefix&gt;</code> là tiền tố compiler RISC-V:</p>
+<pre><code class="language-bash">for s in prepare simulate implement; do
+  python3 scripts/build_discovery.py --work build/power-tmr --stage $s --firmware boot_power.S --prefix &lt;prefix&gt;
+  python3 scripts/build_discovery.py --work build/power-single --stage $s --firmware boot_power.S --single --prefix &lt;prefix&gt;
+done
+for v in tmr single; do
+  python3 scripts/estimate_power.py netlist --variant $v
+  python3 scripts/estimate_power.py sim --variant $v      # vài giờ
+  python3 scripts/estimate_power.py power --variant $v
+done
+python3 scripts/estimate_power.py report
+</code></pre>
+<p>Chạy tuần tự: license Synplify và Questa chỉ cho một phiên. Trên máy này mô phỏng netlist mất khoảng 1,4 giờ (một core) và 3,3 giờ (TMR).</p>
+<p>Số liệu lần này được tạo bằng cùng các lệnh công cụ trên; bước <code>power</code> (cho cả hai) và <code>report</code> chạy qua <code>estimate_power.py</code>, còn xuất netlist và mô phỏng chạy bằng script tạm tương đương trước khi script này được viết.</p>
+<p>Dữ liệu: <a href="../data/power/smartpower.json">smartpower.json</a>.</p>
+              
+            </div>
+          </div><footer>
+    <div class="rst-footer-buttons" role="navigation" aria-label="Footer Navigation">
+        <a href="../defer-latency-testing/" class="btn btn-neutral float-left" title="Lợi ích và chi phí của defer recovery"><span class="icon icon-circle-arrow-left"></span> Previous</a>
+        <a href="../test-implementation-plan/" class="btn btn-neutral float-right" title="Lộ trình triển khai kiểm thử">Next <span class="icon icon-circle-arrow-right"></span></a>
+    </div>
+
+  <hr/>
+
+  <div role="contentinfo">
+    <!-- Copyright etc -->
+  </div>
+
+  Built with <a href="https://www.mkdocs.org/">MkDocs</a> using a <a href="https://github.com/readthedocs/sphinx_rtd_theme">theme</a> provided by <a href="https://readthedocs.org">Read the Docs</a>.
+</footer>
+          
+        </div>
+      </div>
+
+    </section>
+
+  </div>
+
+  <div class="rst-versions" role="note" aria-label="Versions">
+  <span class="rst-current-version" data-toggle="rst-current-version">
+    
+    
+      <span><a href="../defer-latency-testing/" style="color: #fcfcfc">&laquo; Previous</a></span>
+    
+    
+      <span><a href="../test-implementation-plan/" style="color: #fcfcfc">Next &raquo;</a></span>
+    
+  </span>
+</div>
+    <script src="../js/jquery-3.6.0.min.js"></script>
+    <script>var base_url = "..";</script>
+    <script src="../js/theme_extra.js"></script>
+    <script src="../js/theme.js"></script>
+      <script src="../javascripts/mathjax.js"></script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+      <script src="../search/main.js"></script>
+    <script>
+        jQuery(function () {
+            SphinxRtdTheme.Navigation.enable(true);
+        });
+    </script>
+
+</body>
+</html>

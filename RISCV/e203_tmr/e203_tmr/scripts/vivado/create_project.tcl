@@ -29,6 +29,9 @@ lassign [tmr_read_filelist $repo rtl_headers.f] _ rtl_hdrs
 lassign [tmr_read_filelist $repo tb.f] tb_incs tb_files
 
 add_files -norecurse -fileset sources_1 $rtl_files
+set_property file_type SystemVerilog [get_files */e203_cpu.v]
+# HMR/TMR: byte SECDED uses SystemVerilog generate declarations.
+set_property file_type SystemVerilog [get_files */sirv_sim_ram.v]
 add_files -norecurse -fileset sources_1 $rtl_hdrs
 set_property file_type {Verilog Header} [get_files $rtl_hdrs]
 set_property include_dirs $rtl_incs [get_filesets sources_1]

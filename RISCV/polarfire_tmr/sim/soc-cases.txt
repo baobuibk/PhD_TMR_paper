@@ -1,0 +1,5 @@
+# top|tag|program|options (run_lab_tests.py; build firmware via build_soc_smoke.py)
+tb_soc_open|soc-open-peripherals|peripheral_smoke.S|--image PATH/program.hex
+tb_soc_dma|soc-dma-guards-abort|-|-
+tb_soc_open|soc-open-bank-b|peripheral_smoke.S (-DSOC_BANK_B)|--image PATH/program.hex --plusarg +BANK_B
+tb_soc_open|soc-open-uart2|peripheral_smoke.S (-DSOC_UART2)|--image PATH/program.hex --plusarg +UART2

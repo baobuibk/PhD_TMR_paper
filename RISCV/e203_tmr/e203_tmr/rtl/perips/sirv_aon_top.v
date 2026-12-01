@@ -18,6 +18,8 @@ module sirv_aon_top #(
     parameter ASYNC_FF_LEVELS = 2
 )(
 
+  // HMR/TMR F-2: flush the operational CDC/response path, retain PMU/RTC.
+  input                      safety_reset_req,
   input                      i_icb_cmd_valid,
   output                     i_icb_cmd_ready,
   input  [32-1:0]            i_icb_cmd_addr,
@@ -162,7 +164,13 @@ module sirv_aon_top #(
   wire crossing_clock;
   wire crossing_reset;
 
-  wire crossing_reset_n = ~crossing_reset;
+  wire safety_crossing_reset;
+  sirv_ResetCatchAndSync_2 u_safety_crossing_reset (
+    .test_mode(test_mode), .clock(crossing_clock),
+    .reset(crossing_reset | safety_reset_req),
+    .io_sync_reset(safety_crossing_reset)
+  );
+  wire crossing_reset_n = ~safety_crossing_reset;
 
   sirv_gnrl_cdc_tx
    # (
@@ -338,6 +346,7 @@ module sirv_aon_top #(
   wire  io_tl_in_0_e_bits_sink = 1'b0;
 
 sirv_aon_wrapper u_sirv_aon_wrapper(
+  .bus_reset(safety_crossing_reset),
 
   .aon_reset                        (aon_reset),
   .aon_iso                          (aon_iso),

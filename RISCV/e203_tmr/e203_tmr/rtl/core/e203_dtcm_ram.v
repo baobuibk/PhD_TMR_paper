@@ -20,6 +20,10 @@
 
 module e203_dtcm_ram(
 
+  // HMR/TMR: SECDED is enabled independently of the unused stock ECC profile.
+  input                              ecc_raw,
+  output                             ecc_single,
+  output                             ecc_double,
   input                              sd,
   input                              ds,
   input                              ls,
@@ -36,12 +40,16 @@ module e203_dtcm_ram(
 );
 
   sirv_gnrl_ram #(
+    .ECC_ENABLE(1),
     .FORCE_X2ZERO(1),
     .DP(`E203_DTCM_RAM_DP),
     .DW(`E203_DTCM_RAM_DW),
     .MW(`E203_DTCM_RAM_MW),
     .AW(`E203_DTCM_RAM_AW)
   ) u_e203_dtcm_gnrl_ram(
+  .ecc_raw(ecc_raw),
+  .ecc_single(ecc_single),
+  .ecc_double(ecc_double),
   .sd  (sd  ),
   .ds  (ds  ),
   .ls  (ls  ),

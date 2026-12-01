@@ -293,6 +293,10 @@ module csr_triple_controller
         end else begin
 
             if (enter_wait)                            irq_pend_q <= 1'b1;
+            // HMR/TMR K-31: drop the level request when firmware claims PLIC ID 15. Keeping it
+            // asserted until recover_complete let the PLIC gateway re-pend the source on the
+            // handler's complete write, giving a second, recovery-less handler invocation.
+            else if ((state_q == ST_WAIT_CLAIM) & hmr_claim) irq_pend_q <= 1'b0;
             else if (recover_complete)                 irq_pend_q <= 1'b0;
             else if (abort_wait)                       irq_pend_q <= 1'b0;
             else if (status_w1c && PWDATA[9])          irq_pend_q <= 1'b0;

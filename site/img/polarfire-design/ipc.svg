@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 860" role="img" aria-label="F-8: application messages between MSS Linux and the voted TMR endpoint">
+<defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="context-stroke"/></marker></defs>
+<style>text{font-family:Arial,sans-serif;fill:#17324d} .heading{font-weight:700;font-size:25px} .label{font-size:18px} .small{font-size:16px}</style>
+<rect width="100%" height="100%" fill="white"/>
+<text x="30" y="39" class="heading">F-8: application messages between MSS Linux and the voted TMR endpoint</text>
+<rect x="30" y="130" width="300" height="250" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="180.0" y="222.0" text-anchor="middle" font-size="19">Hard MSS / U54 Linux</text>
+<text x="180.0" y="248.0" text-anchor="middle" font-size="19">Client + separate UIO device</text>
+<text x="180.0" y="274.0" text-anchor="middle" font-size="19">0x40011000 / FIC3 APB</text>
+<text x="180.0" y="300.0" text-anchor="middle" font-size="19">Polling; exclusive owner</text>
+<rect x="1030" y="130" width="340" height="250" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="1200.0" y="222.0" text-anchor="middle" font-size="18">Three RV32IMC replicas</text>
+<text x="1200.0" y="248.0" text-anchor="middle" font-size="18">Voted PPI / ICB / APB</text>
+<text x="1200.0" y="274.0" text-anchor="middle" font-size="18">CPU endpoint: 0x10012800</text>
+<text x="1200.0" y="300.0" text-anchor="middle" font-size="18">Firmware CRC + sequence checks</text>
+<rect x="410" y="110" width="540" height="470" rx="12" fill="#fff4d9" stroke="#456783" stroke-width="1.6"/>
+<rect x="435" y="155" width="490" height="130" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="680.0" y="200.0" text-anchor="middle" font-size="19">Linux -&gt; TMR: 4-slot request queue</text>
+<text x="680.0" y="226.0" text-anchor="middle" font-size="19">Private staging -&gt; atomic PUSH</text>
+<text x="680.0" y="252.0" text-anchor="middle" font-size="19">36-byte frame; 16-byte payload</text>
+<rect x="435" y="320" width="490" height="130" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="680.0" y="365.0" text-anchor="middle" font-size="19">TMR -&gt; Linux: 4-slot response queue</text>
+<text x="680.0" y="391.0" text-anchor="middle" font-size="19">Head stable until qualified POP</text>
+<text x="680.0" y="417.0" text-anchor="middle" font-size="19">Epoch + sequence + CRC-32</text>
+<rect x="435" y="480" width="490" height="65" rx="12" fill="#ffe8e8" stroke="#456783" stroke-width="1.6"/>
+<text x="680.0" y="518.5" text-anchor="middle" font-size="17">Shared fabric storage/control, outside core TMR</text>
+<path d="M330 220L435 220" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M925 220L1030 220" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M1030 385L925 385" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<path d="M435 385L330 385" fill="none" stroke="#456783" stroke-width="2.2" marker-end="url(#a)"/>
+<rect x="30" y="470" width="300" height="130" rx="12" fill="#edf4fc" stroke="#456783" stroke-width="1.6"/>
+<text x="180.0" y="515.0" text-anchor="middle" font-size="18">Host-side toggle CDC</text>
+<text x="180.0" y="541.0" text-anchor="middle" font-size="18">No cacheable shared DDR</text>
+<text x="180.0" y="567.0" text-anchor="middle" font-size="18">ID / ABI / bounds checking</text>
+<rect x="1030" y="470" width="340" height="130" rx="12" fill="#edf7ed" stroke="#456783" stroke-width="1.6"/>
+<text x="1200.0" y="515.0" text-anchor="middle" font-size="17">RX level -&gt; shared PLIC source 16</text>
+<text x="1200.0" y="541.0" text-anchor="middle" font-size="17">Reference firmware polls</text>
+<text x="1200.0" y="567.0" text-anchor="middle" font-size="17">Normal messages do not HOLD CPU</text>
+<rect x="210" y="660" width="980" height="130" rx="12" fill="#ffe8e8" stroke="#456783" stroke-width="1.6"/>
+<text x="700.0" y="705.0" text-anchor="middle" font-size="19">Core-only restoration: preserve queues and epoch</text>
+<text x="700.0" y="731.0" text-anchor="middle" font-size="19">Operational reset: flush queues, increment epoch, require both sides to SYNC</text>
+<text x="700.0" y="757.0" text-anchor="middle" font-size="19">Timeout/reset: no automatic replay; application reconciles uncertain command effects</text>
+<text x="30" y="835" class="small">RTL + firmware verified on server; hard-MSS Linux and complete F-8 board timing remain unverified.</text>
+</svg>
